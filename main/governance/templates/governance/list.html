@@ -281,6 +281,26 @@
             padding: 0 2rem;
         }
 
+        /* MOBILE - VERTICAL STACK, ONE BY ONE */
+        @media (max-width: 767px) {
+            .leadership-grid {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 1rem !important;
+                padding: 0 1rem !important;
+                max-width: 100% !important;
+            }
+
+            .leadership-card {
+                width: 100% !important;
+                border-radius: 12px !important;
+            }
+
+            .leadership-image-container {
+                height: 250px !important;
+            }
+        }
+
         .leadership-card {
             background: #ffffff;
             border: 1px solid rgba(226, 232, 240, 0.8);
@@ -431,6 +451,175 @@
 
             .officer-info {
                 padding: 1.5rem;
+            }
+        }
+
+        /* ========== MOBILE RESPONSIVE - PROFESSIONAL ========== */
+        @media (max-width: 767px) {
+
+            /* HERO - FULL SCREEN */
+            .leadership-hero {
+                min-height: 100vh !important;
+                padding: 2rem 1rem !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+
+            .hero-content {
+                text-align: center !important;
+            }
+
+            .hero-badge {
+                margin-bottom: 1rem !important;
+            }
+
+            .badge-text {
+                font-size: 0.8rem !important;
+                padding: 0.4rem 1rem !important;
+            }
+
+            .hero-title {
+                font-size: 2.5rem !important;
+                line-height: 1.1 !important;
+            }
+
+            .title-line {
+                display: block !important;
+            }
+
+            .hero-description {
+                font-size: 1rem !important;
+                line-height: 1.5 !important;
+                padding: 0 0.5rem !important;
+            }
+
+            .hero-actions {
+                flex-direction: column !important;
+                gap: 0.8rem !important;
+                align-items: center !important;
+            }
+
+            .hero-actions .btn {
+                width: 80% !important;
+                text-align: center !important;
+            }
+
+            .scroll-indicator {
+                display: none !important;
+            }
+
+            /* SECTION HEADERS */
+            .section-header {
+                margin-bottom: 1.5rem !important;
+                padding: 0 1rem !important;
+            }
+
+            .section-title {
+                font-size: 1.8rem !important;
+                font-weight: 600 !important;
+            }
+
+            .section-subtitle {
+                font-size: 0.95rem !important;
+                line-height: 1.5 !important;
+                margin-bottom: 2rem !important;
+            }
+
+            /* FEATURED OFFICER - STACK VERTICALLY */
+            .featured-officer {
+                padding: 0 !important;
+                margin-bottom: 3rem !important;
+            }
+
+            .featured-officer-card {
+                border-radius: 0 !important;
+                margin: 0 !important;
+            }
+
+            .featured-officer-content {
+                grid-template-columns: 1fr !important;
+            }
+
+            .featured-officer-image-container {
+                height: auto !important;
+                max-height: 350px !important;
+            }
+
+            .featured-officer-image {
+                max-width: 100% !important;
+                max-height: 350px !important;
+                border-radius: 0 !important;
+            }
+
+            .featured-officer-info {
+                padding: 1.5rem !important;
+                text-align: center !important;
+            }
+
+            .featured-officer-name {
+                font-size: 1.6rem !important;
+            }
+
+            .featured-officer-title {
+                font-size: 0.95rem !important;
+            }
+
+            .featured-officer-divider {
+                margin: 1rem auto !important;
+            }
+
+            .learn-more-btn {
+                width: 100% !important;
+                justify-content: center !important;
+            }
+
+            /* LEADERSHIP GRID - VERTICAL STACK */
+            .leadership-section {
+                padding: 2rem 0 !important;
+            }
+
+            .leadership-info {
+                padding: 1.2rem !important;
+            }
+
+            .leadership-name {
+                font-size: 1.1rem !important;
+            }
+
+            .leadership-title {
+                font-size: 0.85rem !important;
+            }
+
+            .leadership-description {
+                font-size: 0.9rem !important;
+                line-height: 1.5 !important;
+            }
+
+            /* HEADER */
+            .header-container {
+                padding: 0.8rem 1rem !important;
+            }
+
+            .logo {
+                height: 40px !important;
+            }
+
+            .nav-links {
+                display: none !important;
+            }
+
+            /* FOOTER */
+            .footer {
+                padding: 2rem 1rem !important;
+            }
+
+            .footer-logo {
+                height: 50px !important;
+            }
+
+            .footer-text {
+                font-size: 0.9rem !important;
             }
         }
 
