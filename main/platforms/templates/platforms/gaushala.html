@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Sustainable Gaushala - Elite Animal Welfare Platform | IChamber</title>
+    <meta name="description" content="Smart Sustainable Gaushala: Revolutionary animal welfare and rural economic transformation through innovative cow sanctuaries, sustainable agriculture, and circular economy models.">
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" as="style">
+    {% load static %}<link rel="preload" href="{% static 'assets/css/smart-sustainable-gaushala-elite.css' %}" as="style">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="{% static 'assets/css/smart-sustainable-gaushala-elite.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/wef-carousel-style.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/india-chamber-navbar.css' %}">
+    
+    <!-- GSAP for Elite Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Scripts -->
+    <script src="{% static 'assets/js/main.js' %}"></script>
+    <script src="{% static 'assets/js/smart-sustainable-gaushala-elite.js' %}"></script>
+    
+    <!-- India Chamber Navbar Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.getElementById("hamburger");
+            const sidebar = document.getElementById("sidebar");
+            const closeSidebar = document.getElementById("closeSidebar");
+
+            if (hamburger && sidebar && closeSidebar) {
+                hamburger.addEventListener("click", () => {
+                    sidebar.classList.add("active");
+                });
+
+                closeSidebar.addEventListener("click", () => {
+                    sidebar.classList.remove("active");
+                });
+
+                // Close sidebar when clicking outside
+                document.addEventListener("click", (event) => {
+                    if (!sidebar.contains(event.target) && !hamburger.contains(event.target)) {
+                        sidebar.classList.remove("active");
+                    }
+                });
+            }
+        });
+    </script>
+</head>
+<body>
+    <!-- Header -->
+    <nav class="india-chamber-nav">
+        <div class="navbar">
+            <!-- Logo -->
+            <div class="logo">
+                <img src="{% static 'assets/images/new-logo.png' %}" alt="Logo" />
+                INDIA CHAMBER
+            </div>
+
+            <!-- Menu -->
+            <div class="menu">
+                <a href="#">Home</a>
+
+                <div class="dropdown">
+                    <a href="#">Platforms ▾</a>
+                    <div class="dropdown-content">
+                        <a href="/india-investor-hub/">India Investor Hub</a>
+                        <a href="/india-health-dialogue/">India Health Dialogue</a>
+                        <a href="/rural-economic-forum/">Rural Economic Forum</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="#">Program ▾</a>
+                    <div class="dropdown-content">
+                        <a href="/project-one-future/">Project One Future</a>
+                        <a href="/smart-sustainable-gaushala/">Smart Sustainable Gaushala (SSG)</a>
+                    </div>
+                </div>
+
+                <a href="/contact/">Contact Us</a>
+                <a href="/terms-and-conditions/">Terms</a>
+            </div>
+
+            <!-- Right Icons -->
+            <div class="right-icons">
+                <a href="/join/" class="join-btn">Join Us</a>
+                <button class="icon-btn" id="hamburger">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <button class="close-btn" id="closeSidebar">✖</button>
+        <h3>Quick Links</h3>
+        <a href="#">Home</a>
+        <a href="/india-investor-hub/">India Investor Hub</a>
+        <a href="/india-health-dialogue/">India Health Dialogue</a>
+        <a href="/rural-economic-forum/">Rural Economic Forum</a>
+        <a href="/project-one-future/">Project One Future</a>
+        <a href="/smart-sustainable-gaushala/">Smart Sustainable Gaushala (SSG)</a>
+        <a href="/contact/">Contact Us</a>
+        <a href="/terms-and-conditions/">Terms and Conditions</a>
+        <a href="/join/" class="join-btn">Join Us</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section - Navy Blue Theme -->
+        <section class="ssg-hero">
+            <div class="hero-background">
+                <div class="navy-gradient-mesh"></div>
+                <div class="floating-particles"></div>
+                <div class="premium-grid-pattern"></div>
+            </div>
+            
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <div class="hero-badge">
+                            <span class="badge-text">Elite Animal Welfare Platform</span>
+                        </div>
+                        
+                        <h1 class="hero-title">
+                            <span class="title-line main">Smart Sustainable</span>
+                            <span class="title-line highlight">Gaushala</span>
+                            <span class="title-line subtitle">(SSG)</span>
+                        </h1>
+                        
+                        <p class="hero-description">
+                            Dark Brown Revolution in Animal Welfare & Rural Economic Transformation
+                        </p>
+
+                        <div class="detailed-description">
+                            <p>India Chamber of Business and Commerce is excited to announce our new initiative: the establishment of a sustainable gaushala (cow sanctuary). This initiative reflects our commitment to promoting sustainability, animal welfare, and ethical practices in agriculture. We believe that by creating a harmonious ecosystem where cows are treated with love and respect, we can contribute to a healthier planet and a more compassionate society.</p>
+                        </div>
+
+                        <!-- Elite CTA Buttons -->
+                        <div class="hero-actions">
+                            <a href="#overview" class="btn btn-primary-ssg">Explore Vision</a>
+                            <a href="/partnerships/" class="btn btn-outline-ssg">Partner With Us</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Hero Image -->
+                    <div class="hero-image">
+                        <img src="{% static 'assets/images/digital-cow-hero.png' %}" alt="Smart Sustainable Gaushala - Digital Innovation" class="main-hero-image" />
+                        <div class="image-overlay"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Elite Scroll Indicator -->
+            <div class="scroll-indicator">
+                <div class="scroll-mouse">
+                    <div class="scroll-wheel"></div>
+                </div>
+                <span class="scroll-text">Discover More</span>
+            </div>
+        </section>
+
+        <!-- Overview Section -->
+        <section id="overview" class="overview-section">
+            <div class="section-background">
+                <div class="premium-gradient"></div>
+                <div class="section-pattern"></div>
+            </div>
+            
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Overview</h2>
+                </div>
+
+                <div class="overview-content">
+                    <p class="overview-text">India Chamber of Business and Commerce is excited to announce our new initiative: the establishment of a sustainable gaushala (cow sanctuary). This initiative reflects our commitment to promoting sustainability, animal welfare, and ethical practices in agriculture. We believe that by creating a harmonious ecosystem where cows are treated with love and respect, we can contribute to a healthier planet and a more compassionate society.</p>
+                </div>
+
+                <!-- Our Mission Section -->
+                <div class="mission-section">
+                    <div class="mission-layout">
+                        <div class="mission-image">
+                            <img src="{% static 'assets/images/cow-gaushala.png' %}" alt="Our Mission" />
+                            <div class="image-overlay"></div>
+                        </div>
+                        <div class="mission-content">
+                            <div class="mission-header">
+                                <h3 class="mission-title">Our Mission</h3>
+                                <div class="mission-underline"></div>
+                            </div>
+                            <div class="mission-text">
+                                <p>Our mission for the sustainable gaushala is to create a model of holistic farming that prioritizes the well-being of cows, respects the environment, and promotes community engagement.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mission Points -->
+                <div class="mission-points">
+                    <div class="mission-point">
+                        <div class="point-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 7h-9"/>
+                                <path d="M14 17H5"/>
+                                <circle cx="17" cy="17" r="3"/>
+                                <circle cx="7" cy="7" r="3"/>
+                            </svg>
+                        </div>
+                        <p>To Rehabilitate destitute and stray cattle.</p>
+                    </div>
+                    <div class="mission-point">
+                        <div class="point-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M12 1v6m0 6v6"/>
+                                <path d="m15.5 4.5-1.5 1.5m0 6l1.5 1.5M19.5 8.5L18 10l-1.5-1.5M6 10l-1.5 1.5L6 13"/>
+                            </svg>
+                        </div>
+                        <p>To Create SSG's as a nucleus of Rural Economy</p>
+                    </div>
+                    <div class="mission-point">
+                        <div class="point-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v20M2 12h20"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </div>
+                        <p>To Develop SSG's as hub of dark brown economy</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Agenda Section -->
+        <section class="agenda-section" style="background: #1e3a8a !important; padding: 5rem 0;">
+            <div class="section-background">
+                <div class="premium-gradient"></div>
+                <div class="section-pattern"></div>
+            </div>
+            
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Agenda</h2>
+                </div>
+
+                <div class="agenda-carousel">
+                    <div class="carousel-container">
+                        <button class="carousel-btn prev-btn" id="prevBtn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M15 18l-6-6 6-6"/>
+                            </svg>
+                        </button>
+                        
+                        <div class="carousel-content">
+                            <!-- Slide 1: Our Project -->
+                            <div class="carousel-slide active" data-slide="1">
+                                <div class="slide-content">
+                                    <div class="slide-header">
+                                        <div class="slide-category">OUR PROJECT</div>
+                                        <h3 class="slide-title">Transforming Animal Welfare Through Innovation</h3>
+                                    </div>
+                                    
+                                    <div class="content-grid">
+                                        <div class="content-card featured">
+                                            <div class="card-icon">
+                                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M12 2v20M2 12h20"/>
+                                                    <circle cx="12" cy="12" r="3"/>
+                                                </svg>
+                                            </div>
+                                            <div class="card-number">01</div>
+                                            <h4>Environmental Preservation</h4>
+                                            <p>Contributing to the conservation of natural resources and biodiversity through sustainable gaushala practices.</p>
+                                            <div class="card-footer">
+                                                <span class="impact-metric">Carbon Neutral by 2030</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="content-card">
+                                            <div class="card-icon">
+                                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                                    <circle cx="8.5" cy="7" r="4"/>
+                                                    <path d="M20 8v6M23 11h-6"/>
+                                                </svg>
+                                            </div>
+                                            <div class="card-number">02</div>
+                                            <h4>Empowerment and Education</h4>
+                                            <p>Empowering rural communities through ethical cattle farming and sustainable livelihood programs.</p>
+                                            <div class="card-footer">
+                                                <span class="impact-metric">10,000+ Lives Impacted</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Slide 2: Our Vision for the Future -->
+                            <div class="carousel-slide" data-slide="2">
+                                <div class="slide-content">
+                                    <div class="slide-header">
+                                        <div class="slide-category">FUTURE VISION</div>
+                                        <h3 class="slide-title">Our Vision for the Future of Gaushalas</h3>
+                                    </div>
+                                    
+                                    <div class="content-grid three-column">
+                                        <div class="content-card">
+                                            <div class="card-icon sustainability">
+                                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M12 2v20M2 12h20"/>
+                                                    <circle cx="12" cy="12" r="3"/>
+                                                </svg>
+                                            </div>
+                                            <h4>Sustainability</h4>
+                                            <p>Implementing sustainable practices for the well-being of the cows and the environment.</p>
+                                        </div>
+                                        
+                                        <div class="content-card">
+                                            <div class="card-icon global">
+                                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <circle cx="12" cy="12" r="10"/>
+                                                    <path d="M2 12h20"/>
+                                                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                                                </svg>
+                                            </div>
+                                            <h4>Global Impact</h4>
+                                            <p>Expanding our approach to inspire sustainable gaushalas worldwide.</p>
+                                        </div>
+                                        
+                                        <div class="content-card">
+                                            <div class="card-icon empowerment">
+                                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                                    <circle cx="8.5" cy="7" r="4"/>
+                                                    <path d="M20 8v6M23 11h-6"/>
+                                                </svg>
+                                            </div>
+                                            <h4>Empowerment</h4>
+                                            <p>Empowering communities through ethical and sustainable cattle farming practices.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Slide 3: Our Solution -->
+                            <div class="carousel-slide" data-slide="3">
+                                <div class="slide-content">
+                                    <div class="slide-header">
+                                        <div class="slide-category">SUSTAINABLE SOLUTIONS</div>
+                                        <h3 class="slide-title">Our Solution: Sustainable and Ethical Practices</h3>
+                                    </div>
+                                    
+                                    <div class="content-grid three-column">
+                                        <div class="content-card solution-card">
+                                            <div class="card-icon organic">
+                                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                                                    <path d="M3 3v5h5"/>
+                                                </svg>
+                                            </div>
+                                            <div class="solution-badge">Organic</div>
+                                            <h4>Organic Feeding</h4>
+                                            <p>Implementing organic and sustainable feeding methods for the cows with nutritionally balanced diets.</p>
+                                            <div class="solution-features">
+                                                <span class="feature">✓ 100% Natural Feed</span>
+                                                <span class="feature">✓ Zero Chemicals</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="content-card solution-card">
+                                            <div class="card-icon waste">
+                                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M3 6h18l-1.5 14H4.5L3 6z"/>
+                                                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                                    <line x1="10" y1="11" x2="10" y2="17"/>
+                                                    <line x1="14" y1="11" x2="14" y2="17"/>
+                                                </svg>
+                                            </div>
+                                            <div class="solution-badge">Management</div>
+                                            <h4>Waste Management</h4>
+                                            <p>Developing effective waste management systems to reduce environmental impact and create value.</p>
+                                            <div class="solution-features">
+                                                <span class="feature">✓ Biogas Production</span>
+                                                <span class="feature">✓ Organic Fertilizer</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="content-card solution-card">
+                                            <div class="card-icon ethical">
+                                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                                </svg>
+                                            </div>
+                                            <div class="solution-badge">Ethical</div>
+                                            <h4>Ethical Treatment</h4>
+                                            <p>Ensuring ethical and compassionate treatment of the cows in our care with world-class facilities.</p>
+                                            <div class="solution-features">
+                                                <span class="feature">✓ 24/7 Veterinary Care</span>
+                                                <span class="feature">✓ Spacious Shelters</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Slide 4: Our Team -->
+                            <div class="carousel-slide" data-slide="4">
+                                <div class="slide-content">
+                                    <div class="slide-header">
+                                        <div class="slide-category">EXPERT TEAM</div>
+                                        <h3 class="slide-title">Our Dedicated Team of Experts</h3>
+                                    </div>
+                                    
+                                    <div class="content-grid three-column">
+                                        <div class="content-card team-card">
+                                            <div class="card-icon expertise">
+                                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                                    <circle cx="12" cy="7" r="4"/>
+                                                </svg>
+                                            </div>
+                                            <div class="team-badge">Multidisciplinary</div>
+                                            <h4>Diverse Expertise</h4>
+                                            <p>Our team comprises specialists in veterinary care, sustainability, agriculture, and rural development.</p>
+                                            <div class="expertise-list">
+                                                <span class="expertise">Veterinary Sciences</span>
+                                                <span class="expertise">Agricultural Technology</span>
+                                                <span class="expertise">Sustainability</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="content-card team-card">
+                                            <div class="card-icon experience">
+                                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <circle cx="12" cy="12" r="3"/>
+                                                    <path d="M12 1v6m0 6v6"/>
+                                                    <path d="m15.5 4.5-1.5 1.5m0 6l1.5 1.5M19.5 8.5L18 10l-1.5-1.5M6 10l-1.5 1.5L6 13"/>
+                                                </svg>
+                                            </div>
+                                            <div class="team-badge">Experienced</div>
+                                            <h4>Rich Experience</h4>
+                                            <p>Years of collective experience in ethical cattle farming and sustainable agricultural practices.</p>
+                                            <div class="experience-metrics">
+                                                <div class="metric">
+                                                    <span class="metric-number">25+</span>
+                                                    <span class="metric-label">Years Experience</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="content-card team-card">
+                                            <div class="card-icon vision">
+                                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                                </svg>
+                                            </div>
+                                            <div class="team-badge">Mission-Driven</div>
+                                            <h4>Compassionate Vision</h4>
+                                            <p>We are driven by a deep sense of compassion for cows and environmental stewardship.</p>
+                                            <div class="vision-points">
+                                                <span class="point">✓ Animal Welfare First</span>
+                                                <span class="point">✓ Environmental Guardians</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="carousel-btn next-btn" id="nextBtn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 18l6-6-6-6"/>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <!-- Carousel Indicators -->
+                    <div class="carousel-indicators">
+                        <button class="indicator active" data-slide="1"></button>
+                        <button class="indicator" data-slide="2"></button>
+                        <button class="indicator" data-slide="3"></button>
+                        <button class="indicator" data-slide="4"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Enhanced Footer -->
+    <footer class="ssg-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="logo-icon">SSG</div>
+                        <div class="logo-text">
+                            <span class="logo-main">Smart Sustainable Gaushala</span>
+                            <span class="logo-sub">Animal Welfare Hub</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">Revolutionizing animal welfare through sustainable innovation and comprehensive community development.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-section">
+                        <h4>Platform</h4>
+                        <ul>
+                            <li><a href="#vision-mission">Vision & Mission</a></li>
+                            <li><a href="/project-one-future/">Project ONE FUTURE</a></li>
+                            <li><a href="/partnerships/">Partnerships</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h4>Programs</h4>
+                        <ul>
+                            <li><a href="/rural-economic-forum/">Rural Economic Forum</a></li>
+                            <li><a href="/india-health-dialogue/">Health Dialogue</a></li>
+                            <li><a href="/platforms/sustainability/">Sustainability</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h4>Connect</h4>
+                        <ul>
+                            <li><a href="/contact/">Contact Us</a></li>
+                            <li><a href="/media-room/">Media Room</a></li>
+                            <li><a href="/press-release/">Press Release</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 India Chamber. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Enhanced JavaScript -->
+    <script src="../assets/js/smart-sustainable-gaushala-elite.js"></script>
+</body>
+</html>

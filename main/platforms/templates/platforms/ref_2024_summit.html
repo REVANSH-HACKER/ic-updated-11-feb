@@ -1,0 +1,725 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}REF 2024 Summit - Building Global Pathways for Rural Economy - IChamber{% endblock %}
+
+{% block meta_description %}Rural Economic Forum 2024 Annual Global Summit - Building Global Pathways for Rural Economy through Innovation, Entrepreneurship & Transformation.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'assets/css/rural-economic-forum.css' %}">
+<style>
+/* REF 2024 Summit Specific Styles */
+.ref2024-download-btn {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 0.75rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+    transition: all 0.3s ease;
+}
+
+.ref2024-download-btn:hover {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+    transform: translateY(-2px);
+    color: white;
+}
+
+.ref2024-section {
+    padding: 5rem 2rem;
+}
+
+.ref2024-section.bg-white {
+    background: white;
+}
+
+.ref2024-section.bg-gray {
+    background: #f9fafb;
+}
+
+.ref2024-section.bg-gradient {
+    background: linear-gradient(to bottom, #f9fafb, #ffffff);
+}
+
+.ref2024-content-block {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.ref2024-content-block p {
+    color: #4b5563;
+    line-height: 1.8;
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+}
+
+.ref2024-content-block ul {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+}
+
+.ref2024-content-block li {
+    padding-left: 2rem;
+    position: relative;
+    margin-bottom: 0.75rem;
+    color: #4b5563;
+    line-height: 1.6;
+}
+
+.ref2024-content-block li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #22c55e;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.ref2024-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+    .ref2024-grid.cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .ref2024-grid.cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.ref2024-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 0.75rem;
+    border-left: 4px solid #22c55e;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.ref2024-card:hover {
+    background: #f0fdf4;
+    border-left-color: #16a34a;
+    transform: translateX(4px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.ref2024-card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin: 0 0 0.75rem 0;
+}
+
+.ref2024-card-text {
+    font-size: 0.95rem;
+    color: #6b7280;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.ref2024-ssg-card {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    padding: 2.5rem;
+    border-radius: 1rem;
+    border: 2px solid #22c55e;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.ref2024-ssg-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0 0 1rem 0;
+}
+
+.ref2024-ssg-subtitle {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #16a34a;
+    margin: 1.5rem 0 0.75rem 0;
+}
+
+.ref2024-speakers-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+    .ref2024-speakers-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .ref2024-speakers-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.ref2024-speaker-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+}
+
+.ref2024-speaker-card:hover {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transform: translateY(-2px);
+}
+
+.ref2024-speaker-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin: 0 0 0.25rem 0;
+}
+
+.ref2024-speaker-role {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin: 0;
+    line-height: 1.4;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="ref-hero" style="background: url('{% static 'assets/images/ref-blue-wave-bg.png' %}') center/cover no-repeat; padding: 4rem 0; min-height: 80vh; display: flex; align-items: center; justify-content: center; position: relative;">
+    
+    <div class="hero-container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem; width: 100%;">
+        
+        <!-- Top section with logo, title, and tagline -->
+        <div style="display: flex; align-items: center; gap: 2rem; margin-bottom: 3rem; justify-content: center; flex-wrap: wrap;">
+            
+            <!-- Logo on the left -->
+            <div class="hero-logo" style="flex: 0 0 auto;">
+                <img src="{% static 'assets/images/ref-logo-symbol.png' %}" alt="Rural Economic Forum Logo" style="width: 200px; height: auto;">
+            </div>
+
+            <!-- Title text -->
+            <div class="hero-title-container" style="flex: 0 0 auto;">
+                <h1 style="font-family: 'Inter', sans-serif; font-size: 3.5rem; font-weight: 700; line-height: 1.1; margin: 0; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+                    <span style="color: #ffffff; font-weight: 800; display: block;">Rural</span>
+                    <span style="color: #ffffff; font-weight: 800; display: block;">Economic</span>
+                    <span style="color: #ffffff; font-weight: 800; display: block;">Forum</span>
+                </h1>
+            </div>
+
+            <!-- Vertical line separator -->
+            <div style="width: 2px; height: 180px; background: rgba(255, 255, 255, 0.4); flex: 0 0 auto; display: none;" class="hero-separator"></div>
+
+            <!-- Tagline on the right -->
+            <div class="hero-tagline-container" style="flex: 0 0 auto;">
+                <div style="font-family: 'Inter', sans-serif; font-size: 2rem; font-weight: 600; line-height: 1.3; margin: 0; color: #ffffff; text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">
+                    <div style="display: block; margin-bottom: 0.2rem;">BUILDING</div>
+                    <div style="display: block; margin-bottom: 0.2rem;">GLOBAL</div>
+                    <div style="display: block; margin-bottom: 0.2rem;">PATHWAYS</div>
+                    <div style="display: block; margin-bottom: 0.2rem;">FOR</div>
+                    <div style="display: block;">RURAL ECONOMY</div>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- Content below logo and title -->
+        <div class="hero-content" style="text-align: center; max-width: 900px; margin: 0 auto;">
+            
+            <div class="hero-badge" style="margin-bottom: 2rem;">
+                <span class="badge-text" style="background: rgba(34, 197, 94, 0.9); color: white; padding: 0.75rem 1.5rem; border-radius: 2rem; font-weight: 600; font-size: 1.125rem;">ANNUAL GLOBAL SUMMIT 2024</span>
+            </div>
+
+            <div class="detailed-description" style="margin-bottom: 2rem;">
+                <p style="font-size: 1.25rem; color: rgba(255, 255, 255, 1); line-height: 1.6; text-shadow: 1px 1px 2px rgba(0,0,0,0.7); font-weight: 500;">17th February 2024 | New Delhi, India</p>
+                <p style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.95); line-height: 1.6; text-shadow: 1px 1px 2px rgba(0,0,0,0.7); margin-top: 1rem;">
+                    A Global Public–Private Partnership Platform for Rural Innovation, Entrepreneurship & Transformation. Organized by India Chamber in collaboration with Ministry of MSME, Government of India.
+                </p>
+            </div>
+
+            <!-- CTA Button -->
+            <div class="hero-actions" style="margin-bottom: 3rem; display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+                <a href="{% static 'assets/pdf/ref-2024-report.pdf' %}" target="_blank" class="ref2024-download-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Download Summit Report
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- About the Summit Section -->
+<section id="ref-about" class="ref-about">
+    <div class="ref-section-container">
+        <div class="ref-section-header">
+            <h2 class="ref-section-title">About the Summit</h2>
+            <p class="ref-section-subtitle" style="max-width: 900px; margin: 0 auto; color: #6b7280; line-height: 1.8; font-size: 1.125rem;">
+                Rural Economic Forum (REF) is a flagship initiative of the India Chamber, in collaboration with the Ministry of MSME, Government of India, dedicated to building global pathways for the rural economy. As a Global Public–Private Partnership Platform, REF promotes India as a hub for rural innovation and entrepreneurship by creating a robust ecosystem for transformation and development.
+            </p>
+        </div>
+        
+        <div class="ref-about-grid">
+            <div class="ref-about-card">
+                <div class="ref-card-image">
+                    <img src="{% static 'assets/images/what-is-ref.png' %}" alt="What is REF">
+                    <div class="ref-card-overlay"></div>
+                </div>
+                <div class="ref-card-content">
+                    <h3 class="ref-card-title">Our Mission</h3>
+                    <p class="ref-card-description">
+                        To promote India as a global hub for rural innovations and rural entrepreneurship by building robust rural business ecosystem for transformation of rural economy and shaping the agenda for rural development.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="ref-about-card">
+                <div class="ref-card-image">
+                    <img src="{% static 'assets/images/why-ref-matters.png' %}" alt="Why it Matters">
+                    <div class="ref-card-overlay"></div>
+                </div>
+                <div class="ref-card-content">
+                    <h3 class="ref-card-title">Our Vision</h3>
+                    <p class="ref-card-description">
+                        To leverage rural innovations within a rural business ecosystem for fostering economic growth, sustainability, and the overall well-being of rural communities through global partnerships and collaborations.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="ref-about-card">
+                <div class="ref-card-image">
+                    <img src="{% static 'assets/images/who-is-involved.png' %}" alt="Who is Involved">
+                    <div class="ref-card-overlay"></div>
+                </div>
+                <div class="ref-card-content">
+                    <h3 class="ref-card-title">Our Platform</h3>
+                    <p class="ref-card-description">
+                        A platform for Government-to-Government interactions, Business-to-Government meetings, Business-to-Business engagements, helping stakeholders secure investments and showcase opportunities.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Intended Impact Section -->
+<section class="ref2024-section bg-white">
+    <div class="ref-section-container">
+        <div class="ref-section-header">
+            <h2 class="ref-section-title">Intended Impact of REF</h2>
+        </div>
+        
+        <div class="ref2024-content-block">
+            <p>
+                The intended impact of the Rural Economic Forum (REF) is to foster a sustainable, innovation-driven and inclusive rural economy by building a globally competitive rural business ecosystem. REF aims to enable the transformation of India's rural sector into a future-ready, self-reliant and innovation-led economy by promoting:
+            </p>
+            
+            <ul>
+                <li>Development of rural enterprises and micro industries.</li>
+                <li>Enhancing access to finance, markets and technology for rural entrepreneurs.</li>
+                <li>Strengthening sustainable livelihood creation and employment generation.</li>
+                <li>Fostering collaborations between government, industry, and academia for rural transformation.</li>
+                <li>Promoting India as a global hub for rural innovations and sustainable business practices.</li>
+                <li>Empowering rural youth and women through innovation, skilling, and entrepreneurship opportunities.</li>
+                <li>Encouraging green and circular economy initiatives for long-term ecological balance.</li>
+            </ul>
+            
+            <p style="margin-top: 1.5rem;">
+                REF's intended outcomes are aligned with India's vision of <strong>Atma Nirbhar Bharat</strong> and the national goal of inclusive, sustainable, and globally competitive economic growth.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Smart & Sustainable Gaushala Section -->
+<section class="ref2024-section bg-gray" style="background: #1e3a8a !important; padding: 5rem 0;">
+    <div class="ref-section-container">
+        <div class="ref-section-header">
+            <h2 class="ref-section-title">Smart & Sustainable Gaushala (SSG)</h2>
+            <p class="ref-section-subtitle" style="max-width: 900px; margin: 0 auto; color: #6b7280;">
+                A Flagship Green Initiative of India Chamber under REF
+            </p>
+        </div>
+        
+        <div class="ref2024-ssg-card" style="max-width: 1200px; margin: 0 auto;">
+            <p style="color: #4b5563; line-height: 1.8; font-size: 1.05rem; margin-bottom: 1.5rem;">
+                The Smart & Sustainable Gaushala (SSG) is a flagship green initiative of India Chamber launched under the Rural Economic Forum to revolutionize the traditional gaushala ecosystem through the integration of technology, sustainability, and economic viability.
+            </p>
+            
+            <div class="ref2024-ssg-subtitle">Objective</div>
+            <p style="color: #4b5563; line-height: 1.6; margin-bottom: 1.5rem;">
+                To transform gaushalas into Smart and Sustainable Units that can serve as rural innovation hubs, generating livelihood opportunities, enhancing rural bio-economy, and ensuring environmental sustainability.
+            </p>
+            
+            <div class="ref2024-ssg-subtitle">Concept</div>
+            <p style="color: #4b5563; line-height: 1.6; margin-bottom: 1rem;">
+                The SSG model is built upon the principles of smart resource management, waste-to-wealth generation, and rural entrepreneurship. It integrates:
+            </p>
+            <ul style="list-style: none; padding: 0; margin: 0 0 1.5rem 0;">
+                <li style="padding-left: 2rem; position: relative; margin-bottom: 0.5rem; color: #4b5563;">
+                    <span style="position: absolute; left: 0; color: #22c55e; font-weight: 700;">✓</span>
+                    Renewable energy adoption (biogas, solar, waste management).
+                </li>
+                <li style="padding-left: 2rem; position: relative; margin-bottom: 0.5rem; color: #4b5563;">
+                    <span style="position: absolute; left: 0; color: #22c55e; font-weight: 700;">✓</span>
+                    Smart IoT-based monitoring for animal health and productivity.
+                </li>
+                <li style="padding-left: 2rem; position: relative; margin-bottom: 0.5rem; color: #4b5563;">
+                    <span style="position: absolute; left: 0; color: #22c55e; font-weight: 700;">✓</span>
+                    Creation of bio-based products (organic fertilizers, bio-CNG, manure, etc.).
+                </li>
+                <li style="padding-left: 2rem; position: relative; margin-bottom: 0.5rem; color: #4b5563;">
+                    <span style="position: absolute; left: 0; color: #22c55e; font-weight: 700;">✓</span>
+                    Sustainable dairy and by-product utilization.
+                </li>
+                <li style="padding-left: 2rem; position: relative; margin-bottom: 0.5rem; color: #4b5563;">
+                    <span style="position: absolute; left: 0; color: #22c55e; font-weight: 700;">✓</span>
+                    Skill development and livelihood support for rural youth and women.
+                </li>
+            </ul>
+            
+            <div class="ref2024-ssg-subtitle">Impact</div>
+            <ul style="list-style: none; padding: 0; margin: 0;">
+                <li style="padding-left: 2rem; position: relative; margin-bottom: 0.5rem; color: #4b5563;">
+                    <span style="position: absolute; left: 0; color: #22c55e; font-weight: 700;">✓</span>
+                    Reduction in carbon footprint through renewable and bio-based processes.
+                </li>
+                <li style="padding-left: 2rem; position: relative; margin-bottom: 0.5rem; color: #4b5563;">
+                    <span style="position: absolute; left: 0; color: #22c55e; font-weight: 700;">✓</span>
+                    Empowerment of rural communities through skill development and income generation.
+                </li>
+                <li style="padding-left: 2rem; position: relative; margin-bottom: 0.5rem; color: #4b5563;">
+                    <span style="position: absolute; left: 0; color: #22c55e; font-weight: 700;">✓</span>
+                    Conservation of indigenous cattle breeds and rural biodiversity.
+                </li>
+                <li style="padding-left: 2rem; position: relative; margin-bottom: 0.5rem; color: #4b5563;">
+                    <span style="position: absolute; left: 0; color: #22c55e; font-weight: 700;">✓</span>
+                    Promotion of rural innovation and self-reliance.
+                </li>
+                <li style="padding-left: 2rem; position: relative; margin-bottom: 0.5rem; color: #4b5563;">
+                    <span style="position: absolute; left: 0; color: #22c55e; font-weight: 700;">✓</span>
+                    Contribution to India's sustainable development and green economy goals.
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Key Highlights Section -->
+<section class="ref2024-section bg-white">
+    <div class="ref-section-container">
+        <div class="ref-section-header">
+            <h2 class="ref-section-title">Key Highlights of the Summit</h2>
+        </div>
+        
+        <div class="ref2024-grid cols-3">
+            <div class="ref2024-card">
+                <h3 class="ref2024-card-title">Understanding AI in Rural Economy</h3>
+                <p class="ref2024-card-text">
+                    Understanding the Role of Artificial Intelligence (AI) in driving the future of India's rural economy through smart solutions and digital transformation.
+                </p>
+            </div>
+            
+            <div class="ref2024-card">
+                <h3 class="ref2024-card-title">Launch of Smart & Sustainable Gaushala</h3>
+                <p class="ref2024-card-text">
+                    Launch of the Smart & Sustainable Gaushala (SSG) — India Chamber's flagship green initiative revolutionizing the traditional gaushala ecosystem.
+                </p>
+            </div>
+            
+            <div class="ref2024-card">
+                <h3 class="ref2024-card-title">Empowering MSMEs & Rural Entrepreneurs</h3>
+                <p class="ref2024-card-text">
+                    Empowering MSMEs and Rural Entrepreneurs through inclusive financial growth models, policy support and access to markets.
+                </p>
+            </div>
+            
+            <div class="ref2024-card">
+                <h3 class="ref2024-card-title">Global Partnerships for Rural Development</h3>
+                <p class="ref2024-card-text">
+                    Global Partnerships for Rural Development, enabling collaboration between international development agencies, government bodies, and private stakeholders.
+                </p>
+            </div>
+            
+            <div class="ref2024-card">
+                <h3 class="ref2024-card-title">Innovation & Sustainability</h3>
+                <p class="ref2024-card-text">
+                    Promoting Innovation and Sustainability in Rural Bharat, aligning with the vision of Atma Nirbhar Bharat and Viksit Bharat 2047.
+                </p>
+            </div>
+            
+            <div class="ref2024-card">
+                <h3 class="ref2024-card-title">Building Resilient Supply Networks</h3>
+                <p class="ref2024-card-text">
+                    Building resilient global supply networks to integrate rural businesses into international value chains and promote 'Local for Global'.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Summit Sessions Section -->
+<section class="ref2024-section bg-gradient" style="background: #1e3a8a !important; padding: 5rem 0;">
+    <div class="ref-section-container">
+        <div class="ref-section-header">
+            <h2 class="ref-section-title">Summit Sessions</h2>
+            <p class="ref-section-subtitle" style="max-width: 800px; margin: 0 auto; color: #6b7280;">
+                Transformative discussions shaping the future of rural economy
+            </p>
+        </div>
+        
+        <div class="ref2024-grid cols-2">
+            <div class="ref2024-card">
+                <h3 class="ref2024-card-title">Session I — Disruption and Innovation</h3>
+                <p class="ref2024-card-text">
+                    <strong>Driving the Future of Rural Bharat</strong><br>
+                    Focus on AI, digitalization, and sustainable innovation shaping India's rural future. Exploring emerging technologies transforming rural communities.
+                </p>
+            </div>
+            
+            <div class="ref2024-card">
+                <h3 class="ref2024-card-title">Session II — Smart & Sustainable Gaushala Launch</h3>
+                <p class="ref2024-card-text">
+                    <strong>SSG Model Introduction</strong><br>
+                    Introduction of the SSG model — India's first integrated green gaushala ecosystem. Unveiling the blueprint for sustainable rural bio-economy.
+                </p>
+            </div>
+            
+            <div class="ref2024-card">
+                <h3 class="ref2024-card-title">Session III — Rural Financing and Inclusive Growth</h3>
+                <p class="ref2024-card-text">
+                    <strong>Scaling Business</strong><br>
+                    Deliberations on innovative financing, credit access, and MSME empowerment. Exploring mechanisms to scale rural businesses and enterprises.
+                </p>
+            </div>
+            
+            <div class="ref2024-card">
+                <h3 class="ref2024-card-title">Session IV — Atma Nirbhar Bharat</h3>
+                <p class="ref2024-card-text">
+                    <strong>Rural Industrialisation and Localised Manufacturing</strong><br>
+                    Discussions on scaling rural industries, promoting Make in India, and driving local production for self-reliance.
+                </p>
+            </div>
+            
+            <div class="ref2024-card">
+                <h3 class="ref2024-card-title">Session V — Supply Chain Development</h3>
+                <p class="ref2024-card-text">
+                    <strong>Rural Entrepreneurship</strong><br>
+                    Strategies to strengthen rural supply chains, logistics, and digital marketplace access for building resilient global networks.
+                </p>
+            </div>
+            
+            <div class="ref2024-card" style="background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-color: #16a34a;">
+                <h3 class="ref2024-card-title">Additional Engagements</h3>
+                <p class="ref2024-card-text">
+                    <strong>B2G, B2B & Investor Meets</strong><br>
+                    State-specific sessions, investor pitch sessions, round table meetings, and partnership collaborations driving rural transformation.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Speakers and Delegates Section -->
+<section class="ref2024-section bg-white">
+    <div class="ref-section-container">
+        <div class="ref-section-header">
+            <h2 class="ref-section-title">Distinguished Speakers & Delegates</h2>
+            <p class="ref-section-subtitle" style="max-width: 800px; margin: 0 auto; color: #6b7280;">
+                Global leaders, policymakers, and innovators shaping the future of rural economy
+            </p>
+        </div>
+        
+        <div class="ref2024-speakers-grid">
+            <div class="ref2024-speaker-card">
+                <h4 class="ref2024-speaker-name">Hon. Narayan Rane</h4>
+                <p class="ref2024-speaker-role">Union Minister for MSME, Government of India</p>
+            </div>
+            
+            <div class="ref2024-speaker-card">
+                <h4 class="ref2024-speaker-name">Nitin Pangotra</h4>
+                <p class="ref2024-speaker-role">President and CEO, India Chamber</p>
+            </div>
+            
+            <div class="ref2024-speaker-card">
+                <h4 class="ref2024-speaker-name">Bertrand Badre</h4>
+                <p class="ref2024-speaker-role">CEO and Founder, Blue Orange Capital | Former MD, World Bank</p>
+            </div>
+            
+            <div class="ref2024-speaker-card">
+                <h4 class="ref2024-speaker-name">Hon. Lakhan Lal Dewangan</h4>
+                <p class="ref2024-speaker-role">Cabinet Minister for Industry, Chhattisgarh</p>
+            </div>
+            
+            <div class="ref2024-speaker-card">
+                <h4 class="ref2024-speaker-name">Swami Chidanand Saraswati Ji</h4>
+                <p class="ref2024-speaker-role">President and Spiritual Head, Permarth Niketan</p>
+            </div>
+            
+            <div class="ref2024-speaker-card">
+                <h4 class="ref2024-speaker-name">Dr. Amit Mehndiratta</h4>
+                <p class="ref2024-speaker-role">Professor, IIT and AIIMS, Delhi</p>
+            </div>
+            
+            <div class="ref2024-speaker-card">
+                <h4 class="ref2024-speaker-name">Dr. Senthil Kumaran</h4>
+                <p class="ref2024-speaker-role">Professor, Biomedical Engineering, AIIMS, Delhi</p>
+            </div>
+            
+            <div class="ref2024-speaker-card">
+                <h4 class="ref2024-speaker-name">Dr. Ravinder Singh</h4>
+                <p class="ref2024-speaker-role">Sr. Scientist ICMR and Head for Assistive Technologies</p>
+            </div>
+            
+            <div class="ref2024-speaker-card">
+                <h4 class="ref2024-speaker-name">Prof. Dharmendra Singh</h4>
+                <p class="ref2024-speaker-role">Professor, IIT Roorkee</p>
+            </div>
+            
+            <div class="ref2024-speaker-card">
+                <h4 class="ref2024-speaker-name">Pavan Guntupalli</h4>
+                <p class="ref2024-speaker-role">Founder, Rapido</p>
+            </div>
+            
+            <div class="ref2024-speaker-card">
+                <h4 class="ref2024-speaker-name">Shekhar Mundra</h4>
+                <p class="ref2024-speaker-role">Chairman, Maharashtra Cow Service Commission</p>
+            </div>
+            
+            <div class="ref2024-speaker-card">
+                <h4 class="ref2024-speaker-name">Aman Jain</h4>
+                <p class="ref2024-speaker-role">Director - Public Policy, Amazon India</p>
+            </div>
+            
+            <div class="ref2024-speaker-card">
+                <h4 class="ref2024-speaker-name">Paras Arora</h4>
+                <p class="ref2024-speaker-role">Partner, EY</p>
+            </div>
+            
+            <div class="ref2024-speaker-card">
+                <h4 class="ref2024-speaker-name">Dr. Ashish Gautam</h4>
+                <p class="ref2024-speaker-role">Founder, Divya Prem Sewa Mission</p>
+            </div>
+            
+            <div class="ref2024-speaker-card">
+                <h4 class="ref2024-speaker-name">Dr. Sahajanand Parshad</h4>
+                <p class="ref2024-speaker-role">Past President, Indian Medical Association</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Strategic Pillars Section -->
+<section class="ref-themes">
+    <div class="ref-section-container">
+        <div class="ref-section-header">
+            <h2 class="ref-section-title">Strategic Pillars</h2>
+            <p class="ref-section-subtitle">Three foundational pillars driving rural transformation</p>
+        </div>
+        
+        <div class="ref-themes-grid">
+            <div class="ref-theme-card">
+                <div class="ref-theme-image">
+                    <img src="{% static 'assets/images/rural-enterprise-drone.jpg' %}" alt="Rural Enterprise Development">
+                    <div class="ref-theme-overlay"></div>
+                </div>
+                <div class="ref-theme-content">
+                    <h3 class="ref-theme-title">Rural Enterprise Development</h3>
+                    <p class="ref-theme-description">Sustainable business models for MSMEs, SHGs, cooperatives, and startups with credit access, market integration, skilling, and value-chain development.</p>
+                </div>
+            </div>
+            
+            <div class="ref-theme-card">
+                <div class="ref-theme-image">
+                    <img src="{% static 'assets/images/rural-industrialisation.jpg' %}" alt="Rural Industrialisation">
+                    <div class="ref-theme-overlay"></div>
+                </div>
+                <div class="ref-theme-content">
+                    <h3 class="ref-theme-title">Rural Industrialisation</h3>
+                    <p class="ref-theme-description">Scaling rural technologies and manufacturing clusters including agro-based industries, food processing, handicrafts, and village industries.</p>
+                </div>
+            </div>
+            
+            <div class="ref-theme-card">
+                <div class="ref-theme-image">
+                    <img src="{% static 'assets/images/rural-innovation-digital.jpg' %}" alt="Rural Innovation & Digital Ecosystem">
+                    <div class="ref-theme-overlay"></div>
+                </div>
+                <div class="ref-theme-content">
+                    <h3 class="ref-theme-title">Rural Innovation & Digital Ecosystem</h3>
+                    <p class="ref-theme-description">Smart villages, digital public infrastructure, AI for rural development with tech incubators, innovation hubs, and grassroots innovators.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="ref-newsletter">
+    <div class="ref-newsletter-container">
+        <div class="ref-newsletter-content">
+            <div class="ref-newsletter-info">
+                <div class="ref-newsletter-icon">
+                    <span class="ref-icon-text">REF</span>
+                </div>
+                <div class="ref-newsletter-text">
+                    <h3 class="ref-newsletter-title">Join Future REF Summits</h3>
+                    <p class="ref-newsletter-subtitle">
+                        Be part of India's rural economic transformation journey
+                    </p>
+                </div>
+            </div>
+            <a href="/ref-2026-registration/" class="ref-btn-secondary">
+                Register for REF 2026 →
+            </a>
+        </div>
+    </div>
+</section>
+
+<style>
+@media (min-width: 1024px) {
+    .hero-separator {
+        display: block !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-container > div:first-child {
+        flex-direction: column;
+        align-items: center !important;
+        text-align: center;
+    }
+    
+    .hero-title-container h1 {
+        font-size: 2.5rem !important;
+    }
+    
+    .hero-tagline-container > div {
+        font-size: 1.5rem !important;
+    }
+}
+</style>
+{% endblock %}

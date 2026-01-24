@@ -1,0 +1,477 @@
+/* India Investment Hub - Unique Design */
+
+/* Hero Section - Different from REF */
+.iih-hero {
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+    padding: 8rem 0 6rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.iih-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+    opacity: 0.3;
+}
+
+.iih-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    text-align: center;
+}
+
+.iih-logo-container {
+    margin-bottom: 2rem;
+}
+
+.iih-logo {
+    width: 200px;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.iih-title {
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.iih-subtitle {
+    font-size: 1.75rem;
+    color: rgba(255,255,255,0.95);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+.iih-description {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.9);
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
+}
+
+.iih-stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto 3rem;
+}
+
+.iih-stat-box {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 2rem;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.iih-stat-box:hover {
+    background: rgba(255,255,255,0.3);
+    transform: translateY(-5px);
+}
+
+.iih-stat-number {
+    font-size: 3rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.iih-stat-label {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.95);
+    font-weight: 500;
+}
+
+/* About Cards - Horizontal Layout */
+.iih-about {
+    padding: 6rem 0;
+    background: white;
+}
+
+.iih-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.iih-section-title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #1e293b;
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.iih-about-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+}
+
+.iih-about-card {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: all 0.4s ease;
+    border: 1px solid #e2e8f0;
+}
+
+.iih-about-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(30,64,175,0.15);
+}
+
+.iih-card-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.iih-card-body {
+    padding: 2rem;
+}
+
+.iih-card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e40af;
+    margin-bottom: 1rem;
+}
+
+.iih-card-text {
+    font-size: 1rem;
+    color: #64748b;
+    line-height: 1.7;
+}
+
+/* Investment Pipelines - Grid with Images */
+.iih-pipelines {
+    padding: 6rem 0;
+    background: #f8fafc;
+}
+
+.iih-pipelines-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+}
+
+.iih-pipeline-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 400px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.iih-pipeline-card:hover {
+    transform: scale(1.03);
+}
+
+.iih-pipeline-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.iih-pipeline-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 60%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2.5rem;
+    transition: all 0.4s ease;
+}
+
+.iih-pipeline-card:hover .iih-pipeline-overlay {
+    background: linear-gradient(to top, rgba(30,64,175,0.9) 0%, rgba(59,130,246,0.6) 60%, transparent 100%);
+}
+
+.iih-pipeline-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.75rem;
+}
+
+.iih-pipeline-desc {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.95);
+    line-height: 1.6;
+}
+
+/* Services Section - Different Layout */
+.iih-services {
+    padding: 6rem 0;
+    background: white;
+}
+
+.iih-services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.iih-service-item {
+    background: linear-gradient(135deg, #f8fafc 0%, white 100%);
+    padding: 3rem;
+    border-radius: 20px;
+    border: 2px solid #e2e8f0;
+    transition: all 0.3s ease;
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.iih-service-item:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 12px 30px rgba(59,130,246,0.15);
+    transform: translateX(10px);
+}
+
+.iih-service-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 16px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.iih-service-content h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 0.75rem;
+}
+
+.iih-service-content p {
+    font-size: 1rem;
+    color: #64748b;
+    line-height: 1.7;
+}
+
+/* Timeline Section - Alternating */
+.iih-timeline {
+    padding: 6rem 0;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+}
+
+.timeline-container {
+    position: relative;
+    padding: 10rem 0;
+    overflow-x: auto;
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+}
+
+.timeline-line {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #3b82f6 0%, #1e40af 100%);
+    z-index: 0;
+    transform: translateY(-50%);
+}
+
+.timeline-item {
+    position: relative;
+    min-width: 280px;
+    flex-shrink: 0;
+    z-index: 1;
+}
+
+.timeline-dot {
+    width: 24px;
+    height: 24px;
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+    border: 4px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+    transition: all 0.3s ease;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+.timeline-item:hover .timeline-dot {
+    transform: translate(-50%, -50%) scale(1.3);
+    box-shadow: 0 0 0 8px rgba(59, 130, 246, 0.3);
+}
+
+.timeline-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    border: 2px solid #dbeafe;
+    transition: all 0.3s ease;
+    text-align: center;
+    position: relative;
+}
+
+.timeline-above .timeline-content {
+    bottom: calc(50% + 3rem);
+}
+
+.timeline-below .timeline-content {
+    top: calc(50% + 3rem);
+}
+
+.timeline-item:hover .timeline-content {
+    border-color: #3b82f6;
+    box-shadow: 0 15px 35px rgba(59, 130, 246, 0.2);
+}
+
+.timeline-above:hover .timeline-content {
+    transform: translateY(-8px);
+}
+
+.timeline-below:hover .timeline-content {
+    transform: translateY(8px);
+}
+
+.timeline-date {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #3b82f6;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.timeline-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 0.75rem;
+}
+
+.timeline-description {
+    font-size: 0.95rem;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* CTA Section */
+.iih-cta {
+    padding: 6rem 0;
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+    text-align: center;
+}
+
+.iih-cta-title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 1.5rem;
+}
+
+.iih-cta-text {
+    font-size: 1.25rem;
+    color: rgba(255,255,255,0.95);
+    max-width: 800px;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
+}
+
+.iih-cta-buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.iih-btn {
+    padding: 1.2rem 3rem;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.iih-btn-primary {
+    background: white;
+    color: #1e40af;
+    box-shadow: 0 4px 20px rgba(255,255,255,0.3);
+}
+
+.iih-btn-primary:hover {
+    background: #f0f9ff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(255,255,255,0.4);
+}
+
+.iih-btn-outline {
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+}
+
+.iih-btn-outline:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateY(-3px);
+}
+
+/* Tablet Responsive */
+@media (max-width: 1024px) {
+    .iih-pipelines-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .iih-title {
+        font-size: 2.5rem;
+    }
+    
+    .iih-pipelines-grid,
+    .iih-about-cards,
+    .iih-services-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .iih-service-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .timeline-container {
+        padding: 2rem 1rem;
+    }
+    
+    .timeline-item {
+        min-width: 250px;
+    }
+}

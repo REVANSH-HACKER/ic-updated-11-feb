@@ -1,0 +1,334 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partnership - Indian Chamber of Commerce</title>
+    <meta name="description" content="Strategic partnerships and collaborations with the Indian Chamber of Commerce">
+    <link rel="stylesheet" href="/static/assets/css/main.css">
+    <link rel="stylesheet" href="/static/assets/css/partnership.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="../index.html" class="brand-link">
+                    <img src="{% static 'media/images/logos/logo.e721ce9e6c9264a92f0f.png' %}" alt="Indian Chamber of Commerce" class="brand-logo">
+                    <span class="brand-text">Indian Chamber of Commerce</span>
+                </a>
+            </div>
+            
+            <!-- Hamburger Menu Button -->
+            <button class="hamburger-menu" id="hamburgerMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <!-- Mobile Menu Overlay -->
+            <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+                <div class="mobile-menu-content">
+                    <div class="mobile-menu-header">
+                        <h3>Navigation</h3>
+                        <button class="mobile-menu-close" id="mobileMenuClose">×</button>
+                    </div>
+                    
+                    <div class="mobile-search">
+                        <input type="text" placeholder="Search..." class="mobile-search-input">
+                        <button class="mobile-search-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="mobile-menu-links">
+                        <a href="index.html" class="mobile-menu-link">Home</a>
+                        <a href="about.html" class="mobile-menu-link">About</a>
+                        <a href="platforms.html" class="mobile-menu-link">Strategic Agenda</a>
+                        <a href="programs.html" class="mobile-menu-link">Programs</a>
+                        
+                        <div class="mobile-menu-section">
+                            <h4>Engagements</h4>
+                            <a href="media-room.html" class="mobile-menu-link">Media Room</a>
+                            <a href="event-gallery.html" class="mobile-menu-link">Event Gallery</a>
+                            <a href="press-release.html" class="mobile-menu-link">Press Release</a>
+                            <a href="partnership.html" class="mobile-menu-link active">Partnership</a>
+                        </div>
+                        
+                        <a href="contact.html" class="mobile-menu-link">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="partnership-hero-section">
+        <div class="container">
+            <div class="partnership-hero-content">
+                <h1 class="partnership-hero-title">Strategic Partnerships</h1>
+                <p class="partnership-hero-description">Building collaborative relationships to drive economic growth and sustainable development across India</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partnership Categories -->
+    <section class="partnership-categories-section">
+        <div class="container">
+            <div class="partnership-tabs">
+                <button class="partnership-tab active" data-category="government">Government Partners</button>
+                <button class="partnership-tab" data-category="international">International Partners</button>
+                <button class="partnership-tab" data-category="corporate">Corporate Partners</button>
+                <button class="partnership-tab" data-category="academic">Academic Partners</button>
+            </div>
+
+            <!-- Government Partners -->
+            <div class="partnership-content active" id="government">
+                <div class="partnership-grid">
+                    <div class="partnership-card">
+                        <div class="partnership-card-logo">
+                            <img src="https://ichamber.org/static/media/pic1.f30a0b077fc77fb4e8b0.png" alt="Maharashtra Goseva Ayog">
+                        </div>
+                        <div class="partnership-card-content">
+                            <h3 class="partnership-card-title">Maharashtra Goseva Ayog</h3>
+                            <p class="partnership-card-description">Strategic collaboration for rural development and sustainable agriculture initiatives across Maharashtra state.</p>
+                            <div class="partnership-card-details">
+                                <span class="partnership-card-type">Government Partnership</span>
+                                <span class="partnership-card-date">Since 2023</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="partnership-card">
+                        <div class="partnership-card-logo">
+                            <img src="https://ichamber.org/static/media/pic3.90de3e8ac66cad22b0d7.png" alt="Ministry of MSME">
+                        </div>
+                        <div class="partnership-card-content">
+                            <h3 class="partnership-card-title">Ministry of MSME</h3>
+                            <p class="partnership-card-description">Collaborative efforts to support and promote Micro, Small and Medium Enterprises across various sectors.</p>
+                            <div class="partnership-card-details">
+                                <span class="partnership-card-type">Government Partnership</span>
+                                <span class="partnership-card-date">Since 2022</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="partnership-card">
+                        <div class="partnership-card-logo">
+                            <img src="https://ichamber.org/static/media/pic4.1e1b0e3f3636fc5e8c89.png" alt="Ministry of Health">
+                        </div>
+                        <div class="partnership-card-content">
+                            <h3 class="partnership-card-title">Ministry of Health & Family Welfare</h3>
+                            <p class="partnership-card-description">Partnership focused on healthcare innovation, policy development, and public health initiatives.</p>
+                            <div class="partnership-card-details">
+                                <span class="partnership-card-type">Government Partnership</span>
+                                <span class="partnership-card-date">Since 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- International Partners -->
+            <div class="partnership-content" id="international">
+                <div class="partnership-grid">
+                    <div class="partnership-card">
+                        <div class="partnership-card-logo">
+                            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=150" alt="World Economic Forum">
+                        </div>
+                        <div class="partnership-card-content">
+                            <h3 class="partnership-card-title">World Economic Forum</h3>
+                            <p class="partnership-card-description">Collaborative partnership for global economic dialogue and sustainable development initiatives.</p>
+                            <div class="partnership-card-details">
+                                <span class="partnership-card-type">International Partnership</span>
+                                <span class="partnership-card-date">Since 2024</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="partnership-card">
+                        <div class="partnership-card-logo">
+                            <img src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=150" alt="UN Global Compact">
+                        </div>
+                        <div class="partnership-card-content">
+                            <h3 class="partnership-card-title">UN Global Compact</h3>
+                            <p class="partnership-card-description">Commitment to sustainable business practices and the UN Sustainable Development Goals.</p>
+                            <div class="partnership-card-details">
+                                <span class="partnership-card-type">International Partnership</span>
+                                <span class="partnership-card-date">Since 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Corporate Partners -->
+            <div class="partnership-content" id="corporate">
+                <div class="partnership-grid">
+                    <div class="partnership-card">
+                        <div class="partnership-card-logo">
+                            <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=150" alt="Tech Corporation">
+                        </div>
+                        <div class="partnership-card-content">
+                            <h3 class="partnership-card-title">Leading Technology Partners</h3>
+                            <p class="partnership-card-description">Strategic alliances with technology companies for digital transformation and innovation initiatives.</p>
+                            <div class="partnership-card-details">
+                                <span class="partnership-card-type">Corporate Partnership</span>
+                                <span class="partnership-card-date">Since 2024</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="partnership-card">
+                        <div class="partnership-card-logo">
+                            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=150" alt="Financial Partners">
+                        </div>
+                        <div class="partnership-card-content">
+                            <h3 class="partnership-card-title">Financial Institutions</h3>
+                            <p class="partnership-card-description">Partnerships with leading banks and financial institutions to support business growth and investment.</p>
+                            <div class="partnership-card-details">
+                                <span class="partnership-card-type">Corporate Partnership</span>
+                                <span class="partnership-card-date">Since 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academic Partners -->
+            <div class="partnership-content" id="academic">
+                <div class="partnership-grid">
+                    <div class="partnership-card">
+                        <div class="partnership-card-logo">
+                            <img src="https://ichamber.org/static/media/pic5.90de3e8ac66cad22b0d7.png" alt="ICMR">
+                        </div>
+                        <div class="partnership-card-content">
+                            <h3 class="partnership-card-title">Indian Council of Medical Research</h3>
+                            <p class="partnership-card-description">Research collaboration for healthcare innovation and medical technology development.</p>
+                            <div class="partnership-card-details">
+                                <span class="partnership-card-type">Academic Partnership</span>
+                                <span class="partnership-card-date">Since 2023</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="partnership-card">
+                        <div class="partnership-card-logo">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=150" alt="Research Institute">
+                        </div>
+                        <div class="partnership-card-content">
+                            <h3 class="partnership-card-title">Leading Universities</h3>
+                            <p class="partnership-card-description">Academic partnerships for research, policy development, and knowledge exchange programs.</p>
+                            <div class="partnership-card-details">
+                                <span class="partnership-card-type">Academic Partnership</span>
+                                <span class="partnership-card-date">Since 2022</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partnership Opportunities -->
+    <section class="partnership-opportunities-section">
+        <div class="container">
+            <div class="partnership-opportunities-content">
+                <h2 class="partnership-opportunities-title">Partner With Us</h2>
+                <p class="partnership-opportunities-description">Join our network of strategic partners and contribute to India's economic development</p>
+                
+                <div class="partnership-benefits-grid">
+                    <div class="partnership-benefit-card">
+                        <div class="partnership-benefit-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="m22 21-3-3"></path>
+                            </svg>
+                        </div>
+                        <h3 class="partnership-benefit-title">Network Access</h3>
+                        <p class="partnership-benefit-description">Connect with industry leaders, policymakers, and key stakeholders</p>
+                    </div>
+
+                    <div class="partnership-benefit-card">
+                        <div class="partnership-benefit-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12,6 12,12 16,14"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="partnership-benefit-title">Market Insights</h3>
+                        <p class="partnership-benefit-description">Access to exclusive market research and industry intelligence</p>
+                    </div>
+
+                    <div class="partnership-benefit-card">
+                        <div class="partnership-benefit-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                                <polyline points="14,2 14,8 20,8"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="partnership-benefit-title">Policy Influence</h3>
+                        <p class="partnership-benefit-description">Participate in policy development and advocacy initiatives</p>
+                    </div>
+                </div>
+
+                <div class="partnership-cta">
+                    <a href="contact.html" class="partnership-cta-btn">Explore Partnership Opportunities</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="platforms.html">Strategic Agenda</a></li>
+                        <li><a href="programs.html">Programs</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Engagements</h3>
+                    <ul class="footer-links">
+                        <li><a href="media-room.html">Media Room</a></li>
+                        <li><a href="event-gallery.html">Event Gallery</a></li>
+                        <li><a href="press-release.html">Press Release</a></li>
+                        <li><a href="partnership.html">Partnership</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Connect</h3>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">LinkedIn</a>
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="#" class="social-link">YouTube</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Indian Chamber of Commerce. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/assets/js/main.js"></script>
+    <script src="/static/assets/js/partnership.js"></script>
+</body>
+</html>

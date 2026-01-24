@@ -1,0 +1,502 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Our Engagements - India Chamber{% endblock %}
+
+{% block content %}
+<style>
+    /* Engagements Page Styling */
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #0a0e27;
+        color: #fff;
+        margin: 0;
+        padding: 0;
+    }
+
+    .engagements-hero {
+        background: linear-gradient(135deg, #0a0e27 0%, #1e3a8a 100%);
+        padding: 4rem 2rem 3rem;
+        text-align: left;
+    }
+
+    .engagements-hero-container {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .engagements-hero h1 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        color: #fff;
+        line-height: 1.2;
+    }
+
+    .engagements-hero p {
+        font-size: 1.25rem;
+        color: #cbd5e1;
+        max-width: 800px;
+        line-height: 1.6;
+    }
+
+    /* Tab Navigation */
+    .engagement-tabs {
+        background: #0f1729;
+        padding: 0;
+        border-bottom: 1px solid #1e293b;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .engagement-tabs-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        gap: 0;
+        overflow-x: auto;
+        padding: 0 2rem;
+    }
+
+    .engagement-tab {
+        padding: 1.25rem 1.75rem;
+        background: transparent;
+        border: none;
+        color: #94a3b8;
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border-bottom: 3px solid transparent;
+        white-space: nowrap;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .engagement-tab:hover {
+        color: #fff;
+        background: rgba(59, 130, 246, 0.1);
+    }
+
+    .engagement-tab.active {
+        color: #3b82f6;
+        border-bottom-color: #3b82f6;
+        background: rgba(59, 130, 246, 0.05);
+    }
+
+    /* Content Section */
+    .engagement-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 3rem 2rem;
+    }
+
+    /* Featured Grid */
+    .engagement-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .engagement-featured {
+        grid-column: 1 / -1;
+        position: relative;
+        height: 500px;
+        border-radius: 12px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+
+    .engagement-featured:hover {
+        transform: translateY(-8px);
+    }
+
+    .engagement-featured img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .engagement-featured-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.2) 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 3rem;
+    }
+
+    .engagement-category {
+        display: inline-block;
+        background: #3b82f6;
+        color: #fff;
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        width: fit-content;
+    }
+
+    .engagement-featured h2 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: #fff;
+        line-height: 1.2;
+    }
+
+    .engagement-featured p {
+        font-size: 1.125rem;
+        color: #cbd5e1;
+        line-height: 1.6;
+        max-width: 900px;
+    }
+
+    /* Regular Engagement Cards */
+    .engagement-card {
+        position: relative;
+        height: 400px;
+        border-radius: 12px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        background: #1e293b;
+    }
+
+    .engagement-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .engagement-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .engagement-card-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 60%, transparent 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 2rem;
+    }
+
+    .engagement-card h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+        color: #fff;
+        line-height: 1.3;
+    }
+
+    .engagement-card p {
+        font-size: 0.95rem;
+        color: #cbd5e1;
+        line-height: 1.5;
+    }
+
+    /* Small Cards Grid */
+    .engagement-small-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .engagement-small-card {
+        background: #1e293b;
+        border-radius: 12px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 1px solid #334155;
+    }
+
+    .engagement-small-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+        border-color: #3b82f6;
+    }
+
+    .engagement-small-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .engagement-small-card-content {
+        padding: 1.5rem;
+    }
+
+    .engagement-small-card h4 {
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+        color: #fff;
+        line-height: 1.4;
+    }
+
+    .engagement-small-card p {
+        font-size: 0.875rem;
+        color: #94a3b8;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+    }
+
+    .engagement-read-more {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #3b82f6;
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+        .engagement-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .engagement-small-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .engagements-hero h1 {
+            font-size: 2.5rem;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .engagement-small-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .engagement-featured {
+            height: 400px;
+        }
+
+        .engagement-card {
+            height: 350px;
+        }
+
+        .engagements-hero h1 {
+            font-size: 2rem;
+        }
+
+        .engagement-featured h2 {
+            font-size: 1.75rem;
+        }
+
+        .engagement-tabs-container {
+            padding: 0 1rem;
+        }
+
+        .engagement-tab {
+            padding: 1rem 1.25rem;
+            font-size: 0.875rem;
+        }
+    }
+</style>
+
+<!-- Hero Section -->
+<section class="engagements-hero">
+    <div class="engagements-hero-container">
+        <h1>Our Engagements</h1>
+        <p>Discover our initiatives, dialogues, and partnerships shaping India's economic future through strategic collaborations and thought leadership.</p>
+    </div>
+</section>
+
+<!-- Tab Navigation -->
+<div class="engagement-tabs">
+    <div class="engagement-tabs-container">
+        <button class="engagement-tab active">Top Stories</button>
+        <button class="engagement-tab">Strategic Partnerships</button>
+        <button class="engagement-tab">Policy Dialogues</button>
+        <button class="engagement-tab">Industry Forums</button>
+        <button class="engagement-tab">Innovation Platforms</button>
+        <button class="engagement-tab">Regional Initiatives</button>
+    </div>
+</div>
+
+<!-- Content Section -->
+<section class="engagement-content">
+    <!-- Featured + Large Cards Grid -->
+    <div class="engagement-grid">
+        <!-- Featured Large Card -->
+        <a href="{% url 'platforms:health_dialogue_v2' %}" class="engagement-featured" style="text-decoration: none;">
+            <img src="{% static 'assets/images/healthcare-innovation.jpg' %}" alt="India Health Dialogue" onerror="this.src='https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&h=1000&q=90'">
+            <div class="engagement-featured-overlay">
+                <span class="engagement-category">Healthcare Innovation</span>
+                <h2>India Health Dialogue: Building Tomorrow's Healthcare Infrastructure</h2>
+                <p>A landmark initiative bringing together healthcare leaders, policymakers, and innovators to transform India's health manufacturing ecosystem and create sustainable solutions for global health challenges.</p>
+            </div>
+        </a>
+
+        <!-- Large Card 1 -->
+        <a href="{% url 'platforms:rural_forum' %}" class="engagement-card" style="text-decoration: none;">
+            <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800&q=90" alt="Rural Economic Forum">
+            <div class="engagement-card-overlay">
+                <span class="engagement-category" style="background: #22c55e;">Rural Economy</span>
+                <h3>Rural Economic Forum: Transforming India's Heartland</h3>
+                <p>Empowering rural economies through innovation, investment, and sustainable development initiatives.</p>
+            </div>
+        </a>
+
+        <!-- Large Card 2 -->
+        <a href="{% url 'platforms:investor_hub' %}" class="engagement-card" style="text-decoration: none;">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800&q=90" alt="India Investment Hub">
+            <div class="engagement-card-overlay">
+                <span class="engagement-category" style="background: #8b5cf6;">Investment</span>
+                <h3>India Investment Hub: Gateway to Growth Opportunities</h3>
+                <p>Connecting global investors with India's most promising sectors and emerging markets.</p>
+            </div>
+        </a>
+
+        <!-- Large Card 3 -->
+        <a href="{% url 'app:tech_corridor_report' %}" class="engagement-card" style="text-decoration: none;">
+            <img src="{% static 'assets/images/innovation_technolog_88e28869.jpg' %}" alt="Tech & Innovation Corridors">
+            <div class="engagement-card-overlay">
+                <span class="engagement-category" style="background: #14b8a6;">Technology</span>
+                <h3>Tech & Innovation Corridors: Building Digital India</h3>
+                <p>Strategic framework for establishing technology corridors across India's key industrial regions.</p>
+            </div>
+        </a>
+
+        <!-- Large Card 4 -->
+        <a href="{% url 'app:quantum_ayurveda_report' %}" class="engagement-card" style="text-decoration: none;">
+            <img src="{% static 'assets/images/quantum-ayurveda-banner.png' %}" alt="Quantum Ayurveda" onerror="this.src='https://images.unsplash.com/photo-1544991875-5dc1b05f607d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800&q=90'">
+            <div class="engagement-card-overlay">
+                <span class="engagement-category" style="background: #f59e0b;">Innovation</span>
+                <h3>Quantum Ayurveda: Engineering Ancient Wisdom</h3>
+                <p>Integrating traditional Ayurvedic knowledge with modern quantum technology for global health solutions.</p>
+            </div>
+        </a>
+    </div>
+
+    <!-- Small Cards Grid -->
+    <div class="engagement-small-grid">
+        <!-- Small Card 1 -->
+        <a href="{% url 'app:nutritional_security_report' %}" class="engagement-small-card" style="text-decoration: none;">
+            <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=90" alt="Nutritional Security">
+            <div class="engagement-small-card-content">
+                <span class="engagement-category" style="background: #22c55e; font-size: 0.7rem;">Food Security</span>
+                <h4>Global Nutritional Security Blueprint</h4>
+                <p>Comprehensive strategy for addressing malnutrition and food security challenges across India.</p>
+                <span class="engagement-read-more">
+                    Read More
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </span>
+            </div>
+        </a>
+
+        <!-- Small Card 2 -->
+        <a href="{% url 'app:new_economy_report' %}" class="engagement-small-card" style="text-decoration: none;">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=90" alt="New Economy">
+            <div class="engagement-small-card-content">
+                <span class="engagement-category" style="background: #3b82f6; font-size: 0.7rem;">Economic Policy</span>
+                <h4>Building India's New Economic Future</h4>
+                <p>Strategic framework for sustainable economic growth and development in the post-pandemic era.</p>
+                <span class="engagement-read-more">
+                    Read More
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </span>
+            </div>
+        </a>
+
+        <!-- Small Card 3 -->
+        <a href="{% url 'app:assistive_technology_report' %}" class="engagement-small-card" style="text-decoration: none;">
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=90" alt="Assistive Technology">
+            <div class="engagement-small-card-content">
+                <span class="engagement-category" style="background: #ec4899; font-size: 0.7rem;">Assistive Tech</span>
+                <h4>Technology for Inclusive Growth</h4>
+                <p>Empowering communities through innovative assistive technology solutions and accessibility initiatives.</p>
+                <span class="engagement-read-more">
+                    Explore
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </span>
+            </div>
+        </a>
+
+        <!-- Small Card 4 -->
+        <a href="{% url 'app:partnership_msme_ihd' %}" class="engagement-small-card" style="text-decoration: none;">
+            <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=90" alt="MSME Partnership">
+            <div class="engagement-small-card-content">
+                <span class="engagement-category" style="background: #f59e0b; font-size: 0.7rem;">MSME</span>
+                <h4>MSME Health Initiative Partnership</h4>
+                <p>Supporting small and medium enterprises in the healthcare sector through strategic collaborations.</p>
+                <span class="engagement-read-more">
+                    Learn More
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </span>
+            </div>
+        </a>
+
+        <!-- Small Card 5 -->
+        <a href="{% url 'app:partnership_maharashtra' %}" class="engagement-small-card" style="text-decoration: none;">
+            <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=90" alt="Maharashtra Partnership">
+            <div class="engagement-small-card-content">
+                <span class="engagement-category" style="background: #14b8a6; font-size: 0.7rem;">State Initiative</span>
+                <h4>Maharashtra Economic Corridor</h4>
+                <p>Strategic partnership with Maharashtra government for industrial and economic development.</p>
+                <span class="engagement-read-more">
+                    Discover
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </span>
+            </div>
+        </a>
+
+        <!-- Small Card 6 -->
+        <a href="{% url 'app:partnership_ima' %}" class="engagement-small-card" style="text-decoration: none;">
+            <img src="https://images.unsplash.com/photo-1582560475093-ba66accbc424?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=90" alt="IMA Partnership">
+            <div class="engagement-small-card-content">
+                <span class="engagement-category" style="background: #8b5cf6; font-size: 0.7rem;">Healthcare</span>
+                <h4>Indian Medical Association Partnership</h4>
+                <p>Collaborative initiative with IMA to strengthen healthcare infrastructure and medical innovation.</p>
+                <span class="engagement-read-more">
+                    View Details
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </span>
+            </div>
+        </a>
+    </div>
+</section>
+
+<script>
+    // Tab functionality
+    document.querySelectorAll('.engagement-tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+            // Remove active class from all tabs
+            document.querySelectorAll('.engagement-tab').forEach(t => t.classList.remove('active'));
+            // Add active class to clicked tab
+            this.classList.add('active');
+
+            // Here you could add logic to filter/load different content based on tab
+            // For now, it's just visual feedback
+        });
+    });
+</script>
+
+{% endblock %}

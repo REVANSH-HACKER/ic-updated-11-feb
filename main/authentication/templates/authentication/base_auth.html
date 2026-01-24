@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Authentication{% endblock %} - India Chamber</title>
+    <meta name="description" content="Secure authentication portal for India Chamber - India's leading business and commerce platform">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Serif+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="{% static 'assets/css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/animations.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/navbar.css' %}">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('/static/assets/images/blue-gradient-bg.jpg') center/cover no-repeat fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .auth-page-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+        
+        /* WEF-Inspired Modal Style */
+        .wef-auth-modal {
+            background: white;
+            border-radius: 12px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+        
+        .auth-close-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #64748b;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+        
+        .auth-close-btn:hover {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+        
+        .wef-auth-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        
+        .wef-auth-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin: 0 0 0.75rem 0;
+            line-height: 1.3;
+        }
+        
+        .wef-auth-subtitle {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin: 0;
+            line-height: 1.5;
+        }
+        
+        /* WEF Form Styles */
+        .wef-form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .wef-form-label {
+            display: block;
+            font-weight: 500;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .wef-form-input {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .wef-form-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .wef-form-input::placeholder {
+            color: #9ca3af;
+        }
+        
+        /* WEF Button Styles */
+        .wef-btn-primary {
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .wef-btn-primary:hover {
+            background: #1d4ed8;
+        }
+        
+        .wef-btn-secondary {
+            width: 100%;
+            background: white;
+            color: #2563eb;
+            border: 1px solid #2563eb;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .wef-btn-secondary:hover {
+            background: #f8fafc;
+        }
+        
+        /* Messages */
+        .wef-messages {
+            margin-bottom: 1.5rem;
+        }
+        
+        .wef-message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        
+        .wef-message.error {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+        
+        .wef-message.success {
+            background: #f0fdf4;
+            color: #16a34a;
+            border: 1px solid #bbf7d0;
+        }
+        
+        /* Links */
+        .wef-auth-links {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .wef-auth-link {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin: 0 0.75rem;
+        }
+        
+        .wef-auth-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Optional field text */
+        .wef-optional {
+            color: #64748b;
+            font-size: 0.85rem;
+            font-weight: 400;
+        }
+        
+        /* Back button */
+        .wef-back-btn {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            color: #64748b;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+        
+        .wef-back-btn:hover {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+        
+        /* Small text helper */
+        .wef-small-text {
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            line-height: 1.4;
+        }
+        
+        /* Success modal specific styles */
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #1e293b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 640px) {
+            .wef-auth-modal {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            .wef-auth-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+    
+    <!-- Google reCAPTCHA -->
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+<body>
+    <!-- Header - Same as main site -->
+    <nav class="india-chamber-nav">
+        <div class="navbar">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="{% url 'app:home' %}" style="display: flex; align-items: center; text-decoration: none; color: inherit;">
+                    <img src="{% static 'media/images/logos/logo_black.9e68837707eb30c0ae2f.png' %}" alt="Logo" />
+                    INDIA CHAMBER
+                </a>
+            </div>
+
+            <!-- Menu -->
+            <div class="menu">
+                <a href="{% url 'app:home' %}">Home</a>
+
+                <div class="dropdown">
+                    <a href="#">Platforms ▾</a>
+                    <div class="dropdown-content">
+                        <a href="{% url 'platforms:investor_hub' %}">India Investor Hub</a>
+                        <a href="{% url 'platforms:health_dialogue_v2' %}">India Health Dialogue</a>
+
+                        <!-- Rural Economic Forum with Nested Dropdown -->
+                        <div class="nested-dropdown">
+                            <a href="{% url 'platforms:rural_forum' %}" class="nested-dropdown-trigger">
+                                Rural Economic Forum
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 4px;">
+                                    <polyline points="9,18 15,12 9,6"></polyline>
+                                </svg>
+                            </a>
+                            <div class="nested-dropdown-content">
+                                <!-- Past Events with Sub-nested Dropdown -->
+                                <div class="sub-nested-dropdown">
+                                    <a href="#" class="sub-nested-trigger">
+                                        Past Events
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 4px;">
+                                            <polyline points="9,18 15,12 9,6"></polyline>
+                                        </svg>
+                                    </a>
+                                    <div class="sub-nested-content">
+                                        <a href="{% url 'platforms:ref_2024_summit' %}">REF 2024</a>
+                                        <a href="{% url 'platforms:ref_2025_summit' %}">REF 2025</a>
+                                    </div>
+                                </div>
+
+                                <!-- Upcoming with Sub-nested Dropdown -->
+                                <div class="sub-nested-dropdown">
+                                    <a href="#" class="sub-nested-trigger">
+                                        Upcoming
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 4px;">
+                                            <polyline points="9,18 15,12 9,6"></polyline>
+                                        </svg>
+                                    </a>
+                                    <div class="sub-nested-content">
+                                        <a href="{% url 'platforms:summit' %}">REF 2026</a>
+                                    </div>
+                                </div>
+
+                                <!-- Gallery -->
+                                <a href="{% url 'events:gallery' %}">Gallery</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="#">Program ▾</a>
+                    <div class="dropdown-content">
+                        <a href="{% url 'platforms:project_future' %}">Project One Future</a>
+                        <a href="{% url 'platforms:gaushala' %}">Smart Sustainable Gaushala (SSG)</a>
+                    </div>
+                </div>
+
+                <a href="{% url 'contact' %}">Contact Us</a>
+                <a href="{% url 'terms_conditions:list' %}">Terms</a>
+                <a href="{% static 'assets/brochure.pdf' %}" download="IChamber_Brochure.pdf" class="download-brochure-btn">Download Brochure</a>
+            </div>
+
+            <!-- Right Icons -->
+            <div class="right-icons">
+                {% if user.is_authenticated %}
+                    <!-- User Profile Dropdown -->
+                    <div class="user-profile-dropdown">
+                        <button class="user-profile-btn" id="userProfileBtn">
+                            {% if user.profile_pic %}
+                                <img src="{{ user.profile_pic.url }}" alt="Profile" class="user-avatar">
+                            {% else %}
+                                <div class="user-avatar-placeholder">{{ user.first_name|first|upper }}{{ user.last_name|first|upper }}</div>
+                            {% endif %}
+                            <span>{{ user.first_name }}</span>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6,9 12,15 18,9"></polyline>
+                            </svg>
+                        </button>
+                        <div class="user-dropdown-menu" id="userDropdownMenu">
+                            <div class="user-info">
+                                <div class="user-details">
+                                    <strong>{{ user.first_name }} {{ user.last_name }}</strong>
+                                    <span>{{ user.email }}</span>
+                                </div>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="dropdown-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                                Account Details
+                            </a>
+                            <a href="{% url 'authentication:reset_password' %}" class="dropdown-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <circle cx="12" cy="16" r="1"></circle>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                                Change Password
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="{% url 'authentication:logout' %}" class="dropdown-item logout">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                    <polyline points="16,17 21,12 16,7"></polyline>
+                                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                                </svg>
+                                Logout
+                            </a>
+                        </div>
+                    </div>
+                {% else %}
+                    <!-- Authentication Buttons -->
+                    <a href="{% url 'authentication:login' %}" class="auth-btn login-btn">Sign In</a>
+                    <a href="{% url 'authentication:signup' %}" class="auth-btn signup-btn">Sign Up</a>
+                {% endif %}
+                <a href="{% url 'app:joinus' %}" class="join-btn">Join Us</a>
+                <button class="icon-btn" id="hamburger">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <button class="close-btn" id="closeSidebar">✖</button>
+        <h3>Quick Links</h3>
+        <a href="{% url 'app:home' %}">Home</a>
+        <a href="{% url 'platforms:investor_hub' %}">India Investor Hub</a>
+        <a href="{% url 'platforms:health_dialogue_v2' %}">India Health Dialogue</a>
+
+        <!-- Rural Economic Forum with Nested Dropdown in Sidebar -->
+        <div class="sidebar-dropdown sidebar-ref-dropdown">
+            <button class="sidebar-dropdown-btn">Rural Economic Forum ▾</button>
+            <div class="sidebar-dropdown-content">
+                <a href="{% url 'platforms:rural_forum' %}">REF Main</a>
+
+                <!-- Past Events -->
+                <div class="sidebar-nested-dropdown">
+                    <button class="sidebar-nested-btn">Past Events ▾</button>
+                    <div class="sidebar-nested-content">
+                        <a href="{% url 'platforms:ref_2024_summit' %}">REF 2024</a>
+                        <a href="{% url 'platforms:ref_2025_summit' %}">REF 2025</a>
+                    </div>
+                </div>
+
+                <!-- Upcoming -->
+                <div class="sidebar-nested-dropdown">
+                    <button class="sidebar-nested-btn">Upcoming ▾</button>
+                    <div class="sidebar-nested-content">
+                        <a href="{% url 'platforms:summit' %}">REF 2026</a>
+                    </div>
+                </div>
+
+                <!-- Gallery -->
+                <a href="{% url 'events:gallery' %}">Gallery</a>
+            </div>
+        </div>
+
+        <a href="{% url 'platforms:project_future' %}">Project One Future</a>
+        <a href="{% url 'platforms:gaushala' %}">Smart Sustainable Gaushala (SSG)</a>
+        <a href="/governance/">Governance</a>
+
+        <div class="sidebar-dropdown">
+            <button class="sidebar-dropdown-btn">Our Global Offices ▾</button>
+            <div class="sidebar-dropdown-content">
+                <a href="{% url 'usa_center' %}">IChamber Center USA</a>
+                <a href="{% url 'germany_center' %}">IChamber Center Germany</a>
+                <a href="{% url 'singapore_center' %}">IChamber Center Singapore</a>
+            </div>
+        </div>
+
+        <a href="{% url 'contact' %}">Contact Us</a>
+        <a href="{% url 'terms_conditions:list' %}">Terms and Conditions</a>
+        <a href="{% static 'assets/brochure.pdf' %}" download="IChamber_Brochure.pdf" class="download-brochure-sidebar">Download Brochure</a>
+
+        {% if not user.is_authenticated %}
+            <a href="{% url 'authentication:login' %}" class="auth-btn login-btn">Sign In</a>
+            <a href="{% url 'authentication:signup' %}" class="auth-btn signup-btn">Sign Up</a>
+        {% endif %}
+        <a href="{% url 'app:joinus' %}" class="join-btn">Join Us</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="auth-page-wrapper">
+        <div class="wef-auth-modal">
+            {% block modal_controls %}
+            <a href="/" class="auth-close-btn">×</a>
+            {% endblock %}
+            
+            <div class="wef-auth-header">
+                <h1 class="wef-auth-title">{% block auth_title %}Authentication{% endblock %}</h1>
+                {% block auth_subtitle %}{% endblock %}
+            </div>
+
+            {% if messages %}
+                <div class="wef-messages">
+                    {% for message in messages %}
+                        <div class="wef-message {{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% block content %}
+            {% endblock %}
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer" style="background: #1e293b; color: white; padding: 2rem 0;">
+        <div class="footer-container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+            <div style="border-top: 1px solid #334155; padding-top: 1rem; text-align: center;">
+                <p style="color: #94a3b8; margin: 0; font-size: 0.9rem;">
+                    © 2025 India Chamber. All rights reserved. Building India's economic future through innovation and collaboration.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .captcha-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .captcha-question {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #1e293b;
+            border: 2px solid #e2e8f0;
+            min-width: 120px;
+            text-align: center;
+        }
+        
+        .captcha-input {
+            width: 80px;
+            padding: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        .auth-links {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        
+        .auth-link {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+            margin: 0 0.5rem;
+        }
+        
+        .auth-link:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .auth-hero > div > div {
+                grid-template-columns: 1fr !important;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .auth-hero h1 {
+                font-size: 2.5rem !important;
+            }
+
+            .auth-container {
+                padding: 2rem !important;
+            }
+
+            .main-footer > div > div {
+                grid-template-columns: 1fr 1fr !important;
+                gap: 2rem;
+            }
+        }
+    </style>
+
+    <!-- Scripts -->
+    <script src="{% static 'assets/js/main.js' %}"></script>
+
+    <!-- India Chamber Navbar Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.getElementById("hamburger");
+            const sidebar = document.getElementById("sidebar");
+            const closeSidebar = document.getElementById("closeSidebar");
+
+            if (hamburger && sidebar && closeSidebar) {
+                hamburger.addEventListener("click", () => {
+                    sidebar.classList.add("active");
+                });
+
+                closeSidebar.addEventListener("click", () => {
+                    sidebar.classList.remove("active");
+                });
+
+                // Close sidebar when clicking outside
+                document.addEventListener("click", (event) => {
+                    if (!sidebar.contains(event.target) && !hamburger.contains(event.target)) {
+                        sidebar.classList.remove("active");
+                    }
+                });
+            }
+
+            // User profile dropdown functionality
+            const userProfileBtn = document.getElementById("userProfileBtn");
+            const userDropdownMenu = document.getElementById("userDropdownMenu");
+
+            if (userProfileBtn && userDropdownMenu) {
+                userProfileBtn.addEventListener("click", (event) => {
+                    event.stopPropagation();
+                    userDropdownMenu.classList.toggle("show");
+                });
+
+                // Close dropdown when clicking outside
+                document.addEventListener("click", (event) => {
+                    if (!userProfileBtn.contains(event.target) && !userDropdownMenu.contains(event.target)) {
+                        userDropdownMenu.classList.remove("show");
+                    }
+                });
+            }
+
+            // Sidebar dropdown functionality
+            const sidebarDropdownBtns = document.querySelectorAll('.sidebar-dropdown-btn');
+            sidebarDropdownBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const dropdown = this.closest('.sidebar-dropdown');
+                    dropdown.classList.toggle('active');
+                });
+            });
+
+            const sidebarNestedBtns = document.querySelectorAll('.sidebar-nested-btn');
+            sidebarNestedBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const nestedDropdown = this.closest('.sidebar-nested-dropdown');
+                    nestedDropdown.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

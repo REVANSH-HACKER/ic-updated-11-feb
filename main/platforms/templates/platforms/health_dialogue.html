@@ -1,0 +1,471 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}India Health Dialogue - IChamber{% endblock %}
+
+{% block meta_description %}India Health Dialogue - India's flagship platform on Health and Healthcare to build future of Health and Healthcare. Building India led global supply chain network for the future.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'assets/css/india-health-dialogue.css' %}">
+{% endblock %}
+
+{% block content %}
+        <!-- Hero Section -->
+        <section class="ihd-hero" style="background: url('/static/attached_assets/image_1758951853240.png') center/cover no-repeat; padding: 4rem 0; min-height: 80vh; display: flex; align-items: center; justify-content: center; position: relative;">
+            
+            <div class="hero-container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem; width: 100%;">
+                
+                <!-- Top section with logo and title -->
+                <div style="display: flex; align-items: center; gap: 3rem; margin-bottom: 3rem;">
+                    
+                    <!-- IHD Logo placeholder -->
+                    <div class="hero-logo" style="flex: 0 0 auto;">
+                        <div style="width: 280px; height: 200px; background: rgba(255, 255, 255, 0.1); border-radius: 20px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2);">
+                            <div style="text-align: center;">
+                                <h3 style="color: white; font-size: 2rem; font-weight: 800; margin: 0;">IHD</h3>
+                                <p style="color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; margin: 0.5rem 0 0;">Platform Logo</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Title text on the right -->
+                    <div class="hero-title-container" style="flex: 0 0 auto;">
+                        <h1 style="font-family: 'Inter', sans-serif; font-size: 3.5rem; font-weight: 700; line-height: 1.1; margin: 0; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+                            <span style="color: #ffffff; font-weight: 800; font-size: 2.2rem; display: block; margin-bottom: 0.5rem;">INDIA HEALTH</span>
+                            <span style="color: #ffffff; font-weight: 800; display: block;">DIALOGUE</span>
+                            <span style="color: #60a5fa; font-weight: 600; font-size: 1.2rem; display: block; margin-top: 1rem;">A Global Platform</span>
+                        </h1>
+                    </div>
+                    
+                </div>
+
+                <!-- Content below both logo and title -->
+                <div class="hero-content" style="text-align: center; max-width: 800px; margin: 0 auto;">
+                    
+                    <div class="hero-badge" style="margin-bottom: 2rem;">
+                        <span class="badge-text" style="background: rgba(59, 130, 246, 0.9); color: white; padding: 0.5rem 1rem; border-radius: 2rem; font-weight: 500;">Shaping the Future of Health</span>
+                    </div>
+                    
+                    <p class="hero-description" style="font-size: 1.5rem; color: white; margin-bottom: 2rem; font-weight: 500; text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">
+                        Building Future of Health and Healthcare in India
+                    </p>
+
+                    <div class="detailed-description" style="margin-bottom: 3rem;">
+                        <p style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.9); line-height: 1.6; text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">India's flagship platform on Health and Healthcare, integrating governments, academia, industry innovators, and global partners to transform healthcare capabilities, and innovation.</p>
+                    </div>
+
+                    <!-- CTA Button -->
+                    <div class="hero-actions" style="margin-bottom: 3rem;">
+                        <a href="#about-platform" class="btn btn-primary-ihd" style="background: linear-gradient(135deg, #3b82f6, #60a5fa); color: white; padding: 1.2rem 3rem; border-radius: 0.75rem; text-decoration: none; display: inline-block; font-weight: 600; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3); transition: all 0.3s ease;">Join the Platform</a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- About Platform Section -->
+        <section id="about-platform" class="ihd-about">
+            <div class="ihd-section-container">
+                <div class="ihd-section-header">
+                    <h2 class="ihd-section-title">About the Platform</h2>
+                    <p class="ihd-section-subtitle">India Health Dialogue has been specifically designed as an integrated platform for driving change and building a profound ecosystem to promote AtmaNirbhar Bharat in Healthcare sector.</p>
+                </div>
+                
+                <div class="ihd-about-grid">
+                    <div class="ihd-about-card">
+                        <div class="ihd-card-image">
+                            <img src="{% static 'attached_assets/stock_images/healthcare_innovatio_2730bb18.jpg' %}" alt="Future-Driven Healthcare Capabilities">
+                            <div class="ihd-card-overlay"></div>
+                        </div>
+                        <div class="ihd-card-content">
+                            <h3 class="ihd-card-title">Future-Driven Healthcare Capabilities</h3>
+                            <p class="ihd-card-description">
+                                Building next-generation healthcare infrastructure through advanced manufacturing capabilities and innovation-led policy frameworks for MSMEs.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="ihd-about-card">
+                        <div class="ihd-card-image">
+                            <img src="{% static 'attached_assets/stock_images/medical_device_manuf_e27012e9.jpg' %}" alt="Manufacturing for Atmanirbhar Bharat">
+                            <div class="ihd-card-overlay"></div>
+                        </div>
+                        <div class="ihd-card-content">
+                            <h3 class="ihd-card-title">Manufacturing for AtmaNirbhar Bharat</h3>
+                            <p class="ihd-card-description">
+                                Strengthening domestic healthcare manufacturing capabilities to achieve import substitution and global competitiveness in Health domain.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="ihd-about-card">
+                        <div class="ihd-card-image">
+                            <img src="{% static 'attached_assets/stock_images/healthcare_innovatio_30828425.jpg' %}" alt="Health Innovation at Scale">
+                            <div class="ihd-card-overlay"></div>
+                        </div>
+                        <div class="ihd-card-content">
+                            <h3 class="ihd-card-title">Health Innovation at Scale</h3>
+                            <p class="ihd-card-description">
+                                Fostering breakthrough innovations and scaling proven solutions across India's diverse healthcare landscape with next-gen technologies.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ihd-about-card">
+                        <div class="ihd-card-image">
+                            <img src="{% static 'attached_assets/stock_images/global_health_networ_0c28a1ac.jpg' %}" alt="Global Collaboration">
+                            <div class="ihd-card-overlay"></div>
+                        </div>
+                        <div class="ihd-card-content">
+                            <h3 class="ihd-card-title">Global Collaboration & Knowledge Creation</h3>
+                            <p class="ihd-card-description">
+                                Building strategic partnerships with global institutions to showcase India's business story and Next-Gen technologies to the world.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partners Section -->
+        <section class="ihd-partners">
+            <div class="ihd-section-container">
+                <div class="ihd-section-header">
+                    <h2 class="ihd-section-title">Led by India, in Partnership with the World</h2>
+                    <p class="ihd-section-subtitle">A collaborative platform integrating leading institutions to revolutionise health and healthcare sector for the future</p>
+                </div>
+                
+                <!-- Lead Partner -->
+                <div class="ihd-partner-tier">
+                    <div class="tier-label tier-lead">Platform Lead</div>
+                    <div class="lead-partner">
+                        <div class="ihd-partner-card lead">
+                            <h3>INDIA CHAMBER</h3>
+                            <p>Leading India's Healthcare Innovation Ecosystem</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Core Partners -->
+                <div class="ihd-partner-tier">
+                    <div class="tier-label tier-core">Strategic Partners</div>
+                    <div class="core-partners">
+                        <div class="ihd-partner-card core">
+                            <h4>ICMR</h4>
+                            <p>Indian Council of Medical Research</p>
+                        </div>
+                        <div class="ihd-partner-card core">
+                            <h4>IMA</h4>
+                            <p>Indian Medical Association</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Government Support -->
+                <div class="ihd-partner-tier">
+                    <div class="tier-label tier-support">Government Support</div>
+                    <div class="support-partners">
+                        <div class="ihd-partner-card support">
+                            <h4>Ministry of MSME</h4>
+                            <p>Government of India</p>
+                        </div>
+                        <div class="ihd-partner-card support">
+                            <h4>Ministry of Health & Family Welfare</h4>
+                            <p>Government of India</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Launch Highlights Section -->
+        <section class="ihd-launch">
+            <div class="ihd-section-container">
+                <div class="ihd-section-header">
+                    <h2 class="ihd-section-title">Launch Event Highlights</h2>
+                    <p class="ihd-section-subtitle">India Health Dialogue Launch Event - 3rd May 2023, ICMR | New Delhi</p>
+                </div>
+                
+                <div class="ihd-launch-grid">
+                    <div class="ihd-launch-card featured">
+                        <div class="ihd-launch-image">
+                            <img src="{% static 'attached_assets/stock_images/medical_conference_h_4cb5d14e.jpg' %}" alt="Launch Event">
+                            <div class="ihd-launch-overlay"></div>
+                        </div>
+                        <div class="ihd-launch-content">
+                            <h3 class="ihd-launch-title">Launching by Union Minister</h3>
+                            <p class="ihd-launch-description">
+                                India Health Dialogue was launched by Union Minister of MSME, Sh. Narayan Rane, in presence of India's top healthcare experts, industry leaders and policy makers at ICMR HQ, AIIMS Campus New Delhi.
+                            </p>
+                            <div class="ihd-launch-quote">
+                                <blockquote>
+                                    "Under the inspirational and visionary leadership of our Honourable Prime Minister Sh. Narendra Modi ji to build India the global Manufacturing Hub and AtamnNirbhar in all aspects, Ministry of MSME is working to execute his vision for India to build resilient global supply chains for the future."
+                                </blockquote>
+                                <cite>- Sh. Narayan Rane, Union Minister of MSME</cite>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ihd-launch-highlights">
+                        <div class="ihd-highlight-item">
+                            <div class="highlight-number">01</div>
+                            <h4>Global Platform Launch</h4>
+                            <p>India's flagship platform on Health and Healthcare to build future of Health and Healthcare</p>
+                        </div>
+                        
+                        <div class="ihd-highlight-item">
+                            <div class="highlight-number">02</div>
+                            <h4>Industry Transformation</h4>
+                            <p>Setting the Vision for the Future of India with cutting-edge technologies dominating the future</p>
+                        </div>
+                        
+                        <div class="ihd-highlight-item">
+                            <div class="highlight-number">03</div>
+                            <h4>Global Opportunity</h4>
+                            <p>Provides global opportunity for stakeholders to collaborate and partner in shaping the healthcare sector</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Objectives Section -->
+        <section class="ihd-objectives">
+            <div class="ihd-section-container">
+                <div class="ihd-section-header">
+                    <h2 class="ihd-section-title">Key Objectives</h2>
+                    <p class="ihd-section-subtitle">Building AtmaNirbhar Bharat in Healthcare through strategic interventions and advanced manufacturing</p>
+                </div>
+                
+                <div class="ihd-objectives-grid">
+                    <div class="ihd-objective-card">
+                        <div class="objective-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0-6 0"/>
+                                <path d="M17.5 17.5L22 22"/>
+                            </svg>
+                        </div>
+                        <h3>Import Substitution in Health</h3>
+                        <p>Structured interventions to promote advance manufacturing capabilities among MSMEs for achieving AtmaNirbhar Bharat</p>
+                    </div>
+                    
+                    <div class="ihd-objective-card">
+                        <div class="objective-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="2" y1="12" x2="22" y2="12"/>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                            </svg>
+                        </div>
+                        <h3>Global Supply Chain Network</h3>
+                        <p>Building India led global supply chain network for resilient manufacturing capabilities in healthcare sector</p>
+                    </div>
+                    
+                    <div class="ihd-objective-card">
+                        <div class="objective-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                <path d="M2 17l10 5 10-5"/>
+                                <path d="M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <h3>Export Promotion</h3>
+                        <p>Promoting export capabilities in Health domain through advanced manufacturing ecosystem development</p>
+                    </div>
+                    
+                    <div class="ihd-objective-card">
+                        <div class="objective-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                                <line x1="8" y1="21" x2="16" y2="21"/>
+                                <line x1="12" y1="17" x2="12" y2="21"/>
+                            </svg>
+                        </div>
+                        <h3>One Trillion Dollar Health Sector</h3>
+                        <p>The platform aims to be catalyst in making one trillion dollar Indian health sector in coming years</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Maharashtra Global MedTech Zone Section -->
+        <section class="ihd-mgmtz">
+            <div class="ihd-section-container">
+                <div class="ihd-section-header">
+                    <h2 class="ihd-section-title">Maharashtra Global MedTech Zone</h2>
+                    <p class="ihd-section-subtitle">Global Medical Device Park with world's best-in-class common facility centres</p>
+                </div>
+                
+                <div class="ihd-mgmtz-grid">
+                    <div class="ihd-mgmtz-content">
+                        <div class="mgmtz-vision">
+                            <h3>MGMTZ Vision</h3>
+                            <p>An initiative of India Chamber in partnership with Indian Council of Medical Research to project Maharashtra as Global Investment hub in Health and healthcare with creation of End-to-End Health and Healthcare Ecosystem.</p>
+                        </div>
+                        
+                        <div class="mgmtz-benefits">
+                            <h4>Key Benefits</h4>
+                            <ul>
+                                <li>Cheap and world class Medical equipments supporting public healthcare</li>
+                                <li>Global Investment into advanced manufacturing in new age sector</li>
+                                <li>Potential global investment creation promoting vast employment</li>
+                                <li>Profitable and sustainable business model with huge value revenue generation</li>
+                                <li>Potential to become global hub in health and healthcare</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="ihd-mgmtz-image">
+                        <img src="{% static 'attached_assets/stock_images/medical_device_manuf_caa85f71.jpg' %}" alt="MGMTZ Medical Manufacturing">
+                        <div class="mgmtz-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">World-Class</span>
+                                <span class="stat-label">Infrastructure</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">Global</span>
+                                <span class="stat-label">Investment Hub</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics and Impact Section -->
+        <section class="ihd-statistics">
+            <div class="ihd-section-container">
+                <div class="ihd-section-header">
+                    <h2 class="ihd-section-title">Impact & Statistics</h2>
+                    <p class="ihd-section-subtitle">Building measurable impact in India's healthcare transformation</p>
+                </div>
+                
+                <div class="ihd-stats-grid">
+                    <div class="ihd-stat-card">
+                        <div class="stat-visual">
+                            <img src="{% static 'attached_assets/stock_images/healthcare_statistic_eec9b4d7.jpg' %}" alt="Healthcare Statistics">
+                            <div class="stat-overlay">
+                                <div class="stat-number-large">$1T</div>
+                                <div class="stat-label-large">Target Health Sector</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ihd-stat-card">
+                        <div class="stat-visual">
+                            <img src="{% static 'attached_assets/stock_images/professional_indian__9c09eec3.jpg' %}" alt="Healthcare Professionals">
+                            <div class="stat-overlay">
+                                <div class="stat-number-large">500+</div>
+                                <div class="stat-label-large">Industry Leaders</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ihd-stat-card">
+                        <div class="stat-visual">
+                            <img src="{% static 'attached_assets/stock_images/healthcare_statistic_26a617d0.jpg' %}" alt="Global Network">
+                            <div class="stat-overlay">
+                                <div class="stat-number-large">Global</div>
+                                <div class="stat-label-large">Supply Chain Network</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ihd-impact-metrics">
+                    <div class="impact-item">
+                        <div class="impact-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 6h18l-2 13H5L3 6z"/>
+                                <path d="M3 6L2.3 2H1"/>
+                                <circle cx="9" cy="19" r="1"/>
+                                <circle cx="20" cy="19" r="1"/>
+                            </svg>
+                        </div>
+                        <h4>Manufacturing Excellence</h4>
+                        <p>Advanced manufacturing capabilities for MSMEs in healthcare sector</p>
+                    </div>
+                    
+                    <div class="impact-item">
+                        <div class="impact-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/>
+                            </svg>
+                        </div>
+                        <h4>Innovation Ecosystem</h4>
+                        <p>Cutting-edge technologies driving the future of healthcare in India</p>
+                    </div>
+                    
+                    <div class="impact-item">
+                        <div class="impact-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="8" y1="12" x2="16" y2="12"/>
+                                <line x1="12" y1="8" x2="12" y2="16"/>
+                            </svg>
+                        </div>
+                        <h4>Global Collaboration</h4>
+                        <p>Strategic partnerships with international healthcare institutions</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Section -->
+        <section class="ihd-cta">
+            <div class="ihd-section-container">
+                <div class="cta-content">
+                    <h2>Join India Health Dialogue</h2>
+                    <p>Be part of India's transformation into a global healthcare manufacturing hub. Partner with us to shape the future of health and healthcare.</p>
+                    <div class="cta-actions">
+                        <a href="/partnerships/" class="btn btn-primary-ihd">Partner with Us</a>
+                        <a href="/contact/" class="btn btn-outline-ihd">Get in Touch</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>India Health Dialogue</h3>
+                    <p>Building the future of health and healthcare through innovation, collaboration, and strategic partnerships.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/about/">About</a></li>
+                        <li><a href="/platforms/">Platforms</a></li>
+                        <li><a href="/partnerships/">Partnerships</a></li>
+                        <li><a href="/contact/">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Partners</h4>
+                    <ul>
+                        <li>ICMR - Indian Council of Medical Research</li>
+                        <li>IMA - Indian Medical Association</li>
+                        <li>Ministry of MSME, Government of India</li>
+                        <li>Ministry of Health & Family Welfare</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 India Chamber. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+{% endblock %}
+
+{% block extra_js %}
+    <!-- Scripts -->
+    <script src="{% static 'assets/js/main.js' %}"></script>
+    <script src="{% static 'assets/js/animations.js' %}"></script>
+    <script src="{% static 'assets/js/india-health-dialogue.js' %}"></script>
+{% endblock %}

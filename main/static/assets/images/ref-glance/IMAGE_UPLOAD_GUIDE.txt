@@ -1,0 +1,51 @@
+====================================================================
+REF AT GLANCE - IMAGE UPLOAD GUIDE
+====================================================================
+
+Upload the following 7 images to this folder:
+main/static/assets/images/ref-glance/
+
+IMAGE NAMES (in order):
+====================================================================
+
+1. ref-1-project-one-future-launch.jpg
+   Tweet: Project ONE FUTURE Launch at REF 2025
+   Content: Smart & Sustainable Gaushalas, rural transformation
+   
+2. ref-2-ministers-hosting.jpg
+   Tweet: Honored to Host Hon'ble Ministers
+   Content: Hon'ble ministers at REF 2025
+   
+3. ref-3-ref2025-glimpse.jpg
+   Tweet: REF 2025 Summit Glimpse
+   Content: Inaugural session, transformative vision
+   
+4. ref-4-major-announcement.jpg
+   Tweet: Major Announcement - Project ONE FUTURE
+   Content: Hon. Sh. Prataprao launching Project ONE FUTURE
+   
+5. ref-5-nitin-pangotra-podcast.jpg
+   Tweet: Nitin Pangotra - Times Group Speaking Tree Podcast
+   Content: India leading global nutrition innovation
+   
+6. ref-6-strategic-partnerships.jpg
+   Tweet: Strategic Partnerships (Tweet 6)
+   Content: [User will provide content for this]
+   
+7. ref-7-rural-health-session.jpg
+   Tweet: Rural Health Session at REF 2025
+   Content: Session 4 - Holistic approach to public health
+
+====================================================================
+INSTRUCTIONS:
+====================================================================
+
+1. Download images from the Twitter posts (in the same order)
+2. Rename them exactly as shown above
+3. Save them as .jpg format
+4. Upload to: main/static/assets/images/ref-glance/
+5. Recommended size: 800x600px or 1200x900px (4:3 ratio)
+
+====================================================================
+STATUS: Ready for image upload
+====================================================================

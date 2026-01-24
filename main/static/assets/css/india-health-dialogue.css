@@ -1,0 +1,706 @@
+/* India Health Dialogue Page Styles - Healthcare Blue Theme */
+
+/* Page-specific variables */
+:root {
+    --ihd-blue: #3b82f6;
+    --ihd-blue-dark: #1e40af;
+    --ihd-blue-light: #60a5fa;
+    --ihd-navy: #1e3a8a;
+    --ihd-cyan: #0ea5e9;
+    --ihd-slate-900: #0f172a;
+    --ihd-slate-800: #1e293b;
+}
+
+/* IHD Hero Section - Image Based */
+.ihd-hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.ihd-hero-image-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.ihd-hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Hero content styling for white text on healthcare blue overlay */
+.ihd-hero h1,
+.ihd-hero .visually-hidden {
+    position: relative;
+    z-index: 2;
+    color: #ffffff;
+}
+
+/* IHD Logo styling - Healthcare theme */
+.ihd-logo-symbol {
+    animation: pulse-healthcare 2s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-healthcare {
+    from {
+        box-shadow: 0 20px 40px rgba(30, 64, 175, 0.3);
+    }
+    to {
+        box-shadow: 0 25px 50px rgba(59, 130, 246, 0.4);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .ihd-hero {
+        height: 70vh;
+        min-height: 500px;
+    }
+}
+
+.ihd-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--ihd-blue);
+    color: white;
+    padding: 1rem 2rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.2), 0 4px 6px -2px rgba(59, 130, 246, 0.1);
+    transition: all 0.3s ease;
+    transform: scale(1);
+}
+
+.ihd-btn-primary:hover {
+    background: var(--ihd-blue-dark);
+    box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.3), 0 10px 10px -5px rgba(59, 130, 246, 0.15);
+    transform: scale(1.05);
+}
+
+.ihd-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--ihd-blue);
+    color: white;
+    padding: 0.75rem 2rem;
+    font-weight: 500;
+    border-radius: 0.375rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.ihd-btn-secondary:hover {
+    background: var(--ihd-blue-dark);
+}
+
+/* Section Containers */
+.ihd-section-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+@media (min-width: 640px) {
+    .ihd-section-container {
+        padding: 0 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .ihd-section-container {
+        padding: 0 2rem;
+    }
+}
+
+.ihd-section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.ihd-section-title {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: #1f2937;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.025em;
+}
+
+@media (min-width: 768px) {
+    .ihd-section-title {
+        font-size: 3rem;
+    }
+}
+
+.ihd-section-subtitle {
+    font-size: 1.25rem;
+    color: rgb(107, 114, 128);
+    max-width: 48rem;
+    margin: 0 auto;
+}
+
+/* About IHD Section */
+.ihd-about {
+    padding: 5rem 0;
+    background: #ffffff;
+}
+
+.ihd-about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+@media (min-width: 768px) {
+    .ihd-about-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+}
+
+.ihd-about-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: rgba(30, 64, 175, 0.8);
+    box-shadow: 0 8px 32px rgba(59, 130, 246, 0.3);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    height: 320px;
+}
+
+.ihd-about-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 40px rgba(59, 130, 246, 0.4);
+}
+
+.ihd-card-image {
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+}
+
+.ihd-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.ihd-about-card:hover .ihd-card-image img {
+    transform: scale(1.05);
+}
+
+.ihd-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(30, 64, 175, 0.7), transparent);
+}
+
+.ihd-card-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1.5rem;
+    background: linear-gradient(to top, rgba(30, 64, 175, 0.95), rgba(30, 64, 175, 0.8));
+}
+
+.ihd-card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 0.75rem;
+    transition: color 0.3s ease;
+}
+
+.ihd-about-card:hover .ihd-card-title {
+    color: var(--ihd-blue-light);
+}
+
+.ihd-card-description {
+    color: rgba(255, 255, 255, 0.95);
+    line-height: 1.5;
+    font-size: 0.9rem;
+}
+
+/* Vision Section */
+.ihd-vision {
+    padding: 5rem 0;
+    background: #f3f4f6;
+}
+
+.ihd-vision-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+@media (min-width: 1024px) {
+    .ihd-vision-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.ihd-vision-content {
+    space-y: 2rem;
+}
+
+.ihd-vision-text {
+    margin-bottom: 2rem;
+}
+
+.ihd-vision-heading {
+    font-size: 1.875rem;
+    font-weight: 300;
+    color: #1f2937;
+    line-height: 1.25;
+    margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .ihd-vision-heading {
+        font-size: 2.25rem;
+    }
+}
+
+.ihd-vision-highlight {
+    color: var(--ihd-blue);
+    font-weight: 600;
+}
+
+.ihd-vision-description {
+    space-y: 1rem;
+}
+
+.ihd-vision-description p {
+    font-size: 1.125rem;
+    color: #6b7280;
+    line-height: 1.6;
+}
+
+.ihd-vision-pillars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.ihd-pillar {
+    padding: 0.5rem 1rem;
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--ihd-blue);
+    border-radius: 9999px;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.ihd-vision-image {
+    position: relative;
+}
+
+.ihd-vision-img-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.25);
+}
+
+.ihd-vision-img {
+    width: 100%;
+    height: 24rem;
+    object-fit: cover;
+}
+
+.ihd-vision-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(59, 130, 246, 0.4), transparent);
+}
+
+/* Strategic Themes Section */
+.ihd-themes {
+    padding: 5rem 0;
+    background: #ffffff;
+}
+
+.ihd-themes-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .ihd-themes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .ihd-themes-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.ihd-theme-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    aspect-ratio: 1;
+    background: rgb(229, 231, 235);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.1);
+}
+
+.ihd-theme-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.2);
+}
+
+.ihd-theme-image {
+    position: absolute;
+    inset: 0;
+}
+
+.ihd-theme-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.ihd-theme-card:hover .ihd-theme-image img {
+    opacity: 0.9;
+}
+
+.ihd-theme-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(30, 64, 175, 0.8), rgba(59, 130, 246, 0.3), transparent);
+}
+
+.ihd-theme-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1.5rem;
+    text-align: left;
+}
+
+.ihd-theme-title {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: white;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.025em;
+}
+
+@media (min-width: 768px) {
+    .ihd-theme-title {
+        font-size: 1.5rem;
+    }
+}
+
+.ihd-theme-description {
+    font-size: 0.875rem;
+    color: rgb(191, 219, 254);
+    font-weight: 300;
+    letter-spacing: 0.025em;
+}
+
+@media (min-width: 768px) {
+    .ihd-theme-description {
+        font-size: 1rem;
+    }
+}
+
+/* Partnerships Section */
+.ihd-partnerships {
+    padding: 5rem 0;
+    background: #f8fafc;
+}
+
+.ihd-partnerships-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .ihd-partnerships-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .ihd-partnerships-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.ihd-partner-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: linear-gradient(to bottom right, var(--ihd-blue), var(--ihd-navy));
+    box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.15);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.ihd-partner-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.25);
+}
+
+.ihd-partner-image {
+    position: relative;
+    height: 12rem;
+    overflow: hidden;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.ihd-partner-image img {
+    max-width: 80%;
+    max-height: 80%;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+}
+
+.ihd-partner-card:hover .ihd-partner-image img {
+    transform: scale(1.1);
+}
+
+.ihd-partner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(59, 130, 246, 0.1), transparent);
+}
+
+.ihd-partner-content {
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.ihd-partner-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.ihd-partner-card:hover .ihd-partner-title {
+    color: var(--ihd-blue-light);
+}
+
+.ihd-partner-description {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.4;
+}
+
+/* Main Objectives Section */
+.ihd-objectives {
+    padding: 5rem 0;
+    background: #ffffff;
+}
+
+.ihd-objectives-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .ihd-objectives-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .ihd-objectives-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.ihd-objective-card {
+    position: relative;
+    padding: 2rem;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(30, 64, 175, 0.05));
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.ihd-objective-card:hover {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(30, 64, 175, 0.1));
+    border-color: rgba(59, 130, 246, 0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.15);
+}
+
+.ihd-objective-text {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--ihd-blue-dark);
+    text-align: center;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.ihd-objectives-cta {
+    text-align: center;
+    margin-top: 4rem;
+}
+
+/* Call to Action Section */
+.ihd-cta {
+    padding: 6rem 0;
+    background: linear-gradient(135deg, var(--ihd-blue), var(--ihd-navy));
+}
+
+.ihd-cta-content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.ihd-cta-title {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: white;
+    margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .ihd-cta-title {
+        font-size: 3rem;
+    }
+}
+
+.ihd-cta-description {
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 3rem;
+    line-height: 1.6;
+}
+
+.ihd-cta-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-primary-large {
+    background: white;
+    color: var(--ihd-blue);
+    padding: 1.2rem 3rem;
+    border-radius: 0.75rem;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.125rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary-large:hover {
+    background: #f8fafc;
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.btn-outline-large {
+    border: 2px solid white;
+    color: white;
+    background: transparent;
+    padding: 1.2rem 3rem;
+    border-radius: 0.75rem;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.125rem;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-large:hover {
+    background: white;
+    color: var(--ihd-blue);
+}
+
+/* Additional Healthcare-specific animations */
+.ihd-about-card,
+.ihd-theme-card,
+.ihd-partner-card,
+.ihd-objective-card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive enhancements */
+@media (max-width: 768px) {
+    .hero-container div[style*="flex"] {
+        flex-direction: column !important;
+        text-align: center !important;
+    }
+    
+    .hero-logo {
+        margin-bottom: 2rem !important;
+    }
+    
+    .ihd-logo-symbol {
+        width: 200px !important;
+        height: 200px !important;
+    }
+    
+    .hero-title-container h1 {
+        font-size: 3rem !important;
+    }
+}
+
+/* Add more images for sections */
+.ihd-mgmtz-image {
+    background: linear-gradient(135deg, #0ea5e9, #06b6d4);
+}
+
+.ihd-vision-default-bg {
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 4rem;
+    font-weight: bold;
+}

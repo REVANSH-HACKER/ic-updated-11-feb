@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Room - Latest News & Events | IChamber</title>
+    <meta name="description" content="Stay updated with the latest news, media coverage, press releases and event highlights from the Indian Chamber of Commerce.">
+    
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" as="style">
+    {% load static %}<link rel="preload" href="{% static 'assets/css/smart-sustainable-gaushala-elite.css' %}" as="style">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="{% static 'assets/css/smart-sustainable-gaushala-elite.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/india-chamber-navbar.css' %}">
+    
+    <!-- Scripts -->
+    <script src="{% static 'assets/js/main.js' %}"></script>
+    
+    <!-- India Chamber Navbar Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.getElementById("hamburger");
+            const sidebar = document.getElementById("sidebar");
+            const closeSidebar = document.getElementById("closeSidebar");
+
+            if (hamburger && sidebar && closeSidebar) {
+                hamburger.addEventListener("click", () => {
+                    sidebar.classList.add("active");
+                });
+
+                closeSidebar.addEventListener("click", () => {
+                    sidebar.classList.remove("active");
+                });
+
+                // Close sidebar when clicking outside
+                document.addEventListener("click", (event) => {
+                    if (!sidebar.contains(event.target) && !hamburger.contains(event.target)) {
+                        sidebar.classList.remove("active");
+                    }
+                });
+            }
+        });
+    </script>
+    
+    <!-- Custom Styles for Media Room -->
+    <style>
+        .media-hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e40af 100%);
+            background-image: url('{% static 'assets/images/hero-background.png' %}');
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: overlay;
+            padding: 120px 0 80px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .media-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+        }
+        
+        .media-hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+        
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 80px 0;
+        }
+        
+        .media-box {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .media-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .media-box-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .media-box-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .media-box:hover .media-box-image img {
+            transform: scale(1.05);
+        }
+        
+        .media-box-content {
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .media-box-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .media-box-description {
+            color: #64748b;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+        
+        @media (max-width: 768px) {
+            .media-grid {
+                grid-template-columns: 1fr;
+                padding: 50px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <nav class="india-chamber-nav">
+        <div class="navbar">
+            <!-- Logo -->
+            <div class="logo">
+                <img src="{% static 'media/images/logos/logo_black.9e68837707eb30c0ae2f.png' %}" alt="Logo" />
+                INDIA CHAMBER
+            </div>
+
+            <!-- Menu -->
+            <div class="menu">
+                <a href="/">Home</a>
+
+                <div class="dropdown">
+                    <a href="#">Platforms ▾</a>
+                    <div class="dropdown-content">
+                        <a href="/india-investor-hub/">India Investor Hub</a>
+                        <a href="/india-health-dialogue/">India Health Dialogue</a>
+                        <a href="/rural-economic-forum/">Rural Economic Forum</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="#">Program ▾</a>
+                    <div class="dropdown-content">
+                        <a href="/project-one-future/">Project One Future</a>
+                        <a href="/smart-sustainable-gaushala/">Smart Sustainable Gaushala (SSG)</a>
+                    </div>
+                </div>
+
+                <a href="/contact/">Contact Us</a>
+                <a href="/terms-and-conditions/">Terms</a>
+            </div>
+
+            <!-- Right Icons -->
+            <div class="right-icons">
+                <a href="/join/" class="join-btn">Join Us</a>
+                <button class="icon-btn" id="hamburger">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <button class="close-btn" id="closeSidebar">✖</button>
+        <h3>Quick Links</h3>
+        <a href="/">Home</a>
+        <a href="/india-investor-hub/">India Investor Hub</a>
+        <a href="/india-health-dialogue/">India Health Dialogue</a>
+        <a href="/rural-economic-forum/">Rural Economic Forum</a>
+        <a href="/project-one-future/">Project One Future</a>
+        <a href="/smart-sustainable-gaushala/">Smart Sustainable Gaushala (SSG)</a>
+        <a href="/contact/">Contact Us</a>
+        <a href="/terms-and-conditions/">Terms and Conditions</a>
+        <a href="/join/" class="join-btn">Join Us</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="media-hero">
+            <div class="container">
+                <div class="media-hero-content">
+                    <h1 style="font-size: 3.5rem; font-weight: 800; margin-bottom: 1rem; line-height: 1.1;">
+                        Media Room
+                    </h1>
+                    <p style="font-size: 1.25rem; opacity: 0.9; max-width: 700px; margin: 0 auto; line-height: 1.6;">
+                        Access our latest event reports, press releases, and media coverage
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Media Grid Section -->
+        <section style="background: #f8fafc;">
+            <div class="container">
+                <div class="media-grid">
+                    <!-- Roundtable with MSME Minister -->
+                    <div class="media-box" onclick="window.open('/media-room-events-roundtable-msme-minister.pdf', '_blank')">
+                        <div class="media-box-image">
+                            <img src="{% static 'assets/images/image_1758532004835.png' %}" alt="Roundtable with Union Minister of MSME">
+                        </div>
+                        <div class="media-box-content">
+                            <h3 class="media-box-title">Roundtable with Union Minister of MSME Sh. Narayan Rane</h3>
+                            <p class="media-box-description">Precursor to India Health Dialogue Summit and discussion on Maharashtra Global MedTech Zone</p>
+                        </div>
+                    </div>
+
+                    <!-- India Health Dialogue Announcement -->
+                    <div class="media-box" onclick="window.open('/media-room-events-india-health-dialogue.pdf', '_blank')">
+                        <div class="media-box-image">
+                            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500" alt="India Health Dialogue">
+                        </div>
+                        <div class="media-box-content">
+                            <h3 class="media-box-title">India Health Dialogue Platform Launch</h3>
+                            <p class="media-box-description">India's flagship platform on health and healthcare in partnership with ICMR and IMA</p>
+                        </div>
+                    </div>
+
+                    <!-- Rural Economic Forum -->
+                    <div class="media-box" onclick="window.open('/media-room-events-rural-economic-forum.pdf', '_blank')">
+                        <div class="media-box-image">
+                            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500" alt="Rural Economic Forum">
+                        </div>
+                        <div class="media-box-content">
+                            <h3 class="media-box-title">Rural Economic Forum 2026 Summit</h3>
+                            <p class="media-box-description">Comprehensive rural transformation initiative for sustainable development</p>
+                        </div>
+                    </div>
+
+                    <!-- Smart Sustainable Gaushala -->
+                    <div class="media-box" onclick="window.open('/media-room-events-smart-sustainable-gaushala.pdf', '_blank')">
+                        <div class="media-box-image">
+                            <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500" alt="Smart Sustainable Gaushala">
+                        </div>
+                        <div class="media-box-content">
+                            <h3 class="media-box-title">Smart Sustainable Gaushala Initiative</h3>
+                            <p class="media-box-description">Innovative cow-centric sustainable farming model integrating traditional wisdom with technology</p>
+                        </div>
+                    </div>
+
+                    <!-- India Investor Hub -->
+                    <div class="media-box" onclick="window.open('/media-room-events-india-investor-hub.pdf', '_blank')">
+                        <div class="media-box-image">
+                            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500" alt="India Investor Hub">
+                        </div>
+                        <div class="media-box-content">
+                            <h3 class="media-box-title">India Investor Hub Platform</h3>
+                            <p class="media-box-description">Connecting global investors with Indian opportunities through market intelligence</p>
+                        </div>
+                    </div>
+
+                    <!-- Project One Future -->
+                    <div class="media-box" onclick="window.open('/media-room-events-project-one-future.pdf', '_blank')">
+                        <div class="media-box-image">
+                            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500" alt="Project One Future">
+                        </div>
+                        <div class="media-box-content">
+                            <h3 class="media-box-title">Project One Future Initiative</h3>
+                            <p class="media-box-description">Comprehensive rural transformation through technology integration and community empowerment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer style="background: #0f172a; color: white; padding: 50px 0 30px;">
+        <div class="container">
+            <div style="text-align: center;">
+                <div style="margin-bottom: 30px;">
+                    <img src="{% static 'media/images/logos/logo_black.9e68837707eb30c0ae2f.png' %}" alt="India Chamber" style="height: 40px; filter: brightness(0) invert(1);">
+                </div>
+                <p style="opacity: 0.7; margin-bottom: 20px;">Building bridges between Indian enterprise and global opportunities</p>
+                <div style="border-top: 1px solid #374151; padding-top: 20px; margin-top: 30px; opacity: 0.6;">
+                    <p>&copy; 2025 Indian Chamber of Commerce. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

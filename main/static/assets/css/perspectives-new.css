@@ -1,0 +1,264 @@
+/* Perspectives Section - Exact Recreation */
+
+.perspectives-section {
+    background: #ffffff;
+    padding: 4rem 2rem;
+}
+
+.perspectives-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.perspectives-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+}
+
+.perspectives-header-left {
+    flex: 0 0 auto;
+}
+
+.perspectives-title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0;
+}
+
+.perspectives-header-center {
+    flex: 1;
+    padding: 0 2rem;
+}
+
+.perspectives-subtitle {
+    color: #6b7280;
+    font-size: 1rem;
+    margin: 0;
+}
+
+.perspectives-header-right {
+    flex: 0 0 auto;
+}
+
+.perspectives-more-link {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.perspectives-more-link:hover {
+    color: #1d4ed8;
+}
+
+/* Interlocking Grid - Three Reports Layout */
+.perspectives-main-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Featured Card (Large - Left Top) */
+.perspectives-featured {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    min-height: 450px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    grid-column: 1;
+    grid-row: 1 / 3;
+}
+
+.perspectives-featured:hover {
+    transform: translateY(-3px);
+}
+
+.perspectives-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.perspectives-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.perspectives-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.perspectives-overlay-dark {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.3));
+}
+
+.perspectives-overlay-gradient {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.2));
+}
+
+.perspectives-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem;
+    z-index: 10;
+    color: white;
+}
+
+.perspectives-category {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #ef4444;
+    margin-bottom: 0.75rem;
+}
+
+.perspectives-category-orange {
+    color: #f97316;
+}
+
+.perspectives-featured-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0;
+    color: white;
+}
+
+/* Right Stack - Two cards stacked vertically */
+.perspectives-right-stack {
+    display: contents;
+}
+
+/* Medium Card (Right Top) */
+.perspectives-card {
+    border-radius: 12px;
+    padding: 2rem;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+}
+
+.perspectives-card:first-child {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.perspectives-card:hover {
+    transform: translateY(-3px);
+}
+
+.perspectives-card-dark {
+    background: #1e293b;
+    color: white;
+}
+
+.perspectives-card-light {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+
+.perspectives-card-content {
+    width: 100%;
+}
+
+.perspectives-card-category {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: white;
+    margin-bottom: 0.75rem;
+}
+
+.perspectives-card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0;
+    color: white;
+}
+
+.perspectives-card-title-dark {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0;
+    color: #1f2937;
+}
+
+/* Small Card (Right Bottom) - Positioned properly */
+.perspectives-full-width {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    min-height: 220px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.perspectives-full-width:hover {
+    transform: translateY(-3px);
+}
+
+.perspectives-full-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0;
+    color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+    .perspectives-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .perspectives-header-center {
+        padding: 0;
+    }
+    
+    .perspectives-main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .perspectives-title {
+        font-size: 1.75rem;
+    }
+    
+    .perspectives-featured-title {
+        font-size: 1.5rem;
+    }
+    
+    .perspectives-card-title {
+        font-size: 1rem;
+    }
+    
+    .perspectives-full-title {
+        font-size: 1.5rem;
+    }
+}

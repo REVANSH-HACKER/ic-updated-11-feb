@@ -1,0 +1,169 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coming Soon | IChamber - Indian Chamber of Commerce</title>
+    <meta name="description" content="This center is coming soon. Stay tuned for updates.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Serif+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="{% static 'assets/css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/animations.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/india-chamber-navbar.css' %}">
+    
+    <style>
+        .coming-soon-section {
+            background: linear-gradient(135deg, var(--wef-navy-dark) 0%, var(--wef-navy-medium) 100%);
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+            color: var(--wef-white);
+        }
+        
+        .coming-soon-content {
+            max-width: 800px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .coming-soon-icon {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .coming-soon-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--wef-white);
+        }
+        
+        .coming-soon-content p {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        
+        .back-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--wef-white);
+            color: var(--wef-navy-dark);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+        }
+        
+        .decorative-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .circle-1 {
+            width: 400px;
+            height: 400px;
+            top: -200px;
+            right: -200px;
+        }
+        
+        .circle-2 {
+            width: 300px;
+            height: 300px;
+            bottom: -150px;
+            left: -150px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <nav class="india-chamber-nav">
+        <div class="navbar">
+            <!-- Logo -->
+            <div class="logo">
+                <img src="{% static 'media/images/logos/logo_black.9e68837707eb30c0ae2f.png' %}" alt="Logo" />
+                INDIA CHAMBER
+            </div>
+
+            <!-- Menu -->
+            <div class="menu">
+                <a href="/">Home</a>
+
+                <div class="dropdown">
+                    <a href="#">Platforms ▾</a>
+                    <div class="dropdown-menu">
+                        <a href="/platforms/health-dialogue/">Global Health Dialogue Platform</a>
+                        <a href="/platforms/investment-hub/">India Investment Hub</a>
+                        <a href="/platforms/rural-economic/">Rural Economic Platform</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="#">Program ▾</a>
+                    <div class="dropdown-menu">
+                        <a href="/programs/rural-economic-forum/">Rural Economic Forum</a>
+                        <a href="/programs/global-health-dialogue/">Global Health Dialogue</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="#">our Global Offices ▾</a>
+                    <div class="dropdown-menu">
+                        <a href="/centers/">USA</a>
+                        <a href="/centers/germany/">Germany</a>
+                        <a href="/centers/russia/">Russia</a>
+                        <a href="/centers/singapore/">Singapore</a>
+                        <a href="/centers/uae/">UAE</a>
+                    </div>
+                </div>
+
+                <a href="/contact/">Contact Us</a>
+                <a href="/terms-conditions/">Terms</a>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="actions">
+                <button class="btn-secondary">Download Brochure</button>
+                <button class="btn-primary">Join Us</button>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button class="mobile-toggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Coming Soon Section -->
+    <section class="coming-soon-section">
+        <div class="decorative-circle circle-1"></div>
+        <div class="decorative-circle circle-2"></div>
+        
+        <div class="coming-soon-content">
+            <div class="coming-soon-icon">🏢</div>
+            <h1>Coming Soon</h1>
+            <p>
+                This center is currently under development. We're working hard to bring you 
+                comprehensive information about our global presence. Stay tuned for updates!
+            </p>
+            <a href="/" class="back-button">Back to Home</a>
+        </div>
+    </section>
+</body>
+</html>

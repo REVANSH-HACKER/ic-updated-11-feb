@@ -1,0 +1,736 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join India Chamber and help shape a better future</title>
+    <meta name="description" content="A better future is everyone's business. Join India Chamber's community to be part of positive change and transform the future of business and society.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Serif+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="{% static 'assets/css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/animations.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/india-chamber-navbar.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/wef-join-page.css' %}">
+</head>
+<body class="join-page">
+    <!-- Global Banner -->
+    <div id="global-banner" class="global-banner">
+        <div class="banner-content">
+            <div class="banner-left">
+                <span class="banner-text">Join IChamber Annual Summit 2025 - Register now for exclusive business opportunities</span>
+                <a href="/meetings" class="banner-link">
+                    Learn more
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 17l-7-7 7-7"></path>
+                        <path d="M21 17l-7-7 7-7"></path>
+                    </svg>
+                </a>
+            </div>
+            <button class="banner-close" onclick="this.parentElement.parentElement.style.display='none'">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <nav class="india-chamber-nav">
+        <div class="navbar">
+            <!-- Logo -->
+            <div class="logo">
+                <img src="{% static 'media/images/logos/logo_black.9e68837707eb30c0ae2f.png' %}" alt="Logo" />
+                INDIA CHAMBER
+            </div>
+
+            <!-- Menu -->
+            <div class="menu">
+                <a href="/">Home</a>
+
+                <div class="dropdown">
+                    <a href="#">Platforms ▾</a>
+                    <div class="dropdown-content">
+                        <a href="/india-investor-hub/">India Investor Hub</a>
+                        <a href="/india-health-dialogue/">India Health Dialogue</a>
+                        <a href="/rural-economic-forum/">Rural Economic Forum</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="#">Program ▾</a>
+                    <div class="dropdown-content">
+                        <a href="/project-one-future/">Project One Future</a>
+                        <a href="/smart-sustainable-gaushala/">Smart Sustainable Gaushala (SSG)</a>
+                    </div>
+                </div>
+
+                <a href="/contact/">Contact Us</a>
+                <a href="/terms-and-conditions/">Terms</a>
+            </div>
+
+            <!-- Right Icons -->
+            <div class="right-icons">
+                <a href="/join-us/" class="join-btn">Join Us</a>
+                <button class="icon-btn" id="hamburger">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <button class="close-btn" id="closeSidebar">✖</button>
+        <h3>Quick Links</h3>
+        <a href="/">Home</a>
+        <a href="/india-investor-hub/">India Investor Hub</a>
+        <a href="/india-health-dialogue/">India Health Dialogue</a>
+        <a href="/rural-economic-forum/">Rural Economic Forum</a>
+        <a href="/project-one-future/">Project One Future</a>
+        <a href="/smart-sustainable-gaushala/">Smart Sustainable Gaushala (SSG)</a>
+        <a href="/contact/">Contact Us</a>
+        <a href="/terms-and-conditions/">Terms and Conditions</a>
+        <a href="/join-us/" class="join-btn">Join Us</a>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="wef-join-main">
+        
+        <!-- Hero Section -->
+        <section class="wef-hero-section">
+            <div class="wef-hero-background">
+                <div class="wef-hero-overlay"></div>
+            </div>
+            
+            <div class="wef-hero-container">
+                <div class="wef-hero-content">
+                    <div class="wef-hero-left">
+                        <div class="wef-hero-buttons">
+                            <button class="wef-hero-btn wef-hero-btn-individual active">Join as Individual</button>
+                            <button class="wef-hero-btn wef-hero-btn-org">Join as Organization</button>
+                        </div>
+                        
+                        <h1 class="wef-hero-title">Join India Chamber and Shape India's Global Economic Future</h1>
+                        
+                        <p class="wef-hero-description">India Chamber's membership is not a subscription — It is a strategic alliance with a future-driven platform dedicated to shaping India's role in the global economy, while advancing inclusive development, innovation, and sustainability.</p>
+                        
+                        <p class="wef-hero-description">We are building a future-centric platform to shape public policy, foster global partnerships, and lead inclusive development. Our members are co-creators of transformative ideas and global initiatives — not just participants in dialogue, but architects of change.</p>
+                    </div>
+                    
+                    <div class="wef-signup-card">
+                        <h2 class="wef-signup-title">Sign in or create account</h2>
+                        
+                        <form class="wef-signup-form" method="get" action="/auth/login/">
+                            <div class="wef-form-group">
+                                <label class="wef-form-label">Email address</label>
+                                <input type="email" name="email" class="wef-form-input" placeholder="" required>
+                            </div>
+                            
+                            <button type="submit" class="wef-continue-btn">
+                                Continue with email
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m9 18 6-6-6-6"/>
+                                </svg>
+                            </button>
+                            
+                            <div class="wef-form-terms">
+                                <p>By signing in or creating an account you agree with our <a href="/terms">Terms of use</a> and <a href="/privacy">Privacy policy</a></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section class="wef-benefits-section">
+            <div class="wef-benefits-container">
+                <h2 class="wef-benefits-title">Why Membership Matters - Membership in India Chamber empowers individuals and institutions to:</h2>
+                
+                <div class="wef-benefits-grid">
+                    <div class="wef-benefit-item">
+                        <div class="wef-benefit-number">01</div>
+                        <div class="wef-benefit-content">
+                            <h3 class="wef-benefit-title">Influence Policy & Agenda Setting</h3>
+                            <p class="wef-benefit-text">Gain access to high-level dialogues and contribute to shaping policy reforms at national and global levels. Engage with government leaders, policymakers, and international institutions to drive meaningful change in India's economic landscape.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="wef-benefit-item">
+                        <div class="wef-benefit-number">02</div>
+                        <div class="wef-benefit-content">
+                            <h3 class="wef-benefit-title">Co-Create Future Pathways</h3>
+                            <p class="wef-benefit-text">Be part of flagship India Chamber initiatives such as the Rural Economic Forum, Global Centre on AI & Nutrition, Project ONE FUTURE, Smart and Sustainable Gaushala Model, and India Health Dialogue. Shape the future of India's development trajectory.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="wef-benefit-item">
+                        <div class="wef-benefit-number">03</div>
+                        <div class="wef-benefit-content">
+                            <h3 class="wef-benefit-title">Catalyze Investment & Trade Opportunities</h3>
+                            <p class="wef-benefit-text">Leverage curated B2B, B2G, and international business platforms to expand your global reach. Access India Investment Hub, participate in global investor roundtables, and connect with strategic partners worldwide through our USA, UK, and other international representative desks.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="wef-benefit-item">
+                        <div class="wef-benefit-number">04</div>
+                        <div class="wef-benefit-content">
+                            <h3 class="wef-benefit-title">Join a Global Leadership Community</h3>
+                            <p class="wef-benefit-text">Engage with governments, global institutions, businesses, academia, startups, investors, and civil society to accelerate purpose-driven economic transformation. Network with leaders through India-USA Partnership Dialogue, India-UK Business Dialogue, and India-EU Partnership Dialogue.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="wef-benefit-item">
+                        <div class="wef-benefit-number">05</div>
+                        <div class="wef-benefit-content">
+                            <h3 class="wef-benefit-title">Access Governance & Leadership Roles</h3>
+                            <p class="wef-benefit-text">Eligible members can serve in thematic councils, task forces, regional chapters, and international platforms, contributing to India Chamber's global mission. Opportunities include Board of Governors, Advisory Board, sectoral councils, and working groups leadership positions.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="wef-cta-section">
+                    <div class="wef-membership-quote">
+                        <h3 class="wef-quote-text">"Membership is Influence. Membership is Purpose."</h3>
+                        <p class="wef-quote-subtext">India Chamber invites visionary stakeholders to join this ecosystem — not just as members, but as co-creators of a new economic era</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EASE Framework Section -->
+        <section class="wef-ease-section">
+            <div class="wef-ease-container">
+                <h2 class="wef-ease-title">Membership confers: EASE</h2>
+                <div class="wef-ease-grid">
+                    <div class="wef-ease-card">
+                        <div class="wef-ease-icon">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                            </svg>
+                        </div>
+                        <h3 class="wef-ease-card-title">Energising</h3>
+                        <p class="wef-ease-card-text">Influence over India Chamber's initiatives, platforms, and policy positioning.</p>
+                    </div>
+                    
+                    <div class="wef-ease-card">
+                        <div class="wef-ease-icon">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <h3 class="wef-ease-card-title">Advocacy</h3>
+                        <p class="wef-ease-card-text">Strategic engagement with government, business leaders, academia, and development institutions.</p>
+                    </div>
+                    
+                    <div class="wef-ease-card">
+                        <div class="wef-ease-icon">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                <path d="M7 15h10M7 11h4"/>
+                            </svg>
+                        </div>
+                        <h3 class="wef-ease-card-title">Scaling</h3>
+                        <p class="wef-ease-card-text">Access to curated platforms for investments, innovation, and leadership visibility.</p>
+                    </div>
+                    
+                    <div class="wef-ease-card">
+                        <div class="wef-ease-icon">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                            </svg>
+                        </div>
+                        <h3 class="wef-ease-card-title">Eligibility</h3>
+                        <p class="wef-ease-card-text">To contribute or serve in thematic councils, national and international chapters, and global working groups.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Strategic Architecture: Membership Classes -->
+        <section class="wef-premium-section">
+            <div class="wef-premium-container">
+                <h2 class="wef-premium-title">Strategic Architecture: Membership Classes</h2>
+                
+                <div class="wef-membership-tabs">
+                    <div class="wef-tab-buttons">
+                        <button class="wef-tab-btn active" data-tab="enterprise">Enterprise Memberships</button>
+                        <button class="wef-tab-btn" data-tab="global">Global Memberships</button>
+                        <button class="wef-tab-btn" data-tab="knowledge">Knowledge & Mission Affiliates</button>
+                    </div>
+                    
+                    <!-- Enterprise Memberships Tab -->
+                    <div class="wef-tab-content active" id="enterprise-tab">
+                        <div class="wef-membership-grid">
+                            <div class="wef-membership-tier">
+                                <div class="wef-tier-header">
+                                    <h3 class="wef-tier-title">Founders Partners</h3>
+                                    <p class="wef-tier-subtitle">Large Indian Conglomerates</p>
+                                    <div class="wef-tier-price">₹10,00,000</div>
+                                    <p class="wef-tier-note">(By Invitation only)</p>
+                                </div>
+                                <ul class="wef-tier-benefits">
+                                    <li>Seat at Board of Governors (by nomination)</li>
+                                    <li>Lead roles in Global flagship initiatives (REF, IIH, IHD, DNEP, AI-Nutrition)</li>
+                                    <li>Closed-door policy summits with global and national leaders</li>
+                                    <li>Recognition as Patron of India Chamber</li>
+                                    <li>Leadership in Innovation & Technology Councils</li>
+                                </ul>
+                                <button class="wef-tier-btn" data-membership="founders-partners" data-price="₹10,00,000" data-category="Enterprise">Apply for Membership</button>
+                            </div>
+                            
+                            <div class="wef-membership-tier">
+                                <div class="wef-tier-header">
+                                    <h3 class="wef-tier-title">National Strategic Partner</h3>
+                                    <p class="wef-tier-subtitle">Mid-sized Enterprises</p>
+                                    <div class="wef-tier-price">₹5,00,000</div>
+                                </div>
+                                <ul class="wef-tier-benefits">
+                                    <li>Eligibility for sector council and regional leadership</li>
+                                    <li>Member in boards and committees of various platforms</li>
+                                    <li>Working Groups and task force (by nomination)</li>
+                                    <li>Business growth support in Indian and international markets</li>
+                                    <li>Branding at summits, reports, and digital channels</li>
+                                </ul>
+                                <button class="wef-tier-btn" data-membership="national-strategic-partner" data-price="₹5,00,000" data-category="Enterprise">Apply for Membership</button>
+                            </div>
+                            
+                            <div class="wef-membership-tier">
+                                <div class="wef-tier-header">
+                                    <h3 class="wef-tier-title">Emerging Growth Partners</h3>
+                                    <p class="wef-tier-subtitle">Startups, MSMEs (Turnover <100cr)</p>
+                                    <div class="wef-tier-price">₹1,00,000</div>
+                                </div>
+                                <ul class="wef-tier-benefits">
+                                    <li>Nomination in different committees, Working groups</li>
+                                    <li>Access to India Chamber network</li>
+                                    <li>Mentorship, market linkage, and incubation</li>
+                                    <li>Investor summits and innovation corridors</li>
+                                    <li>Access to India Chamber's Programme and platforms</li>
+                                </ul>
+                                <button class="wef-tier-btn" data-membership="emerging-growth-partners" data-price="₹1,00,000" data-category="Enterprise">Apply for Membership</button>
+                            </div>
+                            
+                            <div class="wef-membership-tier">
+                                <div class="wef-tier-header">
+                                    <h3 class="wef-tier-title">Impact Partners</h3>
+                                    <p class="wef-tier-subtitle">Organisations (Turnover <10cr)</p>
+                                    <div class="wef-tier-price">₹25,000</div>
+                                </div>
+                                <ul class="wef-tier-benefits">
+                                    <li>Access to India Chamber network</li>
+                                    <li>Mentorship, market linkage, and incubation</li>
+                                    <li>Investor summits and innovation corridors</li>
+                                    <li>Access to India Chamber's Programme and platforms</li>
+                                    <li>Strategic knowledge insights</li>
+                                </ul>
+                                <button class="wef-tier-btn" data-membership="impact-partners" data-price="₹25,000" data-category="Enterprise">Apply for Membership</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Global Memberships Tab -->
+                    <div class="wef-tab-content" id="global-tab">
+                        <div class="wef-membership-grid">
+                            <div class="wef-membership-tier">
+                                <div class="wef-tier-header">
+                                    <h3 class="wef-tier-title">Global Strategic Partner</h3>
+                                    <p class="wef-tier-subtitle">MNCs, Global Corporates</p>
+                                    <div class="wef-tier-price">$10,000</div>
+                                </div>
+                                <ul class="wef-tier-benefits">
+                                    <li>Direct Membership or via India Chamber Representative Desks (USA, UK, EU, Gulf, ASEAN)</li>
+                                    <li>Priority support for India market entry</li>
+                                    <li>Joint venture facilitation and strategic policy access</li>
+                                    <li>Nomination to International Board and Country councils</li>
+                                    <li>Co-leadership in India Chamber international Business summits</li>
+                                </ul>
+                                <button class="wef-tier-btn" data-membership="global-strategic-partner" data-price="$10,000" data-category="Global">Apply for Membership</button>
+                            </div>
+                            
+                            <div class="wef-membership-tier">
+                                <div class="wef-tier-header">
+                                    <h3 class="wef-tier-title">International Business Catalyst</h3>
+                                    <p class="wef-tier-subtitle">SMEs, Investment Firms</p>
+                                    <div class="wef-tier-price">$5,000</div>
+                                </div>
+                                <ul class="wef-tier-benefits">
+                                    <li>Participation in International Business Weeks</li>
+                                    <li>Partner connect, regulatory briefings</li>
+                                    <li>Access to sector-specific India delegations</li>
+                                    <li>Access to India Chamber's Programme and platforms</li>
+                                    <li>Strategic knowledge insights</li>
+                                </ul>
+                                <button class="wef-tier-btn" data-membership="international-business-catalyst" data-price="$5,000" data-category="Global">Apply for Membership</button>
+                            </div>
+                            
+                            <div class="wef-membership-tier">
+                                <div class="wef-tier-header">
+                                    <h3 class="wef-tier-title">Global Innovation Network</h3>
+                                    <p class="wef-tier-subtitle">Academia, Startups, Think Tanks</p>
+                                    <div class="wef-tier-price">$2,000</div>
+                                </div>
+                                <ul class="wef-tier-benefits">
+                                    <li>Joint research and policy innovation labs</li>
+                                    <li>Youth exchange and innovation diplomacy</li>
+                                    <li>Co-branded knowledge publications and fellowships</li>
+                                    <li>Access to global innovation networks</li>
+                                    <li>Collaborative research opportunities</li>
+                                </ul>
+                                <button class="wef-tier-btn" data-membership="global-innovation-network" data-price="$2,000" data-category="Global">Apply for Membership</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Knowledge & Mission Affiliates Tab -->
+                    <div class="wef-tab-content" id="knowledge-tab">
+                        <div class="wef-membership-grid">
+                            <div class="wef-membership-tier">
+                                <div class="wef-tier-header">
+                                    <h3 class="wef-tier-title">Academic / Research Partners</h3>
+                                    <p class="wef-tier-subtitle">Universities, Think Tanks</p>
+                                    <div class="wef-tier-price">MoU-Based</div>
+                                </div>
+                                <ul class="wef-tier-benefits">
+                                    <li>Collaborative research and policy dialogues</li>
+                                    <li>Thought leadership and leadership development</li>
+                                    <li>Joint programmes for Industry-academia integration</li>
+                                    <li>Access to India Chamber's Platforms for Scaling innovation</li>
+                                    <li>Value creation partnerships</li>
+                                </ul>
+                                <button class="wef-tier-btn" data-membership="academic-research-partners" data-price="MoU-Based" data-category="Knowledge">Apply for Membership</button>
+                            </div>
+                            
+                            <div class="wef-membership-tier">
+                                <div class="wef-tier-header">
+                                    <h3 class="wef-tier-title">NGOs & Impact Platforms</h3>
+                                    <p class="wef-tier-subtitle">Foundations, Non-profits, Industry associations</p>
+                                    <div class="wef-tier-price">₹25,000</div>
+                                </div>
+                                <ul class="wef-tier-benefits">
+                                    <li>Co-design of SDG-aligned programs</li>
+                                    <li>Access to entrepreneurship and social innovation networks</li>
+                                    <li>Impact measurement and scaling support</li>
+                                    <li>Policy advocacy and social change initiatives</li>
+                                    <li>Community development partnerships</li>
+                                </ul>
+                                <button class="wef-tier-btn" data-membership="ngos-impact-platforms" data-price="₹25,000" data-category="Knowledge">Apply for Membership</button>
+                            </div>
+                            
+                            <div class="wef-membership-tier">
+                                <div class="wef-tier-header">
+                                    <h3 class="wef-tier-title">Honorary Members</h3>
+                                    <p class="wef-tier-subtitle">Eminent Citizens</p>
+                                    <div class="wef-tier-price">N/A (Nominated)</div>
+                                </div>
+                                <ul class="wef-tier-benefits">
+                                    <li>Seat in Advisory Board</li>
+                                    <li>Strategic mentoring and public thought leadership</li>
+                                    <li>Distinguished recognition and legacy building</li>
+                                    <li>Influence on strategic direction and vision</li>
+                                    <li>Honorary ambassador roles</li>
+                                </ul>
+                                <button class="wef-tier-btn" data-membership="honorary-members" data-price="N/A (Nominated)" data-category="Knowledge">Apply for Membership</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA Section -->
+        <section class="wef-final-cta">
+            <div class="wef-final-container">
+                <h2 class="wef-final-title">Join the Movement. Shape the Future.</h2>
+                <p class="wef-final-description">Join a leadership community that transcends business — shaping the future through innovation, influence, and impact.</p>
+                <div class="wef-final-buttons">
+                    <a href="#signup" class="wef-cta-btn">Start Your Application</a>
+                    <a href="mailto:membership@ichamber.org" class="wef-compare-link">Contact Membership Team</a>
+                </div>
+                <div class="wef-contact-info">
+                    <p>Visit: <a href="https://www.ichamber.org/membership" target="_blank">www.ichamber.org/membership</a></p>
+                    <p>Email: <a href="mailto:membership@ichamber.org">membership@ichamber.org</a></p>
+                    <p>Representative Desks: USA | UK | India</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Overlay System -->
+    <div id="membership-modal" class="wef-modal-overlay">
+        <div class="wef-modal-container">
+            <div class="wef-modal-header">
+                <h2 id="modal-title" class="wef-modal-title">Membership Application</h2>
+                <button class="wef-modal-close">&times;</button>
+            </div>
+            
+            <div class="wef-modal-content">
+                <!-- Step Navigation -->
+                <div class="wef-modal-steps">
+                    <div class="wef-step active" data-step="1">
+                        <span class="step-number">1</span>
+                        <span class="step-label">Contact Information</span>
+                    </div>
+                    <div class="wef-step" data-step="2">
+                        <span class="step-number">2</span>
+                        <span class="step-label">Organization Details</span>
+                    </div>
+                    <div class="wef-step" data-step="3">
+                        <span class="step-number">3</span>
+                        <span class="step-label">Membership Preferences</span>
+                    </div>
+                </div>
+
+                <!-- Form Steps -->
+                <form id="membership-form" class="wef-membership-form" method="POST" action="/join-us/">
+                    {% csrf_token %}
+                    <input type="hidden" id="selected-membership-type" name="membership_tier" value="">
+                    <input type="hidden" id="selected-membership-price" name="annual_fee" value="">
+                    <input type="hidden" id="selected-membership-category" name="membership_category" value="">
+                    
+                    <!-- Step 1: Contact Information -->
+                    <div class="wef-form-step active" data-step="1">
+                        <div class="wef-form-grid">
+                            <div class="wef-form-group">
+                                <label for="contact-name">Full Name *</label>
+                                <input type="text" id="contact-name" name="full_name" required>
+                            </div>
+                            
+                            <div class="wef-form-group">
+                                <label for="contact-title">Designation/Title *</label>
+                                <input type="text" id="contact-title" name="designation" required>
+                            </div>
+                            
+                            <div class="wef-form-group">
+                                <label for="contact-email">Email Address *</label>
+                                <input type="email" id="contact-email" name="email" required>
+                            </div>
+                            
+                            <div class="wef-form-group">
+                                <label for="contact-phone">Phone Number *</label>
+                                <input type="tel" id="contact-phone" name="phone" required>
+                            </div>
+                            
+                            <div class="wef-form-group full-width">
+                                <label for="contact-linkedin">LinkedIn Profile</label>
+                                <input type="url" id="contact-linkedin" name="linkedin_profile" placeholder="https://linkedin.com/in/yourprofile">
+                            </div>
+                        </div>
+                        
+                        <div class="wef-form-actions">
+                            <button type="button" class="wef-btn wef-btn-primary" onclick="nextStep()">Continue</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Organization Details -->
+                    <div class="wef-form-step" data-step="2">
+                        <div class="wef-form-grid">
+                            <div class="wef-form-group">
+                                <label for="org-name">Organization Name *</label>
+                                <input type="text" id="org-name" name="organization_name" required>
+                            </div>
+                            
+                            <div class="wef-form-group">
+                                <label for="org-industry">Industry Sector *</label>
+                                <select id="org-industry" name="industry_sector" required>
+                                    <option value="">Select Industry</option>
+                                    <option value="agriculture">Agriculture & Food Systems</option>
+                                    <option value="technology">Technology & Innovation</option>
+                                    <option value="manufacturing">Manufacturing</option>
+                                    <option value="healthcare">Healthcare & Life Sciences</option>
+                                    <option value="finance">Financial Services</option>
+                                    <option value="energy">Energy & Sustainability</option>
+                                    <option value="education">Education & Research</option>
+                                    <option value="government">Government & Public Sector</option>
+                                    <option value="ngo">NGO & Social Impact</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="wef-form-group">
+                                <label for="org-size">Organization Size *</label>
+                                <select id="org-size" name="organization_size" required>
+                                    <option value="">Select Size</option>
+                                    <option value="startup">Startup (1-50 employees)</option>
+                                    <option value="sme">SME (51-500 employees)</option>
+                                    <option value="mid">Mid-size (501-5000 employees)</option>
+                                    <option value="large">Large Enterprise (5000+ employees)</option>
+                                    <option value="government">Government Institution</option>
+                                    <option value="academic">Academic Institution</option>
+                                    <option value="ngo">NGO/Foundation</option>
+                                </select>
+                            </div>
+                            
+                            <div class="wef-form-group">
+                                <label for="org-turnover">Annual Turnover (Optional)</label>
+                                <select id="org-turnover" name="annual_turnover">
+                                    <option value="">Select Range</option>
+                                    <option value="<1cr">Less than ₹1 Crore</option>
+                                    <option value="1-10cr">₹1-10 Crores</option>
+                                    <option value="10-100cr">₹10-100 Crores</option>
+                                    <option value="100-500cr">₹100-500 Crores</option>
+                                    <option value="500-1000cr">₹500-1000 Crores</option>
+                                    <option value=">1000cr">Above ₹1000 Crores</option>
+                                </select>
+                            </div>
+                            
+                            <div class="wef-form-group full-width">
+                                <label for="org-website">Organization Website</label>
+                                <input type="url" id="org-website" name="website" placeholder="https://yourcompany.com">
+                            </div>
+                            
+                            <div class="wef-form-group full-width">
+                                <label for="org-description">Brief Organization Description *</label>
+                                <textarea id="org-description" name="organization_description" rows="3" required placeholder="Tell us about your organization's mission, key activities, and strategic focus areas..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="wef-form-actions">
+                            <button type="button" class="wef-btn wef-btn-secondary" onclick="prevStep()">Back</button>
+                            <button type="button" class="wef-btn wef-btn-primary" onclick="nextStep()">Continue</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Membership Preferences -->
+                    <div class="wef-form-step" data-step="3">
+                        <div class="wef-selected-membership">
+                            <div class="wef-membership-summary">
+                                <h4>Selected Membership</h4>
+                                <div id="selected-membership-info">
+                                    <div class="membership-tier-name"></div>
+                                    <div class="membership-tier-price"></div>
+                                    <div class="membership-tier-category"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="wef-form-grid">
+                            <div class="wef-form-group full-width">
+                                <label for="membership-interests">Areas of Interest (Select all that apply)</label>
+                                <div class="wef-checkbox-group">
+                                    <label class="wef-checkbox-item">
+                                        <input type="checkbox" name="interests" value="policy-advocacy">
+                                        <span>Policy Advocacy & Government Relations</span>
+                                    </label>
+                                    <label class="wef-checkbox-item">
+                                        <input type="checkbox" name="interests" value="rural-development">
+                                        <span>Rural Economic Development</span>
+                                    </label>
+                                    <label class="wef-checkbox-item">
+                                        <input type="checkbox" name="interests" value="innovation-tech">
+                                        <span>Innovation & Technology</span>
+                                    </label>
+                                    <label class="wef-checkbox-item">
+                                        <input type="checkbox" name="interests" value="sustainability">
+                                        <span>Sustainability & Climate Action</span>
+                                    </label>
+                                    <label class="wef-checkbox-item">
+                                        <input type="checkbox" name="interests" value="trade-investment">
+                                        <span>International Trade & Investment</span>
+                                    </label>
+                                    <label class="wef-checkbox-item">
+                                        <input type="checkbox" name="interests" value="healthcare">
+                                        <span>Healthcare & Nutrition</span>
+                                    </label>
+                                    <label class="wef-checkbox-item">
+                                        <input type="checkbox" name="interests" value="education">
+                                        <span>Education & Skill Development</span>
+                                    </label>
+                                    <label class="wef-checkbox-item">
+                                        <input type="checkbox" name="interests" value="finance">
+                                        <span>Financial Services & Fintech</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="wef-form-group full-width">
+                                <label for="membership-motivation">Why do you want to join India Chamber? *</label>
+                                <textarea id="membership-motivation" name="motivation" rows="4" required placeholder="Share your motivations, goals, and how you envision contributing to India Chamber's mission..."></textarea>
+                            </div>
+                            
+                            <div class="wef-form-group full-width">
+                                <label for="membership-contribution">How would you like to contribute to India Chamber's initiatives?</label>
+                                <textarea id="membership-contribution" name="contribution_areas" rows="3" placeholder="Describe specific ways you'd like to engage - policy input, research collaboration, funding initiatives, expertise sharing, etc."></textarea>
+                            </div>
+                            
+                            <div class="wef-form-group">
+                                <label for="preferred-start">Preferred Membership Start Date</label>
+                                <input type="date" id="preferred-start" name="preferred_start_date">
+                            </div>
+                            
+                            <div class="wef-form-group">
+                                <label for="referral-source">How did you hear about India Chamber?</label>
+                                <select id="referral-source" name="referral_source">
+                                    <option value="">Select Source</option>
+                                    <option value="website">Website</option>
+                                    <option value="social-media">Social Media</option>
+                                    <option value="event">Event/Conference</option>
+                                    <option value="referral">Referral from Member</option>
+                                    <option value="press">Press/Media</option>
+                                    <option value="government">Government Contact</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="wef-form-terms">
+                            <label class="wef-checkbox-item">
+                                <input type="checkbox" id="terms-agreement" name="terms_agreement" required>
+                                <span>I agree to the <a href="/terms" target="_blank">Terms of Membership</a> and <a href="/privacy" target="_blank">Privacy Policy</a> *</span>
+                            </label>
+                            <label class="wef-checkbox-item">
+                                <input type="checkbox" id="communications-consent" name="communications_consent">
+                                <span>I consent to receive communications about India Chamber events, initiatives, and opportunities</span>
+                            </label>
+                        </div>
+                        
+                        <div class="wef-form-actions">
+                            <button type="button" class="wef-btn wef-btn-secondary" onclick="prevStep()">Back</button>
+                            <button type="submit" class="wef-btn wef-btn-primary wef-btn-submit">Submit Application</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{% static 'assets/js/main.js' %}"></script>
+    <script src="{% static 'assets/js/router.js' %}"></script>
+    <script src="{% static 'assets/js/animations.js' %}"></script>
+    <script src="{% static 'assets/js/wef-join-page.js' %}"></script>
+    
+    <!-- India Chamber Navbar Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.getElementById("hamburger");
+            const sidebar = document.getElementById("sidebar");
+            const closeSidebar = document.getElementById("closeSidebar");
+
+            if (hamburger && sidebar && closeSidebar) {
+                hamburger.addEventListener("click", () => {
+                    sidebar.classList.add("active");
+                });
+
+                closeSidebar.addEventListener("click", () => {
+                    sidebar.classList.remove("active");
+                });
+
+                document.addEventListener("click", (event) => {
+                    if (!sidebar.contains(event.target) && !hamburger.contains(event.target)) {
+                        sidebar.classList.remove("active");
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - IChamber{% endblock %}
+
+{% block description %}Learn about IChamber's mission, vision, and commitment to transforming India's economic landscape through innovative business platforms.{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'assets/css/about-page.css' %}">
+{% endblock %}
+
+{% block content %}
+    <!-- About Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="about-hero-content">
+                <h1>About IChamber</h1>
+                <p class="hero-subtitle">Transforming India's economic landscape through innovative business platforms and strategic partnerships</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission-section">
+        <div class="container">
+            <div class="mission-content">
+                <h2>Our Mission</h2>
+                <p>To create a comprehensive ecosystem that connects global opportunities with Indian innovation, fostering sustainable economic growth and development across all sectors.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section class="vision-section">
+        <div class="container">
+            <div class="vision-content">
+                <h2>Our Vision</h2>
+                <p>To be the leading platform that bridges global business opportunities with India's diverse economic potential, creating value for businesses, communities, and the nation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+        <div class="container">
+            <h2>Our Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <h3>Innovation</h3>
+                    <p>Driving technological advancement and creative solutions</p>
+                </div>
+                <div class="value-card">
+                    <h3>Collaboration</h3>
+                    <p>Building strong partnerships for mutual growth</p>
+                </div>
+                <div class="value-card">
+                    <h3>Sustainability</h3>
+                    <p>Promoting responsible business practices</p>
+                </div>
+                <div class="value-card">
+                    <h3>Excellence</h3>
+                    <p>Maintaining the highest standards in all endeavors</p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'assets/js/about-page.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overview - Indian Chamber of Commerce</title>
+    <meta name="description" content="Platform for building a unique Indian Global Partnership. India Chamber acts as a unifying business ecosystem enabling global businesses.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/animations.css">
+    <link rel="stylesheet" href="../assets/css/overview-page.css">
+    <link rel="stylesheet" href="../assets/css/india-chamber-navbar.css">
+</head>
+<body>
+    <!-- Global Banner -->
+    <div id="global-banner" class="global-banner">
+        <div class="banner-content">
+            <div class="banner-main">
+                <span class="banner-text">Join IChamber Annual Summit 2025 - Register now for exclusive business opportunities</span>
+                <a href="/meetings" class="banner-link">
+                    Learn more
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 17l-7-7 7-7"></path>
+                        <path d="M21 17l-7-7 7-7"></path>
+                    </svg>
+                </a>
+            </div>
+            <button class="banner-close" onclick="this.parentElement.parentElement.style.display='none'">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <nav class="india-chamber-nav">
+        <div class="navbar">
+            <!-- Logo -->
+            <div class="logo">
+                <img src="{% static 'media/images/logos/logo_black.9e68837707eb30c0ae2f.png' %}" alt="Logo" />
+                INDIA CHAMBER
+            </div>
+
+            <!-- Menu -->
+            <div class="menu">
+                <a href="/">Home</a>
+
+                <div class="dropdown">
+                    <a href="#">Platforms ▾</a>
+                    <div class="dropdown-content">
+                        <a href="/india-investor-hub/">India Investor Hub</a>
+                        <a href="/india-health-dialogue/">India Health Dialogue</a>
+                        <a href="/rural-economic-forum/">Rural Economic Forum</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="#">Program ▾</a>
+                    <div class="dropdown-content">
+                        <a href="/project-one-future/">Project One Future</a>
+                        <a href="/smart-sustainable-gaushala/">Smart Sustainable Gaushala (SSG)</a>
+                    </div>
+                </div>
+
+                <a href="/contact/">Contact Us</a>
+            </div>
+
+            <!-- Right Icons -->
+            <div class="right-icons">
+                <a href="/join/" class="join-btn">Join Us</a>
+                <button class="icon-btn" id="hamburger">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <button class="close-btn" id="closeSidebar">✖</button>
+        <h3>Quick Links</h3>
+        <a href="/">Home</a>
+        <a href="/india-investor-hub/">India Investor Hub</a>
+        <a href="/india-health-dialogue/">India Health Dialogue</a>
+        <a href="/rural-economic-forum/">Rural Economic Forum</a>
+        <a href="/project-one-future/">Project One Future</a>
+        <a href="/smart-sustainable-gaushala/">Smart Sustainable Gaushala (SSG)</a>
+        <a href="/contact/">Contact Us</a>
+        <a href="/join/" class="join-btn">Join Us</a>
+    </div>
+
+    <script>
+        // Hamburger Menu Toggle
+        document.getElementById('hamburger').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('active');
+        });
+
+        document.getElementById('closeSidebar').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.remove('active');
+        });
+    </script>
+
+    <!-- Main Content -->
+    <main class="main-content overview-main">
+        <!-- Hero Section - Navy Blue with Content -->
+        <section class="overview-hero-section">
+            <div class="overview-container">
+                <div class="hero-content-wrapper">
+                    <h1 class="overview-main-title">OVERVIEW</h1>
+                    <h2 class="overview-subtitle">Platform for building a unique Indian Global Partnership</h2>
+                    <p class="overview-description">India Chamber is the Chamber of Commerce of India engaged in advancing Indian business and economic interest by building enabling business ecosystem.</p>
+                    <p class="overview-sub-description">India Chamber is a unique Indian global partnership: Various institutional initiatives working seamlessly for building global architect for enhancement of Indian business, trade and commerce and extending sustainable solutions for shared prosperity among Indian Community worldwide.</p>
+                    
+                    <!-- Action Buttons -->
+                    <div class="hero-actions">
+                        <a href="#" class="btn-primary">Explore Partnership</a>
+                        <a href="#" class="btn-secondary">Learn More</a>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission Section -->
+        <section class="overview-mission-section">
+            <div class="overview-container">
+                <div class="mission-layout">
+                    <div class="mission-content">
+                        <h2 class="mission-title">Our Mission</h2>
+                        <p class="mission-text">The Mission ponders upon the most critical issues of present generation and provide its platform to multi-stakeholders- Business leaders, Cultural leaders, Policymakers, Innovators, thought leaders, intellectuals, academia etc. to construct developmental agenda and drive and shape the future of India and its global community. Mission strives on the idea of 'Peoplecentric' design and its impact on their businesses and growth.</p>
+                        
+                        <div class="mission-features">
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="3"/>
+                                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                                    </svg>
+                                </div>
+                                <div class="feature-content">
+                                    <h4>Multi-Stakeholder</h4>
+                                    <p>Collaborative platform</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                        <path d="m2 17 10 5 10-5"/>
+                                        <path d="m2 12 10 5 10-5"/>
+                                    </svg>
+                                </div>
+                                <div class="feature-content">
+                                    <h4>Innovation</h4>
+                                    <p>Future focused solutions</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <path d="M2 12h20"/>
+                                    </svg>
+                                </div>
+                                <div class="feature-content">
+                                    <h4>Global Reach</h4>
+                                    <p>World wide network</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16l-3-9m3 9l3-9"/>
+                                    </svg>
+                                </div>
+                                <div class="feature-content">
+                                    <h4>Impact Driven</h4>
+                                    <p>Transformative result</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p class="mission-additional-text">India Chamber's multi-stakeholder design is providing an effective, sustainable business growth from success.</p>
+                    </div>
+                    <div class="mission-image-container">
+                        <img src="{% static 'media/images/strategic/mission.5cf92930415a0bee09a2.png' %}" alt="Our Mission" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Global Business Ecosystem Section -->
+        <section class="overview-ecosystem-section">
+            <div class="overview-container">
+                <div class="ecosystem-header">
+                    <h2 class="ecosystem-title">Global Business Ecosystem</h2>
+                    <p class="ecosystem-subtitle">India Chamber is engaged in advancing the business and economic interest of India by building and enabling global business architecture</p>
+                </div>
+                
+                <div class="ecosystem-cards">
+                    <div class="ecosystem-card catalyst-card">
+                        <div class="card-content">
+                            <h3>Act As A Catalyst</h3>
+                            <p>In bringing about growth and development of Indian Industry, while identifying and strengthening industry's role in the economic development of the country</p>
+                            <a href="#" class="card-button">Discover more →</a>
+                        </div>
+                        <div class="card-visuals">
+                            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Industrial Growth Catalyst">
+                        </div>
+                    </div>
+                    
+                    <div class="ecosystem-card business-card">
+                        <div class="card-content">
+                            <h3>Business Centric</h3>
+                            <p>Building sustainable network of Indian community globally and engaging them for growth, development and shared prosperity through strategic partnerships</p>
+                            <a href="#" class="card-button">Discover more →</a>
+                        </div>
+                        <div class="card-visuals">
+                            <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Global Business Network">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Strategy Goals Section -->
+        <section class="overview-strategy-section">
+            <div class="overview-container">
+                <h2 class="strategy-title">Our Strategy Goals</h2>
+                
+                <div class="strategy-images-row">
+                    <div class="strategy-image-item">
+                        <img src="{% static 'media/images/strategic/brand.dddcba5f5a29c0d919ae.png' %}" alt="Brand Strategy" />
+                    </div>
+                    <div class="strategy-image-item">
+                        <img src="{% static 'media/images/strategic/innovation.d3fa1f3896c0088ebeef.png' %}" alt="Innovation Strategy" />
+                    </div>
+                    <div class="strategy-image-item">
+                        <img src="{% static 'media/images/strategic/enter.bbbba8185f29872c47d0.png' %}" alt="Enterprise Strategy" />
+                    </div>
+                    <div class="strategy-image-item">
+                        <img src="{% static 'media/images/strategic/laptop.af8ada3097c5fd3746b3.png' %}" alt="Digital Strategy" />
+                    </div>
+                    <div class="strategy-image-item">
+                        <img src="{% static 'media/images/strategic/gloabe.f7e33b4ec67cd020b16a.png' %}" alt="Global Strategy" />
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <!-- Company Section -->
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="{% static 'media/images/logos/logo.f2f560e4aeab7960f1a0.png' %}" alt="India Chamber" class="footer-logo-img">
+                    </div>
+                    <p class="footer-description">
+                        India Chamber facilitates and establishes world-class integration for its global members to create economic and development impact delivered through both public and private sector operations.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-section">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about/">About IChamber</a></li>
+                        <li><a href="/platforms/">Platforms</a></li>
+                        <li><a href="/governance/">Governance & Leadership</a></li>
+                        <li><a href="/join/">Join Us</a></li>
+                        <li><a href="/contact/">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Programs -->
+                <div class="footer-section">
+                    <h3 class="footer-title">Programs</h3>
+                    <ul class="footer-links">
+                        <li><a href="/rural-economic-forum/">Rural Economic Forum</a></li>
+                        <li><a href="/india-health-dialogue/">India Health Dialogue</a></li>
+                        <li><a href="/india-investor-hub/">India Investor Hub</a></li>
+                        <li><a href="/project-one-future/">Project One Future</a></li>
+                    </ul>
+                </div>
+
+                <!-- Engagements -->
+                <div class="footer-section">
+                    <h3 class="footer-title">Engagements</h3>
+                    <ul class="footer-links">
+                        <li><a href="/media-room/">Media Room</a></li>
+                        <li><a href="/event-gallery/">Event Gallery</a></li>
+                        <li><a href="/press-release/">Press Release</a></li>
+                        <li><a href="/partnerships/">Partnerships</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal & Support -->
+                <div class="footer-section">
+                    <h3 class="footer-title">Legal & Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="/terms/">Terms & Conditions</a></li>
+                        <li><a href="/privacy/">Privacy Policy</a></li>
+                        <li><a href="/collaborations/">Collaborations</a></li>
+                    </ul>
+                    <div class="footer-contact">
+                        <p><strong>Contact Info:</strong></p>
+                        <p>Email: info@ichamber.org</p>
+                        <p>Phone: +91 11 4567 8900</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2025 India Chamber. All rights reserved.</p>
+                    <div class="footer-bottom-links">
+                        <a href="/terms/">Terms</a>
+                        <a href="/privacy/">Privacy</a>
+                        <a href="/sitemap/">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/router.js"></script>
+    <script src="../assets/js/animations.js"></script>
+    
+    <script>
+    // Initialize overview page specific animations
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize counter animations for statistics
+        const statNumbers = document.querySelectorAll('.stat-number[data-target]');
+        
+        const animateCounter = (counter) => {
+            const target = parseInt(counter.getAttribute('data-target'));
+            const suffix = counter.textContent.replace(/\d/g, '');
+            let current = 0;
+            const increment = target / 60; // 60 steps for smooth animation
+            
+            counter.textContent = '0' + suffix;
+            
+            const updateCounter = () => {
+                current += increment;
+                if (current < target) {
+                    counter.textContent = Math.floor(current) + suffix;
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    counter.textContent = target + suffix;
+                }
+            };
+            
+            updateCounter();
+        };
+        
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        statNumbers.forEach(counter => {
+            counterObserver.observe(counter);
+        });
+    });
+    </script>
+</body>
+</html>

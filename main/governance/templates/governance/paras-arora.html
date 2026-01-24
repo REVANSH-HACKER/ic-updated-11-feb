@@ -1,0 +1,261 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Paras Arora - Board Member | India Chamber{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'assets/css/governance-professional.css' %}">
+<style>
+    /* WEF-Inspired Profile Styling */
+    .wef-profile-hero {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        padding: 3rem 0;
+        min-height: 60vh;
+        display: flex;
+        align-items: center;
+    }
+    
+    .wef-hero-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        width: 100%;
+    }
+    
+    .wef-hero-layout {
+        display: grid;
+        grid-template-columns: 400px 1fr;
+        gap: 4rem;
+        align-items: center;
+        min-height: 500px;
+    }
+    
+    .wef-photo-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .wef-photo-container {
+        width: 400px;
+        height: 500px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        background: #ffffff;
+    }
+    
+    .wef-profile-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+    
+    .wef-content-section {
+        padding: 2rem 0;
+    }
+    
+    .wef-profile-name {
+        font-size: 3.5rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0 0 1rem;
+        line-height: 1.1;
+        font-family: 'Source Serif Pro', serif;
+    }
+    
+    .wef-profile-title {
+        font-size: 1.3rem;
+        color: #3b82f6;
+        font-weight: 600;
+        margin: 0 0 1rem;
+        line-height: 1.4;
+    }
+    
+    .wef-profile-subtitle {
+        font-size: 1.2rem;
+        color: #64748b;
+        font-style: italic;
+        margin: 0;
+        line-height: 1.5;
+    }
+    
+    .wef-content-section {
+        background: #ffffff;
+        padding: 4rem 0;
+    }
+    
+    .wef-content-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+    }
+    
+    .wef-intro-text {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        color: #374151;
+        margin-bottom: 3rem;
+        font-weight: 400;
+        padding: 2rem;
+        background: #f8fafc;
+        border-left: 4px solid #3b82f6;
+        border-radius: 8px;
+    }
+    
+    .wef-content-blocks {
+        display: grid;
+        gap: 2rem;
+    }
+    
+    .wef-content-block {
+        padding: 2rem;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+    }
+    
+    .wef-content-block:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .wef-block-title {
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: #1e293b;
+        margin: 0 0 1rem;
+        font-family: 'Source Serif Pro', serif;
+    }
+    
+    .wef-block-text {
+        font-size: 1rem;
+        line-height: 1.7;
+        color: #4b5563;
+        margin: 0;
+    }
+    
+    /* Back to Directory */
+    .back-to-directory {
+        padding: 3rem 0;
+        background: #f8fafc;
+    }
+    
+    .back-content {
+        text-align: center;
+    }
+    
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #3b82f6;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+    }
+    
+    .back-btn:hover {
+        color: #2563eb;
+        transform: translateX(-4px);
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .wef-hero-layout {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            text-align: center;
+        }
+        
+        .wef-photo-container {
+            width: 300px;
+            height: 375px;
+        }
+        
+        .wef-profile-name {
+            font-size: 2.5rem;
+        }
+        
+        .wef-profile-title {
+            font-size: 1.1rem;
+        }
+        
+        .wef-profile-subtitle {
+            font-size: 1rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- Officer Profile Hero - WEF Inspired Layout -->
+    <section class="wef-profile-hero">
+        <div class="wef-hero-container">
+            <!-- Photo LEFT, Content RIGHT -->
+            <div class="wef-hero-layout">
+                <div class="wef-photo-section">
+                    <div class="wef-photo-container">
+                        <img src="{% static 'assets/images/paras-arora.png' %}" alt="Paras Arora" class="wef-profile-image" width="400" height="500" loading="lazy">
+                    </div>
+                </div>
+                <div class="wef-content-section">
+                    <h1 class="wef-profile-name">Paras Arora</h1>
+                    <p class="wef-profile-title">Board Member – India Chamber of Business & Commerce | Partner – EY</p>
+                    <div class="wef-profile-subtitle">Strategist | Advisor | Growth Catalyst</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WEF-Inspired Content Section -->
+    <section class="wef-content-section">
+        <div class="wef-content-container">
+            <div class="wef-main-content">
+                <div class="wef-intro-text">
+                    <p>Paras Arora is a dynamic leader shaping India's next-generation investment and business ecosystems. As a Board Member of the India Chamber of Business & Commerce, he helps steer institutional strategy, international partnerships, and policy frameworks that attract global capital, foster public–private collaboration, and accelerate regional and national economic development.</p>
+                </div>
+                
+                <div class="wef-content-blocks">
+                    <div class="wef-content-block">
+                        <h3 class="wef-block-title">Strategic Board Leadership</h3>
+                        <p class="wef-block-text">As a Board Member of the India Chamber of Business & Commerce, Paras helps steer institutional strategy, international partnerships, and policy frameworks that attract global capital, foster public–private collaboration, and accelerate regional and national economic development initiatives across India.</p>
+                    </div>
+                    
+                    <div class="wef-content-block">
+                        <h3 class="wef-block-title">EY Partnership Excellence</h3>
+                        <p class="wef-block-text">Alongside his role at the India Chamber, Paras serves as a Partner at EY, where he drives transformative engagements across strategy, M&A, enterprise growth and regulatory advisory—helping organisations unlock value, scale sustainably and enter new markets with confidence.</p>
+                    </div>
+                    
+                    <div class="wef-content-block">
+                        <h3 class="wef-block-title">Trusted Advisory & Execution</h3>
+                        <p class="wef-block-text">Renowned for his ability to blend boardroom strategy with on-the-ground execution, Paras has built a reputation as a trusted advisor to CxOs, governments and entrepreneurs alike. His approach combines strategic thinking with practical implementation expertise.</p>
+                    </div>
+                    
+                    <div class="wef-content-block">
+                        <h3 class="wef-block-title">Vision for Inclusive Growth</h3>
+                        <p class="wef-block-text">His vision is anchored in inclusive growth, innovation-led competitiveness and sustainable value creation—positioning India as a global hub for investment and enterprise excellence. Paras champions initiatives that create long-term economic value while fostering social and environmental sustainability.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Back to Directory -->
+    <section class="back-to-directory">
+        <div class="container">
+            <div class="back-content">
+                <a href="{% url 'governance:list' %}" class="back-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15,18 9,12 15,6"></polyline>
+                    </svg>
+                    Back to Officers Directory
+                </a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

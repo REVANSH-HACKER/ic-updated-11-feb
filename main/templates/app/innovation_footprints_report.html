@@ -1,0 +1,895 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building Innovation Footprints for India - India Chamber</title>
+    <meta name="description" content="How India Chamber is building innovation footprints across India through strategic initiatives and collaborative ecosystems">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --wef-navy-dark: #0a1a33;
+            --wef-navy-light: #12294f;
+            --wef-navy-medium: #1e3a5f;
+            --wef-light-blue: #3b82f6;
+            --wef-accent-blue: #60a5fa;
+            --wef-green: #10b981;
+            --wef-accent-green: #34d399;
+            --wef-white: #ffffff;
+            --wef-light-grey: #f8fafc;
+            --wef-medium-grey: #e2e8f0;
+            --wef-text-grey: #64748b;
+            --wef-dark-grey: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--wef-dark-grey);
+            background: var(--wef-white);
+        }
+
+        /* Header */
+        .header {
+            background: var(--wef-white);
+            border-bottom: 1px solid var(--wef-medium-grey);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo img {
+            height: 48px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--wef-navy-dark);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .download-btn {
+            background: var(--wef-green);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .download-btn:hover {
+            background: var(--wef-accent-green);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--wef-navy-dark) 0%, var(--wef-navy-medium) 100%);
+            color: white;
+            padding: 4rem 0;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            padding-right: 2rem;
+        }
+
+        .publication-meta {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--wef-accent-blue);
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-download-btn {
+            background: var(--wef-light-blue);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .hero-download-btn:hover {
+            background: var(--wef-accent-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .social-share {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .social-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .social-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Report Cover */
+        .report-cover {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1rem;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .collaboration-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--wef-navy-dark);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .cover-placeholder {
+            width: fit-content;
+            max-width: 100%;
+            border-radius: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(16, 185, 129, 0.2) 100%);
+            padding: 4rem 2rem;
+            min-height: 500px;
+        }
+
+        .cover-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+        }
+
+        .cover-placeholder i {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover-placeholder-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            opacity: 0.9;
+        }
+
+        /* Content Sections */
+        .content-section {
+            padding: 4rem 0;
+            background: var(--wef-white);
+        }
+
+        .content-section:nth-child(even) {
+            background: var(--wef-light-grey);
+        }
+
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--wef-navy-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .section-description {
+            font-size: 1.125rem;
+            line-height: 1.7;
+            color: var(--wef-text-grey);
+            margin-bottom: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--wef-light-blue);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--wef-text-grey);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .key-points {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .key-points li {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--wef-medium-grey);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .key-points li:last-child {
+            border-bottom: none;
+        }
+
+        .key-points i {
+            color: var(--wef-light-blue);
+            margin-top: 0.25rem;
+            font-size: 1.125rem;
+        }
+
+        .point-content {
+            flex: 1;
+        }
+
+        .point-title {
+            font-weight: 600;
+            color: var(--wef-navy-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .point-description {
+            color: var(--wef-text-grey);
+            font-size: 0.9375rem;
+            line-height: 1.6;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-container,
+            .section-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.25rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .social-share {
+                justify-content: center;
+            }
+        }
+
+        /* Animation Effects */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content > * {
+            animation-delay: 0.1s;
+        }
+
+        .report-cover {
+            animation-delay: 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="{% static 'assets/images/new-logo.png' %}" alt="India Chamber Logo">
+                <span class="logo-text">India Chamber</span>
+            </div>
+            <div class="header-actions">
+                <a href="#" class="download-btn">
+                    <i class="fas fa-download"></i>
+                    Download PDF
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content fade-in">
+                <div class="publication-meta">
+                    Feature Article • Published November 2025
+                </div>
+
+                <h1 class="hero-title">Building Innovation Footprints for India</h1>
+
+                <h2 class="hero-subtitle">How India Chamber is Catalyzing India's Innovation Economy</h2>
+
+                <p class="hero-description">
+                    India Chamber is pioneering a comprehensive innovation ecosystem that connects government, industry,
+                    academia, and research institutions to transform India into a global innovation powerhouse. Through
+                    strategic initiatives and collaborative platforms, we are building the infrastructure for India's
+                    innovation-led growth.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#" class="hero-download-btn">
+                        <i class="fas fa-download"></i>
+                        Download PDF
+                    </a>
+
+                    <div class="social-share">
+                        <a href="#" class="social-btn" title="Share on Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-btn" title="Share on Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-btn" title="Share on LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-btn" title="Copy Link">
+                            <i class="fas fa-link"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="report-cover fade-in">
+                <div class="collaboration-badge">
+                    Strategic Initiative<br>
+                    <strong>India Chamber</strong>
+                </div>
+
+                <div class="cover-placeholder">
+                    <i class="fas fa-lightbulb"></i>
+                    <div class="cover-placeholder-text">Building Innovation<br>Footprints for India</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section class="content-section">
+        <div class="content-container">
+            <div class="section-grid">
+                <div>
+                    <h2 class="section-title">Our Innovation Vision</h2>
+                    <p class="section-description">
+                        India Chamber envisions a thriving innovation ecosystem where cutting-edge research translates
+                        into real-world solutions, startups scale globally, and traditional industries embrace
+                        transformative technologies. We are building the bridges between ideas and impact.
+                    </p>
+
+                    <ul class="key-points">
+                        <li>
+                            <i class="fas fa-lightbulb"></i>
+                            <div class="point-content">
+                                <div class="point-title">Innovation Infrastructure</div>
+                                <div class="point-description">Creating world-class innovation hubs, R&D centers, and technology parks across India</div>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-users"></i>
+                            <div class="point-content">
+                                <div class="point-title">Collaborative Ecosystems</div>
+                                <div class="point-description">Connecting government, industry, academia, and global innovators</div>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-rocket"></i>
+                            <div class="point-content">
+                                <div class="point-title">Startup Acceleration</div>
+                                <div class="point-description">Supporting high-potential startups with funding, mentorship, and market access</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Innovation Programs</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100+</span>
+                            <span class="stat-label">Industry Partners</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">500+</span>
+                            <span class="stat-label">Startups Supported</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">$2B+</span>
+                            <span class="stat-label">Innovation Investment</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategic Pillars Section -->
+    <section class="content-section">
+        <div class="content-container">
+            <div class="section-grid">
+                <div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-number">25+</span>
+                            <span class="stat-label">Research Institutions</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">15+</span>
+                            <span class="stat-label">Technology Domains</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">1000+</span>
+                            <span class="stat-label">Innovation Projects</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Global Partnerships</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="section-title">Strategic Innovation Pillars</h2>
+                    <p class="section-description">
+                        Our innovation strategy rests on four foundational pillars that drive India's transformation
+                        into a global innovation leader. Each pillar represents a critical component of the innovation
+                        value chain.
+                    </p>
+
+                    <ul class="key-points">
+                        <li>
+                            <i class="fas fa-flask"></i>
+                            <div class="point-content">
+                                <div class="point-title">Deep Tech & Research</div>
+                                <div class="point-description">AI, Quantum Computing, Biotechnology, Advanced Materials, and Space Technology</div>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-industry"></i>
+                            <div class="point-content">
+                                <div class="point-title">Industry 4.0 Transformation</div>
+                                <div class="point-description">Smart manufacturing, IoT integration, and digital supply chains</div>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-leaf"></i>
+                            <div class="point-content">
+                                <div class="point-title">Sustainable Innovation</div>
+                                <div class="point-description">Clean energy, circular economy, and climate-tech solutions</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact & Programs Section -->
+    <section class="content-section">
+        <div class="content-container">
+            <div class="section-grid">
+                <div>
+                    <h2 class="section-title">Innovation Programs & Impact</h2>
+                    <p class="section-description">
+                        Through our diverse portfolio of innovation programs, we are creating tangible impact across
+                        sectors. From nurturing early-stage startups to facilitating corporate innovation labs, our
+                        initiatives span the entire innovation lifecycle.
+                    </p>
+
+                    <ul class="key-points">
+                        <li>
+                            <i class="fas fa-graduation-cap"></i>
+                            <div class="point-content">
+                                <div class="point-title">Innovation Capacity Building</div>
+                                <div class="point-description">Training programs, workshops, and certification courses for innovators and entrepreneurs</div>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-handshake"></i>
+                            <div class="point-content">
+                                <div class="point-title">Government-Industry Collaboration</div>
+                                <div class="point-description">Policy advocacy, pilot programs, and public-private innovation partnerships</div>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-globe"></i>
+                            <div class="point-content">
+                                <div class="point-title">Global Innovation Network</div>
+                                <div class="point-description">International partnerships, technology transfer, and cross-border innovation</div>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-chart-line"></i>
+                            <div class="point-content">
+                                <div class="point-title">Innovation Metrics & Reporting</div>
+                                <div class="point-description">Tracking innovation outcomes, impact assessment, and ecosystem benchmarking</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-number">10,000+</span>
+                            <span class="stat-label">Innovators Trained</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">200+</span>
+                            <span class="stat-label">Patents Filed</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">75+</span>
+                            <span class="stat-label">Products Launched</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">$500M+</span>
+                            <span class="stat-label">Funding Facilitated</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Focus Areas Section -->
+    <section class="content-section">
+        <div class="content-container">
+            <div class="section-grid">
+                <div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-number">8</span>
+                            <span class="stat-label">Key Focus Sectors</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">30+</span>
+                            <span class="stat-label">Innovation Centers</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100+</span>
+                            <span class="stat-label">R&D Collaborations</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">20+</span>
+                            <span class="stat-label">States Covered</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="section-title">Key Innovation Focus Areas</h2>
+                    <p class="section-description">
+                        We are driving innovation across critical sectors that will define India's economic future.
+                        Our sector-specific approach ensures deep domain expertise and targeted impact.
+                    </p>
+
+                    <ul class="key-points">
+                        <li>
+                            <i class="fas fa-microchip"></i>
+                            <div class="point-content">
+                                <div class="point-title">Technology & Digital Innovation</div>
+                                <div class="point-description">AI/ML, Blockchain, Cloud Computing, Cybersecurity, and Digital Transformation</div>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-heartbeat"></i>
+                            <div class="point-content">
+                                <div class="point-title">Healthcare & Life Sciences</div>
+                                <div class="point-description">Precision medicine, medical devices, telemedicine, and pharmaceutical innovation</div>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-seedling"></i>
+                            <div class="point-content">
+                                <div class="point-title">AgriTech & Food Innovation</div>
+                                <div class="point-description">Smart farming, precision agriculture, food safety, and sustainable agriculture</div>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-bolt"></i>
+                            <div class="point-content">
+                                <div class="point-title">Clean Energy & Sustainability</div>
+                                <div class="point-description">Renewable energy, energy storage, green hydrogen, and carbon capture</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Roadmap Section -->
+    <section class="content-section">
+        <div class="content-container">
+            <div class="section-grid">
+                <div>
+                    <h2 class="section-title">Innovation Roadmap 2030</h2>
+                    <p class="section-description">
+                        Our ambitious roadmap for the next decade envisions India as one of the top three innovation
+                        economies globally. We are building the foundations today for India's innovation-led growth
+                        trajectory.
+                    </p>
+
+                    <ul class="key-points">
+                        <li>
+                            <i class="fas fa-trophy"></i>
+                            <div class="point-content">
+                                <div class="point-title">Global Innovation Leadership</div>
+                                <div class="point-description">Position India among top 3 countries in Global Innovation Index by 2030</div>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-university"></i>
+                            <div class="point-content">
+                                <div class="point-title">Innovation Hubs Network</div>
+                                <div class="point-description">Establish 100+ innovation centers and technology parks across all states</div>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-dollar-sign"></i>
+                            <div class="point-content">
+                                <div class="point-title">Innovation Investment</div>
+                                <div class="point-description">Facilitate $10 billion in innovation investments and venture funding by 2030</div>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-users-cog"></i>
+                            <div class="point-content">
+                                <div class="point-title">Talent Development</div>
+                                <div class="point-description">Train 1 million innovators, entrepreneurs, and researchers through our programs</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-number">Top 3</span>
+                            <span class="stat-label">Global Innovation Rank Target</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100+</span>
+                            <span class="stat-label">Innovation Centers by 2030</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">$10B</span>
+                            <span class="stat-label">Investment Target</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">1M</span>
+                            <span class="stat-label">Innovators to Train</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Social sharing functionality
+        document.querySelectorAll('.social-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const icon = btn.querySelector('i');
+                if (icon.classList.contains('fa-facebook-f')) {
+                    window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href));
+                } else if (icon.classList.contains('fa-twitter')) {
+                    window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href) + '&text=' + encodeURIComponent('Building Innovation Footprints for India'));
+                } else if (icon.classList.contains('fa-linkedin-in')) {
+                    window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(window.location.href));
+                } else if (icon.classList.contains('fa-link')) {
+                    navigator.clipboard.writeText(window.location.href);
+                    alert('Link copied to clipboard!');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+IHD Sections Pattern (White-Blue alternating):
+1. Genesis and Institutional Framework - WHITE (#ffffff)
+2. Vision and Purpose - BLUE (#1e3a8a) 
+3. Strategic Mandate - WHITE (#ffffff)
+4. Strategic Framework - BLUE (#1e3a8a)
+5. Platform Partners - WHITE (#ffffff)
+6. Key Pillars - BLUE (#1e3a8a)
+
+IIH Sections Pattern:
+1. About - WHITE
+2. Global Investment Pipelines - BLUE (#1e3a8a)
+3. Investor Services - WHITE
+4. About Platform - BLUE (#1e3a8a)
+
+REF 2024 Sections:
+1. Event Overview - WHITE
+2. Focus Areas - BLUE (#1e3a8a)
+3. Speakers - WHITE
+4. Schedule - BLUE (#1e3a8a)
+
+Centers USA:
+1. Center Overview - WHITE
+2. Services - BLUE (#1e3a8a)
+3. Team - WHITE
+4. Contact - BLUE (#1e3a8a)
+
+Overview Page:
+1. Mission - WHITE
+2. Vision - BLUE (#1e3a8a)
+3. Values - WHITE
+4. Approach - BLUE (#1e3a8a)
+
+SSG:
+1. About - WHITE
+2. Objectives - BLUE (#1e3a8a)
+3. Programs - WHITE
+4. Impact - BLUE (#1e3a8a)

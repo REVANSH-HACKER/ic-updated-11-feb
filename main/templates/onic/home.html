@@ -1,0 +1,130 @@
+{% extends 'onic/base.html' %}
+{% load static %}
+
+{% block title %}ONIC | One Nutrition Intelligence Centre{% endblock %}
+
+{% block content %}
+<header class="hero">
+    <img src="{% static 'onic/images/hero_bg.png' %}" alt="Hero BG" class="hero-bg">
+    <div class="container">
+        <div class="hero-grid">
+            <div>
+                <div class="hero-tagline">
+                    <span>INDIA CHAMBER OF BUSINESS & COMMERCE PRESENTS</span>
+                </div>
+                <div class="hero-title-group">
+                    <h1 class="hero-title-one">ONE</h1>
+                    <h2 class="hero-title-main">Nutritional Intelligence Center</h2>
+                </div>
+                <p class="hero-desc">Global Centre for Artificial Intelligence in Nutrition & Nutraceutical Innovation</p>
+                <p class="hero-sub-tag">One World. One Intelligence. One Future.</p>
+
+                <div style="display: flex; flex-direction: column; gap: 40px;">
+                    <div style="display: flex; gap: 24px;">
+                        <a href="{% url 'onic:about' %}" class="btn btn-primary" style="background: white; color: #0B2D4A;">LEARN MORE &rarr;</a>
+                        <a href="{% url 'onic:services' %}" class="btn btn-outline" style="border-color: rgba(255,255,255,0.3); color: white;">GET STARTED</a>
+                    </div>
+                    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                        <a href="#" class="tag">PRODUCT CREATION</a>
+                        <a href="#" class="tag">PRODUCT VALIDATION</a>
+                        <a href="#" class="tag">INITIATE QUERY</a>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: flex-end;">
+                <img src="{% static 'onic/images/hero-logo.png' %}" alt="ONIC Logo Large" class="hero-logo-img">
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="section bg-blue">
+    <div class="container">
+        <div class="text-center" style="margin-bottom: 96px;">
+            <h2 class="title-large italic-serif">WHAT ONIC DELIVERS (OUR MISSION)</h2>
+            <p class="subtitle" style="font-size: 20px; color: rgba(255,255,255,0.6); font-style: italic; font-weight: 300; margin-top: 16px;">To drive cutting-edge, science-backed, scalable nutrition solutions by:</p>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-line"></div>
+                <h3 class="card-title">World-Class AI Infrastructure</h3>
+                <p class="card-desc">Establishing a world-class artificial intelligence infrastructure for nutrition science, health-tech innovation, and evidence generation.</p>
+            </div>
+            <div class="card">
+                <div class="card-line"></div>
+                <h3 class="card-title">Validated & Personalized Products</h3>
+                <p class="card-desc">Empowering industries with scientifically validated, personalized, and AI-optimized nutrition and nutraceutical products.</p>
+            </div>
+            <div class="card">
+                <div class="card-line"></div>
+                <h3 class="card-title">Evidence-Based Collaboration</h3>
+                <p class="card-desc">Catalyzing evidence-based innovation through structured multi-stakeholder collaboration across industry, academia, and government.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background: white;">
+    <div class="container text-center">
+        <h2 class="title-large font-serif uppercase" style="color: #0B2D4A; line-height: 1.1; margin-bottom: 80px;">THE ONIC PLATFORM<br>INTELLIGENCE TO MARKET</h2>
+
+        <div class="platform-slideshow-container">
+            <div class="platform-slide active">
+                <div class="slide-frame" style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200');"></div>
+                <h3 class="italic-serif uppercase" style="font-size: 32px; margin-bottom: 24px; color: #0B2D4A;">AI-powered validation protocols</h3>
+                <p style="max-width: 900px; margin: 0 auto; font-size: 20px; color: #4B5563; font-weight: 300; line-height: 1.6;">ONIC's core engine utilizes advanced computational models to simulate biological responses and predict product efficacy with unprecedented accuracy. By leveraging vast datasets of nutraceutical interactions, we enable rapid validation of functional foods before they even reach a clinical setting.</p>
+            </div>
+            <div class="platform-slide">
+                <div class="slide-frame" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1200');"></div>
+                <h3 class="italic-serif uppercase" style="font-size: 32px; margin-bottom: 24px; color: #0B2D4A;">Personalized nutrition modeling</h3>
+                <p style="max-width: 900px; margin: 0 auto; font-size: 20px; color: #4B5563; font-weight: 300; line-height: 1.6;">Our platform synthesizes individual bio-data with population-level health analytics to create precision nutrition frameworks tailored to specific demographics. By modeling complex metabolic pathways and genetic markers, ONIC identifies unique nutritional requirements.</p>
+            </div>
+            <div class="platform-slide">
+                <div class="slide-frame" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=1200');"></div>
+                <h3 class="italic-serif uppercase" style="font-size: 32px; margin-bottom: 24px; color: #0B2D4A;">Regulatory intelligence & Compliance</h3>
+                <p style="max-width: 900px; margin: 0 auto; font-size: 20px; color: #4B5563; font-weight: 300; line-height: 1.6;">Navigating the global regulatory landscape is simplified through our Digital Twin framework, which maps product formulations against international compliance standards in real-time. We provide automated policy alignment for major global markets.</p>
+            </div>
+            <div class="platform-slide">
+                <div class="slide-frame" style="background-image: url('https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&q=80&w=1200');"></div>
+                <h3 class="italic-serif uppercase" style="font-size: 32px; margin-bottom: 24px; color: #0B2D4A;">End-to-end support for innovation</h3>
+                <p style="max-width: 900px; margin: 0 auto; font-size: 20px; color: #4B5563; font-weight: 300; line-height: 1.6;">From initial formulation to final market readiness, the ONIC platform provides a comprehensive suite of tools for scaling nutrition innovation. We integrate supply chain integrity analytics with manufacturing insights to ensure quality.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="padding-top: 0; background: white;">
+    <div class="container text-center">
+        <h2 class="italic-serif uppercase" style="font-size: 56px; margin-bottom: 80px; color: #0B2D4A;">What ONIC Enables</h2>
+        <div class="scroll-wrapper">
+            <div class="scroll-content">
+                <div class="scroll-card">
+                    <img src="https://images.unsplash.com/photo-1518152006812-edab29b069ac?auto=format&fit=crop&q=80&w=800" alt="">
+                    <div class="scroll-card-overlay"></div>
+                    <h3>AI Validation & Simulation Engines</h3>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://images.unsplash.com/photo-1532187875605-2fe358511423?auto=format&fit=crop&q=80&w=800" alt="">
+                    <div class="scroll-card-overlay"></div>
+                    <h3>Clinical & Multi-Omics Research Infrastructure</h3>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&q=80&w=800" alt="">
+                    <div class="scroll-card-overlay"></div>
+                    <h3>Regulatory Digital Twin & Policy Alignment</h3>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800" alt="">
+                    <div class="scroll-card-overlay"></div>
+                    <h3>Product Certification & Compliance Systems</h3>
+                </div>
+                <div class="scroll-card">
+                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=800" alt="">
+                    <div class="scroll-card-overlay"></div>
+                    <h3>Market Readiness, Export Enablement & Scale</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,261 @@
+/* Simple Clean Navigation Bar Styles */
+.simple-navbar {
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 0;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 70px;
+}
+
+/* Logo */
+.navbar-left {
+    flex-shrink: 0;
+}
+
+.navbar-logo img {
+    height: 40px;
+    width: auto;
+}
+
+/* Center Navigation */
+.navbar-center {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.navbar-link {
+    color: #374151;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.5rem 0;
+    transition: color 0.2s ease;
+    border-bottom: 2px solid transparent;
+}
+
+.navbar-link:hover {
+    color: #2563eb;
+    border-bottom-color: #2563eb;
+}
+
+/* Right Actions */
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.join-btn {
+    background: #2563eb;
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease;
+}
+
+.join-btn:hover {
+    background: #1d4ed8;
+}
+
+.search-menu-btn {
+    background: none;
+    border: none;
+    padding: 0.5rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+    color: #6b7280;
+}
+
+.search-menu-btn:hover {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+/* Overlay Menu */
+.overlay-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.overlay-menu.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.overlay-content {
+    padding: 2rem;
+    max-width: 500px;
+    margin: 0 auto;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.overlay-close {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #6b7280;
+    padding: 0.5rem;
+    line-height: 1;
+}
+
+.overlay-close:hover {
+    color: #374151;
+}
+
+/* Search in Overlay */
+.overlay-search {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin: 4rem 0 2rem 0;
+    background: #f9fafb;
+}
+
+.overlay-search svg {
+    color: #6b7280;
+    flex-shrink: 0;
+}
+
+.overlay-search input {
+    border: none;
+    background: none;
+    outline: none;
+    flex: 1;
+    font-size: 1rem;
+    color: #374151;
+}
+
+.overlay-search input::placeholder {
+    color: #9ca3af;
+}
+
+/* Menu Links */
+.overlay-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.overlay-link {
+    color: #374151;
+    text-decoration: none;
+    padding: 0.75rem 0;
+    font-size: 1rem;
+    border-bottom: 1px solid #f3f4f6;
+    transition: color 0.2s ease;
+}
+
+.overlay-link:hover {
+    color: #2563eb;
+}
+
+/* Social Media */
+.overlay-social {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    justify-content: center;
+}
+
+.social-icon {
+    color: #6b7280;
+    padding: 0.5rem;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.social-icon:hover {
+    color: #2563eb;
+    background: #f3f4f6;
+}
+
+/* Download Button */
+.overlay-download {
+    text-align: center;
+    margin-top: auto;
+    padding-bottom: 2rem;
+}
+
+.download-brochure-btn {
+    background: #1e40af;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.2s ease;
+}
+
+.download-brochure-btn:hover {
+    background: #1d4ed8;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .navbar-container {
+        padding: 0 1rem;
+    }
+    
+    .navbar-center {
+        display: none;
+    }
+    
+    .navbar-right .join-btn {
+        display: none;
+    }
+    
+    .overlay-content {
+        padding: 1rem;
+    }
+    
+    .overlay-search {
+        margin: 3rem 0 1.5rem 0;
+    }
+}
+
+/* Adjust main content for fixed navbar */
+body {
+    padding-top: 70px;
+}

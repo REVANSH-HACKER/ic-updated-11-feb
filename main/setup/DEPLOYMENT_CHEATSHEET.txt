@@ -1,0 +1,150 @@
+╔═══════════════════════════════════════════════════════════════════╗
+║          ICHAMBER AWS DEPLOYMENT - ONE PAGE CHEATSHEET           ║
+║                  Print This & Keep Handy Tomorrow!                ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+📋 PRE-CONFIGURED CREDENTIALS (Don't Change!)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PostgreSQL:  ichamber2025 / Icham-admin-Nitya
+Admin Panel: admin / Icham-admin-Nitya
+Admin URL:   /icham-sec-portal/
+Domain:      ichamber.org, www.ichamber.org
+
+🎯 DEPLOYMENT IN 3 COMMANDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# 1. Connect to EC2
+ssh -i ichamber-key.pem ubuntu@YOUR_EC2_IP
+
+# 2. Extract ZIP
+unzip ichamber_deploy.zip -d ichamber
+cd ichamber
+
+# 3. Deploy (ONE COMMAND!)
+chmod +x deploy_aws.sh && ./deploy_aws.sh
+
+⏰ Coffee break! 15-20 min ☕
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ VERIFICATION CHECKLIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+□ Script completed successfully?
+□ Services running?
+   sudo systemctl status gunicorn nginx
+□ Website opens? http://YOUR_EC2_IP
+□ Admin works? http://YOUR_EC2_IP/icham-sec-portal/
+   Login: admin / Icham-admin-Nitya
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🌐 DOMAIN SETUP (GoDaddy)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. GoDaddy → Domains → DNS
+2. Add A Records:
+   Name: @         Value: YOUR_EC2_IP    TTL: 600
+   Name: www       Value: YOUR_EC2_IP    TTL: 600
+3. Save → Wait 10-15 min
+4. Test: nslookup ichamber.org
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔒 SSL SETUP (HTTPS)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+sudo apt install -y certbot python3-certbot-nginx
+sudo certbot --nginx -d ichamber.org -d www.ichamber.org
+
+# Follow prompts:
+Email: your-email@gmail.com
+Terms: Y
+Share: N
+
+# Test auto-renewal:
+sudo certbot renew --dry-run
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🆘 IF SOMETHING BREAKS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# Restart everything:
+sudo systemctl restart gunicorn nginx
+
+# Check logs:
+sudo journalctl -u gunicorn -n 50
+sudo tail -f /var/log/nginx/error.log
+
+# Fix permissions:
+sudo chown -R ubuntu:www-data /home/ubuntu/ichamber
+sudo systemctl restart gunicorn nginx
+
+# Collect static files:
+cd /home/ubuntu/ichamber
+source venv/bin/activate
+python manage.py collectstatic --noinput
+sudo systemctl restart nginx
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📝 IMPORTANT FILES (All in setup/ folder)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+deploy_aws.sh          → RUN THIS (main script)
+create_superuser.py    → Auto-runs (admin creation)
+.env.production        → Auto-copies (credentials)
+MASTER_GUIDE.md        → Full guide (read if stuck)
+
+You ONLY run: deploy_aws.sh
+Rest is automatic! ✨
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎊 FINAL CHECKS BEFORE ANNOUNCING LAUNCH
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+□ https://ichamber.org loads (🔒 lock icon)
+□ All pages working
+□ Contact form submits (test it!)
+□ Join form working (test reCAPTCHA)
+□ Login/Signup working
+□ Admin panel: https://ichamber.org/icham-sec-portal/
+□ CSS/Images loading
+□ Mobile responsive
+□ No console errors (F12)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📞 EMERGENCY CONTACTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+AWS Support:    In AWS Console → Support Center
+Documentation:  Read MASTER_GUIDE.md
+Logs Location:  /var/log/nginx/ and /var/log/gunicorn/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 TIMELINE - Launch Day (10 AM Target)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+8:00 AM  → Start EC2 instance (if not already)
+8:05 AM  → Upload ZIP
+8:10 AM  → Run deploy_aws.sh
+8:30 AM  → Script completes, test website
+8:35 AM  → Configure GoDaddy DNS
+8:50 AM  → DNS propagates, test domain
+8:55 AM  → Install SSL certificate
+9:05 AM  → HTTPS working
+9:10 AM  → Final testing (all pages)
+9:30 AM  → Buffer time for any issues
+10:00 AM → 🎉 ANNOUNCE LAUNCH! 🎉
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💡 PRO TIPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ Keep this cheat sheet open during deployment
+✓ Have MASTER_GUIDE.md ready for reference
+✓ Test website on mobile before launch
+✓ Take screenshot when https://ichamber.org goes live!
+✓ Keep AWS console open in another tab
+✓ Have your SSH key file ready
+✓ Note down your EC2 IP immediately
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Good luck with tomorrow's launch! You got this! 💪🚀
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

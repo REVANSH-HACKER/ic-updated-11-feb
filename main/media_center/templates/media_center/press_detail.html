@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Press Release - Indian Chamber of Commerce</title>
+    <meta name="description" content="Official press releases and announcements from the Indian Chamber of Commerce">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/press-release.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Source+Serif+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="../index.html" class="brand-link">
+                    <img src="{% static 'media/images/logos/logo.e721ce9e6c9264a92f0f.png' %}" alt="Indian Chamber of Commerce" class="brand-logo">
+                    <span class="brand-text">Indian Chamber of Commerce</span>
+                </a>
+            </div>
+            
+            <!-- Hamburger Menu Button -->
+            <button class="hamburger-menu" id="hamburgerMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <!-- Mobile Menu Overlay -->
+            <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+                <div class="mobile-menu-content">
+                    <div class="mobile-menu-header">
+                        <h3>Navigation</h3>
+                        <button class="mobile-menu-close" id="mobileMenuClose">×</button>
+                    </div>
+                    
+                    <div class="mobile-search">
+                        <input type="text" placeholder="Search..." class="mobile-search-input">
+                        <button class="mobile-search-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="mobile-menu-links">
+                        <a href="index.html" class="mobile-menu-link">Home</a>
+                        <a href="about.html" class="mobile-menu-link">About</a>
+                        <a href="platforms.html" class="mobile-menu-link">Strategic Agenda</a>
+                        <a href="programs.html" class="mobile-menu-link">Programs</a>
+                        
+                        <div class="mobile-menu-section">
+                            <h4>Engagements</h4>
+                            <a href="media-room.html" class="mobile-menu-link">Media Room</a>
+                            <a href="event-gallery.html" class="mobile-menu-link">Event Gallery</a>
+                            <a href="press-release.html" class="mobile-menu-link active">Press Release</a>
+                            <a href="partnership.html" class="mobile-menu-link">Partnership</a>
+                        </div>
+                        
+                        <a href="contact.html" class="mobile-menu-link">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="press-hero-section">
+        <div class="container">
+            <div class="press-hero-content">
+                <h1 class="press-hero-title">Press Releases</h1>
+                <p class="press-hero-description">Official announcements, statements, and news from the Indian Chamber of Commerce</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Press Releases Content -->
+    <section class="press-content-section">
+        <div class="container">
+            <div class="press-filter">
+                <select class="press-filter-select" id="yearFilter">
+                    <option value="all">All Years</option>
+                    <option value="2025">2025</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                </select>
+                
+                <select class="press-filter-select" id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="policy">Policy Announcements</option>
+                    <option value="events">Events</option>
+                    <option value="partnerships">Partnerships</option>
+                    <option value="initiatives">Initiatives</option>
+                </select>
+            </div>
+
+            <div class="press-releases-grid" id="pressGrid">
+                <article class="press-release-card" data-year="2025" data-category="policy">
+                    <div class="press-release-header">
+                        <span class="press-release-date">January 15, 2025</span>
+                        <span class="press-release-category">Policy Announcement</span>
+                    </div>
+                    <h3 class="press-release-title">Indian Chamber of Commerce Releases New Trade Policy Framework</h3>
+                    <p class="press-release-excerpt">
+                        The Indian Chamber of Commerce today unveiled a comprehensive trade policy framework aimed at enhancing India's global competitiveness and promoting sustainable economic growth...
+                    </p>
+                    <div class="press-release-actions">
+                        <a href="#" class="press-release-read">Read Full Release</a>
+                        <button class="press-release-download">Download PDF</button>
+                    </div>
+                </article>
+
+                <article class="press-release-card" data-year="2025" data-category="events">
+                    <div class="press-release-header">
+                        <span class="press-release-date">January 12, 2025</span>
+                        <span class="press-release-category">Event Announcement</span>
+                    </div>
+                    <h3 class="press-release-title">Rural Economic Forum 2025 to Focus on Agricultural Innovation</h3>
+                    <p class="press-release-excerpt">
+                        The upcoming Rural Economic Forum 2025 will bring together leading agricultural experts, technology innovators, and policy makers to discuss the future of rural development in India...
+                    </p>
+                    <div class="press-release-actions">
+                        <a href="#" class="press-release-read">Read Full Release</a>
+                        <button class="press-release-download">Download PDF</button>
+                    </div>
+                </article>
+
+                <article class="press-release-card" data-year="2025" data-category="partnerships">
+                    <div class="press-release-header">
+                        <span class="press-release-date">January 10, 2025</span>
+                        <span class="press-release-category">Partnership</span>
+                    </div>
+                    <h3 class="press-release-title">Strategic Partnership with Global Trade Organizations Announced</h3>
+                    <p class="press-release-excerpt">
+                        Indian Chamber of Commerce announces new strategic partnerships with international trade organizations to facilitate cross-border commerce and investment opportunities...
+                    </p>
+                    <div class="press-release-actions">
+                        <a href="#" class="press-release-read">Read Full Release</a>
+                        <button class="press-release-download">Download PDF</button>
+                    </div>
+                </article>
+
+                <article class="press-release-card" data-year="2024" data-category="initiatives">
+                    <div class="press-release-header">
+                        <span class="press-release-date">December 20, 2024</span>
+                        <span class="press-release-category">Initiative Launch</span>
+                    </div>
+                    <h3 class="press-release-title">Launch of Digital Transformation Initiative for MSMEs</h3>
+                    <p class="press-release-excerpt">
+                        A comprehensive digital transformation program launched to help Micro, Small and Medium Enterprises adopt digital technologies and improve their operational efficiency...
+                    </p>
+                    <div class="press-release-actions">
+                        <a href="#" class="press-release-read">Read Full Release</a>
+                        <button class="press-release-download">Download PDF</button>
+                    </div>
+                </article>
+
+                <article class="press-release-card" data-year="2024" data-category="policy">
+                    <div class="press-release-header">
+                        <span class="press-release-date">December 15, 2024</span>
+                        <span class="press-release-category">Policy Statement</span>
+                    </div>
+                    <h3 class="press-release-title">Position Paper on Sustainable Development Goals Released</h3>
+                    <p class="press-release-excerpt">
+                        The Chamber's latest position paper outlines key recommendations for achieving Sustainable Development Goals through private sector participation and innovation...
+                    </p>
+                    <div class="press-release-actions">
+                        <a href="#" class="press-release-read">Read Full Release</a>
+                        <button class="press-release-download">Download PDF</button>
+                    </div>
+                </article>
+
+                <article class="press-release-card" data-year="2024" data-category="events">
+                    <div class="press-release-header">
+                        <span class="press-release-date">November 30, 2024</span>
+                        <span class="press-release-category">Event Success</span>
+                    </div>
+                    <h3 class="press-release-title">Global Trade Conference 2024 Concludes with Record Participation</h3>
+                    <p class="press-release-excerpt">
+                        The Global Trade Conference 2024 concluded successfully with over 500 participants from 25 countries, generating new trade opportunities worth over ₹1000 crores...
+                    </p>
+                    <div class="press-release-actions">
+                        <a href="#" class="press-release-read">Read Full Release</a>
+                        <button class="press-release-download">Download PDF</button>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="press-load-more">
+                <button class="press-load-more-btn" id="loadMoreBtn">Load More Releases</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Signup -->
+    <section class="press-newsletter-section">
+        <div class="container">
+            <div class="press-newsletter-content">
+                <h2 class="press-newsletter-title">Stay Updated</h2>
+                <p class="press-newsletter-description">Subscribe to receive the latest press releases and announcements directly in your inbox</p>
+                <form class="press-newsletter-form">
+                    <input type="email" placeholder="Enter your email address" class="press-newsletter-input" required>
+                    <button type="submit" class="press-newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="platforms.html">Strategic Agenda</a></li>
+                        <li><a href="programs.html">Programs</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Engagements</h3>
+                    <ul class="footer-links">
+                        <li><a href="media-room.html">Media Room</a></li>
+                        <li><a href="event-gallery.html">Event Gallery</a></li>
+                        <li><a href="press-release.html">Press Release</a></li>
+                        <li><a href="partnership.html">Partnership</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Connect</h3>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">LinkedIn</a>
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="#" class="social-link">YouTube</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Indian Chamber of Commerce. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/press-release.js"></script>
+</body>
+</html>

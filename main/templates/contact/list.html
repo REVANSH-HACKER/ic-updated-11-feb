@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us - IChamber{% endblock %}
+
+{% block description %}Get in touch with IChamber team. Contact us for business inquiries, partnerships, and support services.{% endblock %}
+
+{% block content %}
+    <!-- Contact Hero Section -->
+    <section class="contact-hero">
+        <div class="container">
+            <div class="contact-hero-content">
+                <h1>Contact Us</h1>
+                <p class="hero-subtitle">Get in touch with our team for business inquiries, partnerships, and support</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact-form-section">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2>Get In Touch</h2>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <h3>Business Inquiries</h3>
+                            <p>For partnership opportunities and business collaborations</p>
+                            <a href="mailto:business@ichamber.org">business@ichamber.org</a>
+                        </div>
+                        <div class="contact-item">
+                            <h3>General Support</h3>
+                            <p>For general questions and support</p>
+                            <a href="mailto:info@ichamber.org">info@ichamber.org</a>
+                        </div>
+                        <div class="contact-item">
+                            <h3>Media Relations</h3>
+                            <p>For press inquiries and media partnerships</p>
+                            <a href="mailto:media@ichamber.org">media@ichamber.org</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form class="form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_js %}
+    <script>
+        document.querySelector('.form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+        });
+    </script>
+{% endblock %}

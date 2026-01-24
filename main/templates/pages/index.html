@@ -1,0 +1,2910 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}IChamber - Indian Chamber of Commerce{% endblock %}
+{% block meta_description %}Indian Chamber of Commerce - Connecting global opportunities with Indian innovation through comprehensive business platforms and strategic partnerships.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'assets/css/main.css' %}">
+<link rel="stylesheet" href="{% static 'assets/css/components.css' %}">
+<link rel="stylesheet" href="{% static 'assets/css/animations.css' %}">
+<link rel="stylesheet" href="{% static 'assets/css/navbar.css' %}">
+<link rel="stylesheet" href="{% static 'assets/css/perspectives.css' %}?v=4.0">
+<link rel="stylesheet" href="{% static 'assets/css/leading-voices.css' %}">
+<link rel="stylesheet" href="{% static 'assets/css/wef-leading-voices.css' %}">
+
+<!-- MOBILE RESPONSIVE STYLES - WEF PROFESSIONAL -->
+<style>
+/* Hide mobile image on desktop */
+.ease-image-mobile { display: none; }
+
+/* Hide hero mobile logo on desktop */
+.hero-mobile-logo { display: none; }
+
+@media (max-width: 767px) {
+
+    /* Hero Mobile Logo - above title */
+    .hero-mobile-logo {
+        display: block !important;
+        padding-left: 1rem !important;
+        margin-top: 2rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    .hero-mobile-logo img {
+        max-width: 70px !important;
+        height: auto !important;
+    }
+
+    /* Hide desktop logo on mobile */
+    .hero-logo-desktop {
+        display: none !important;
+    }
+    /* ========== HIDE BANNER ========== */
+    .global-banner { display: none !important; }
+
+    /* ========== HERO SECTION ========== */
+    .hero-section {
+        min-height: auto !important;
+        padding: 0.5rem 1rem 1rem 1rem !important;
+        align-items: flex-start !important;
+    }
+
+    .hero-container {
+        padding: 0 !important;
+    }
+
+    /* Stack: LOGO ON TOP, then text */
+    .hero-content-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.75rem !important;
+    }
+
+    /* Logo FIRST using order */
+    .hero-logo-content {
+        order: -1 !important;
+        justify-content: flex-start !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .hero-logo-content img,
+    img[alt="India Chamber Logo"] {
+        max-width: 55px !important;
+        max-height: 40px !important;
+        width: 55px !important;
+        filter: none !important;
+    }
+
+    .hero-text-content {
+        order: 1 !important;
+        padding-top: 0 !important;
+    }
+
+    /* Title - WEF style positioning */
+    .hero-title {
+        font-size: 1.5rem !important;
+        line-height: 1.25 !important;
+        margin-top: 4rem !important;
+        margin-bottom: 0.5rem !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    /* Subtitle - right below title, same alignment */
+    .hero-subtitle {
+        font-size: 1.1rem !important;
+        line-height: 1.4 !important;
+        margin-bottom: 0.75rem !important;
+        margin-left: 0 !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    /* Description - aligned below subtitle */
+    .hero-description {
+        font-size: 0.75rem !important;
+        line-height: 1.4 !important;
+        margin-bottom: 0.75rem !important;
+        margin-left: 0 !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    .hero-actions {
+        margin-top: 0.5rem !important;
+    }
+
+    .btn {
+        padding: 0.4rem 0.8rem !important;
+        font-size: 0.8rem !important;
+    }
+
+    /* ========== RURAL FORUM SECTION ========== */
+    .rural-economic-forum-section {
+        padding: 0.75rem !important;
+        margin-top: 1rem !important;
+    }
+
+    .rural-forum-container {
+        padding: 0.5rem !important;
+    }
+
+    .rural-forum-title {
+        font-size: 1rem !important;
+    }
+
+    .rural-forum-title img {
+        height: 25px !important;
+    }
+
+    .rural-forum-description {
+        font-size: 0.7rem !important;
+    }
+
+    .rural-forum-btn {
+        padding: 0.4rem 0.8rem !important;
+        font-size: 0.75rem !important;
+    }
+
+    /* ========== HOW WE DRIVE IMPACT ========== */
+    .hero-tabs-section {
+        margin-top: 1.5rem !important;
+        padding: 1rem !important;
+        border-radius: 0.5rem !important;
+    }
+
+    .impact-section-title {
+        font-size: 1.1rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    .impact-section-subtitle {
+        font-size: 0.7rem !important;
+        margin-bottom: 1rem !important;
+    }
+
+    /* Tabs - ALL 3 fit in one line */
+    .tabs-header {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        justify-content: space-between !important;
+        gap: 0.25rem !important;
+        padding-bottom: 0.4rem !important;
+        overflow: visible !important;
+    }
+
+    .tab-btn {
+        flex: 1 1 auto !important;
+        font-size: 0.55rem !important;
+        padding: 0.3rem 0.4rem !important;
+        white-space: nowrap !important;
+        text-align: center !important;
+    }
+
+    /* Cards - horizontal scroll */
+    .cards-grid {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 0.6rem !important;
+        padding: 0.25rem 0 !important;
+        scrollbar-width: none !important;
+    }
+    .cards-grid::-webkit-scrollbar { display: none !important; }
+
+    /* CARDS - PHOTO AS BG, TEXT OVERLAY */
+    .cards-grid .impact-card,
+    .cards-grid .wef-card-navy,
+    .cards-grid a.impact-card,
+    .cards-grid a.wef-card-navy,
+    a[class*="impact-card"],
+    a[class*="wef-card"] {
+        flex: 0 0 calc(100vw - 3rem) !important;
+        min-width: calc(100vw - 3rem) !important;
+        max-width: calc(100vw - 3rem) !important;
+        width: calc(100vw - 3rem) !important;
+        height: 180px !important;
+        min-height: 180px !important;
+        max-height: 180px !important;
+        scroll-snap-align: center !important;
+        scroll-snap-stop: always !important;
+        overflow: hidden !important;
+        border-radius: 0.75rem !important;
+        position: relative !important;
+        display: block !important;
+    }
+
+    .cards-grid .card-image,
+    .impact-card .card-image,
+    .wef-card-navy .card-image {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        overflow: hidden !important;
+    }
+
+    .cards-grid .card-image img,
+    .impact-card .card-image img,
+    .wef-card-navy .card-image img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+    }
+
+    .cards-grid .card-content,
+    .impact-card .card-content,
+    .wef-card-navy .card-content,
+    .card-content[style],
+    div.card-content,
+    .cards-grid div.card-content {
+        position: absolute !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        padding: 0.75rem !important;
+        background: linear-gradient(transparent, rgba(0,0,0,0.8)) !important;
+        z-index: 10 !important;
+    }
+
+    .cards-grid h3,
+    .impact-card h3,
+    .wef-card-navy h3,
+    .card-content h3,
+    h3[style] {
+        font-size: 1rem !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: 1.2 !important;
+        color: #fff !important;
+        text-shadow: 0 1px 3px rgba(0,0,0,0.5) !important;
+    }
+
+    .cards-grid p,
+    .impact-card p,
+    .wef-card-navy p,
+    .card-content p {
+        display: none !important;
+    }
+
+    /* ========== STRATEGIC AGENDA - HORIZONTAL SCROLL ========== */
+    .cards-grid-3x2 {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 0.6rem !important;
+        scrollbar-width: none !important;
+    }
+    .cards-grid-3x2::-webkit-scrollbar { display: none !important; }
+
+    .strategic-impact-card {
+        flex: 0 0 140px !important;
+        min-width: 140px !important;
+        max-width: 140px !important;
+        scroll-snap-align: start !important;
+    }
+
+    .strategic-impact-card .card-image img {
+        height: 140px !important;
+        object-fit: cover !important;
+    }
+
+    .strategic-impact-card .card-content {
+        padding: 0.4rem !important;
+    }
+
+    .strategic-impact-card h3 {
+        font-size: 0.7rem !important;
+        line-height: 1.2 !important;
+    }
+
+    .strategic-impact-card .card-discover {
+        display: none !important;
+    }
+
+    /* ========== PERSPECTIVES (SPOTLIGHT) - FORCE VISIBLE ========== */
+    .spotlight-section {
+        display: block !important;
+        visibility: visible !important;
+        padding: 1.5rem 0.75rem !important;
+    }
+    .spotlight-container {
+        display: block !important;
+        padding: 0 0.5rem !important;
+    }
+    .spotlight-header {
+        margin-bottom: 0.75rem !important;
+    }
+    .spotlight-title {
+        font-size: 1.1rem !important;
+        color: #0a1a33 !important;
+    }
+    .spotlight-subtitle {
+        font-size: 0.7rem !important;
+        color: #666 !important;
+    }
+    .spotlight-more-link {
+        font-size: 0.65rem !important;
+        color: #2563eb !important;
+    }
+    .spotlight-grid {
+        display: grid !important;
+        grid-template-columns: 1.5fr 1fr !important;
+        grid-template-rows: 100px 100px !important;
+        gap: 6px !important;
+        height: 206px !important;
+        min-height: 206px !important;
+    }
+    .spotlight-featured,
+    .spotlight-secondary,
+    .spotlight-single {
+        position: relative !important;
+        overflow: hidden !important;
+        border-radius: 6px !important;
+        background: #1a1a2e !important;
+        min-height: 100px !important;
+    }
+    .spotlight-featured {
+        grid-column: 1 !important;
+        grid-row: 1 / 3 !important;
+        min-height: 206px !important;
+    }
+    .spotlight-secondary {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        height: 100px !important;
+    }
+    .spotlight-single {
+        grid-column: 2 !important;
+        grid-row: 2 !important;
+        height: 100px !important;
+    }
+    .spotlight-image {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+    }
+    .spotlight-image img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+    }
+    .spotlight-content {
+        position: absolute !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        padding: 0.5rem !important;
+        z-index: 10 !important;
+        background: linear-gradient(transparent, rgba(0,0,0,0.8)) !important;
+    }
+    .spotlight-featured-title {
+        font-size: 0.75rem !important;
+        color: #fff !important;
+        line-height: 1.3 !important;
+    }
+    .spotlight-title-text {
+        font-size: 0.6rem !important;
+        color: #fff !important;
+        line-height: 1.3 !important;
+    }
+    .spotlight-category {
+        font-size: 0.5rem !important;
+        margin-bottom: 0.2rem !important;
+    }
+    .ref-report-corner-fold {
+        width: 15px !important;
+        height: 15px !important;
+    }
+
+    /* ========== LEADING VOICES - ONE VIDEO AT A TIME ========== */
+    /* ========== LEADING VOICES (WEF) - HORIZONTAL ONE VIDEO AT A TIME ========== */
+    .wef-leading-voices-section,
+    .leading-voices-section {
+        padding: 1rem 0.5rem !important;
+        overflow: hidden !important;
+    }
+
+    .wef-voices-main-container {
+        padding: 0 !important;
+    }
+
+    .wef-voices-header {
+        padding: 0 0.5rem !important;
+        margin-bottom: 1.5rem !important;
+        margin-top: 1rem !important;
+    }
+
+    .wef-voices-title,
+    .leading-voices-title {
+        font-size: 1.8rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    .wef-voices-subtitle {
+        font-size: 1.1rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+
+    /* Hide navigation arrows and dots */
+    .carousel-nav, .carousel-prev, .carousel-next,
+    .wef-voices-nav, .wef-voices-prev, .wef-voices-next,
+    .wef-nav-arrow, .wef-nav-prev, .wef-nav-next,
+    .wef-voices-dots {
+        display: none !important;
+    }
+
+    .wef-voices-container-wrapper {
+        overflow: visible !important;
+        padding: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    /* Carousel container - horizontal scroll */
+    .wef-voices-carousel-container {
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+    }
+    .wef-voices-carousel-container::-webkit-scrollbar { display: none !important; }
+
+    /* Grid - horizontal flex with all cards in a row */
+    .wef-voices-grid {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        gap: 0.75rem !important;
+        scroll-snap-type: x mandatory !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        padding: 0 0.5rem !important;
+    }
+    .wef-voices-grid::-webkit-scrollbar { display: none !important; }
+
+    /* Remove slide grouping - display cards directly */
+    .wef-voices-slide {
+        display: contents !important;
+    }
+
+    /* Each video card - ONE at a time */
+    .wef-voice-card {
+        flex: 0 0 calc(100vw - 5rem) !important;
+        min-width: calc(100vw - 5rem) !important;
+        max-width: calc(100vw - 5rem) !important;
+        height: 530px !important;
+        scroll-snap-align: center !important;
+        scroll-snap-stop: always !important;
+        border-radius: 10px !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        position: relative !important;
+    }
+
+    .wef-video-container {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        border-radius: 10px !important;
+        overflow: hidden !important;
+    }
+
+    .wef-voice-card iframe,
+    .wef-voice-card video,
+    .wef-video-element {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        height: 100% !important;
+        width: 100% !important;
+        border-radius: 10px !important;
+        object-fit: cover !important;
+    }
+
+    .wef-video-overlay {
+        display: none !important;
+    }
+
+    /* Hide text info on mobile - video covers all */
+    .wef-voice-info {
+        position: absolute !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        padding: 0.5rem !important;
+        background: linear-gradient(transparent, rgba(0,0,0,0.8)) !important;
+        z-index: 10 !important;
+    }
+
+    .wef-voice-card h4,
+    .voice-card h4 {
+        font-size: 0.85rem !important;
+        margin: 0 !important;
+        line-height: 1.3 !important;
+        color: #fff !important;
+    }
+
+    .wef-voice-card p {
+        font-size: 0.65rem !important;
+        line-height: 1.3 !important;
+        margin-top: 0.15rem !important;
+        color: rgba(255,255,255,0.8) !important;
+    }
+
+    /* ========== SPOTLIGHT - ADDITIONAL STYLES ========== */
+    /* Grid layout already defined above - keep entangled design */
+
+    /* ========== EASE WITH CHAMBER - TEXT FIRST, SQUARE IMAGE ========== */
+    .ease-with-chamber-section {
+        padding: 1rem !important;
+        margin-top: -5rem !important;
+    }
+
+    .ease-main-content {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.75rem !important;
+    }
+
+    /* Content FIRST - Heading, Paragraph, Buttons */
+    .ease-content-side {
+        order: 1 !important;
+        width: 100% !important;
+        padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+
+    .ease-title {
+        font-size: 1.9rem !important;
+        margin: 0 0 0.75rem 0 !important;
+        text-align: left !important;
+    }
+
+    .ease-description {
+        font-size: 1.15rem !important;
+        line-height: 1.5 !important;
+        margin: 0 0 1rem 0 !important;
+        text-align: left !important;
+    }
+
+    .ease-buttons {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        gap: 0.6rem !important;
+        justify-content: flex-start !important;
+        margin-top: 0.4rem !important;
+    }
+
+    .ease-join-btn, .ease-discover-btn {
+        padding: 0.6rem 1rem !important;
+        font-size: 0.95rem !important;
+        white-space: nowrap !important;
+    }
+
+    .ease-join-btn svg {
+        width: 18px !important;
+        height: 18px !important;
+    }
+
+    /* Hide desktop image on mobile */
+    .ease-image-side.ease-image-desktop {
+        display: none !important;
+    }
+
+    /* Show mobile image (between paragraph and buttons) */
+    .ease-image-mobile {
+        display: block !important;
+        width: 100% !important;
+        margin: 0.75rem 0 !important;
+        border-radius: 8px !important;
+        overflow: hidden !important;
+    }
+
+    .ease-building-img-mobile {
+        width: 100% !important;
+        height: 180px !important;
+        object-fit: cover !important;
+        border-radius: 8px !important;
+        display: block !important;
+    }
+
+    /* ========== NEWS SECTION - ENTANGLED LIKE LAPTOP ========== */
+    .forum-news-section {
+        padding: 1.5rem 0.75rem !important;
+    }
+
+    .forum-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 0.5rem !important;
+        margin-bottom: 1rem !important;
+    }
+
+    .forum-title {
+        font-size: 1.3rem !important;
+        font-weight: 500 !important;
+    }
+
+    .press-releases-link {
+        font-size: 0.7rem !important;
+        font-weight: 400 !important;
+    }
+
+    /* Top Grid - Keep 2 columns like laptop */
+    .news-grid-container {
+        display: grid !important;
+        grid-template-columns: 1.2fr 1fr !important;
+        gap: 0.5rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    .news-card-featured {
+        padding: 0.75rem !important;
+        min-height: 150px !important;
+        border-radius: 8px !important;
+    }
+
+    .news-card-featured h3 {
+        font-size: 0.75rem !important;
+        margin-bottom: 0.3rem !important;
+        font-weight: 500 !important;
+        line-height: 1.3 !important;
+    }
+
+    .news-card-featured p {
+        font-size: 0.55rem !important;
+        margin-bottom: 0.4rem !important;
+        font-weight: 400 !important;
+        line-height: 1.4 !important;
+    }
+
+    /* Bottom Grid - Keep 3 columns like laptop */
+    .news-grid-bottom {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 0.5rem !important;
+    }
+
+    .news-card {
+        padding: 0.5rem !important;
+        min-height: 90px !important;
+        border-radius: 8px !important;
+    }
+
+    .news-card h3 {
+        font-size: 0.55rem !important;
+        margin-bottom: 0.2rem !important;
+        line-height: 1.3 !important;
+        font-weight: 500 !important;
+    }
+
+    .news-card p {
+        font-size: 0.45rem !important;
+        line-height: 1.3 !important;
+        font-weight: 400 !important;
+    }
+
+    /* News Ticker */
+    .news-ticker {
+        padding: 0.4rem !important;
+        margin-top: 0.5rem !important;
+    }
+
+    .ticker-content span {
+        font-size: 0.55rem !important;
+        font-weight: 400 !important;
+    }
+
+    /* ========== SPOTLIGHT VIDEOS BELOW NEWS ========== */
+    .platforms-overview-section {
+        padding: 1rem 0.5rem !important;
+    }
+
+    .platforms-overview-section .spotlight-header {
+        margin-bottom: 1rem !important;
+    }
+
+    .platforms-overview-section .spotlight-title {
+        font-size: 1.5rem !important;
+        font-weight: 600 !important;
+        margin-bottom: 0.4rem !important;
+    }
+
+    .platforms-overview-section .spotlight-subtitle {
+        font-size: 0.8rem !important;
+        margin-bottom: 0.5rem !important;
+        color: #ffffff !important;
+    }
+
+    .platforms-overview-section .spotlight-more-link {
+        font-size: 0.85rem !important;
+        font-weight: 500 !important;
+    }
+
+    .platforms-overview-section .spotlight-container {
+        padding: 0.5rem !important;
+    }
+
+    .platforms-overview-section .platforms-container {
+        padding: 0.5rem !important;
+        background: transparent !important;
+    }
+
+    /* White box wrapper */
+    .platforms-overview-section .platforms-container > div {
+        padding: 0.75rem !important;
+        border-radius: 0.75rem !important;
+    }
+
+    /* Video grid - 3 columns, small rectangles */
+    .platforms-overview-section .spotlight-videos-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 0.4rem !important;
+        margin-bottom: 0.75rem !important;
+    }
+
+    /* Video cards - small rectangles 4x8 ratio */
+    .platforms-overview-section .spotlight-video-card {
+        aspect-ratio: 4 / 8 !important;
+        height: 140px !important;
+        width: 100% !important;
+        border-radius: 4px !important;
+    }
+
+    /* Category badge */
+    .platforms-overview-section .spotlight-video-card > div:nth-child(3) {
+        top: 0.5rem !important;
+        left: 0.5rem !important;
+        padding: 0.2rem 0.4rem !important;
+        font-size: 0.45rem !important;
+        border-radius: 3px !important;
+    }
+
+    /* Title overlay */
+    .platforms-overview-section .spotlight-video-card > div:nth-child(5) {
+        padding: 0.5rem !important;
+    }
+
+    .platforms-overview-section .spotlight-video-card h3 {
+        font-size: 0.65rem !important;
+        font-weight: 600 !important;
+        line-height: 1.25 !important;
+        margin: 0 !important;
+    }
+
+    .platforms-overview-section .spotlight-video-card p {
+        font-size: 0.5rem !important;
+        font-weight: 400 !important;
+        line-height: 1.3 !important;
+        margin: 0.15rem 0 0 0 !important;
+    }
+
+    /* Play button - smaller */
+    .platforms-overview-section .spotlight-video-card > div:last-child {
+        width: 25px !important;
+        height: 25px !important;
+    }
+
+    .platforms-overview-section .spotlight-video-card > div:last-child svg {
+        width: 12px !important;
+        height: 12px !important;
+    }
+
+    /* Platform links section */
+    .platforms-overview-section .platforms-container > div > div:last-child {
+        padding-top: 0.75rem !important;
+        margin-top: 0.5rem !important;
+    }
+
+    .platforms-overview-section .platforms-container > div > div:last-child h3 {
+        font-size: 0.7rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    .platforms-overview-section .platforms-container > div > div:last-child > div {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 0.5rem !important;
+    }
+
+    .platforms-overview-section .platforms-container h4 {
+        font-size: 0.5rem !important;
+        margin-bottom: 0.3rem !important;
+    }
+
+    .platforms-overview-section .platforms-container a {
+        font-size: 0.45rem !important;
+        margin-bottom: 0.2rem !important;
+    }
+
+    /* ========== IC AT GLANCE - FULL MOBILE STYLING ========== */
+    .ic-at-glance {
+        padding: 2rem 0 !important;
+        min-height: auto !important;
+    }
+
+    .ic-glance-container {
+        padding: 0 1rem !important;
+        gap: 1.5rem !important;
+    }
+
+    .ic-glance-header {
+        margin-bottom: 0.5rem !important;
+    }
+
+    .ic-glance-title {
+        font-size: 1.4rem !important;
+    }
+
+    /* Carousel - stack vertically, image on top */
+    .ic-glance-carousel {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 1.5rem !important;
+    }
+
+    .ic-carousel-images {
+        height: 200px !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        width: 100% !important;
+    }
+
+    .ic-carousel-card {
+        border-radius: 0.75rem !important;
+    }
+
+    /* Content - centered */
+    .ic-carousel-content {
+        padding: 0 !important;
+        text-align: center !important;
+    }
+
+    .ic-carousel-label {
+        font-size: 0.65rem !important;
+        padding: 0.3rem 0.75rem !important;
+        margin-bottom: 0.75rem !important;
+    }
+
+    .ic-carousel-title {
+        font-size: 1.2rem !important;
+        margin-bottom: 0.75rem !important;
+        text-align: center !important;
+    }
+
+    .ic-carousel-description {
+        font-size: 0.8rem !important;
+        margin-bottom: 1rem !important;
+        text-align: center !important;
+        line-height: 1.5 !important;
+    }
+
+    /* Navigation - centered */
+    .ic-carousel-nav {
+        justify-content: center !important;
+        gap: 1rem !important;
+    }
+
+    .ic-carousel-arrow {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    .ic-carousel-arrow svg {
+        width: 18px !important;
+        height: 18px !important;
+    }
+
+    .ic-carousel-dots {
+        max-width: 140px !important;
+    }
+
+    .ic-dot {
+        width: 6px !important;
+        height: 6px !important;
+    }
+
+    /* Bottom bands - stack vertically */
+    .ic-glance-bands {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+    }
+
+    .ic-band {
+        padding: 1rem !important;
+    }
+
+    .ic-band-header {
+        justify-content: center !important;
+        margin-bottom: 0.75rem !important;
+    }
+
+    .ic-band-icon {
+        width: 28px !important;
+        height: 28px !important;
+    }
+
+    .ic-band-icon svg {
+        width: 16px !important;
+        height: 16px !important;
+    }
+
+    .ic-band-title {
+        font-size: 0.9rem !important;
+    }
+
+    /* Partner logos - centered row */
+    .ic-band-logos, .ic-partner-logos {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 1rem !important;
+        flex-wrap: nowrap !important;
+    }
+
+    .ic-partner-logo-item {
+        flex: 0 0 auto !important;
+        min-width: 100px !important;
+        max-width: 120px !important;
+        padding: 0.75rem !important;
+        text-align: center !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+    }
+
+    .ic-partner-logo-item img {
+        height: 45px !important;
+        width: auto !important;
+        max-width: 90px !important;
+        padding: 4px !important;
+        margin: 0 auto !important;
+        display: block !important;
+    }
+
+    .ic-partner-logo-item span {
+        font-size: 0.6rem !important;
+        text-align: center !important;
+        margin-top: 0.3rem !important;
+    }
+
+    /* Platforms list - centered */
+    .ic-platforms-list {
+        gap: 0.5rem !important;
+    }
+
+    .ic-platforms-list a {
+        padding: 0.5rem 0.75rem !important;
+        font-size: 0.75rem !important;
+        justify-content: center !important;
+    }
+
+    .ic-platforms-list svg {
+        width: 12px !important;
+        height: 12px !important;
+    }
+
+    /* ========== FOOTER ========== */
+    footer, .footer {
+        padding: 1rem !important;
+    }
+
+    .footer p, .footer a {
+        font-size: 0.7rem !important;
+    }
+
+    /* ========== GENERAL ========== */
+    section {
+        padding: 1rem !important;
+    }
+
+    h2 {
+        font-size: 1.1rem !important;
+    }
+
+    p {
+        font-size: 0.75rem !important;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section - Navy Dark (Primary) -->
+<section class="hero-section wef-section-navy-dark wef-text-navy" style="background-image: url('{% static 'assets/images/new-hero-background.png' %}'); background-size: cover; background-position: center; background-repeat: no-repeat; min-height: 85vh; display: flex; align-items: center;">
+
+    <div class="hero-container" style="max-width: 1400px; margin: 0 auto; padding: 0 2rem;">
+        <!-- Two Column Layout: Text Left, Logo Right -->
+        <div class="hero-content-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+            <!-- Left Content -->
+            <div class="hero-text-content" style="padding-top: 2rem;">
+                <!-- Mobile Logo - above title -->
+                <div class="hero-mobile-logo">
+                    <img src="{% static 'assets/images/new-logo.png' %}" alt="India Chamber Logo">
+                </div>
+                <h1 class="hero-title font-heading">
+                    Architecting India's Next Economic Era
+                </h1>
+                <h2 class="hero-subtitle" style="font-size: 1.75rem; font-weight: 500; color: #ffffff; margin-bottom: 1.5rem; line-height: 1.5; letter-spacing: 0.02em; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                    Designing institutions, platforms, and partnerships for 21st-century growth.
+                </h2>
+                <p class="hero-description">
+                    India Chamber facilitates and establishes world-class integration for its global members to create economic and development impact delivered through both public and private sector operations, advisory services, and knowledge support.
+                </p>
+                <div class="hero-actions">
+                    <a href="{% url 'overview' %}" class="btn btn-primary">
+                        Learn more
+                        <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12,5 19,12 12,19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right: Logo (Desktop only, hidden on mobile) -->
+            <div class="hero-logo-content hero-logo-desktop" style="display: flex; justify-content: center; align-items: center;">
+                <img src="{% static 'assets/images/new-logo.png' %}" alt="India Chamber Logo" style="max-width: 100%; height: auto; max-height: 500px; filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.1));" />
+            </div>
+
+        </div>
+
+        <!-- Rural Economic Forum Section -->
+        <section class="rural-economic-forum-section">
+            <div class="rural-forum-container">
+                <div class="rural-forum-content">
+                    <div class="rural-forum-text">
+                        <div class="rural-forum-badge">Upcoming</div>
+                        <h2 class="rural-forum-title"><img src="{% static 'assets/images/ref-logo.png' %}" alt="REF Logo" style="height: 40px; width: auto; margin-right: 15px; vertical-align: middle;">Rural Economic Forum 2026</h2>
+                        <p class="rural-forum-description">
+                            The Rural Grassroots, the strategic agenda for transforming rural grassroots into an ecosystem.
+                        </p>
+                    </div>
+                    <div class="rural-forum-action">
+                        <button class="rural-forum-btn" onclick="window.location.href='{% url 'platforms:summit' %}'">
+                            <span>Explore</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 18l6-6-6-6"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- How we derive impact section - WEF Professional Style (Navy Light) -->
+        <div class="hero-tabs-section wef-section-navy-light" style="margin-top: 4rem; padding: 4rem 2rem; border-radius: 1rem; max-width: 95%; margin-left: auto; margin-right: auto;">
+            <div class="section-header-tabs wef-section-header">
+                <h2 class="impact-section-title wef-heading-2" style="color: var(--wef-white); margin-bottom: 1.5rem;">How we drive impact</h2>
+                <p class="impact-section-subtitle wef-subtitle" style="color: var(--text-navy-secondary); font-size: 1.125rem; margin-bottom: 2.5rem;">We tackle global challenges through our specialized platforms and strategic initiatives.</p>
+            </div>
+            <div class="tabs-header">
+                <button class="tab-btn" data-tab="platforms">
+                    Platforms
+                </button>
+                <button class="tab-btn" data-tab="programs">
+                    Programs
+                </button>
+                <button class="tab-btn" data-tab="strategic-agenda">
+                    Strategic Agenda
+                </button>
+            </div>
+
+            <div class="tabs-content">
+                <div class="tab-panel" id="platforms-panel">
+                    <div class="cards-grid">
+                        <a href="{% url 'platforms:investor_hub' %}" class="impact-card wef-card-navy">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=600&q=90" alt="India Investment Growth">
+                            </div>
+                            <div class="card-content">
+                                <h3>India Investor Hub</h3>
+                            </div>
+                        </a>
+                        <a href="{% url 'platforms:health_dialogue_v2' %}" class="impact-card wef-card-navy">
+                            <div class="card-image">
+                                <img src="{% static 'assets/images/image_1757942570569.png' %}" alt="Healthcare Innovation India">
+                            </div>
+                            <div class="card-content">
+                                <h3>India Health Dialogue</h3>
+                            </div>
+                        </a>
+                        <a href="{% url 'platforms:rural_forum' %}" class="impact-card wef-card-navy">
+                            <div class="card-image">
+                                <img src="{% static 'assets/images/Circular_Economy_Infrastructure_dc155867.png' %}" alt="Rural Development India">
+                            </div>
+                            <div class="card-content">
+                                <h3>Rural Economic Forum</h3>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="tab-panel" id="programs-panel">
+                    <div class="cards-grid">
+                        <a href="{% url 'platforms:project_future' %}" class="impact-card wef-card-navy">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500" alt="Project One Future">
+                            </div>
+                            <div class="card-content">
+                                <h3>Project One Future</h3>
+                            </div>
+                        </a>
+                        <a href="{% url 'platforms:gaushala' %}" class="impact-card wef-card-navy">
+                            <div class="card-image">
+                                <img src="{% static 'assets/images/digital-cow-hero.png' %}" alt="Smart Sustainable Gaushala">
+                            </div>
+                            <div class="card-content">
+                                <h3>Smart Sustainable Gaushala</h3>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="tab-panel" id="centers-panel">
+                    <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem;">
+                        <a href="{% url 'usa_center' %}" class="impact-card wef-card-navy" style="text-decoration: none; color: inherit; border-radius: 0.75rem; overflow: hidden;">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=600&q=90" alt="IChamber Center USA">
+                            </div>
+                            <div class="card-content" style="padding: 1.5rem;">
+                                <h3 style="color: var(--wef-white); margin-bottom: 0.75rem;">IChamber Center USA</h3>
+                                <p style="color: var(--text-navy-secondary); line-height: 1.6;">Strategic business gateway connecting Indian enterprises with American markets and fostering bilateral trade opportunities</p>
+                            </div>
+                        </a>
+                        <a href="{% url 'russia_center' %}" class="impact-card wef-card-navy" style="text-decoration: none; color: inherit; border-radius: 0.75rem; overflow: hidden;">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1520637836862-4d197d17c90a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=600&q=90" alt="IChamber Center Russia">
+                            </div>
+                            <div class="card-content" style="padding: 1.5rem;">
+                                <h3 style="color: var(--wef-white); margin-bottom: 0.75rem;">IChamber Center Russia</h3>
+                                <p style="color: var(--text-navy-secondary); line-height: 1.6;">Facilitating India-Russia economic partnerships through energy, technology, and strategic trade collaborations</p>
+                            </div>
+                        </a>
+                        <a href="{% url 'germany_center' %}" class="impact-card wef-card-navy" style="text-decoration: none; color: inherit; border-radius: 0.75rem; overflow: hidden;">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=600&q=90" alt="IChamber Center Germany">
+                            </div>
+                            <div class="card-content" style="padding: 1.5rem;">
+                                <h3 style="color: var(--wef-white); margin-bottom: 0.75rem;">IChamber Center Germany</h3>
+                                <p style="color: var(--text-navy-secondary); line-height: 1.6;">Advanced manufacturing and technology partnerships bridging German engineering excellence with Indian innovation</p>
+                            </div>
+                        </a>
+                        <a href="{% url 'singapore_center' %}" class="impact-card wef-card-navy" style="text-decoration: none; color: inherit; border-radius: 0.75rem; overflow: hidden;">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=600&q=90" alt="IChamber Center Singapore">
+                            </div>
+                            <div class="card-content" style="padding: 1.5rem;">
+                                <h3 style="color: var(--wef-white); margin-bottom: 0.75rem;">IChamber Center Singapore</h3>
+                                <p style="color: var(--text-navy-secondary); line-height: 1.6;">Southeast Asian business hub enabling Indian companies to access ASEAN markets and regional opportunities</p>
+                            </div>
+                        </a>
+                        <a href="{% url 'uae_center' %}" class="impact-card wef-card-navy" style="text-decoration: none; color: inherit; border-radius: 0.75rem; overflow: hidden;">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=600&q=90" alt="IChamber Center UAE">
+                            </div>
+                            <div class="card-content" style="padding: 1.5rem;">
+                                <h3 style="color: var(--wef-white); margin-bottom: 0.75rem;">IChamber Center UAE</h3>
+                                <p style="color: var(--text-navy-secondary); line-height: 1.6;">Middle East business gateway facilitating trade, investment, and cultural exchange between India and Gulf nations</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="tab-panel" id="strategic-agenda-panel">
+                    <div class="cards-grid-3x2">
+                        <a href="{% url 'platforms:brand_india' %}" class="strategic-impact-card">
+                            <div class="card-image">
+                                <img src="{% static 'assets/images/brand-india-earth.jpg' %}" alt="Building Brand India">
+                                <div class="card-overlay"></div>
+                            </div>
+                            <div class="card-content">
+                                <h3>Building Brand India</h3>
+                                <div class="card-discover">
+                                    <span>Discover</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12,5 19,12 12,19"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="{% url 'platforms:innovation' %}" class="strategic-impact-card">
+                            <div class="card-image">
+                                <img src="{% static 'assets/images/innovation-ideas.jpg' %}" alt="Innovation">
+                                <div class="card-overlay"></div>
+                            </div>
+                            <div class="card-content">
+                                <h3>Innovation</h3>
+                                <div class="card-discover">
+                                    <span>Discover</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12,5 19,12 12,19"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="{% url 'programs:entrepreneurship' %}" class="strategic-impact-card">
+                            <div class="card-image">
+                                <img src="{% static 'assets/images/entrepreneurship-innovation.jpg' %}" alt="Entrepreneurship">
+                                <div class="card-overlay"></div>
+                            </div>
+                            <div class="card-content">
+                                <h3>Entrepreneurship</h3>
+                                <div class="card-discover">
+                                    <span>Discover</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12,5 19,12 12,19"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="{% url 'platforms:global_trade' %}" class="strategic-impact-card">
+                            <div class="card-image">
+                                <img src="{% static 'assets/images/global-trade-network.jpg' %}" alt="Global Trade and Commerce">
+                                <div class="card-overlay"></div>
+                            </div>
+                            <div class="card-content">
+                                <h3>Global Trade and Commerce</h3>
+                                <div class="card-discover">
+                                    <span>Discover</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12,5 19,12 12,19"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="{% url 'platforms:investments' %}" class="strategic-impact-card">
+                            <div class="card-image">
+                                <img src="{% static 'assets/images/investments-network.jpg' %}" alt="Investments">
+                                <div class="card-overlay"></div>
+                            </div>
+                            <div class="card-content">
+                                <h3>Investments</h3>
+                                <div class="card-discover">
+                                    <span>Discover</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12,5 19,12 12,19"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="{% url 'platforms:sustainability' %}" class="strategic-impact-card">
+                            <div class="card-image">
+                                <img src="{% static 'assets/images/sustainability-care.jpg' %}" alt="Sustainability">
+                                <div class="card-overlay"></div>
+                            </div>
+                            <div class="card-content">
+                                <h3>Sustainability</h3>
+                                <div class="card-discover">
+                                    <span>Discover</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12,5 19,12 12,19"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Perspectives Section -->
+<section class="spotlight-section" style="background: #FFFFFF; padding: 4rem 0;">
+    <div class="spotlight-container">
+        <div class="spotlight-header">
+            <h2 class="spotlight-title" style="color: #0a1a33;">Perspectives</h2>
+            <p class="spotlight-subtitle" style="color: #666666;">Discover our key platforms driving economic development and innovation across India.</p>
+            <a href="{% url 'app:press_release' %}" class="spotlight-more-link" style="color: #2563eb; display: inline-flex; align-items: center; gap: 0.5rem;">
+                View more →
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Reports - Spotlight Grid with REF Corner Folds -->
+        <div class="spotlight-grid">
+            <!-- Report 1: Nutritional Security - Featured (Large) -->
+            <article class="spotlight-featured" onclick="showComingSoonToast()" style="cursor: pointer;">
+                <div class="spotlight-image">
+                    <img src="{% static 'assets/images/nutritional-security-cover.jpg' %}" alt="Global Nutritional Security Blueprint">
+                    <!-- REF-style corner fold -->
+                    <div class="ref-report-corner-fold"></div>
+                    <div class="ref-report-cover-overlay"></div>
+                </div>
+                <div class="spotlight-content">
+                    <h2 class="spotlight-featured-title">Global Nutritional Security Blueprint</h2>
+                </div>
+            </article>
+
+            <!-- Report 2: Quantum Ayurveda - Secondary (Medium) -->
+            <article class="spotlight-secondary" onclick="showComingSoonToast()" style="cursor: pointer;">
+                <div class="spotlight-image">
+                    <img src="{% static 'assets/images/quantum-ayurveda-cover.png' %}" alt="Quantum Ayurveda">
+                    <div class="ref-report-corner-fold"></div>
+                    <div class="ref-report-cover-overlay"></div>
+                </div>
+                <div class="spotlight-content">
+                    <h3 class="spotlight-title-text">Quantum Ayurveda</h3>
+                </div>
+            </article>
+
+            <!-- Report 3: New Economy - Single (Small) -->
+            <article class="spotlight-single" onclick="showComingSoonToast()" style="cursor: pointer;">
+                <div class="spotlight-image">
+                    <img src="{% static 'assets/images/assistive-tech-cover.jpg' %}" alt="New Economy Report">
+                    <div class="ref-report-corner-fold"></div>
+                    <div class="ref-report-cover-overlay"></div>
+                </div>
+                <div class="spotlight-content">
+                    <h3 class="spotlight-title-text">New Economy Report</h3>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="comingSoonToast" style="position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; padding: 1rem 2rem; border-radius: 0.75rem; box-shadow: 0 10px 30px rgba(0,0,0,0.3); z-index: 10000; transition: bottom 0.3s ease; min-width: 300px; text-align: center; font-weight: 500; backdrop-filter: blur(10px);">
+        <p style="margin: 0; font-size: 1.1rem;">📚 Report Coming Soon!</p>
+        <p style="margin: 0.5rem 0 0 0; font-size: 0.95rem; opacity: 0.9;">We're working hard to bring you this report</p>
+    </div>
+
+    <!-- Toast JavaScript -->
+    <script>
+    function showComingSoonToast() {
+        const toast = document.getElementById('comingSoonToast');
+        toast.style.bottom = '30px';
+
+        setTimeout(() => {
+            toast.style.bottom = '-100px';
+        }, 3000);
+    }
+    </script>
+
+    <!-- REF-Style Corner Fold for Spotlight Grid -->
+    <style>
+    /* REF-style corner fold overlay within spotlight cards */
+    .ref-report-cover-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.4) 50%, rgba(0, 0, 0, 0.7) 100%);
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    .ref-report-corner-fold {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, transparent 50%, #1a1a2e 50%);
+        z-index: 4;
+        pointer-events: none;
+    }
+
+    .ref-report-corner-fold::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: 0 50px 50px 0;
+        border-color: transparent rgba(255, 255, 255, 0.2) transparent transparent;
+    }
+
+    /* Ensure spotlight content is above overlays */
+    .spotlight-content {
+        z-index: 5 !important;
+    }
+
+    /* Featured card larger corner fold */
+    .spotlight-featured .ref-report-corner-fold {
+        width: 60px;
+        height: 60px;
+    }
+
+    .spotlight-featured .ref-report-corner-fold::before {
+        border-width: 0 60px 60px 0;
+    }
+
+    /* Responsive corner folds */
+    @media (max-width: 768px) {
+        .ref-report-corner-fold {
+            width: 35px;
+            height: 35px;
+            border-width: 0 25px 25px 0;
+        }
+
+        .ref-report-title-text {
+            font-size: 0.8rem;
+        }
+
+        .ref-report-cover-content {
+            padding: 0.75rem;
+        }
+    }
+    </style>
+</section>
+
+<div class="wef-section-divider"></div>
+
+<!-- Ease with Chamber Section - Navy Light Section -->
+<section class="ease-with-chamber-section wef-section-navy-light wef-text-navy">
+    <div class="ease-main-content">
+        <!-- Desktop: Left Side - Building Image -->
+        <div class="ease-image-side ease-image-desktop">
+            <div class="ease-image-container">
+                <img
+                    src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800&q=90"
+                    alt="Modern Indian Business Building"
+                    class="ease-building-img"
+                />
+                <div class="ease-image-overlay"></div>
+            </div>
+        </div>
+
+        <!-- Right Side - Content -->
+        <div class="ease-content-side">
+            <h2 class="ease-title" style="color: var(--wef-white); font-size: 2.5rem; font-weight: 600; margin-bottom: 1.5rem;">Ease with India Chamber</h2>
+            <p class="ease-description" style="color: var(--text-navy-secondary); font-size: 1.125rem; line-height: 1.7; margin-bottom: 2rem;">
+                We work on strategies to advance "Brand India," growth, and opportunity for our members. Our mission is to create a robust platform for business excellence and economic development.
+            </p>
+
+            <!-- Mobile: Image between paragraph and buttons -->
+            <div class="ease-image-mobile">
+                <img
+                    src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800&q=90"
+                    alt="Modern Indian Business Building"
+                    class="ease-building-img-mobile"
+                />
+            </div>
+
+            <div class="ease-buttons" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href="{% url 'join' %}" class="ease-join-btn" style="background: var(--wef-blue); color: white; padding: 0.875rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; transition: all 0.3s ease;">
+                    <span>Join India Chamber</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12,5 19,12 12,19"></polyline>
+                    </svg>
+                </a>
+                <a href="{% url 'about:list' %}" class="ease-discover-btn" style="border: 1px solid rgba(255,255,255,0.3); color: var(--wef-white); padding: 0.875rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600; transition: all 0.3s ease;">
+                    <span>Discover</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="wef-section-divider navy"></div>
+
+<!-- Leading Voices Section - Navy Dark -->
+<section class="wef-leading-voices-section wef-section-navy-dark wef-text-navy" role="region" aria-labelledby="leading-voices-title" aria-describedby="leading-voices-subtitle">
+    <div class="wef-voices-main-container">
+        <!-- Header -->
+        <div class="wef-voices-header">
+            <h2 id="leading-voices-title" class="wef-voices-title">Leading Voices</h2>
+            <p id="leading-voices-subtitle" class="wef-voices-subtitle">
+                Understand the perspectives of leaders and change-makers in business, politics and civil society.
+            </p>
+        </div>
+
+        <!-- Videos Container with Shadow Box -->
+        <div class="wef-voices-container-wrapper">
+            <!-- Navigation Arrows -->
+            <button class="wef-nav-arrow wef-nav-prev" id="wefNavPrev">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="15,18 9,12 15,6"></polyline>
+                </svg>
+            </button>
+            <button class="wef-nav-arrow wef-nav-next" id="wefNavNext">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9,18 15,12 9,6"></polyline>
+                </svg>
+            </button>
+            
+            <!-- Videos Carousel Container -->
+            <div class="wef-voices-carousel-container">
+                <div class="wef-voices-grid" id="wefVoicesGrid">
+                    <!-- First 4 Videos (Slide 1) -->
+                    <div class="wef-voices-slide">
+                        <!-- Video Card 1 -->
+                        <div class="wef-voice-card" data-video="video1">
+                            <div class="wef-video-container">
+                                <video class="wef-video-element" preload="metadata" controls poster="{% static 'assets/images/swami-ji-video1-cover.jpg' %}">
+                                    <source src="{% static 'videos/video1.mp4' %}" type="video/mp4">
+                                </video>
+                                <div class="wef-video-overlay"></div>
+                                <div class="wef-play-button-small">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </div>
+                                <div class="wef-duration">01:15</div>
+                            </div>
+                            <div class="wef-card-content">
+                                <div class="wef-speaker-section">
+                                    <div class="wef-speaker-avatar">
+                                        <img src="{% static 'assets/images/swami-ji-avatar.jpg' %}" alt="H.H. Pujya Swami Chidanand Saraswatiji">
+                                    </div>
+                                    <div class="wef-speaker-info">
+                                        <div class="wef-speaker-name">H.H. Pujya Swami Chidanand Saraswatiji</div>
+                                        <div class="wef-speaker-title">President & Spiritual Head, Parmarth Niketan Ashram, Rishikesh; Co-Founder, Global Interfaith WASH Alliance</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Video Card 2 -->
+                        <div class="wef-voice-card" data-video="video2">
+                            <div class="wef-video-container">
+                                <video class="wef-video-element" preload="metadata" controls poster="{% static 'assets/images/speaker-video2-cover.jpg' %}">
+                                    <source src="{% static 'videos/video2.mp4' %}" type="video/mp4">
+                                </video>
+                                <div class="wef-video-overlay"></div>
+                                <div class="wef-play-button-small">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </div>
+                                <div class="wef-duration">00:57</div>
+                            </div>
+                            <div class="wef-card-content">
+                                <div class="wef-speaker-section">
+                                    <div class="wef-speaker-avatar">
+                                        <img src="{% static 'assets/images/speaker-video2-avatar.jpg' %}" alt="Bertrand Badré">
+                                    </div>
+                                    <div class="wef-speaker-info">
+                                        <div class="wef-speaker-name">Bertrand Badré</div>
+                                        <div class="wef-speaker-title">Founder & Managing Partner, Blue like an Orange Sustainable Capital; Former Managing Director & CFO, World Bank Group</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Video Card 3 -->
+                        <div class="wef-voice-card" data-video="video3">
+                            <div class="wef-video-container">
+                                <video class="wef-video-element" preload="metadata" controls poster="{% static 'assets/images/speaker-video3-cover.jpg' %}">
+                                    <source src="{% static 'videos/video3.mp4' %}" type="video/mp4">
+                                </video>
+                                <div class="wef-video-overlay"></div>
+                                <div class="wef-play-button-small">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </div>
+                                <div class="wef-duration">00:49</div>
+                            </div>
+                            <div class="wef-card-content">
+                                <div class="wef-speaker-section">
+                                    <div class="wef-speaker-avatar">
+                                        <img src="{% static 'assets/images/speaker-video3-avatar.jpg' %}" alt="Hubert François">
+                                    </div>
+                                    <div class="wef-speaker-info">
+                                        <div class="wef-speaker-name">Hubert François</div>
+                                        <div class="wef-speaker-title">Secretary General, Indo-European Digital Federation (France)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Video Card 4 -->
+                        <div class="wef-voice-card" data-video="video4">
+                            <div class="wef-video-container">
+                                <video class="wef-video-element" preload="metadata" controls poster="{% static 'assets/images/speaker-video4-cover.jpg' %}">
+                                    <source src="{% static 'videos/video4.mp4' %}" type="video/mp4">
+                                </video>
+                                <div class="wef-video-overlay"></div>
+                                <div class="wef-play-button-small">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </div>
+                                <div class="wef-duration">01:23</div>
+                            </div>
+                            <div class="wef-card-content">
+                                <div class="wef-speaker-section">
+                                    <div class="wef-speaker-avatar">
+                                        <img src="{% static 'assets/images/speaker-video4-avatar.jpg' %}" alt="Romain Faroux">
+                                    </div>
+                                    <div class="wef-speaker-info">
+                                        <div class="wef-speaker-name">Romain Faroux</div>
+                                        <div class="wef-speaker-title">COO, La Ferme Digitale</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Second Slide - 4 More Videos -->
+                    <div class="wef-voices-slide">
+                        <!-- Video Card 5 - Narayan Rane -->
+                        <div class="wef-voice-card" data-video="video5">
+                            <div class="wef-video-container">
+                                <video class="wef-video-element" preload="metadata" controls poster="{% static 'assets/images/rane-sir-cover.jpg' %}">
+                                    <source src="{% static 'videos/rane sir.mp4' %}" type="video/mp4">
+                                </video>
+                                <div class="wef-video-overlay"></div>
+                                <div class="wef-play-button-small">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </div>
+                                <div class="wef-duration">02:20</div>
+                            </div>
+                            <div class="wef-card-content">
+                                <div class="wef-speaker-section">
+                                    <div class="wef-speaker-avatar">
+                                        <img src="{% static 'assets/images/rane-sir-avatar.jpg' %}" alt="Narayan Rane">
+                                    </div>
+                                    <div class="wef-speaker-info">
+                                        <div class="wef-speaker-name">Narayan Rane</div>
+                                        <div class="wef-speaker-title">Member of Parliament (Lok Sabha), Ratnagiri–Sindhudurg; Former Union Minister, MSME, Government of India</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Video Card 6 - Giriraj Singh -->
+                        <div class="wef-voice-card" data-video="video6">
+                            <div class="wef-video-container">
+                                <video class="wef-video-element" preload="metadata" controls poster="{% static 'assets/images/giriraj-sir-cover.jpg' %}">
+                                    <source src="{% static 'videos/giriraj final.mp4' %}" type="video/mp4">
+                                </video>
+                                <div class="wef-video-overlay"></div>
+                                <div class="wef-play-button-small">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </div>
+                                <div class="wef-duration">04:50</div>
+                            </div>
+                            <div class="wef-card-content">
+                                <div class="wef-speaker-section">
+                                    <div class="wef-speaker-avatar">
+                                        <img src="{% static 'assets/images/giriraj-sir-avatar.jpg' %}" alt="Giriraj Singh">
+                                    </div>
+                                    <div class="wef-speaker-info">
+                                        <div class="wef-speaker-name">Giriraj Singh</div>
+                                        <div class="wef-speaker-title">Union Cabinet Minister of Textiles, Government of India</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Video Card 7 - Nitin Pangotra -->
+                        <div class="wef-voice-card" data-video="video7">
+                            <div class="wef-video-container">
+                                <video class="wef-video-element" preload="metadata" controls poster="{% static 'assets/images/nitin-sir-cover.jpg' %}">
+                                    <source src="{% static 'videos/nitin sir.mp4' %}" type="video/mp4">
+                                </video>
+                                <div class="wef-video-overlay"></div>
+                                <div class="wef-play-button-small">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </div>
+                                <div class="wef-duration">01:05</div>
+                            </div>
+                            <div class="wef-card-content">
+                                <div class="wef-speaker-section">
+                                    <div class="wef-speaker-avatar">
+                                        <img src="{% static 'assets/images/nitin-sir-avatar.jpg' %}" alt="Nitin Pangotra">
+                                    </div>
+                                    <div class="wef-speaker-info">
+                                        <div class="wef-speaker-name">Nitin Pangotra</div>
+                                        <div class="wef-speaker-title">Director, India Chamber of Business and Commerce</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Video Card 8 - Coming Soon -->
+                        <div class="wef-voice-card wef-voice-card-placeholder" data-video="video8">
+                            <div class="wef-video-container">
+                                <img src="{% static 'assets/images/leading-voices-bg.png' %}" alt="Coming Soon" style="width: 100%; height: 100%; object-fit: cover;">
+                                <div class="wef-video-overlay" style="opacity: 0.8;"></div>
+                                <div class="wef-coming-soon-badge" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; z-index: 10;">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" style="margin-bottom: 0.5rem;">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="12" y1="8" x2="12" y2="16"></line>
+                                        <line x1="8" y1="12" x2="16" y2="12"></line>
+                                    </svg>
+                                    <div style="color: white; font-size: 1.125rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Coming Soon</div>
+                                </div>
+                            </div>
+                            <div class="wef-card-content">
+                                <div class="wef-speaker-section">
+                                    <div class="wef-speaker-avatar">
+                                        <div class="speaker-placeholder">
+                                            <span>TBA</span>
+                                        </div>
+                                    </div>
+                                    <div class="wef-speaker-info">
+                                        <div class="wef-speaker-name">Coming Soon</div>
+                                        <div class="wef-speaker-title">Future Leader</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Dots -->
+            <div class="wef-navigation-dots" role="tablist" aria-label="Slide navigation">
+                <button class="wef-dot active" data-slide="0" role="tab" aria-selected="true" aria-controls="wefVoicesGrid" tabindex="0"></button>
+                <button class="wef-dot" data-slide="1" role="tab" aria-selected="false" aria-controls="wefVoicesGrid" tabindex="-1"></button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="wef-section-divider navy"></div>
+
+<!-- India Chamber in the News Section - Navy Dark -->
+<section class="forum-news-section wef-section-navy-dark wef-text-navy" style="background: #0a1a33; color: var(--wef-white); padding: 5rem 0;">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <!-- Header -->
+        <div class="forum-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+            <h2 class="forum-title" style="color: var(--wef-white); font-size: 2.5rem; font-weight: 600; margin: 0;">India Chamber in the News</h2>
+            <a href="{% url 'press_release' %}" class="press-releases-link" style="color: #5294ff; text-decoration: none; font-weight: 500; display: flex; align-items: center; gap: 0.5rem;">
+                View all
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 5l7 7-7 7"></path>
+                </svg>
+            </a>
+        </div>
+
+        <!-- News Grid Container -->
+        <div class="news-grid-container" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+            <!-- Featured Large News Card (Left) -->
+            <a href="{% url 'press_release' %}" class="news-card-featured" style="background: rgba(15, 35, 70, 0.9); border-radius: 1rem; padding: 2.5rem; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; transition: all 0.3s ease; min-height: 400px;" onmouseover="this.style.background='rgba(15, 35, 70, 1)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.background='rgba(15, 35, 70, 0.9)'; this.style.transform='translateY(0)'">
+                <div>
+                    <h3 style="color: #ffffff; font-size: 2rem; font-weight: 600; margin: 0 0 1rem 0; line-height: 1.3;">Project ONE & SSGs in Partnership with MSME, GOI</h3>
+                    <p style="color: rgba(255, 255, 255, 0.7); font-size: 1.125rem; line-height: 1.6; margin: 0 0 2rem 0;">Accelerating rural development through MSME collaborations</p>
+                </div>
+                <div>
+                    <p style="color: rgba(255, 255, 255, 0.9); font-size: 0.875rem; margin: 0 0 0.5rem 0; font-weight: 500;">PIB - Press Information Bureau</p>
+                    <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.875rem; margin: 0;">Oct 12, 2025</p>
+                </div>
+            </a>
+
+            <!-- Right Column - Top News Card -->
+            <a href="{% url 'press_release' %}" class="news-card" style="background: rgba(15, 35, 70, 0.9); border-radius: 1rem; padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(15, 35, 70, 1)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.background='rgba(15, 35, 70, 0.9)'; this.style.transform='translateY(0)'">
+                <div>
+                    <h3 style="color: #ffffff; font-size: 1.25rem; font-weight: 600; margin: 0 0 0.75rem 0; line-height: 1.4;">ICBC & ICMR sign MoA: Shaping India's Healthcare Future</h3>
+                    <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; line-height: 1.5; margin: 0 0 1.5rem 0;">Marking a milestone collaboration toward smart, accessible care nationwide</p>
+                </div>
+                <div>
+                    <p style="color: rgba(255, 255, 255, 0.9); font-size: 0.875rem; margin: 0 0 0.5rem 0; font-weight: 500;">Ministry of MSME, GOI</p>
+                    <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.875rem; margin: 0;">Oct 12, 2025</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- Bottom Row - Three News Cards -->
+        <div class="news-grid-bottom" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+            <!-- News Card 1 -->
+            <a href="{% url 'press_release' %}" class="news-card" style="background: rgba(15, 35, 70, 0.9); border-radius: 1rem; padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; transition: all 0.3s ease; min-height: 200px;" onmouseover="this.style.background='rgba(15, 35, 70, 1)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.background='rgba(15, 35, 70, 0.9)'; this.style.transform='translateY(0)'">
+                <div>
+                    <h3 style="color: #ffffff; font-size: 1.125rem; font-weight: 600; margin: 0 0 0.75rem 0; line-height: 1.4;">REF Powers MSME Growth in Rural India</h3>
+                    <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; line-height: 1.5; margin: 0 0 1.5rem 0;">Evaluating progress and strategic priorities</p>
+                </div>
+                <div>
+                    <p style="color: rgba(255, 255, 255, 0.9); font-size: 0.875rem; margin: 0 0 0.5rem 0; font-weight: 500;">PIB - Press Information Bureau</p>
+                </div>
+            </a>
+
+            <!-- News Card 2 -->
+            <a href="{% url 'press_release' %}" class="news-card" style="background: rgba(15, 35, 70, 0.9); border-radius: 1rem; padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; transition: all 0.3s ease; min-height: 200px;" onmouseover="this.style.background='rgba(15, 35, 70, 1)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.background='rgba(15, 35, 70, 0.9)'; this.style.transform='translateY(0)'">
+                <div>
+                    <h3 style="color: #ffffff; font-size: 1.125rem; font-weight: 600; margin: 0 0 0.75rem 0; line-height: 1.4;">Shri Narayan Rane Reviews India Health Dialogue & MGMTZ</h3>
+                    <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; line-height: 1.5; margin: 0 0 1.5rem 0;">Evaluating progress and strategic priorities</p>
+                </div>
+                <div>
+                    <p style="color: rgba(255, 255, 255, 0.9); font-size: 0.875rem; margin: 0 0 0.5rem 0; font-weight: 500;">PIB - Press Information Bu...</p>
+                </div>
+            </a>
+
+            <!-- News Card 3 -->
+            <a href="{% url 'press_release' %}" class="news-card" style="background: rgba(15, 35, 70, 0.9); border-radius: 1rem; padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; transition: all 0.3s ease; min-height: 200px;" onmouseover="this.style.background='rgba(15, 35, 70, 1)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.background='rgba(15, 35, 70, 0.9)'; this.style.transform='translateY(0)'">
+                <div>
+                    <h3 style="color: #ffffff; font-size: 1.125rem; font-weight: 600; margin: 0 0 0.75rem 0; line-height: 1.4;">Shri Narayan Rane Reviews India Health Dialogue</h3>
+                    <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; line-height: 1.5; margin: 0 0 1.5rem 0;"></p>
+                </div>
+                <div>
+                    <p style="color: rgba(255, 255, 255, 0.9); font-size: 0.875rem; margin: 0 0 0.5rem 0; font-weight: 500;">PIB - Press Information Bu...</p>
+                    <p style="color: rgba(255, 255, 255, 0.6); font-size: 0.875rem; margin: 0;">Oct 12, 2025</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- News Ticker -->
+        <div class="news-ticker" style="background: rgba(10, 26, 51, 0.6); border-radius: 0.5rem; padding: 1rem; margin-top: 2rem; overflow: hidden; position: relative;">
+            <div class="ticker-content" style="display: flex; gap: 3rem; animation: scroll-ticker 30s linear infinite; white-space: nowrap;">
+                <span style="color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.5rem;">
+                    <svg width="6" height="6" viewBox="0 0 6 6" fill="#5294ff"><circle cx="3" cy="3" r="3"/></svg>
+                    REF Driving MSME Growth Across Rural India
+                </span>
+                <span style="color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.5rem;">
+                    <svg width="6" height="6" viewBox="0 0 6 6" fill="#5294ff"><circle cx="3" cy="3" r="3"/></svg>
+                    MoHFW Endorses Smart Gaushalas & Project ONE Future
+                </span>
+                <span style="color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.5rem;">
+                    <svg width="6" height="6" viewBox="0 0 6 6" fill="#5294ff"><circle cx="3" cy="3" r="3"/></svg>
+                    REF Driving MSME Growth Across Rural India
+                </span>
+                <span style="color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.5rem;">
+                    <svg width="6" height="6" viewBox="0 0 6 6" fill="#5294ff"><circle cx="3" cy="3" r="3"/></svg>
+                    MoHFW Endorses Smart Gaushalas & Project ONE Future
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes scroll-ticker {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Keep entangled layout on all screens - just smaller */
+        @media (max-width: 1024px) {
+            .news-grid-container {
+                grid-template-columns: 1.2fr 1fr !important;
+                gap: 0.5rem !important;
+            }
+            .news-grid-bottom {
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 0.5rem !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .news-grid-container {
+                grid-template-columns: 1.2fr 1fr !important;
+                gap: 0.4rem !important;
+            }
+            .news-grid-bottom {
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 0.4rem !important;
+            }
+        }
+    </style>
+</section>
+
+<div class="wef-section-divider navy"></div>
+
+<!-- Platforms Overview Section (Spotlight) -->
+<section class="platforms-overview-section wef-section-navy-dark wef-text-navy" style="background-image: url('{% static 'assets/images/leading-voices-bg.png' %}'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+    <div class="spotlight-container">
+        <div class="spotlight-header">
+            <h2 class="spotlight-title">Spotlight</h2>
+            <p class="spotlight-subtitle">Discover our key platforms driving economic development and innovation across India.</p>
+            <a href="{% url 'platforms:list' %}" class="spotlight-more-link">
+                View All Platforms
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </a>
+        </div>
+        <div class="platforms-container" style="background: transparent; border-radius: 1.5rem; padding: 3rem; color: white;">
+            <!-- 3-Column Grid Layout -->
+            <!-- Big White Box Wrapper for All 3 Videos -->
+            <div style="background: #FFFFFF; border-radius: 2rem; padding: 3rem; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);">
+                <div class="spotlight-videos-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-bottom: 3rem;">
+
+                    <!-- Video 1: Nutrition Innovation & Cow Economy -->
+                    <div class="spotlight-video-card" style="position: relative; border-radius: 0; overflow: hidden; aspect-ratio: 1 / 1; cursor: pointer; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15), 0 0 1px rgba(0, 0, 0, 0.1); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);" onmouseover="this.style.transform='translateY(-12px)'; this.style.boxShadow='0 20px 40px rgba(0, 0, 0, 0.25), 0 0 1px rgba(0, 0, 0, 0.1)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 16px rgba(0, 0, 0, 0.15), 0 0 1px rgba(0, 0, 0, 0.1)';" onclick="window.open('https://youtu.be/m0yNaVlo9Jk', '_blank')">
+                        <!-- Background Image -->
+                        <img src="{% static 'assets/images/nutritional-sovereignty-theme.jpg' %}" alt="Speaking Tree Podcast - Nutrition Innovation" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
+
+                        <!-- Dark Overlay with Enhanced Gradient -->
+                        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.3) 40%, rgba(0, 0, 0, 0.8) 100%); z-index: 2;"></div>
+
+                        <!-- Category Badge -->
+                        <div style="position: absolute; top: 1.5rem; left: 1.5rem; z-index: 3; display: inline-block; background: #FF6B35; color: #FFFFFF; padding: 0.5rem 1rem; border-radius: 0.25rem; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);">
+                            Nutrition & Health
+                        </div>
+
+                        <!-- Title Text Overlay -->
+                        <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 2.5rem; z-index: 3;">
+                            <h3 style="font-size: 1.875rem; font-weight: 800; margin: 0; color: #FFFFFF; line-height: 1.3; text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.3);">India's Nutrition Revolution</h3>
+                        </div>
+
+                        <!-- Play Button -->
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(255, 255, 255, 0.95); width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 3; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); transition: all 0.3s ease;" onmouseover="this.style.transform='translate(-50%, -50%) scale(1.1)'; this.style.boxShadow='0 12px 32px rgba(0, 0, 0, 0.3)';" onmouseout="this.style.transform='translate(-50%, -50%) scale(1)'; this.style.boxShadow='0 8px 24px rgba(0, 0, 0, 0.2)';">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="#FF6B35">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Video 2: India's Trillion Dollar Nutrition Economy -->
+                    <div class="spotlight-video-card" style="position: relative; border-radius: 0; overflow: hidden; aspect-ratio: 1 / 1; cursor: pointer; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15), 0 0 1px rgba(0, 0, 0, 0.1); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);" onmouseover="this.style.transform='translateY(-12px)'; this.style.boxShadow='0 20px 40px rgba(0, 0, 0, 0.25), 0 0 1px rgba(0, 0, 0, 0.1)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 16px rgba(0, 0, 0, 0.15), 0 0 1px rgba(0, 0, 0, 0.1)';" onclick="window.open('https://youtu.be/ALCW1rRuOcQ', '_blank')">
+                        <!-- Background Image -->
+                        <img src="{% static 'assets/images/economy.webp' %}" alt="India's 35 Trillion Economy" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; z-index: 1;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
+
+                        <!-- Dark Overlay with Enhanced Gradient -->
+                        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.3) 40%, rgba(0, 0, 0, 0.8) 100%); z-index: 2;"></div>
+
+                        <!-- Category Badge -->
+                        <div style="position: absolute; top: 1.5rem; left: 1.5rem; z-index: 3; display: inline-block; background: #2563EB; color: #FFFFFF; padding: 0.5rem 1rem; border-radius: 0.25rem; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);">
+                            Economic Opportunity
+                        </div>
+
+                        <!-- Title Text Overlay -->
+                        <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 2.5rem; z-index: 3;">
+                            <h3 style="font-size: 1.875rem; font-weight: 800; margin: 0; color: #FFFFFF; line-height: 1.3; text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.3);">India's $35 Trillion Opportunity</h3>
+                        </div>
+
+                        <!-- Play Button -->
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(255, 255, 255, 0.95); width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 3; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); transition: all 0.3s ease;" onmouseover="this.style.transform='translate(-50%, -50%) scale(1.1)'; this.style.boxShadow='0 12px 32px rgba(0, 0, 0, 0.3)';" onmouseout="this.style.transform='translate(-50%, -50%) scale(1)'; this.style.boxShadow='0 8px 24px rgba(0, 0, 0, 0.2)';">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="#2563EB">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Video 3: World's First Idli Currency -->
+                    <div class="spotlight-video-card" style="position: relative; border-radius: 0; overflow: hidden; aspect-ratio: 1 / 1; cursor: pointer; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15), 0 0 1px rgba(0, 0, 0, 0.1); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);" onmouseover="this.style.transform='translateY(-12px)'; this.style.boxShadow='0 20px 40px rgba(0, 0, 0, 0.25), 0 0 1px rgba(0, 0, 0, 0.1)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 16px rgba(0, 0, 0, 0.15), 0 0 1px rgba(0, 0, 0, 0.1)';" onclick="window.open('https://www.youtube.com/watch?v=cfeZSHjs9Pc', '_blank')">
+                        <!-- Background Image -->
+                        <img src="{% static 'assets/images/pof.webp' %}" alt="Project ONE FUTURE" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
+
+                        <!-- Dark Overlay with Enhanced Gradient -->
+                        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.3) 40%, rgba(0, 0, 0, 0.8) 100%); z-index: 2;"></div>
+
+                        <!-- Category Badge -->
+                        <div style="position: absolute; top: 1.5rem; left: 1.5rem; z-index: 3; display: inline-block; background: #7C3AC2; color: #FFFFFF; padding: 0.5rem 1rem; border-radius: 0.25rem; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; box-shadow: 0 4px 12px rgba(124, 58, 202, 0.3);">
+                            Innovation & Technology
+                        </div>
+
+                        <!-- Title Text Overlay -->
+                        <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 2.5rem; z-index: 3;">
+                            <h3 style="font-size: 1.375rem; font-weight: 800; margin: 0 0 0.5rem 0; color: #FFFFFF; line-height: 1.3; text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.3);">PROJECT ONE FUTURE</h3>
+                            <p style="font-size: 0.9rem; font-weight: 600; margin: 0; color: #FFFFFF; line-height: 1.4; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);">Fueling India's Growth through Sustainability and Rural Transformation</p>
+                        </div>
+
+                        <!-- Play Button -->
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(255, 255, 255, 0.95); width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 3; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); transition: all 0.3s ease;" onmouseover="this.style.transform='translate(-50%, -50%) scale(1.1)'; this.style.boxShadow='0 12px 32px rgba(0, 0, 0, 0.3)';" onmouseout="this.style.transform='translate(-50%, -50%) scale(1)'; this.style.boxShadow='0 8px 24px rgba(0, 0, 0, 0.2)';">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="#7C3AC2">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Platform Links Section -->
+                <div style="border-top: 2px solid #E5E7EB; padding-top: 2.5rem; margin-top: 1rem;">
+                    <h3 style="font-size: 1.25rem; font-weight: 700; color: #1F2937; margin: 0 0 1.5rem 0;">Related Platforms</h3>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+                        <!-- Platform 1 -->
+                        <div>
+                            <h4 style="font-size: 1rem; font-weight: 600; color: #1F2937; margin: 0 0 0.75rem 0;">Nutrition & Health</h4>
+                            <a href="{% url 'platforms:health_dialogue_v2' %}" style="color: #2563EB; font-size: 0.95rem; text-decoration: none; display: block; margin-bottom: 0.5rem; transition: color 0.3s;" onmouseover="this.style.color='#1D4ED8'" onmouseout="this.style.color='#2563EB';">India Health Dialogue</a>
+                            <a href="{% url 'platforms:rural_forum' %}" style="color: #2563EB; font-size: 0.95rem; text-decoration: none; display: block; transition: color 0.3s;" onmouseover="this.style.color='#1D4ED8'" onmouseout="this.style.color='#2563EB';">Rural Economic Forum</a>
+                        </div>
+
+                        <!-- Platform 2 -->
+                        <div>
+                            <h4 style="font-size: 1rem; font-weight: 600; color: #1F2937; margin: 0 0 0.75rem 0;">Economic Opportunity</h4>
+                            <a href="{% url 'platforms:investor_hub' %}" style="color: #2563EB; font-size: 0.95rem; text-decoration: none; display: block; margin-bottom: 0.5rem; transition: color 0.3s;" onmouseover="this.style.color='#1D4ED8'" onmouseout="this.style.color='#2563EB';">India Investor Hub</a>
+                            <a href="{% url 'platforms:sustainability' %}" style="color: #2563EB; font-size: 0.95rem; text-decoration: none; display: block; transition: color 0.3s;" onmouseover="this.style.color='#1D4ED8'" onmouseout="this.style.color='#2563EB';">Sustainability Platform</a>
+                        </div>
+
+                        <!-- Platform 3 -->
+                        <div>
+                            <h4 style="font-size: 1rem; font-weight: 600; color: #1F2937; margin: 0 0 0.75rem 0;">Innovation & Technology</h4>
+                            <a href="{% url 'platforms:innovation' %}" style="color: #2563EB; font-size: 0.95rem; text-decoration: none; display: block; margin-bottom: 0.5rem; transition: color 0.3s;" onmouseover="this.style.color='#1D4ED8'" onmouseout="this.style.color='#2563EB';">Innovation & Technology</a>
+                            <a href="{% url 'programs:entrepreneurship' %}" style="color: #2563EB; font-size: 0.95rem; text-decoration: none; display: block; transition: color 0.3s;" onmouseover="this.style.color='#1D4ED8'" onmouseout="this.style.color='#2563EB';">Entrepreneurship Program</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="wef-section-divider grey"></div>
+
+<!-- India Chamber at Glance Section -->
+<section class="ic-at-glance" id="ic-at-glance" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e293b 100%); padding: 5rem 0; min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden;">
+    <div class="ic-glance-container" style="max-width: 1400px; margin: 0 auto; padding: 0 2rem; width: 100%; display: flex; flex-direction: column; gap: 2rem;">
+        <!-- Section Heading -->
+        <div class="ic-glance-header" style="text-align: center; margin-bottom: 1rem;">
+            <h2 class="ic-glance-title" style="font-size: 2.75rem; font-weight: 700; color: #ffffff; letter-spacing: -0.02em; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); margin: 0; position: relative; display: inline-block;">
+                India Chamber at Glance
+            </h2>
+            <style>
+                .ic-glance-title::after {
+                    content: '';
+                    display: block;
+                    width: 80px;
+                    height: 4px;
+                    background: linear-gradient(90deg, #3b82f6, #60a5fa);
+                    margin: 0.75rem auto 0;
+                    border-radius: 2px;
+                }
+            </style>
+        </div>
+
+        <!-- Main Events Carousel -->
+        <div class="ic-glance-main" style="flex: 1; display: flex; align-items: center;">
+            <div class="ic-glance-carousel" style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; width: 100%;">
+                <!-- Stacked Image Deck -->
+                <div class="ic-carousel-images" style="position: relative; height: 420px; perspective: 1200px; width: 100%; max-width: 500px;">
+                    <div class="ic-carousel-card" data-index="0" style="position: absolute; width: 100%; height: 100%; border-radius: 1.25rem; overflow: hidden; transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
+                        <img src="{% static 'assets/images/event-moa-icmr.png' %}" alt="MOA Signing between India Chamber and ICMR" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="ic-carousel-card" data-index="1" style="position: absolute; width: 100%; height: 100%; border-radius: 1.25rem; overflow: hidden; transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
+                        <img src="{% static 'assets/images/event-ihd-summit.png' %}" alt="India Health Dialogue Summit" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="ic-carousel-card" data-index="2" style="position: absolute; width: 100%; height: 100%; border-radius: 1.25rem; overflow: hidden; transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
+                        <img src="{% static 'assets/images/event-mou-ima.png' %}" alt="MOU with IMA" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="ic-carousel-card" data-index="3" style="position: absolute; width: 100%; height: 100%; border-radius: 1.25rem; overflow: hidden; transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
+                        <img src="{% static 'assets/images/event-manufacturing-dialogue.png' %}" alt="India Manufacturing Dialogue Launch" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="ic-carousel-card" data-index="4" style="position: absolute; width: 100%; height: 100%; border-radius: 1.25rem; overflow: hidden; transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
+                        <img src="{% static 'assets/images/event-maharashtra-roundtable.png' %}" alt="Roundtable with Maharashtra Government" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="ic-carousel-card" data-index="5" style="position: absolute; width: 100%; height: 100%; border-radius: 1.25rem; overflow: hidden; transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
+                        <img src="{% static 'assets/images/event-ceo-roundtable.png' %}" alt="CEO Roundtable" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                </div>
+
+                <!-- Content Panel -->
+                <div class="ic-carousel-content" style="padding: 2rem 0;">
+                    <div class="ic-carousel-label" style="display: inline-block; padding: 0.5rem 1rem; background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 2rem; font-size: 0.875rem; font-weight: 600; color: #60a5fa; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1.5rem;">Our Impact</div>
+                    <h2 class="ic-carousel-title" style="font-size: 2.5rem; font-weight: 600; color: #ffffff; margin-bottom: 1.25rem; line-height: 1.2; transition: opacity 0.4s ease, transform 0.4s ease;">Architecting India's Economic Future</h2>
+                    <p class="ic-carousel-description" style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.75); line-height: 1.7; margin-bottom: 2rem; transition: opacity 0.4s ease, transform 0.4s ease;">
+                        India Chamber facilitates world-class integration for its global members to create economic and development impact through public and private sector operations, advisory services, and knowledge support.
+                    </p>
+
+                    <!-- Navigation -->
+                    <div class="ic-carousel-nav" style="display: flex; align-items: center; gap: 1.5rem;">
+                        <button class="ic-carousel-arrow ic-arrow-prev" aria-label="Previous" style="width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); color: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M15 18l-6-6 6-6"/>
+                            </svg>
+                        </button>
+                        <div class="ic-carousel-dots" style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; max-width: 180px;">
+                            <span class="ic-dot active" data-index="0" style="width: 8px; height: 8px; border-radius: 50%; background: #3b82f6; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 0 10px rgba(59, 130, 246, 0.6); transform: scale(1.2);"></span>
+                            <span class="ic-dot" data-index="1" style="width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); cursor: pointer; transition: all 0.3s ease;"></span>
+                            <span class="ic-dot" data-index="2" style="width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); cursor: pointer; transition: all 0.3s ease;"></span>
+                            <span class="ic-dot" data-index="3" style="width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); cursor: pointer; transition: all 0.3s ease;"></span>
+                            <span class="ic-dot" data-index="4" style="width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); cursor: pointer; transition: all 0.3s ease;"></span>
+                            <span class="ic-dot" data-index="5" style="width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); cursor: pointer; transition: all 0.3s ease;"></span>
+                        </div>
+                        <button class="ic-carousel-arrow ic-arrow-next" aria-label="Next" style="width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); color: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 18l6-6-6-6"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bands: Partners & Platforms -->
+        <div class="ic-glance-bands" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <!-- Partners Band -->
+            <div class="ic-band ic-band-partners" style="padding: 1.5rem 2rem; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 1rem; transition: all 0.3s ease;">
+                <div class="ic-band-header" style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                    <span class="ic-band-icon" style="width: 36px; height: 36px; border-radius: 0.5rem; background: rgba(59, 130, 246, 0.15); display: flex; align-items: center; justify-content: center; color: #60a5fa;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </span>
+                    <h3 class="ic-band-title" style="font-size: 1rem; font-weight: 600; color: #ffffff; margin: 0;">Key Partners</h3>
+                </div>
+                <div class="ic-band-logos ic-partner-logos" style="display: flex; align-items: stretch; gap: 1rem; flex-wrap: wrap; flex: 1;">
+                    <div class="ic-partner-logo-item" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 1rem 1.25rem; background: rgba(255, 255, 255, 0.05); border-radius: 0.75rem; transition: all 0.3s ease; flex: 1; min-width: 100px;">
+                        <img src="{% static 'assets/images/msme-logo.png' %}" alt="Ministry of MSME" style="height: 80px; width: auto; max-width: 180px; object-fit: contain; opacity: 1; transition: all 0.3s ease; background: rgba(255, 255, 255, 0.95); padding: 8px; border-radius: 8px;">
+                        <span style="font-size: 0.8rem; color: rgba(255, 255, 255, 0.8); font-weight: 500; text-align: center;">Ministry of MSME</span>
+                    </div>
+                    <div class="ic-partner-logo-item" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 1rem 1.25rem; background: rgba(255, 255, 255, 0.05); border-radius: 0.75rem; transition: all 0.3s ease; flex: 1; min-width: 100px;">
+                        <img src="{% static 'media/images/logos/logo_black.9e68837707eb30c0ae2f.png' %}" alt="India Chamber" style="height: 80px; width: auto; max-width: 180px; object-fit: contain; opacity: 1; transition: all 0.3s ease; background: rgba(255, 255, 255, 0.95); padding: 8px; border-radius: 8px;">
+                        <span style="font-size: 0.8rem; color: rgba(255, 255, 255, 0.8); font-weight: 500; text-align: center;">India Chamber</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Platforms Band -->
+            <div class="ic-band ic-band-platforms" style="padding: 1.5rem 2rem; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 1rem; transition: all 0.3s ease;">
+                <div class="ic-band-header" style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                    <span class="ic-band-icon" style="width: 36px; height: 36px; border-radius: 0.5rem; background: rgba(59, 130, 246, 0.15); display: flex; align-items: center; justify-content: center; color: #60a5fa;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21"/>
+                            <line x1="12" y1="17" x2="12" y2="21"/>
+                        </svg>
+                    </span>
+                    <h3 class="ic-band-title" style="font-size: 1rem; font-weight: 600; color: #ffffff; margin: 0;">Our Platforms</h3>
+                </div>
+                <div class="ic-platforms-list" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                    <a href="/rural-economic-forum/" style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1rem; background: rgba(255, 255, 255, 0.05); border-radius: 0.5rem; color: rgba(255, 255, 255, 0.85); text-decoration: none; transition: all 0.3s ease; font-size: 0.9rem;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                        Rural Economic Forum
+                    </a>
+                    <a href="/india-health-dialogue/" style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1rem; background: rgba(255, 255, 255, 0.05); border-radius: 0.5rem; color: rgba(255, 255, 255, 0.85); text-decoration: none; transition: all 0.3s ease; font-size: 0.9rem;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                        India Health Dialogue
+                    </a>
+                    <a href="/smart-sustainable-gaushala/" style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1rem; background: rgba(255, 255, 255, 0.05); border-radius: 0.5rem; color: rgba(255, 255, 255, 0.85); text-decoration: none; transition: all 0.3s ease; font-size: 0.9rem;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                        Smart Sustainable Gaushala
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* IC at Glance Carousel Card Positions */
+        .ic-carousel-card[data-position="front"] {
+            z-index: 4 !important;
+            transform: translateZ(0) scale(1) !important;
+            opacity: 1 !important;
+        }
+        .ic-carousel-card[data-position="back1"] {
+            z-index: 3 !important;
+            transform: translateZ(-60px) translateY(15px) scale(0.95) !important;
+            opacity: 0.7 !important;
+        }
+        .ic-carousel-card[data-position="back2"] {
+            z-index: 2 !important;
+            transform: translateZ(-120px) translateY(30px) scale(0.9) !important;
+            opacity: 0.4 !important;
+        }
+        .ic-carousel-card[data-position="back3"] {
+            z-index: 1 !important;
+            transform: translateZ(-180px) translateY(45px) scale(0.85) !important;
+            opacity: 0.2 !important;
+        }
+        .ic-carousel-card[data-position="hidden"] {
+            z-index: 0 !important;
+            transform: translateZ(-240px) translateY(60px) scale(0.8) !important;
+            opacity: 0 !important;
+            pointer-events: none;
+        }
+        .ic-carousel-arrow:hover {
+            background: #3b82f6;
+            border-color: #3b82f6;
+            transform: scale(1.1);
+        }
+        .ic-dot:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+        .ic-dot.active {
+            background: #3b82f6;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.6);
+            transform: scale(1.2);
+        }
+        .ic-band:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(59, 130, 246, 0.2);
+        }
+        .ic-partner-logo-item:hover {
+            background: rgba(59, 130, 246, 0.1);
+            transform: translateY(-2px);
+        }
+        .ic-partner-logo-item:hover img {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+        .ic-platforms-list a:hover {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            transform: translateX(5px);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .ic-glance-carousel {
+                grid-template-columns: 1fr !important;
+                gap: 2rem !important;
+            }
+            .ic-carousel-images {
+                max-width: 100% !important;
+                margin: 0 auto;
+            }
+            .ic-glance-bands {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .ic-glance-title {
+                font-size: 2rem !important;
+            }
+            .ic-carousel-title {
+                font-size: 1.75rem !important;
+            }
+            .ic-carousel-description {
+                font-size: 1rem !important;
+            }
+            .ic-carousel-images {
+                height: 350px !important;
+            }
+        }
+    </style>
+</section>
+
+<div class="wef-section-divider grey"></div>
+
+<!-- IC at Glance Section -->
+<style>
+/* IC at Glance Section Styles */
+.ic-at-glance {
+    background: linear-gradient(135deg, #0a1628 0%, #0f1f3d 50%, #0a1628 100%);
+    padding: 5rem 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.ic-glance-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+/* Section Heading */
+.ic-glance-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.ic-glance-title {
+    font-size: 2.75rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    margin: 0;
+    position: relative;
+    display: inline-block;
+}
+
+.ic-glance-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #3b82f6, #60a5fa);
+    margin: 0.75rem auto 0;
+    border-radius: 2px;
+}
+
+/* Main Carousel Section */
+.ic-glance-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.ic-glance-carousel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    width: 100%;
+}
+
+/* Stacked Image Deck */
+.ic-carousel-images {
+    position: relative;
+    height: 450px;
+    perspective: 1200px;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.ic-carousel-card {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+}
+
+.ic-carousel-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Card Stack Positions */
+.ic-carousel-card[data-position="front"] {
+    z-index: 4;
+    transform: translateZ(0) scale(1);
+    opacity: 1;
+}
+
+.ic-carousel-card[data-position="back1"] {
+    z-index: 3;
+    transform: translateZ(-60px) translateY(15px) scale(0.95);
+    opacity: 0.7;
+}
+
+.ic-carousel-card[data-position="back2"] {
+    z-index: 2;
+    transform: translateZ(-120px) translateY(30px) scale(0.9);
+    opacity: 0.4;
+}
+
+.ic-carousel-card[data-position="back3"] {
+    z-index: 1;
+    transform: translateZ(-180px) translateY(45px) scale(0.85);
+    opacity: 0.2;
+}
+
+.ic-carousel-card[data-position="hidden"] {
+    z-index: 0;
+    transform: translateZ(-240px) translateY(60px) scale(0.8);
+    opacity: 0;
+}
+
+/* Content Panel */
+.ic-carousel-content {
+    padding: 2rem 0;
+}
+
+.ic-carousel-label {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 2rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #60a5fa;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+}
+
+.ic-carousel-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 1.25rem;
+    line-height: 1.2;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.ic-carousel-description {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Navigation Controls */
+.ic-carousel-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.ic-carousel-arrow {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.ic-carousel-arrow:hover {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    transform: scale(1.1);
+}
+
+.ic-carousel-dots {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 200px;
+}
+
+.ic-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.ic-dot:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.ic-dot.active {
+    background: #3b82f6;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.6);
+    transform: scale(1.2);
+}
+
+/* Bottom Bands */
+.ic-glance-bands {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.ic-band {
+    padding: 2rem 2.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+}
+
+.ic-band:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(59, 130, 246, 0.2);
+}
+
+.ic-band-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.ic-band-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 0.5rem;
+    background: rgba(59, 130, 246, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #60a5fa;
+}
+
+.ic-band-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0;
+}
+
+/* Partners Band */
+.ic-partner-logos {
+    display: flex;
+    align-items: stretch;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.ic-partner-logo-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1.25rem 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+    flex: 1;
+    min-width: 120px;
+}
+
+.ic-partner-logo-item:hover {
+    background: rgba(59, 130, 246, 0.1);
+    transform: translateY(-2px);
+}
+
+.ic-partner-logo-img {
+    height: 80px;
+    width: auto;
+    max-width: 160px;
+    object-fit: contain;
+    opacity: 1;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.ic-partner-logo-item:hover .ic-partner-logo-img {
+    opacity: 1;
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.ic-partner-name {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+    text-align: center;
+}
+
+.ic-partner-logo-item:hover .ic-partner-name {
+    color: #60a5fa;
+}
+
+/* Initiatives Band */
+.ic-initiatives-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+}
+
+.ic-initiative-item {
+    padding: 1.25rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 0.75rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.ic-initiative-item:hover {
+    background: rgba(59, 130, 246, 0.1);
+    transform: translateY(-3px);
+}
+
+.ic-initiative-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 0.75rem;
+    border-radius: 0.5rem;
+    background: rgba(59, 130, 246, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #60a5fa;
+}
+
+.ic-initiative-name {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.ic-initiative-desc {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.5;
+}
+
+.ic-initiative-item:hover .ic-initiative-name {
+    color: #60a5fa;
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+    .ic-glance-carousel {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .ic-carousel-images {
+        height: 380px;
+        max-width: 100%;
+    }
+
+    .ic-glance-bands {
+        grid-template-columns: 1fr;
+    }
+
+    .ic-carousel-title {
+        font-size: 2rem;
+    }
+
+    .ic-glance-title {
+        font-size: 2.25rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .ic-at-glance {
+        padding: 3rem 0;
+    }
+
+    .ic-glance-container {
+        padding: 0 1rem;
+    }
+
+    .ic-carousel-images {
+        height: 320px;
+    }
+
+    .ic-carousel-title {
+        font-size: 1.75rem;
+    }
+
+    .ic-carousel-description {
+        font-size: 1rem;
+    }
+
+    .ic-initiatives-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<!-- Newsletter Section - Navy Light -->
+<section class="minimal-newsletter-section wef-section-navy-light wef-text-navy">
+    <div class="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12 text-center">
+        <div class="newsletter-badge" style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.1); padding: 0.5rem 1rem; border-radius: 2rem; margin-bottom: 1.5rem; color: var(--wef-white);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span>Newsletter</span>
+        </div>
+
+        <h2 class="newsletter-main-heading" style="color: var(--wef-white); font-size: 2.5rem; font-weight: 600; margin-bottom: 1rem;">Stay Updated</h2>
+
+        <p class="newsletter-main-desc" style="color: var(--text-navy-secondary); font-size: 1.125rem; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;">
+            Get the latest updates on India Chamber initiatives and economic insights
+        </p>
+
+        <form class="newsletter-main-form" id="newsletter-main-form">
+            <div class="newsletter-main-input-group">
+                <input 
+                    type="email" 
+                    placeholder="Enter your email" 
+                    required 
+                    class="newsletter-main-input"
+                >
+                <button type="submit" class="newsletter-main-button">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22,2 15,22 11,13 2,9 22,2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </form>
+
+        <p class="newsletter-community-text" style="color: var(--text-navy-secondary); font-size: 0.875rem; margin-top: 1rem;">
+            Join 5,000+ members in our community
+        </p>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'assets/js/perspectives.js' %}?v=3.0"></script>
+
+<!-- IC at Glance Carousel JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    initICGlanceCarousel();
+});
+
+function initICGlanceCarousel() {
+    const carouselImages = document.querySelector('.ic-carousel-images');
+    const cards = document.querySelectorAll('.ic-carousel-card');
+    const dots = document.querySelectorAll('.ic-dot');
+    const prevBtn = document.querySelector('.ic-arrow-prev');
+    const nextBtn = document.querySelector('.ic-arrow-next');
+    const titleEl = document.querySelector('.ic-carousel-title');
+    const descEl = document.querySelector('.ic-carousel-description');
+
+    if (!cards.length || !dots.length) return;
+
+    const carouselData = [
+        {
+            title: "Strategic Partnership with ICMR",
+            desc: "Signing of Memorandum of Agreement with Indian Council of Medical Research to advance healthcare innovation and research collaboration."
+        },
+        {
+            title: "India Health Dialogue Summit",
+            desc: "National platform bringing together healthcare leaders, policymakers, and industry experts to shape India's health ecosystem."
+        },
+        {
+            title: "MOU with Indian Medical Association",
+            desc: "Collaborative partnership to strengthen healthcare delivery and medical education across India."
+        },
+        {
+            title: "India Manufacturing Dialogue Launch",
+            desc: "Launching comprehensive platform to accelerate India's manufacturing capabilities and global competitiveness."
+        },
+        {
+            title: "Roundtable with Maharashtra Government",
+            desc: "Policy dialogue with state leadership to drive economic development and create business opportunities."
+        },
+        {
+            title: "CEO Roundtable Series",
+            desc: "Executive forums connecting business leaders to discuss strategies for growth and innovation in Indian markets."
+        }
+    ];
+
+    let currentIndex = 0;
+    const totalCards = cards.length;
+    let autoplayInterval;
+
+    // Position cards in 3D stack
+    function updateCarousel(animated = true) {
+        cards.forEach((card, index) => {
+            const offset = (index - currentIndex + totalCards) % totalCards;
+
+            // Clear any inline styles first
+            card.style.opacity = '';
+            card.style.zIndex = '';
+            card.style.transform = '';
+
+            if (offset === 0) {
+                card.setAttribute('data-position', 'front');
+            } else if (offset === 1) {
+                card.setAttribute('data-position', 'back1');
+            } else if (offset === 2) {
+                card.setAttribute('data-position', 'back2');
+            } else if (offset === 3) {
+                card.setAttribute('data-position', 'back3');
+            } else {
+                card.setAttribute('data-position', 'hidden');
+            }
+        });
+
+        // Update dots
+        dots.forEach((dot, index) => {
+            if (index === currentIndex) {
+                dot.classList.add('active');
+                dot.style.background = '#3b82f6';
+                dot.style.boxShadow = '0 0 10px rgba(59, 130, 246, 0.6)';
+                dot.style.transform = 'scale(1.2)';
+            } else {
+                dot.classList.remove('active');
+                dot.style.background = 'rgba(255, 255, 255, 0.25)';
+                dot.style.boxShadow = 'none';
+                dot.style.transform = 'scale(1)';
+            }
+        });
+
+        // Update content with fade effect
+        if (titleEl && descEl && carouselData[currentIndex]) {
+            titleEl.style.opacity = '0';
+            descEl.style.opacity = '0';
+
+            setTimeout(() => {
+                titleEl.textContent = carouselData[currentIndex].title;
+                descEl.textContent = carouselData[currentIndex].desc;
+                titleEl.style.opacity = '1';
+                descEl.style.opacity = '1';
+            }, 200);
+        }
+    }
+
+    // Navigation functions
+    function nextSlide() {
+        currentIndex = (currentIndex + 1) % totalCards;
+        updateCarousel();
+        resetAutoplay();
+    }
+
+    function prevSlide() {
+        currentIndex = (currentIndex - 1 + totalCards) % totalCards;
+        updateCarousel();
+        resetAutoplay();
+    }
+
+    function goToSlide(index) {
+        currentIndex = index;
+        updateCarousel();
+        resetAutoplay();
+    }
+
+    // Autoplay
+    function startAutoplay() {
+        autoplayInterval = setInterval(nextSlide, 5000);
+    }
+
+    function stopAutoplay() {
+        if (autoplayInterval) {
+            clearInterval(autoplayInterval);
+        }
+    }
+
+    function resetAutoplay() {
+        stopAutoplay();
+        startAutoplay();
+    }
+
+    // Event listeners
+    if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+    if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => goToSlide(index));
+    });
+
+    // Pause autoplay on hover
+    if (carouselImages) {
+        carouselImages.addEventListener('mouseenter', stopAutoplay);
+        carouselImages.addEventListener('mouseleave', startAutoplay);
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowLeft') prevSlide();
+        if (e.key === 'ArrowRight') nextSlide();
+    });
+
+    // Initialize
+    updateCarousel(false);
+    startAutoplay();
+}
+</script>
+{% endblock %}

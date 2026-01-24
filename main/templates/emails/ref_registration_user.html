@@ -1,0 +1,193 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REF 2026 Registration Confirmed</title>
+</head>
+<body style="margin: 0; padding: 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+    <div style="max-width: 650px; margin: 40px auto; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);">
+        <!-- Header -->
+        <div style="background: linear-gradient(135deg, #1e40af 0%, #7c3aed 100%); padding: 50px 30px; text-align: center;">
+            <div style="background: white; width: 90px; height: 90px; border-radius: 50%; margin: 0 auto 25px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);">
+                <img src="https://{{ request.get_host }}{% static 'assets/images/ichamber-backup/logos/logo_black.png' %}" alt="India Chamber" style="max-width: 70px; max-height: 70px;">
+            </div>
+            <h1 style="color: white; margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.5px; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);">🎉 Welcome to REF 2026!</h1>
+            <p style="color: #e0e7ff; margin: 15px 0 0 0; font-size: 18px; font-weight: 500;">Rural Economic Forum 2026</p>
+            <p style="color: #c7d2fe; margin: 8px 0 0 0; font-size: 15px;">February 2026 • New Delhi, India</p>
+        </div>
+        
+        <!-- Success Message -->
+        <div style="padding: 40px 30px 30px;">
+            <div style="background: linear-gradient(135deg, #dcfce7 0%, #d1fae5 100%); border-left: 5px solid #16a34a; padding: 25px; margin: 0 0 35px 0; border-radius: 10px; box-shadow: 0 2px 10px rgba(22, 163, 74, 0.1);">
+                <h2 style="color: #15803d; margin: 0 0 12px 0; font-size: 22px; font-weight: 700;">✓ Registration Confirmed!</h2>
+                <p style="color: #166534; font-size: 15px; margin: 0; line-height: 1.7;">
+                    Thank you <strong>{{ user_name }}</strong> for registering for the Rural Economic Forum 2026! Your registration has been successfully received and confirmed.
+                </p>
+            </div>
+            
+            <!-- Registration Details -->
+            <h3 style="color: #1e293b; margin: 0 0 20px 0; font-size: 20px; font-weight: 700; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px;">
+                📋 Your Registration Details
+            </h3>
+            
+            <div style="background: #f8fafc; padding: 25px; border-radius: 10px; margin: 0 0 30px 0; border: 1px solid #e2e8f0;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr>
+                        <td style="padding: 12px 0; border-bottom: 1px solid #e2e8f0;">
+                            <span style="color: #64748b; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Full Name</span>
+                        </td>
+                        <td style="padding: 12px 0; border-bottom: 1px solid #e2e8f0; text-align: right;">
+                            <span style="color: #1e293b; font-size: 15px; font-weight: 600;">{{ full_name }}</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px 0; border-bottom: 1px solid #e2e8f0;">
+                            <span style="color: #64748b; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Email</span>
+                        </td>
+                        <td style="padding: 12px 0; border-bottom: 1px solid #e2e8f0; text-align: right;">
+                            <span style="color: #1e293b; font-size: 15px;">{{ email }}</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px 0; border-bottom: 1px solid #e2e8f0;">
+                            <span style="color: #64748b; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Phone</span>
+                        </td>
+                        <td style="padding: 12px 0; border-bottom: 1px solid #e2e8f0; text-align: right;">
+                            <span style="color: #1e293b; font-size: 15px;">{{ phone }}</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px 0; border-bottom: 1px solid #e2e8f0;">
+                            <span style="color: #64748b; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Organization</span>
+                        </td>
+                        <td style="padding: 12px 0; border-bottom: 1px solid #e2e8f0; text-align: right;">
+                            <span style="color: #1e293b; font-size: 15px; font-weight: 600;">{{ organization }}</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px 0; border-bottom: 1px solid #e2e8f0;">
+                            <span style="color: #64748b; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Position</span>
+                        </td>
+                        <td style="padding: 12px 0; border-bottom: 1px solid #e2e8f0; text-align: right;">
+                            <span style="color: #1e293b; font-size: 15px;">{{ position }}</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px 0; border-bottom: 1px solid #e2e8f0;">
+                            <span style="color: #64748b; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Country</span>
+                        </td>
+                        <td style="padding: 12px 0; border-bottom: 1px solid #e2e8f0; text-align: right;">
+                            <span style="color: #1e293b; font-size: 15px; font-weight: 600;">{{ country }}</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px 0; border-bottom: 1px solid #e2e8f0;">
+                            <span style="color: #64748b; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Area of Interest</span>
+                        </td>
+                        <td style="padding: 12px 0; border-bottom: 1px solid #e2e8f0; text-align: right;">
+                            <span style="color: #1e293b; font-size: 15px;">{{ area_of_interest }}</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px 0; border-bottom: 1px solid #e2e8f0;">
+                            <span style="color: #64748b; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Dietary Requirements</span>
+                        </td>
+                        <td style="padding: 12px 0; border-bottom: 1px solid #e2e8f0; text-align: right;">
+                            <span style="color: #1e293b; font-size: 15px;">{{ dietary_requirements }}</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px 0; border-bottom: 1px solid #e2e8f0;">
+                            <span style="color: #64748b; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Accommodation Needed</span>
+                        </td>
+                        <td style="padding: 12px 0; border-bottom: 1px solid #e2e8f0; text-align: right;">
+                            <span style="color: #1e293b; font-size: 15px;">{{ accommodation_needed }}</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 12px 0;">
+                            <span style="color: #64748b; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Payment Mode</span>
+                        </td>
+                        <td style="padding: 12px 0; text-align: right;">
+                            <span style="color: #1e293b; font-size: 15px; font-weight: 600;">{{ payment_mode }}</span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            
+            <!-- Event Details -->
+            <div style="background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 100%); padding: 25px; border-radius: 10px; margin: 0 0 30px 0; border-left: 5px solid #3b82f6;">
+                <h3 style="color: #1e40af; margin: 0 0 15px 0; font-size: 18px; font-weight: 700;">📅 Event Information</h3>
+                <p style="color: #1e3a8a; font-size: 15px; margin: 0 0 10px 0; line-height: 1.6;">
+                    <strong>Event:</strong> Rural Economic Forum 2026<br>
+                    <strong>Theme:</strong> "Ruralisation 2.0: Local Wisdom, Global Impact"<br>
+                    <strong>Date:</strong> February 2026<br>
+                    <strong>Venue:</strong> New Delhi, India<br>
+                    <strong>Format:</strong> 2-Day Global Summit
+                </p>
+            </div>
+            
+            <!-- Brochure Attachment Notice -->
+            <div style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); padding: 25px; border-radius: 10px; margin: 0 0 30px 0; border-left: 5px solid #f59e0b;">
+                <h3 style="color: #92400e; margin: 0 0 12px 0; font-size: 18px; font-weight: 700;">📎 REF 2026 Brochure Attached</h3>
+                <p style="color: #78350f; font-size: 15px; margin: 0; line-height: 1.7;">
+                    We've attached the official <strong>REF 2026 Brochure</strong> to this email. Please download and review it for complete event details, agenda, speakers, and participation opportunities.
+                </p>
+            </div>
+            
+            <!-- Next Steps -->
+            <h3 style="color: #1e293b; margin: 0 0 20px 0; font-size: 20px; font-weight: 700; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px;">
+                🚀 What Happens Next?
+            </h3>
+            
+            <div style="background: #ffffff; padding: 0; margin: 0 0 30px 0;">
+                <div style="padding: 18px 20px; border-left: 4px solid #3b82f6; margin-bottom: 12px; background: #f8fafc; border-radius: 6px;">
+                    <p style="color: #1e293b; font-size: 15px; margin: 0; line-height: 1.7;">
+                        <strong>1.</strong> Our team will review your registration and verify your details.
+                    </p>
+                </div>
+                <div style="padding: 18px 20px; border-left: 4px solid #8b5cf6; margin-bottom: 12px; background: #f8fafc; border-radius: 6px;">
+                    <p style="color: #1e293b; font-size: 15px; margin: 0; line-height: 1.7;">
+                        <strong>2.</strong> You'll receive confirmation and further instructions via email.
+                    </p>
+                </div>
+                <div style="padding: 18px 20px; border-left: 4px solid #ec4899; margin-bottom: 12px; background: #f8fafc; border-radius: 6px;">
+                    <p style="color: #1e293b; font-size: 15px; margin: 0; line-height: 1.7;">
+                        <strong>3.</strong> Payment and accommodation details will be shared soon.
+                    </p>
+                </div>
+                <div style="padding: 18px 20px; border-left: 4px solid #10b981; background: #f8fafc; border-radius: 6px;">
+                    <p style="color: #1e293b; font-size: 15px; margin: 0; line-height: 1.7;">
+                        <strong>4.</strong> Stay tuned for event updates, speaker announcements, and agenda details!
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Contact Information -->
+            <div style="background: #f1f5f9; padding: 20px; border-radius: 8px; margin: 30px 0 0 0; text-align: center;">
+                <p style="color: #64748b; font-size: 15px; margin: 0 0 10px 0; line-height: 1.6;">
+                    <strong>Questions or need assistance?</strong><br>
+                    Contact us at <a href="mailto:{{ admin_email }}" style="color: #2563eb; text-decoration: none; font-weight: 600;">{{ admin_email }}</a>
+                </p>
+                <p style="color: #94a3b8; font-size: 14px; margin: 10px 0 0 0;">
+                    Visit <a href="https://ichamber.org" style="color: #2563eb; text-decoration: none; font-weight: 600;">ichamber.org</a> for more information
+                </p>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div style="background: linear-gradient(135deg, #1e293b 0%, #334155 100%); padding: 35px 30px; text-align: center;">
+            <p style="color: white; font-size: 16px; margin: 0 0 15px 0; font-weight: 700;">
+                See you at REF 2026! 🌾🌍
+            </p>
+            <p style="color: #94a3b8; font-size: 14px; margin: 0 0 8px 0; font-weight: 600;">
+                India Chamber of Business and Commerce
+            </p>
+            <p style="color: #64748b; font-size: 13px; margin: 0;">
+                © 2025 India Chamber. All rights reserved.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

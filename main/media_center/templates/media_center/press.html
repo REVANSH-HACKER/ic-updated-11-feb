@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Press Release - IChamber | Indian Chamber of Commerce</title>
+    <meta name="description" content="Latest press releases and media coverage of Indian Chamber of Commerce initiatives and partnerships.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Serif+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    {% load static %}<link rel="stylesheet" href="{% static 'assets/css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/animations.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/press-release.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/india-chamber-navbar.css' %}">
+</head>
+<body>
+    <!-- Header -->
+    <nav class="india-chamber-nav">
+        <div class="navbar">
+            <!-- Logo -->
+            <div class="logo">
+                <img src="{% static 'media/images/logos/logo_black.9e68837707eb30c0ae2f.png' %}" alt="Logo" />
+                INDIA CHAMBER
+            </div>
+
+            <!-- Menu -->
+            <div class="menu">
+                <a href="/">Home</a>
+
+                <div class="dropdown">
+                    <a href="#">Platforms ▾</a>
+                    <div class="dropdown-content">
+                        <a href="/india-investor-hub/">India Investor Hub</a>
+                        <a href="/india-health-dialogue/">India Health Dialogue</a>
+                        <a href="/rural-economic-forum/">Rural Economic Forum</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <a href="#">Program ▾</a>
+                    <div class="dropdown-content">
+                        <a href="/project-one-future/">Project One Future</a>
+                        <a href="/smart-sustainable-gaushala/">Smart Sustainable Gaushala (SSG)</a>
+                    </div>
+                </div>
+
+                <a href="/contact/">Contact Us</a>
+            </div>
+
+            <!-- Right Icons -->
+            <div class="right-icons">
+                <a href="/join/" class="join-btn">Join Us</a>
+                <button class="icon-btn" id="hamburger">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <button class="close-btn" id="closeSidebar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <h3>Quick Links</h3>
+        <a href="/">Home</a>
+        <a href="/india-investor-hub/">India Investor Hub</a>
+        <a href="/india-health-dialogue/">India Health Dialogue</a>
+        <a href="/rural-economic-forum/">Rural Economic Forum</a>
+        <a href="/project-one-future/">Project One Future</a>
+        <a href="/smart-sustainable-gaushala/">Smart Sustainable Gaushala (SSG)</a>
+        <a href="/contact/">Contact Us</a>
+        <a href="/join/" class="join-btn">Join Us</a>
+    </div>
+
+    <script>
+        // Hamburger Menu Toggle
+        document.getElementById('hamburger').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('active');
+        });
+
+        document.getElementById('closeSidebar').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.remove('active');
+        });
+    </script>
+
+    <!-- Hero Section -->
+    <section class="press-release-hero">
+        <div class="press-release-hero-bg">
+            <!-- Premium Gradient Meshes -->
+            <div class="press-release-gradient-mesh-1"></div>
+            <div class="press-release-gradient-mesh-2"></div>
+            <div class="press-release-gradient-mesh-3"></div>
+            
+            <!-- Sophisticated Grid -->
+            <div class="press-release-animated-grid"></div>
+            
+            <!-- Floating Particles -->
+            <div class="press-release-particles">
+                <div class="press-release-particle"></div>
+                <div class="press-release-particle"></div>
+                <div class="press-release-particle"></div>
+                <div class="press-release-particle"></div>
+                <div class="press-release-particle"></div>
+            </div>
+        </div>
+        
+        <div class="press-release-hero-grid">
+            <!-- Hero Content -->
+            <div class="press-release-hero-content">
+                <div class="press-release-hero-badge">
+                    <div class="badge-glow"></div>
+                    <div class="badge-content">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m8 3 4 8 5-5v11H5V6l3-3z"></path>
+                        </svg>
+                        <span>Media Coverage</span>
+                    </div>
+                </div>
+                
+                <div class="press-release-hero-text">
+                    <h1 class="press-release-main-title">
+                        <div class="title-line">PRESS RELEASE</div>
+                    </h1>
+                    <h2 class="press-release-hero-subtitle">
+                        Chamber in the news
+                    </h2>
+                </div>
+                
+                <div class="press-release-hero-cta">
+                    <a href="#press-articles" class="press-release-cta-btn">
+                        <span>View Latest News</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12,5 19,12 12,19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Press Articles Section -->
+    <section id="press-articles" class="press-articles-section">
+        <div class="press-articles-container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <div class="badge-dot"></div>
+                    <span>Latest Coverage</span>
+                </div>
+                <h2 class="section-title">Media Highlights</h2>
+                <p class="section-description">
+                    Discover our latest press coverage and media appearances showcasing IChamber's impact on Indian business and healthcare initiatives.
+                </p>
+            </div>
+
+            <div class="press-articles-grid">
+                <!-- Press Article 1 -->
+                <article class="press-article-card">
+                    <div class="press-article-image">
+                        <img src="{% static 'media/images/press/press1.e2cb1ff098dbe4320d8c.png' %}" alt="Press Release 1" class="article-img" />
+                        <div class="article-overlay">
+                            <div class="article-badge">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m8 3 4 8 5-5v11H5V6l3-3z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="press-article-content">
+                        <h3 class="article-title">
+                            Shri Narayan Rane holds discussions on India Health Dialogue Initiative and proposed Maharashtra Global Med Tech Zone (MGMTZ)
+                        </h3>
+                        <p class="article-excerpt">
+                            Important discussions held regarding the India Health Dialogue Initiative and the proposed Maharashtra Global Med Tech Zone development.
+                        </p>
+                        <div class="article-meta">
+                            <span class="article-source">PIB - Press Information Bureau</span>
+                            <span class="article-dot">•</span>
+                            <span class="article-date">Latest</span>
+                        </div>
+                        <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=1945359" target="_blank" class="article-link">
+                            <span>Read Full Article</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                <polyline points="15,3 21,3 21,9"></polyline>
+                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Press Article 2 -->
+                <article class="press-article-card">
+                    <div class="press-article-image">
+                        <img src="{% static 'media/images/press/press2.ee5d60909df5fe20ce95.png' %}" alt="Press Release 2" class="article-img" />
+                        <div class="article-overlay">
+                            <div class="article-badge">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="press-article-content">
+                        <h3 class="article-title">
+                            India Chamber of Business and Commerce and Indian Council of Medical Research signs MOA for Partnership in building Future of Health and Healthcare in India
+                        </h3>
+                        <p class="article-excerpt">
+                            Strategic partnership agreement signed with ICMR for advancing healthcare innovation and building the future of health in India.
+                        </p>
+                        <div class="article-meta">
+                            <span class="article-source">PIB - Press Information Bureau</span>
+                            <span class="article-dot">•</span>
+                            <span class="article-date">Featured</span>
+                        </div>
+                        <a href="https://pib.gov.in/PressReleaseIframePage.aspx?PRID=1941111" target="_blank" class="article-link">
+                            <span>Read Full Article</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                <polyline points="15,3 21,3 21,9"></polyline>
+                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Press Article 3 -->
+                <article class="press-article-card">
+                    <div class="press-article-image">
+                        <img src="{% static 'media/images/press/press3.4871173ea29cf789a43a.png' %}" alt="Press Release 3" class="article-img" />
+                        <div class="article-overlay">
+                            <div class="article-badge">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+                                    <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+                                    <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+                                    <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="press-article-content">
+                        <h3 class="article-title">
+                            Narayan Rane launches new platform to support MSMEs in healthcare with advance manufacturing, exports
+                        </h3>
+                        <p class="article-excerpt">
+                            New platform launched to enhance MSME capabilities in healthcare through advanced manufacturing and export promotion.
+                        </p>
+                        <div class="article-meta">
+                            <span class="article-source">Financial Express</span>
+                            <span class="article-dot">•</span>
+                            <span class="article-date">Business</span>
+                        </div>
+                        <a href="https://www.financialexpress.com/business/sme-msme-eodb-indian-health-dialogue-to-enhance-msmes-in-healthcare-by-advance-manufacturing-capabilities-narayan-rane-3075333/" target="_blank" class="article-link">
+                            <span>Read Full Article</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                <polyline points="15,3 21,3 21,9"></polyline>
+                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Press Article 4 -->
+                <article class="press-article-card">
+                    <div class="press-article-image">
+                        <img src="{% static 'media/images/press/press4.4ada5bf1397c205c2f53.png' %}" alt="Press Release 4" class="article-img" />
+                        <div class="article-overlay">
+                            <div class="article-badge">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V6l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+                                    <path d="M17 18h1"></path>
+                                    <path d="M12 18h1"></path>
+                                    <path d="M7 18h1"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="press-article-content">
+                        <h3 class="article-title">
+                            IHD platform aims to promote advanced manufacturing capabilities among MSMEs in healthcare
+                        </h3>
+                        <p class="article-excerpt">
+                            India Health Dialogue platform focused on advancing manufacturing capabilities and competitiveness among healthcare MSMEs.
+                        </p>
+                        <div class="article-meta">
+                            <span class="article-source">ETEdge Insights</span>
+                            <span class="article-dot">•</span>
+                            <span class="article-date">Manufacturing</span>
+                        </div>
+                        <a href="https://etedge-insights.com/industry/manufacturing/ihd-platform-aims-to-promote-advanced-manufacturing-capabilities-among-msmes-in-healthcare/" target="_blank" class="article-link">
+                            <span>Read Full Article</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                <polyline points="15,3 21,3 21,9"></polyline>
+                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Press Article 5 -->
+                <article class="press-article-card">
+                    <div class="press-article-image">
+                        <img src="{% static 'media/images/press/press5.c6ed5a44c2b4cdde1bd2.png' %}" alt="Press Release 5" class="article-img" />
+                        <div class="article-overlay">
+                            <div class="article-badge">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <circle cx="12" cy="12" r="6"></circle>
+                                    <circle cx="12" cy="12" r="2"></circle>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="press-article-content">
+                        <h3 class="article-title">
+                            Shri Narayan Rane says Health identified as target sector for import substitution and structured interventions
+                        </h3>
+                        <p class="article-excerpt">
+                            Health sector identified as key area for import substitution with structured interventions to promote advanced manufacturing capabilities among MSMEs.
+                        </p>
+                        <div class="article-meta">
+                            <span class="article-source">PIB - Press Information Bureau</span>
+                            <span class="article-dot">•</span>
+                            <span class="article-date">Policy</span>
+                        </div>
+                        <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=1921985" target="_blank" class="article-link">
+                            <span>Read Full Article</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                <polyline points="15,3 21,3 21,9"></polyline>
+                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="{% static 'media/images/logos/logo.f2f560e4aeab7960f1a0.png' %}" alt="India Chamber" class="footer-logo-img">
+                    </div>
+                    <p class="footer-description">
+                        Indian Chamber of Commerce - Connecting global opportunities with Indian innovation through 
+                        comprehensive business platforms and strategic partnerships.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">LinkedIn</a>
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="#" class="social-link">Facebook</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="/about/" class="footer-link">About IChamber</a></li>
+                        <li><a href="/platforms/" class="footer-link">Our Platforms</a></li>
+                        <li><a href="/programs/" class="footer-link">Programs</a></li>
+                        <li><a href="/services/" class="footer-link">Services</a></li>
+                        <li><a href="/events/" class="footer-link">Events</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-title">Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="/member-directory/" class="footer-link">Member Directory</a></li>
+                        <li><a href="/news/" class="footer-link">News & Updates</a></li>
+                        <li><a href="/publications/" class="footer-link">Publications</a></li>
+                        <li><a href="/partnerships/" class="footer-link">Partnerships</a></li>
+                        <li><a href="/contact/" class="footer-link">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-title">Connect With Us</h3>
+                    <p class="footer-text">Stay updated with our latest initiatives and opportunities.</p>
+                    <div class="footer-newsletter">
+                        <input type="email" placeholder="Enter your email" class="newsletter-input">
+                        <button class="newsletter-btn">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p class="copyright">© 2024 Indian Chamber of Commerce. All rights reserved.</p>
+                    <div class="footer-bottom-links">
+                        <a href="/privacy/" class="footer-bottom-link">Privacy Policy</a>
+                        <a href="/terms/" class="footer-bottom-link">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/router.js"></script>
+    <script src="../assets/js/animations.js"></script>
+</body>
+</html>

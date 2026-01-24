@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success Stories - IChamber</title>
+    <meta name="description" content="Inspiring success stories from IChamber members and their business transformation journeys.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Serif+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    {% load static %}<link rel="stylesheet" href="{% static 'assets/css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/animations.css' %}">
+</head>
+<body>
+    <!-- Global Banner -->
+    <div id="global-banner" class="global-banner">
+        <div class="banner-content">
+            <div class="banner-left">
+                <span class="banner-text">Join IChamber Annual Summit 2025 - Register now for exclusive business opportunities</span>
+                <a href="/meetings" class="banner-link">Learn more</a>
+            </div>
+            <button class="banner-close" onclick="this.parentElement.parentElement.style.display='none'">×</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header" class="header">
+        <div class="header-container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <a href="/">
+                        <img src="{% static 'assets/images/ichamber-backup/logos/logo.png' %}" alt="India Chamber" class="logo">
+                    </a>
+                </div>
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="/about/" class="nav-link">About</a></li>
+                        <li class="nav-item"><a href="/platforms/" class="nav-link">Platforms</a></li>
+                        <li class="nav-item"><a href="/programs/" class="nav-link">Programs</a></li>
+                        <li class="nav-item"><a href="/stories/" class="nav-link active">Stories</a></li>
+                        <li class="nav-item"><a href="/contact/" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <button id="mobile-menu-btn" class="mobile-menu-btn">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="page-hero">
+            <div class="hero-background">
+                <div class="hero-pattern"></div>
+                <div class="hero-gradient"></div>
+            </div>
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Success Stories</h1>
+                    <p class="hero-subtitle">Inspiring journeys of businesses transformed through IChamber partnerships</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Story -->
+        <section class="featured-story-section">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+                <div class="featured-story">
+                    <div class="story-image">
+                        <img src="{% static 'assets/images/ichamber-backup/events/img5-gaushala.jpg' %}" alt="Smart Sustainable Gaushala Success" class="story-featured-img">
+                    </div>
+                    <div class="story-content">
+                        <div class="story-badge">Featured Success</div>
+                        <h2 class="story-title">Smart and Sustainable Gaushalas: Transforming Rural Economy</h2>
+                        <p class="story-excerpt">
+                            Through IChamber's flagship initiative, traditional gaushalas have been transformed into modern, technology-enabled centers of rural economic activity, creating sustainable livelihoods for thousands of farmers.
+                        </p>
+                        <div class="story-metrics">
+                            <div class="metric">
+                                <div class="metric-number">500+</div>
+                                <div class="metric-label">Farmers Benefited</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-number">₹50L</div>
+                                <div class="metric-label">Revenue Generated</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-number">25</div>
+                                <div class="metric-label">Villages Covered</div>
+                            </div>
+                        </div>
+                        <a href="#" class="story-read-more">Read Full Story</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Stories Grid -->
+        <section class="stories-section">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+                <div class="section-header">
+                    <h2 class="section-title">Member Success Stories</h2>
+                    <p class="section-subtitle">Real transformations, real impact</p>
+                </div>
+
+                <div class="stories-grid">
+                    <article class="story-card">
+                        <div class="story-card-image">
+                            <img src="{% static 'assets/images/ichamber-backup/events/img4-ceo-roundtable.jpg' %}" alt="CEO Roundtable Impact" class="story-img">
+                        </div>
+                        <div class="story-card-content">
+                            <div class="story-card-meta">
+                                <span class="story-category">Policy Impact</span>
+                                <span class="story-date">December 2024</span>
+                            </div>
+                            <h3 class="story-card-title">CEO Roundtable Drives Policy Reform</h3>
+                            <p class="story-card-excerpt">How IChamber's CEO Roundtable with government ministers led to significant MSME policy reforms, benefiting thousands of small businesses across India.</p>
+                            <div class="story-impact">
+                                <span class="impact-tag">₹100Cr+ Impact</span>
+                                <span class="impact-tag">1000+ Businesses</span>
+                            </div>
+                            <a href="#" class="story-card-link">Read More</a>
+                        </div>
+                    </article>
+
+                    <article class="story-card">
+                        <div class="story-card-image">
+                            <img src="{% static 'assets/images/ichamber-backup/events/img-health-dialogue.jpg' %}" alt="Health Dialogue Success" class="story-img">
+                        </div>
+                        <div class="story-card-content">
+                            <div class="story-card-meta">
+                                <span class="story-category">Healthcare</span>
+                                <span class="story-date">November 2024</span>
+                            </div>
+                            <h3 class="story-card-title">India Health Dialogue Transforms Rural Healthcare</h3>
+                            <p class="story-card-excerpt">Strategic partnerships formed through IHD Summit brought affordable healthcare solutions to remote villages, improving health outcomes for rural communities.</p>
+                            <div class="story-impact">
+                                <span class="impact-tag">50+ Villages</span>
+                                <span class="impact-tag">10,000+ Patients</span>
+                            </div>
+                            <a href="#" class="story-card-link">Read More</a>
+                        </div>
+                    </article>
+
+                    <article class="story-card">
+                        <div class="story-card-image">
+                            <img src="{% static 'assets/images/ichamber-backup/events/img1-manufacturing.jpg' %}" alt="Manufacturing Dialogue" class="story-img">
+                        </div>
+                        <div class="story-card-content">
+                            <div class="story-card-meta">
+                                <span class="story-category">Manufacturing</span>
+                                <span class="story-date">October 2024</span>
+                            </div>
+                            <h3 class="story-card-title">Manufacturing Dialogue Boosts Production</h3>
+                            <p class="story-card-excerpt">Launch of India Manufacturing Dialogue created new partnerships between manufacturers and technology providers, increasing production efficiency by 40%.</p>
+                            <div class="story-impact">
+                                <span class="impact-tag">40% Efficiency Gain</span>
+                                <span class="impact-tag">200+ Manufacturers</span>
+                            </div>
+                            <a href="#" class="story-card-link">Read More</a>
+                        </div>
+                    </article>
+
+                    <article class="story-card">
+                        <div class="story-card-image">
+                            <img src="{% static 'assets/images/ichamber-backup/events/img-food-processing.jpg' %}" alt="Food Processing Initiative" class="story-img">
+                        </div>
+                        <div class="story-card-content">
+                            <div class="story-card-meta">
+                                <span class="story-category">Food Processing</span>
+                                <span class="story-date">September 2024</span>
+                            </div>
+                            <h3 class="story-card-title">Food Processing Industry Gets Major Boost</h3>
+                            <p class="story-card-excerpt">Direct dialogue with Union Minister for Food Processing resulted in new schemes and subsidies, enabling hundreds of food processors to scale operations.</p>
+                            <div class="story-impact">
+                                <span class="impact-tag">₹75Cr Investment</span>
+                                <span class="impact-tag">300+ Processors</span>
+                            </div>
+                            <a href="#" class="story-card-link">Read More</a>
+                        </div>
+                    </article>
+
+                    <article class="story-card">
+                        <div class="story-card-image">
+                            <img src="{% static 'assets/images/ichamber-backup/events/img-maharashtra.jpg' %}" alt="Maharashtra Government Partnership" class="story-img">
+                        </div>
+                        <div class="story-card-content">
+                            <div class="story-card-meta">
+                                <span class="story-category">State Partnership</span>
+                                <span class="story-date">August 2024</span>
+                            </div>
+                            <h3 class="story-card-title">Maharashtra Partnership Creates Investment Hub</h3>
+                            <p class="story-card-excerpt">Strategic roundtable with Maharashtra Government established new investment promotion policies, attracting significant domestic and foreign investment.</p>
+                            <div class="story-impact">
+                                <span class="impact-tag">₹500Cr Investment</span>
+                                <span class="impact-tag">25 New Projects</span>
+                            </div>
+                            <a href="#" class="story-card-link">Read More</a>
+                        </div>
+                    </article>
+
+                    <article class="story-card">
+                        <div class="story-card-image">
+                            <img src="{% static 'assets/images/ichamber-backup/events/img-ima-partnership.jpg' %}" alt="IMA Partnership" class="story-img">
+                        </div>
+                        <div class="story-card-content">
+                            <div class="story-card-meta">
+                                <span class="story-category">Medical Partnership</span>
+                                <span class="story-date">July 2024</span>
+                            </div>
+                            <h3 class="story-card-title">IMA Partnership Revolutionizes Medical Practice</h3>
+                            <p class="story-card-excerpt">MOU with Indian Medical Association enabled technology integration in medical practices, improving patient care and operational efficiency across healthcare providers.</p>
+                            <div class="story-impact">
+                                <span class="impact-tag">1000+ Doctors</span>
+                                <span class="impact-tag">Tech Integration</span>
+                            </div>
+                            <a href="#" class="story-card-link">Read More</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact Numbers -->
+        <section class="impact-numbers-section">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+                <div class="section-header">
+                    <h2 class="section-title">Collective Impact</h2>
+                    <p class="section-subtitle">The cumulative effect of our member success stories</p>
+                </div>
+
+                <div class="impact-grid">
+                    <div class="impact-card">
+                        <div class="impact-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23"></line>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </div>
+                        <div class="impact-number">₹2,500Cr+</div>
+                        <div class="impact-label">Total Economic Impact</div>
+                    </div>
+
+                    <div class="impact-card">
+                        <div class="impact-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <div class="impact-number">50,000+</div>
+                        <div class="impact-label">Lives Impacted</div>
+                    </div>
+
+                    <div class="impact-card">
+                        <div class="impact-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                <path d="M2 17l10 5 10-5"></path>
+                                <path d="M2 12l10 5 10-5"></path>
+                            </svg>
+                        </div>
+                        <div class="impact-number">2,000+</div>
+                        <div class="impact-label">Businesses Transformed</div>
+                    </div>
+
+                    <div class="impact-card">
+                        <div class="impact-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M16 12l-4-4-4 4"></path>
+                                <path d="M12 16V8"></path>
+                            </svg>
+                        </div>
+                        <div class="impact-number">150+</div>
+                        <div class="impact-label">New Partnerships Formed</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Share Your Story CTA -->
+        <section class="share-story-cta-section">
+            <div class="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12">
+                <div class="cta-content">
+                    <h2 class="cta-title">Share Your Success Story</h2>
+                    <p class="cta-description">Inspire others with your business transformation journey through IChamber</p>
+                    <div class="cta-actions">
+                        <a href="/contact/" class="btn btn-primary">Submit Your Story</a>
+                        <a href="/join/" class="btn btn-outline">Become a Member</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="{% static 'assets/images/ichamber-backup/logos/logo.png' %}" alt="India Chamber" class="footer-logo-img">
+                    </div>
+                    <p class="footer-description">Leading India's business transformation through innovation, collaboration, and sustainable growth.</p>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="/about/">About</a></li>
+                        <li><a href="/platforms/">Platforms</a></li>
+                        <li><a href="/programs/">Programs</a></li>
+                        <li><a href="/contact/">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Connect</h3>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">LinkedIn</a>
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="https://www.youtube.com/channel/UCqYM3toOS7qQesmLqP1p8tg" class="social-link">YouTube</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Indian Chamber of Commerce. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/static/assets/js/main.js"></script>
+</body>
+</html>

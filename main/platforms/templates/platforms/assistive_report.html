@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India's $1 Trillion Opportunity in Assistive Technology - India Chamber</title>
+    <meta name="description" content="Comprehensive report on India's transformative opportunity in Assistive Technology market, innovation, and policy strategy by India Chamber and ICMR">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --wef-navy-dark: #0a1a33;
+            --wef-navy-light: #12294f;
+            --wef-navy-medium: #1e3a5f;
+            --wef-light-blue: #3b82f6;
+            --wef-accent-blue: #60a5fa;
+            --wef-white: #ffffff;
+            --wef-light-grey: #f8fafc;
+            --wef-medium-grey: #e2e8f0;
+            --wef-text-grey: #64748b;
+            --wef-dark-grey: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--wef-dark-grey);
+            background: var(--wef-white);
+        }
+
+        /* Header */
+        .header {
+            background: var(--wef-white);
+            border-bottom: 1px solid var(--wef-medium-grey);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo img {
+            height: 48px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--wef-navy-dark);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .download-btn {
+            background: var(--wef-light-blue);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .download-btn:hover {
+            background: var(--wef-accent-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--wef-navy-dark) 0%, var(--wef-navy-medium) 100%);
+            color: white;
+            padding: 4rem 0;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            padding-right: 2rem;
+        }
+
+        .publication-meta {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--wef-accent-blue);
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-download-btn {
+            background: var(--wef-light-blue);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .hero-download-btn:hover {
+            background: var(--wef-accent-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .social-share {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .social-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .social-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Report Cover */
+        .report-cover {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1rem;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .collaboration-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--wef-navy-dark);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .cover-image {
+            width: 100%;
+            height: auto;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .cover-image:hover {
+            transform: scale(1.02);
+        }
+
+        /* Content Sections */
+        .content-section {
+            padding: 4rem 0;
+            background: var(--wef-white);
+        }
+
+        .content-section:nth-child(even) {
+            background: var(--wef-light-grey);
+        }
+
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--wef-navy-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .section-description {
+            font-size: 1.125rem;
+            line-height: 1.7;
+            color: var(--wef-text-grey);
+            margin-bottom: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--wef-light-blue);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--wef-text-grey);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .key-points {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .key-points li {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--wef-medium-grey);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .key-points li:last-child {
+            border-bottom: none;
+        }
+
+        .key-points i {
+            color: var(--wef-light-blue);
+            margin-top: 0.25rem;
+            font-size: 1.125rem;
+        }
+
+        .point-content {
+            flex: 1;
+        }
+
+        .point-title {
+            font-weight: 600;
+            color: var(--wef-navy-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .point-description {
+            color: var(--wef-text-grey);
+            font-size: 0.9375rem;
+            line-height: 1.6;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-container,
+            .section-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.25rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .social-share {
+                justify-content: center;
+            }
+        }
+
+        /* Animation Effects */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content > * {
+            animation-delay: 0.1s;
+        }
+
+        .report-cover {
+            animation-delay: 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="assets/images/new-logo.png" alt="India Chamber Logo">
+                <span class="logo-text">India Chamber</span>
+            </div>
+            <div class="header-actions">
+                <a href="#" class="download-btn">
+                    <i class="fas fa-download"></i>
+                    Download PDF
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content fade-in">
+                <div class="publication-meta">
+                    White Papers • Published September 2025
+                </div>
+                
+                <h1 class="hero-title">India's $1 Trillion Opportunity in Assistive Technology</h1>
+                
+                <h2 class="hero-subtitle">Market, Innovation, and Policy Strategy</h2>
+                
+                <p class="hero-description">
+                    Assistive Technologies represent one of the most transformative opportunities for India's economy and society. 
+                    With 450 million Indians requiring AT and only 5% currently having access, this comprehensive report outlines 
+                    the strategy to build a $1 trillion AT economy by 2035.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#" class="hero-download-btn">
+                        <i class="fas fa-download"></i>
+                        Download PDF
+                    </a>
+                    
+                    <div class="social-share">
+                        <a href="#" class="social-btn" title="Share on Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-btn" title="Share on Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-btn" title="Share on LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-btn" title="Copy Link">
+                            <i class="fas fa-link"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="report-cover fade-in">
+                <div class="collaboration-badge">
+                    In collaboration with<br>
+                    <strong>ICMR</strong>
+                </div>
+                
+                <img src="{% static 'assets/images/assistive-tech-cover.jpg' %}" alt="India's $1 Trillion Opportunity in Assistive Technology - Market, Innovation, and Policy Strategy" class="cover-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Executive Summary Section -->
+    <section class="content-section">
+        <div class="content-container">
+            <div class="section-grid">
+                <div>
+                    <h2 class="section-title">Executive Summary</h2>
+                    <p class="section-description">
+                        More than 450 million Indians require Assistive Technology—ranging from spectacles and hearing aids 
+                        to advanced digital applications. Yet only about 5% currently have access, creating both a humanitarian 
+                        crisis and an unprecedented economic opportunity.
+                    </p>
+                    
+                    <ul class="key-points">
+                        <li>
+                            <i class="fas fa-users"></i>
+                            <div class="point-content">
+                                <div class="point-title">Massive Unmet Need</div>
+                                <div class="point-description">450 million Indians require AT with only 5% current access</div>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-chart-line"></i>
+                            <div class="point-content">
+                                <div class="point-title">Economic Opportunity</div>
+                                <div class="point-description">$1 trillion AT economy potential by 2035</div>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-globe"></i>
+                            <div class="point-content">
+                                <div class="point-title">Global Market Leadership</div>
+                                <div class="point-description">Position India as global hub for affordable AT innovation</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-number">450M</span>
+                            <span class="stat-label">Indians Need AT</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">5%</span>
+                            <span class="stat-label">Current Access</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">$1T</span>
+                            <span class="stat-label">Market Opportunity</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">2035</span>
+                            <span class="stat-label">Target Year</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategic Framework Section -->
+    <section class="content-section">
+        <div class="content-container">
+            <div class="section-grid">
+                <div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-number">5</span>
+                            <span class="stat-label">Strategic Pillars</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">3</span>
+                            <span class="stat-label">Implementation Phases</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">80%</span>
+                            <span class="stat-label">Import Reduction</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">60M</span>
+                            <span class="stat-label">Jobs Creation Potential</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h2 class="section-title">Strategic Framework</h2>
+                    <p class="section-description">
+                        The strategy is built on a five-pillar ecosystem designed to transform India from a fragmented 
+                        importer to the world's AT powerhouse, setting global benchmarks in affordability, scale, 
+                        and inclusive innovation.
+                    </p>
+                    
+                    <ul class="key-points">
+                        <li>
+                            <i class="fas fa-industry"></i>
+                            <div class="point-content">
+                                <div class="point-title">MedTech Parks</div>
+                                <div class="point-description">Specialized manufacturing clusters for AT production</div>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-rocket"></i>
+                            <div class="point-content">
+                                <div class="point-title">AT Accelerator</div>
+                                <div class="point-description">Innovation hub for startups and R&D initiatives</div>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-graduation-cap"></i>
+                            <div class="point-content">
+                                <div class="point-title">Knowledge Platform</div>
+                                <div class="point-description">Research, training, and policy development center</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Social sharing functionality
+        document.querySelectorAll('.social-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const icon = btn.querySelector('i');
+                if (icon.classList.contains('fa-facebook-f')) {
+                    window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href));
+                } else if (icon.classList.contains('fa-twitter')) {
+                    window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href) + '&text=' + encodeURIComponent('India\'s $1 Trillion Opportunity in Assistive Technology'));
+                } else if (icon.classList.contains('fa-linkedin-in')) {
+                    window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(window.location.href));
+                } else if (icon.classList.contains('fa-link')) {
+                    navigator.clipboard.writeText(window.location.href);
+                    alert('Link copied to clipboard!');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

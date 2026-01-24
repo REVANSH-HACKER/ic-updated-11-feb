@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Platforms - IChamber</title>
+    <meta name="description" content="Comprehensive business ecosystem connecting stakeholders across industries through specialized platforms and services.">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Serif+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    {% load static %}<link rel="stylesheet" href="{% static 'assets/css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/animations.css' %}">
+</head>
+<body>
+    <!-- Global Banner -->
+    <div id="global-banner" class="global-banner">
+        <div class="banner-content">
+            <span class="banner-text">Reimagining the Global Future from the Grassroots</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header" class="header">
+        <div class="header-container">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="logo-container">
+                    <a href="/">
+                        <img src="{% static 'media/images/logos/logo.f2f560e4aeab7960f1a0.png' %}" alt="India Chamber" class="logo">
+                    </a>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="/about/" class="nav-link">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/education/" class="nav-link">Education</a>
+                        </li>
+                        <li class="nav-item has-dropdown">
+                            <a href="/platforms/" class="nav-link active">
+                                Platforms
+                                <svg class="dropdown-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6,9 12,15 18,9"></polyline>
+                                </svg>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/programs/" class="nav-link">Programs</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/services/" class="nav-link">Services</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/events/" class="nav-link">Events</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/member-directory/" class="nav-link">Members</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/news/" class="nav-link">News</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/publications/" class="nav-link">Publications</a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Header Actions -->
+                <div class="header-actions">
+                    <button id="search-btn" class="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                    <button id="mobile-menu-btn" class="mobile-menu-btn">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Platforms Hero Section -->
+        <section class="hero-section">
+            <div class="hero-background">
+                <div class="hero-pattern"></div>
+                <div class="hero-gradient"></div>
+            </div>
+
+            <div class="hero-container">
+                <div class="hero-content-grid">
+                    <div class="hero-text-content">
+                        <div class="hero-badge">
+                            <span>Business Platforms</span>
+                        </div>
+                        <h1 class="hero-title">
+                            Comprehensive <span class="text-highlight">Business Ecosystem</span>
+                        </h1>
+                        <p class="hero-description">
+                            Connecting stakeholders across industries through specialized platforms and services 
+                            that drive innovation, facilitate trade, and foster sustainable economic growth.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="/join/" class="btn btn-primary">
+                                Join Our Platform
+                                <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12,5 19,12 12,19"></polyline>
+                                </svg>
+                            </a>
+                            <a href="#platforms-overview" class="btn btn-secondary">Explore Platforms</a>
+                        </div>
+                    </div>
+
+                    <div class="hero-media-content">
+                        <div class="hero-video-container">
+                            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500" alt="Business Platforms" class="hero-image">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Platform Partnership Section -->
+        <section class="platform-partnership" id="platforms-overview">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2 class="section-title">Core Business Platforms</h2>
+                    <p class="section-description">Specialized services and platforms designed to address every aspect of business growth and development</p>
+                </div>
+
+                <div class="platforms-grid">
+                    <div class="platform-card scroll-reveal">
+                        <div class="platform-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                <path d="M2 17l10 5 10-5"></path>
+                                <path d="M2 12l10 5 10-5"></path>
+                            </svg>
+                        </div>
+                        <h3>Policy Advocacy Platform</h3>
+                        <p>Government liaison services and policy impact analysis for industry representation and regulatory advocacy.</p>
+                        <div class="platform-features">
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 12l2 2 4-4"></path>
+                                    </svg>
+                                </div>
+                                <span class="feature-text">Government Relations</span>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 12l2 2 4-4"></path>
+                                    </svg>
+                                </div>
+                                <span class="feature-text">Policy Analysis</span>
+                            </div>
+                        </div>
+                        <a href="/platforms/policy-advocacy/" class="platform-link">Learn More</a>
+                    </div>
+
+                    <div class="platform-card scroll-reveal">
+                        <div class="platform-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"></path>
+                                <path d="M9 12l2 2 4-4"></path>
+                            </svg>
+                        </div>
+                        <h3>Certificate of Origin Services</h3>
+                        <p>Digital and traditional COO services for export documentation and international trade facilitation.</p>
+                        <div class="platform-features">
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 12l2 2 4-4"></path>
+                                    </svg>
+                                </div>
+                                <span class="feature-text">Digital Certificates</span>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 12l2 2 4-4"></path>
+                                    </svg>
+                                </div>
+                                <span class="feature-text">Export Documentation</span>
+                            </div>
+                        </div>
+                        <a href="/platforms/certificate-origin/" class="platform-link">Learn More</a>
+                    </div>
+
+                    <div class="platform-card scroll-reveal">
+                        <div class="platform-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                        </div>
+                        <h3>Foreign Collaboration & Trade</h3>
+                        <p>International business partnerships, trade fair participation and global market facilitation services.</p>
+                        <div class="platform-features">
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 12l2 2 4-4"></path>
+                                    </svg>
+                                </div>
+                                <span class="feature-text">Global Partnerships</span>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 12l2 2 4-4"></path>
+                                    </svg>
+                                </div>
+                                <span class="feature-text">Trade Facilitation</span>
+                            </div>
+                        </div>
+                        <a href="/platforms/foreign-collaboration/" class="platform-link">Learn More</a>
+                    </div>
+
+                    <div class="platform-card scroll-reveal">
+                        <div class="platform-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 12V8H4v4m16 0v4H4v-4m16 0h-2.5A2.5 2.5 0 0 1 15 9.5v0A2.5 2.5 0 0 1 17.5 7H20"></path>
+                            </svg>
+                        </div>
+                        <h3>Arbitration Services</h3>
+                        <p>Commercial arbitration, expert panel disputes and fast-track mediation services for business conflicts.</p>
+                        <div class="platform-features">
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 12l2 2 4-4"></path>
+                                    </svg>
+                                </div>
+                                <span class="feature-text">Commercial Arbitration</span>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 12l2 2 4-4"></path>
+                                    </svg>
+                                </div>
+                                <span class="feature-text">Fast-track Mediation</span>
+                            </div>
+                        </div>
+                        <a href="/platforms/arbitration/" class="platform-link">Learn More</a>
+                    </div>
+
+                    <div class="platform-card scroll-reveal">
+                        <div class="platform-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <path d="M9 9h6v6H9z"></path>
+                            </svg>
+                        </div>
+                        <h3>MSME Development Forum</h3>
+                        <p>Micro, Small & Medium Enterprise financing, training and growth support programs for business scaling.</p>
+                        <div class="platform-features">
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 12l2 2 4-4"></path>
+                                    </svg>
+                                </div>
+                                <span class="feature-text">Business Financing</span>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 12l2 2 4-4"></path>
+                                    </svg>
+                                </div>
+                                <span class="feature-text">Growth Support</span>
+                            </div>
+                        </div>
+                        <a href="/platforms/msme-development/" class="platform-link">Learn More</a>
+                    </div>
+
+                    <div class="platform-card scroll-reveal">
+                        <div class="platform-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m8 3 4 8 5-5v11H5V6l3-3z"></path>
+                            </svg>
+                        </div>
+                        <h3>Energy & Power Initiative</h3>
+                        <p>Green energy programs, power sector development and sustainability awards for environmental impact.</p>
+                        <div class="platform-features">
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 12l2 2 4-4"></path>
+                                    </svg>
+                                </div>
+                                <span class="feature-text">Green Energy</span>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 12l2 2 4-4"></path>
+                                    </svg>
+                                </div>
+                                <span class="feature-text">Sustainability Awards</span>
+                            </div>
+                        </div>
+                        <a href="/platforms/energy-power/" class="platform-link">Learn More</a>
+                    </div>
+
+                    <div class="platform-card scroll-reveal">
+                        <div class="platform-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="20" height="14" x="2" y="5" rx="2"></rect>
+                                <line x1="2" x2="22" y1="10" y2="10"></line>
+                            </svg>
+                        </div>
+                        <h3>Banking & Financial Services</h3>
+                        <p>Banking sector support, financial services development and mutual fund initiatives for economic growth.</p>
+                        <div class="platform-features">
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 12l2 2 4-4"></path>
+                                    </svg>
+                                </div>
+                                <span class="feature-text">Banking Support</span>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 12l2 2 4-4"></path>
+                                    </svg>
+                                </div>
+                                <span class="feature-text">Financial Services</span>
+                            </div>
+                        </div>
+                        <a href="/platforms/banking-financial/" class="platform-link">Learn More</a>
+                    </div>
+
+                    <div class="platform-card scroll-reveal">
+                        <div class="platform-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
+                                <path d="M9 22v-4h6v4"></path>
+                                <path d="M8 6h.01"></path>
+                                <path d="M16 6h.01"></path>
+                                <path d="M12 6h.01"></path>
+                                <path d="M12 10h.01"></path>
+                                <path d="M12 14h.01"></path>
+                                <path d="M16 10h.01"></path>
+                                <path d="M16 14h.01"></path>
+                                <path d="M8 10h.01"></path>
+                                <path d="M8 14h.01"></path>
+                            </svg>
+                        </div>
+                        <h3>IT & Digital Transformation</h3>
+                        <p>Information technology initiatives, digital transformation and EdTech promotion for modernization.</p>
+                        <div class="platform-features">
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 12l2 2 4-4"></path>
+                                    </svg>
+                                </div>
+                                <span class="feature-text">Digital Transformation</span>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 12l2 2 4-4"></path>
+                                    </svg>
+                                </div>
+                                <span class="feature-text">EdTech Promotion</span>
+                            </div>
+                        </div>
+                        <a href="/platforms/it-digital/" class="platform-link">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Platform Benefits Section -->
+        <section class="gallery-showcase">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2 class="section-title">Why Choose Our Platforms</h2>
+                    <p class="section-description">Comprehensive benefits and advantages for your business growth</p>
+                </div>
+
+                <div class="platforms-grid">
+                    <div class="platform-card">
+                        <div class="platform-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                <path d="M2 17l10 5 10-5"></path>
+                                <path d="M2 12l10 5 10-5"></path>
+                            </svg>
+                        </div>
+                        <h3>Comprehensive Support</h3>
+                        <p>End-to-end business support covering all aspects of your commercial operations and growth needs.</p>
+                    </div>
+
+                    <div class="platform-card">
+                        <div class="platform-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                        </div>
+                        <h3>Global Reach</h3>
+                        <p>Connect with international markets and global partners through our extensive network and relationships.</p>
+                    </div>
+
+                    <div class="platform-card">
+                        <div class="platform-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <h3>Expert Network</h3>
+                        <p>Access to industry experts, advisors, and thought leaders across various business sectors.</p>
+                    </div>
+
+                    <div class="platform-card">
+                        <div class="platform-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <path d="M9 9h6v6H9z"></path>
+                            </svg>
+                        </div>
+                        <h3>Innovation Focus</h3>
+                        <p>Cutting-edge solutions and innovative approaches to traditional business challenges and opportunities.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter-section">
+            <div class="section-container">
+                <div class="newsletter-content">
+                    <div class="newsletter-text">
+                        <h2>Stay Updated on Platform Developments</h2>
+                        <p>Get the latest updates on new platforms, services, and opportunities for your business growth.</p>
+                    </div>
+                    <form class="newsletter-form" id="newsletter-form">
+                        <div class="form-group">
+                            <input type="email" placeholder="Enter your email address" required class="newsletter-input">
+                            <button type="submit" class="newsletter-btn">
+                                Subscribe
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12,5 19,12 12,19"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="{% static 'media/images/logos/logo.f2f560e4aeab7960f1a0.png' %}" alt="India Chamber" class="footer-logo-img">
+                    </div>
+                    <p class="footer-description">
+                        Indian Chamber of Commerce - Connecting global opportunities with Indian innovation through 
+                        comprehensive business platforms and strategic partnerships.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">LinkedIn</a>
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="#" class="social-link">Facebook</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="/about/">About Us</a></li>
+                        <li><a href="/platforms/">Platforms</a></li>
+                        <li><a href="/programs/">Programs</a></li>
+                        <li><a href="/events/">Events</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-title">Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="/services/">Business Services</a></li>
+                        <li><a href="/member-directory/">Membership</a></li>
+                        <li><a href="/publications/">Publications</a></li>
+                        <li><a href="/contact/">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-title">Contact Info</h3>
+                    <div class="contact-info">
+                        <p>New Delhi, India</p>
+                        <p>info@ichamber.org</p>
+                        <p>+91 11 XXXX XXXX</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Indian Chamber of Commerce. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Search Modal -->
+    <div id="search-modal" class="search-modal">
+        <div class="search-modal-content">
+            <div class="search-header">
+                <input type="search" placeholder="Search..." class="search-input" id="search-input">
+                <button id="close-search" class="close-search">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu">
+        <div class="mobile-menu-content">
+            <ul class="mobile-nav-list">
+                <li><a href="/" class="mobile-nav-link">Home</a></li>
+                <li><a href="/about/" class="mobile-nav-link">About</a></li>
+                <li><a href="/education/" class="mobile-nav-link">Education</a></li>
+                <li><a href="/platforms/" class="mobile-nav-link">Platforms</a></li>
+                <li><a href="/programs/" class="mobile-nav-link">Programs</a></li>
+                <li><a href="/services/" class="mobile-nav-link">Services</a></li>
+                <li><a href="/events/" class="mobile-nav-link">Events</a></li>
+                <li><a href="/member-directory/" class="mobile-nav-link">Members</a></li>
+                <li><a href="/news/" class="mobile-nav-link">News</a></li>
+                <li><a href="/publications/" class="mobile-nav-link">Publications</a></li>
+                <li><a href="/contact/" class="mobile-nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/assets/js/universal-navigation.js" defer></script>
+    <script src="/static/assets/js/main.js" defer></script>
+    <script src="/static/assets/js/animations.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Project ONE FUTURE - Elite Sustainability Platform | IChamber{% endblock %}
+
+{% block meta_description %}Project ONE FUTURE: Revolutionizing rural economies through Smart and Sustainable Gaushalas (SSG), environmental protection, and transformative sustainable business models for global nutritional security.{% endblock %}
+
+{% block extra_css %}
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Geist+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" as="style">
+<link rel="preload" href="{% static 'assets/css/project-one-future-elite.css' %}" as="style">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'assets/css/project-one-future-elite.css' %}">
+{% endblock %}
+
+{% block content %}
+        <!-- Hero Section - Enhanced Layout with Background Image -->
+        <section class="pof-hero" style="background: url('{% static 'assets/images/hero-background-waves.png' %}') center/cover no-repeat; padding: 4rem 0; min-height: 80vh; display: flex; align-items: center; justify-content: center; position: relative;">
+            
+            <!-- Background overlay for better text readability -->
+            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.3);"></div>
+            
+            <div class="hero-container" style="position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 0 2rem; width: 100%;">
+                
+                <!-- Top section with logo and title -->
+                <div style="display: flex; align-items: center; gap: 3rem; margin-bottom: 3rem;">
+                    
+                    <!-- Logo on the left -->
+                    <div class="hero-logo" style="flex: 0 0 auto;">
+                        <img src="{% static 'assets/images/project-one-future-logo.png' %}" alt="Project One Future Logo" style="width: 280px; height: auto;">
+                    </div>
+
+                    <!-- Title text on the right -->
+                    <div class="hero-title-container" style="flex: 0 0 auto;">
+                        <h1 style="font-family: 'Geist Sans', sans-serif; font-size: 4rem; font-weight: 700; line-height: 1.1; margin: 0; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+                            <span style="color: #ffffff; font-weight: 500; font-size: 2.5rem; display: block; margin-bottom: 0.5rem;">PROJECT</span>
+                            <span style="color: #ffffff; font-weight: 800; display: block;">ONE</span>
+                            <span style="color: #ffffff; font-weight: 800; display: block;">FUTURE</span>
+                        </h1>
+                    </div>
+                    
+                </div>
+
+                <!-- Content below both logo and title -->
+                <div class="hero-content" style="text-align: center; max-width: 800px; margin: 0 auto;">
+                    
+                    <div class="hero-badge" style="margin-bottom: 2rem;">
+                        <span class="badge-text" style="background: rgba(255, 255, 255, 0.9); color: #1565c0; padding: 0.5rem 1rem; border-radius: 2rem; font-weight: 500;">Elite Sustainability Platform</span>
+                    </div>
+                    
+                    <p class="hero-description" style="font-size: 1.5rem; color: white; margin-bottom: 2rem; font-weight: 500; text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">
+                        Revolutionizing Rural Economies Through Sustainable Innovation
+                    </p>
+
+                    <div class="detailed-description" style="margin-bottom: 3rem;">
+                        <p style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.9); line-height: 1.6; text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">Project ONE FUTURE is a transformative initiative that combines the power of sustainability, innovation, and inclusivity to address some of the world's most pressing challenges. By focusing on environmental protection, animal welfare, and human well-being, this project not only drives rural economic transformation but also builds a global framework for nutritional security.</p>
+                    </div>
+
+                    <!-- Elite CTA Buttons -->
+                    <div class="hero-actions" style="margin-bottom: 3rem;">
+                        <a href="#vision-mission" class="btn btn-primary-future" style="background: rgba(30, 58, 138, 0.9); color: white; padding: 1rem 2rem; border-radius: 0.5rem; text-decoration: none; margin-right: 1rem; display: inline-block; font-weight: 600; backdrop-filter: blur(10px);">Explore Vision</a>
+                        <a href="/partnerships/" class="btn btn-outline-future" style="border: 2px solid rgba(255, 255, 255, 0.9); color: white; padding: 1rem 2rem; border-radius: 0.5rem; text-decoration: none; display: inline-block; font-weight: 600; backdrop-filter: blur(10px);">Partner With Us</a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Vision & Mission Section -->
+        <section id="vision-mission" class="vision-mission-section wef-section-grey-light">
+            <div class="wef-section-container">
+                <div class="wef-section-header">
+                    <h2 class="wef-heading-2">Vision & Mission</h2>
+                    <p class="wef-subtitle">Transforming rural economies while building sustainable and innovative business models</p>
+                </div>
+
+                <!-- Vision Card -->
+                <div class="wef-card-grey">
+                    <div class="wef-card-header">
+                        <div class="wef-card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <h3 class="wef-card-title">Vision</h3>
+                    </div>
+                    <div class="card-content">
+                        <p class="wef-card-text">To revolutionize rural economies while building Sustainable and innovative business models in rural economy and thereby addressing critical environmental, social, and economic challenges, paving the way for a resilient and inclusive future.</p>
+                    </div>
+                </div>
+
+                <!-- Mission Card -->
+                <div class="wef-card-grey">
+                    <div class="wef-card-header">
+                        <div class="wef-card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="wef-card-title">Mission</h3>
+                    </div>
+                    <div class="card-content">
+                        <p class="wef-card-text wef-mb-lg">To create a sustainable global framework that integrates environmental protection, animal welfare, and human well-being by leveraging the potential of Smart and Sustainable Gaushalas (SSG) as the cornerstone of rural transformation.</p>
+                        <ul class="wef-mission-list">
+                            <li>Provide holistic care and rehabilitation for destitute cows, creating a circular economy around their welfare</li>
+                            <li>Promote soil conservation and green energy production while addressing climate change</li>
+                            <li>Build a global supply chain for nutritional security while generating mass employment opportunities and empowering rural communities</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Strategic Agenda Section -->
+        <section class="strategic-agenda-section wef-section-navy-light">
+            <div class="wef-section-container">
+                <div class="wef-section-header">
+                    <h2 class="wef-heading-2" style="color: #0f1419; font-weight: 700;">Our Strategic Agenda</h2>
+                    <p class="wef-subtitle" style="color: rgba(15, 20, 25, 0.75); font-size: 1.2rem; max-width: 700px; margin: 0 auto;">We tackle global challenges through our specialized platforms and strategic initiatives.</p>
+                </div>
+
+                <div class="agenda-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                    <!-- Smart and Sustainable Gaushalas -->
+                    <div class="wef-card-navy">
+                        <div class="agenda-image" style="margin-bottom: 1.5rem; border-radius: 0.75rem; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);">
+                            <img src="{% static 'assets/images/Smart_Sustainable_Gaushala_landscape_5ef2f264.png' %}" alt="Smart and Sustainable Gaushalas" style="width: 100%; height: 220px; object-fit: cover;" />
+                        </div>
+                        <div class="agenda-content">
+                            <h3 class="wef-card-title" style="color: #0f1419; font-size: 1.35rem; font-weight: 700; margin-bottom: 1rem; line-height: 1.3;">Smart and Sustainable Gaushalas (SSG)</h3>
+                            <p class="wef-card-text" style="color: rgba(15, 20, 25, 0.8); line-height: 1.7; font-size: 1rem;">Designed as hubs of innovation, these advanced cow sanctuaries integrate cutting-edge new-age sustainable agricultural practices. Promote waste-to-value practices, including the production of biogas, compost, and organic fertilizers, to boost rural incomes and sustainability.</p>
+                        </div>
+                    </div>
+
+                    <!-- Organic Clusters for Rural Economies -->
+                    <div class="wef-card-navy">
+                        <div class="agenda-image" style="margin-bottom: 1.5rem; border-radius: 0.75rem; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);">
+                            <img src="{% static 'assets/images/Organic_Rural_Farming_Clusters_4027019b.png' %}" alt="Organic Clusters for Rural Economies" style="width: 100%; height: 220px; object-fit: cover;" />
+                        </div>
+                        <div class="agenda-content">
+                            <h3 class="wef-card-title" style="color: #0f1419; font-size: 1.35rem; font-weight: 700; margin-bottom: 1rem; line-height: 1.3;">Organic Clusters for Rural Economies</h3>
+                            <p class="wef-card-text" style="color: rgba(15, 20, 25, 0.8); line-height: 1.7; font-size: 1rem;">Building organic farming clusters around SSGs to rejuvenate soil health and enhance agricultural productivity. Supporting the transition from chemical-intensive farming to organic and regenerative practices, ensuring long-term environmental sustainability.</p>
+                        </div>
+                    </div>
+
+                    <!-- Circular Economy Approach -->
+                    <div class="wef-card-navy">
+                        <div class="agenda-image" style="margin-bottom: 1.5rem; border-radius: 0.75rem; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);">
+                            <img src="{% static 'assets/images/Circular_Economy_Infrastructure_dc155867.png' %}" alt="Circular Economy Approach" style="width: 100%; height: 220px; object-fit: cover;" />
+                        </div>
+                        <div class="agenda-content">
+                            <h3 class="wef-card-title" style="color: #0f1419; font-size: 1.35rem; font-weight: 700; margin-bottom: 1rem; line-height: 1.3;">Circular Economy Approach</h3>
+                            <p class="wef-card-text" style="color: rgba(15, 20, 25, 0.8); line-height: 1.7; font-size: 1rem;">Transforming agriculture and livestock waste into eco-friendly products that cater to domestic and global markets. Encouraging local entrepreneurship and innovation to maximize resource efficiency and minimize waste.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Features Section -->
+        <section class="features-section wef-section-grey-light">
+            <div class="features-background">
+                <div class="premium-gradient"></div>
+                <div class="section-pattern"></div>
+            </div>
+            
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Key Features of Project ONE FUTURE</h2>
+                    <p class="section-subtitle">Comprehensive sustainable development across multiple dimensions</p>
+                </div>
+
+                <div class="features-grid">
+                    <!-- Sustainability -->
+                    <div class="feature-card">
+                        <img src="{% static 'assets/images/sustainability-green-lightbulb.jpg' %}" alt="Sustainability" class="feature-image">
+                        <h3 class="feature-title">Sustainability</h3>
+                        <p class="feature-description">Comprehensive environmental conservation through sustainable practices, soil restoration, and green energy production initiatives.</p>
+                    </div>
+
+                    <!-- Rural Economic Transformation -->
+                    <div class="feature-card">
+                        <img src="{% static 'assets/images/rural-economic-growth.jpg' %}" alt="Rural Economic Transformation" class="feature-image">
+                        <h3 class="feature-title">Rural Economic Transformation</h3>
+                        <p class="feature-description">Creating sustainable employment opportunities and empowering rural communities through innovative business models.</p>
+                    </div>
+
+                    <!-- Nutritional Security -->
+                    <div class="feature-card">
+                        <img src="{% static 'assets/images/global-nutritional-security.jpg' %}" alt="Nutritional Security" class="feature-image">
+                        <h3 class="feature-title">Global Nutritional Security</h3>
+                        <p class="feature-description">Building a global supply chain framework to ensure nutritional security and sustainable food systems.</p>
+                    </div>
+
+                    <!-- Circular Economy -->
+                    <div class="feature-card">
+                        <img src="{% static 'assets/images/Circular_Economy_Manufacturing_21fedfe1.png' %}" alt="Circular Economy" class="feature-image">
+                        <h3 class="feature-title">Circular Economy Model</h3>
+                        <p class="feature-description">Creating self-sustaining economic ecosystems that minimize waste and maximize resource efficiency.</p>
+                    </div>
+
+                    <!-- Technology Integration -->
+                    <div class="feature-card">
+                        <img src="{% static 'assets/images/Advanced_Agricultural_Technology_3b06bc23.png' %}" alt="Technology Integration" class="feature-image">
+                        <h3 class="feature-title">Future Technology Integration</h3>
+                        <p class="feature-description">Leveraging advanced technology and data analytics to optimize sustainable operations and outcomes.</p>
+                    </div>
+
+                    <!-- Animal Welfare -->
+                    <div class="feature-card">
+                        <img src="{% static 'assets/images/animal-welfare-cows.jpg' %}" alt="Animal Welfare" class="feature-image">
+                        <h3 class="feature-title">Animal Welfare</h3>
+                        <p class="feature-description">Holistic care and rehabilitation for destitute cows through Smart and Sustainable Gaushala systems.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ecosystem Section -->
+        <section class="ecosystem-section" style="background: url('{% static 'assets/images/hero-background-waves.png' %}') center/cover no-repeat; position: relative; padding: 6rem 0; min-height: 70vh; display: flex; align-items: center;">
+            <!-- Background overlay for better text readability -->
+            <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.4); z-index: 0;"></div>
+            
+            <div class="container" style="position: relative; z-index: 2;">
+                <div class="ecosystem-content">
+                    <div class="ecosystem-text">
+                        <h2 class="ecosystem-title" style="color: #ffffff; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);">Building a Sustainable Global Ecosystem</h2>
+                        <div class="ecosystem-description">
+                            <p style="color: rgba(255, 255, 255, 0.95); text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7); font-size: 1.15rem;">Project ONE FUTURE is a transformative initiative that combines the power of sustainability, innovation, and inclusivity to address some of the world's most pressing challenges.</p>
+                            <p style="color: rgba(255, 255, 255, 0.95); text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7); font-size: 1.15rem;">By focusing on environmental protection, animal welfare, and human well-being, this project not only drives rural economic transformation but also builds a global framework for nutritional security.</p>
+                            <p style="color: rgba(255, 255, 255, 0.95); text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7); font-size: 1.15rem;">With Smart and Sustainable Gaushalas (SSG) at its core, Project ONE FUTURE envisions a world where rural economies thrive, ecosystems flourish, and every individual has access to healthy, sustainable food.</p>
+                        </div>
+                    </div>
+                    <div class="ecosystem-image">
+                        <img src="{% static 'media/images/programs/POF_logo.75e1332d017603f01860.png' %}" alt="Project ONE FUTURE Ecosystem" style="filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.3));" />
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Enhanced Footer -->
+    <footer class="pof-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="logo-icon">POF</div>
+                        <div class="logo-text">
+                            <span class="logo-main">Project ONE FUTURE</span>
+                            <span class="logo-sub">Sustainability Hub</span>
+                        </div>
+                    </div>
+                    <p class="footer-description">Revolutionizing rural economies through sustainable innovation and comprehensive transformation.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-section">
+                        <h4>Platform</h4>
+                        <ul>
+                            <li><a href="#vision-mission">Vision & Mission</a></li>
+                            <li><a href="/smart-sustainable-gaushala/">Smart Sustainable Gaushala</a></li>
+                            <li><a href="/partnerships/">Partnerships</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h4>Programs</h4>
+                        <ul>
+                            <li><a href="/rural-economic-forum/">Rural Economic Forum</a></li>
+                            <li><a href="/india-health-dialogue/">Health Dialogue</a></li>
+                            <li><a href="/platforms/sustainability/">Sustainability</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="{% static 'assets/js/project-one-future-elite.js' %}"></script>
+{% endblock %}

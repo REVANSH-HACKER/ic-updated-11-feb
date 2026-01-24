@@ -1,0 +1,674 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Engagements - India Chamber{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Reset body background for this page */
+    body {
+        background: #f5f5f5 !important;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Tabs Section - Clean WEF Style */
+    .engagements-tabs {
+        background: white;
+        padding: 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        border-bottom: 1px solid #e5e5e5;
+    }
+
+    .tabs-container {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: flex;
+        gap: 0;
+        overflow-x: auto;
+        padding: 0 2rem;
+    }
+
+    .tabs-container::-webkit-scrollbar {
+        height: 0;
+    }
+
+    .tab-btn {
+        background: transparent;
+        border: none;
+        color: #666;
+        padding: 1.25rem 1.5rem;
+        font-size: 0.9375rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+        border-bottom: 3px solid transparent;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .tab-btn:hover {
+        color: #1e3a8a;
+    }
+
+    .tab-btn.active {
+        color: #1e3a8a;
+        border-bottom-color: #1e3a8a;
+        font-weight: 600;
+    }
+
+    /* Content Section */
+    .engagements-content {
+        background: #f5f5f5;
+        padding: 3rem 0 4rem 0;
+        min-height: 100vh;
+    }
+
+    .content-container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 2rem;
+    }
+
+    /* Featured Article - Large Hero */
+    .featured-section {
+        margin-bottom: 3rem;
+    }
+
+    .featured-article {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+        background: white;
+        border-radius: 0;
+        overflow: hidden;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        transition: box-shadow 0.3s ease;
+    }
+
+    .featured-article:hover {
+        box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    }
+
+    .featured-image {
+        position: relative;
+        overflow: hidden;
+        background: #f0f0f0;
+        min-height: 400px;
+    }
+
+    .featured-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .featured-article:hover .featured-image img {
+        transform: scale(1.02);
+    }
+
+    .featured-overlay-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 2.5rem;
+        z-index: 2;
+        color: white;
+        background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+    }
+
+    .featured-overlay-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: white;
+        margin: 0;
+        line-height: 1.2;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .featured-content {
+        padding: 3rem 2.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: white;
+    }
+
+    .category-badge {
+        display: inline-block;
+        background: transparent;
+        color: #1e3a8a;
+        padding: 0;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        width: fit-content;
+    }
+
+    .featured-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #0a1128;
+        margin-bottom: 0;
+        line-height: 1.25;
+        font-family: 'Inter', sans-serif;
+    }
+
+    /* Large Article Cards (2-up) */
+    .large-articles-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .large-article-card {
+        background: white;
+        border-radius: 0;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .large-article-card:hover {
+        box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        transform: translateY(-2px);
+    }
+
+    .large-article-image {
+        position: relative;
+        overflow: hidden;
+        height: 280px;
+        background: #f0f0f0;
+    }
+
+    .large-article-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .large-article-card:hover .large-article-image img {
+        transform: scale(1.05);
+    }
+
+    .large-article-content {
+        padding: 2rem;
+    }
+
+    .large-article-category {
+        display: inline-block;
+        background: transparent;
+        color: #7c3aed;
+        padding: 0;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+    }
+
+    .large-article-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #0a1128;
+        margin-bottom: 0;
+        line-height: 1.3;
+        font-family: 'Inter', sans-serif;
+    }
+
+    /* Articles Grid - 3 Column */
+    .articles-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .article-card {
+        background: white;
+        border-radius: 0;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .article-card:hover {
+        box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        transform: translateY(-2px);
+    }
+
+    .article-image {
+        position: relative;
+        overflow: hidden;
+        height: 220px;
+        background: #f0f0f0;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .article-card:hover .article-image img {
+        transform: scale(1.05);
+    }
+
+    .article-content {
+        padding: 1.75rem;
+    }
+
+    .article-category {
+        display: inline-block;
+        background: transparent;
+        color: #10b981;
+        padding: 0;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        margin-bottom: 0.875rem;
+        text-transform: uppercase;
+    }
+
+    .article-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #0a1128;
+        margin-bottom: 0;
+        line-height: 1.3;
+        font-family: 'Inter', sans-serif;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+        .featured-article {
+            grid-template-columns: 1fr;
+        }
+
+        .featured-image {
+            min-height: 350px;
+        }
+
+        .articles-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .large-articles-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .articles-grid,
+        .large-articles-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .content-container {
+            padding: 0 1.5rem;
+        }
+
+        .tabs-container {
+            padding: 0 1.5rem;
+        }
+
+        .tab-btn {
+            padding: 1rem 1.25rem;
+            font-size: 0.875rem;
+        }
+
+        .featured-title {
+            font-size: 1.5rem;
+        }
+
+        .featured-overlay-title {
+            font-size: 1.5rem;
+        }
+
+        .article-title {
+            font-size: 1.125rem;
+        }
+
+        .large-article-title {
+            font-size: 1.25rem;
+        }
+    }
+
+    /* Tab Content */
+    .tab-content {
+        display: none;
+    }
+
+    .tab-content.active {
+        display: block;
+        animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Tabs Navigation -->
+<section class="engagements-tabs">
+    <div class="tabs-container">
+        <button class="tab-btn active" onclick="switchTab(event, 'top-stories')">Top stories</button>
+        <button class="tab-btn" onclick="switchTab(event, 'outlook-china')">Outlook on China</button>
+        <button class="tab-btn" onclick="switchTab(event, 'investing-people')">Investing in People and Planet</button>
+        <button class="tab-btn" onclick="switchTab(event, 'new-energy')">New Energy and Materials</button>
+        <button class="tab-btn" onclick="switchTab(event, 'industries')">Industries Disrupted</button>
+        <button class="tab-btn" onclick="switchTab(event, 'world-economy')">Deciphering the World Economy</button>
+    </div>
+</section>
+
+<!-- Content Section -->
+<section class="engagements-content">
+    <div class="content-container">
+        <!-- Top Stories Tab -->
+        <div id="top-stories" class="tab-content active">
+            <!-- Featured Article Hero -->
+            <div class="featured-section">
+                <article class="featured-article">
+                    <div class="featured-image">
+                        <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800&q=90" alt="ASEAN Digital Economy">
+                        <div class="featured-overlay-content">
+                            <h2 class="featured-overlay-title">ASEAN takes major step toward landmark digital economy pact</h2>
+                        </div>
+                    </div>
+                    <div class="featured-content">
+                        <span class="category-badge">OUTLOOK ON JAPAN</span>
+                        <h2 class="featured-title">How Japan is building a nature-positive future through public-private initiatives</h2>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Video Section - 3 Videos -->
+            <div class="videos-section" style="margin-bottom: 3rem;">
+                <h2 style="font-size: 1.5rem; font-weight: 700; color: #0a1128; margin-bottom: 2rem; font-family: 'Inter', sans-serif;">Featured Videos</h2>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+                    <!-- Video 1: India's Nutrition Revolution -->
+                    <article class="article-card">
+                        <a href="https://youtu.be/HrRXRJnIgB4?si=Jc0OYZjGZnLKBNwj" target="_blank" style="text-decoration: none; color: inherit;">
+                            <div class="article-image" style="position: relative;">
+                                <img src="https://img.youtube.com/vi/HrRXRJnIgB4/maxresdefault.jpg" alt="India's Nutrition Revolution">
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 68px; height: 48px; background: rgba(255,0,0,0.9); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="article-content">
+                                <span class="article-category" style="color: #10b981;">NUTRITION INNOVATION</span>
+                                <h3 class="article-title">India's Nutrition Revolution</h3>
+                                <p style="color: #666; font-size: 0.875rem; line-height: 1.5; margin-top: 0.5rem;">Speaking Tree Podcast - Discover how India can lead the world in nutrition through the cow economy and rural innovation.</p>
+                            </div>
+                        </a>
+                    </article>
+
+                    <!-- Video 2: India's $35 Trillion Opportunity -->
+                    <article class="article-card">
+                        <a href="https://youtu.be/9E8i5BXF1kI?si=j47LRdv_yPmXQhvj" target="_blank" style="text-decoration: none; color: inherit;">
+                            <div class="article-image" style="position: relative;">
+                                <img src="https://img.youtube.com/vi/9E8i5BXF1kI/maxresdefault.jpg" alt="India's $35 Trillion Opportunity">
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 68px; height: 48px; background: rgba(255,0,0,0.9); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="article-content">
+                                <span class="article-category" style="color: #f59e0b;">ECONOMIC OPPORTUNITY</span>
+                                <h3 class="article-title">India's $35 Trillion Opportunity</h3>
+                                <p style="color: #666; font-size: 0.875rem; line-height: 1.5; margin-top: 0.5rem;">Uncover India's massive untapped economic potential in nutrition and food security.</p>
+                            </div>
+                        </a>
+                    </article>
+
+                    <!-- Video 3: Revolutionary Idli Currency -->
+                    <article class="article-card">
+                        <a href="https://youtu.be/g5RJgros4NY?si=XwY-jkc56p6nTxIU" target="_blank" style="text-decoration: none; color: inherit;">
+                            <div class="article-image" style="position: relative;">
+                                <img src="https://img.youtube.com/vi/g5RJgros4NY/maxresdefault.jpg" alt="Revolutionary Idli Currency">
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 68px; height: 48px; background: rgba(255,0,0,0.9); border-radius: 12px; display: flex; align-items: center; justify-content: center;">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="article-content">
+                                <span class="article-category" style="color: #7c3aed;">HEALTHCARE INNOVATION</span>
+                                <h3 class="article-title">World's First Idli Currency</h3>
+                                <p style="color: #666; font-size: 0.875rem; line-height: 1.5; margin-top: 0.5rem;">Witness history with the world's first Idli Currency launch - revolutionizing food security and health outcomes.</p>
+                            </div>
+                        </a>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Large Featured Articles -->
+            <div class="large-articles-grid">
+                <article class="large-article-card">
+                    <a href="#" style="text-decoration: none; color: inherit;">
+                        <div class="large-article-image">
+                            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=90" alt="Carbon Market">
+                        </div>
+                        <div class="large-article-content">
+                            <span class="large-article-category" style="color: #f59e0b;">NEW ENERGY AND MATERIALS</span>
+                            <h3 class="large-article-title">Why India's carbon market needs a price stability mechanism for its new Carbon Credit Trading Scheme</h3>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="large-article-card">
+                    <a href="#" style="text-decoration: none; color: inherit;">
+                        <div class="large-article-image">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=90" alt="Asia Carbon Markets">
+                        </div>
+                        <div class="large-article-content">
+                            <span class="large-article-category" style="color: #7c3aed;">RECOVERING THE WORLD ECONOMY</span>
+                            <h3 class="large-article-title">Uniting Asia's carbon markets: 5 steps for regional integration</h3>
+                        </div>
+                    </a>
+                </article>
+            </div>
+
+            <!-- Regular Articles Grid -->
+            <div class="articles-grid">
+                <article class="article-card">
+                    <a href="{% url 'app:nutritional_security_report' %}" style="text-decoration: none; color: inherit;">
+                        <div class="article-image">
+                            <img src="{% static 'assets/images/nutritional-security-cover.jpg' %}" alt="Nutritional Security">
+                        </div>
+                        <div class="article-content">
+                            <span class="article-category" style="color: #10b981;">INVESTING IN PEOPLE</span>
+                            <h3 class="article-title">Global Nutritional Security Blueprint</h3>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="article-card">
+                    <a href="{% url 'app:quantum_ayurveda_report' %}" style="text-decoration: none; color: inherit;">
+                        <div class="article-image">
+                            <img src="{% static 'assets/images/quantum-ayurveda-banner.png' %}" alt="Quantum Ayurveda">
+                        </div>
+                        <div class="article-content">
+                            <span class="article-category" style="color: #7c3aed;">INDUSTRY AND TRADE</span>
+                            <h3 class="article-title">Quantum Ayurveda: Engineering Tradition to Global Health</h3>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="article-card">
+                    <a href="{% url 'app:tech_corridor_report' %}" style="text-decoration: none; color: inherit;">
+                        <div class="article-image">
+                            <img src="{% static 'assets/images/innovation_technolog_88e28869.jpg' %}" alt="Tech Corridors">
+                        </div>
+                        <div class="article-content">
+                            <span class="article-category" style="color: #3b82f6;">TECHNOLOGY</span>
+                            <h3 class="article-title">Tech & Innovation Corridors: Building Future Ecosystems</h3>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="article-card">
+                    <a href="{% url 'app:new_economy_report' %}" style="text-decoration: none; color: inherit;">
+                        <div class="article-image">
+                            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=90" alt="New Economy">
+                        </div>
+                        <div class="article-content">
+                            <span class="article-category" style="color: #f59e0b;">NEW ECONOMY</span>
+                            <h3 class="article-title">Building India's New Economic Future</h3>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="article-card">
+                    <a href="{% url 'platforms:health_dialogue_v2' %}" style="text-decoration: none; color: inherit;">
+                        <div class="article-image">
+                            <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=90" alt="Healthcare">
+                        </div>
+                        <div class="article-content">
+                            <span class="article-category" style="color: #10b981;">HEALTHCARE</span>
+                            <h3 class="article-title">India Health Dialogue Platform</h3>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="article-card">
+                    <a href="{% url 'platforms:rural_forum' %}" style="text-decoration: none; color: inherit;">
+                        <div class="article-image">
+                            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=90" alt="Rural Economy">
+                        </div>
+                        <div class="article-content">
+                            <span class="article-category" style="color: #f59e0b;">RURAL ECONOMY</span>
+                            <h3 class="article-title">Rural Economic Forum Initiative</h3>
+                        </div>
+                    </a>
+                </article>
+            </div>
+        </div>
+
+        <!-- Other Tabs -->
+        <div id="outlook-china" class="tab-content">
+            <div class="featured-section">
+                <article class="featured-article">
+                    <div class="featured-image">
+                        <img src="https://images.unsplash.com/photo-1508599589920-14cfa1c1fe4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800&q=90" alt="China Outlook">
+                        <div class="featured-overlay-content">
+                            <h2 class="featured-overlay-title">China's Economic Transformation: Insights and Perspectives</h2>
+                        </div>
+                    </div>
+                    <div class="featured-content">
+                        <span class="category-badge">OUTLOOK ON CHINA</span>
+                        <h2 class="featured-title">Regional cooperation and trade dynamics in Asia-Pacific</h2>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <div id="investing-people" class="tab-content">
+            <div class="featured-section">
+                <article class="featured-article">
+                    <div class="featured-image">
+                        <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800&q=90" alt="People and Planet">
+                        <div class="featured-overlay-content">
+                            <h2 class="featured-overlay-title">Sustainable Development: People-Centric Approaches</h2>
+                        </div>
+                    </div>
+                    <div class="featured-content">
+                        <span class="category-badge">INVESTING IN PEOPLE</span>
+                        <h2 class="featured-title">Building inclusive societies through sustainable practices</h2>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <div id="new-energy" class="tab-content">
+            <div class="featured-section">
+                <article class="featured-article">
+                    <div class="featured-image">
+                        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800&q=90" alt="New Energy">
+                        <div class="featured-overlay-content">
+                            <h2 class="featured-overlay-title">The Future of Energy: Innovation and Sustainability</h2>
+                        </div>
+                    </div>
+                    <div class="featured-content">
+                        <span class="category-badge">NEW ENERGY</span>
+                        <h2 class="featured-title">Clean energy transitions powering global economies</h2>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <div id="industries" class="tab-content">
+            <div class="featured-section">
+                <article class="featured-article">
+                    <div class="featured-image">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800&q=90" alt="Industries">
+                        <div class="featured-overlay-content">
+                            <h2 class="featured-overlay-title">Digital Transformation Reshaping Traditional Industries</h2>
+                        </div>
+                    </div>
+                    <div class="featured-content">
+                        <span class="category-badge">INDUSTRIES DISRUPTED</span>
+                        <h2 class="featured-title">Technology-driven innovation across sectors</h2>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <div id="world-economy" class="tab-content">
+            <div class="featured-section">
+                <article class="featured-article">
+                    <div class="featured-image">
+                        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800&q=90" alt="World Economy">
+                        <div class="featured-overlay-content">
+                            <h2 class="featured-overlay-title">Global Economic Trends: Analysis and Forecasts</h2>
+                        </div>
+                    </div>
+                    <div class="featured-content">
+                        <span class="category-badge">WORLD ECONOMY</span>
+                        <h2 class="featured-title">Understanding macro-economic shifts shaping markets</h2>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+function switchTab(event, tabId) {
+    // Remove active class from all tabs and contents
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+    // Add active class to clicked tab and corresponding content
+    event.currentTarget.classList.add('active');
+    document.getElementById(tabId).classList.add('active');
+
+    // Smooth scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ item.name }} - API Documentation - IChamber{% endblock %}
+
+{% block description %}{{ item.description }}{% endblock %}
+
+{% block content %}
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>{{ item.name }}</h1>
+                <p class="hero-subtitle">{{ item.description }}</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="api-detail-section">
+        <div class="container">
+            <div class="api-detail-content">
+                <div class="api-info">
+                    <h2>API Details</h2>
+                    <div class="api-specifications">
+                        <div class="spec-item">
+                            <h3>Endpoint</h3>
+                            <code>{{ item.endpoint|default:"/api/endpoint" }}</code>
+                        </div>
+                        <div class="spec-item">
+                            <h3>Method</h3>
+                            <code>{{ item.method|default:"GET" }}</code>
+                        </div>
+                        <div class="spec-item">
+                            <h3>Description</h3>
+                            <p>{{ item.description }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="api-usage">
+                    <h2>Usage Instructions</h2>
+                    <p>Detailed usage instructions for this API endpoint.</p>
+                    <a href="/api/" class="btn btn-secondary">Back to API List</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

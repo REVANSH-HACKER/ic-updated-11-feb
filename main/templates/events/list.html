@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Events - IChamber{% endblock %}
+
+{% block description %}IChamber events including conferences, summits, and networking opportunities for business professionals.{% endblock %}
+
+{% block content %}
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Events</h1>
+                <p class="hero-subtitle">Conferences, summits, and networking opportunities for business professionals</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="events-section">
+        <div class="container">
+            <div class="events-grid">
+                <div class="event-card">
+                    <h3>Annual Summit 2025</h3>
+                    <p>Join us for the premier business conference connecting global opportunities with Indian innovation.</p>
+                    <a href="/platforms/ref-2026-summit/" class="learn-more">Learn More →</a>
+                </div>
+                <div class="event-card">
+                    <h3>Health Dialogue</h3>
+                    <p>Comprehensive health sector discussions and policy development initiatives.</p>
+                    <a href="/platforms/india-health-dialogue/" class="learn-more">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

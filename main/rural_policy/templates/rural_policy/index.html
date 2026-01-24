@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centre for Rural Policy Innovation - Transforming Rural Futures</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">
+                <div class="logo-container">
+                    <svg class="logo-icon" width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Camera aperture design with green gradient -->
+                        <polygon points="50,10 73,27 73,50 50,73 27,50 27,27" fill="url(#greenGradient)" stroke="#000" stroke-width="3"/>
+                        <polygon points="50,20 65,32 65,50 50,65 35,50 35,32" fill="url(#blueGradient)" stroke="#000" stroke-width="2"/>
+                        <polygon points="50,30 58,37 58,50 50,58 42,50 42,37" fill="url(#tealGradient)" stroke="#000" stroke-width="1"/>
+                        <defs>
+                            <linearGradient id="greenGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#84cc16;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#16a34a;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="blueGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#16a34a;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#0891b2;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="tealGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#0891b2;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#0e7490;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="logo-text-container">
+                        <span class="logo-text">REF</span>
+                        <span class="logo-subtitle">Setting the global rural agenda</span>
+                    </div>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#initiatives">Initiatives</a></li>
+                <li class="dropdown">
+                    <a href="#events" class="dropdown-toggle">Events <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#events-2024">2024</a></li>
+                        <li><a href="#events-2025">2025</a></li>
+                        <li><a href="#events-2026" class="upcoming">2026 (UPCOMING)</a></li>
+                    </ul>
+                </li>
+                <li><a href="#partnerships">Partnerships</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li class="menu-toggle"><i class="fas fa-bars"></i></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Background Image - Following Wireframe -->
+    <section id="hero" class="hero-section hero-with-background">
+        <div class="hero-background-overlay">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Rewriting the Rural Future</h1>
+                    <p class="hero-tagline">Setting the global rural agenda</p>
+                    <p class="hero-subtitle">Advancing evidence-based rural policy through precision agriculture, climate-smart farming systems, and data-driven investment strategies. Supporting $16 billion in global AgriTech innovation with AI-powered solutions for sustainable rural development.</p>
+                    
+                    <!-- Action Buttons in Hero -->
+                    <div class="action-buttons hero-buttons">
+                        <a href="/ref-overview" class="btn btn-primary">REF Overview</a>
+                        <a href="/ref-2026-submit" class="btn btn-secondary">Join REF 2026</a>
+                    </div>
+                </div>
+                
+                <!-- Overlapping Pillars Grid - Half in Hero, Half in Next Section -->
+                <div class="overlapping-pillars-grid">
+                    <div class="pillar-card policy-card">
+                        <div class="pillar-icon">
+                            <i class="fas fa-scroll"></i>
+                        </div>
+                        <h3>POLICY</h3>
+                        <p>Evidence-based policy development solutions</p>
+                    </div>
+                    <div class="pillar-card innovation-card">
+                        <div class="pillar-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>INNOVATION</h3>
+                        <p>AI-powered precision agriculture & robotics</p>
+                    </div>
+                    <div class="pillar-card investment-card">
+                        <div class="pillar-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>INVESTMENT</h3>
+                        <p>$6.6B US AgriTech funding & REAP programs</p>
+                    </div>
+                    <div class="pillar-card collaboration-card">
+                        <div class="pillar-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>COLLABORATION</h3>
+                        <p>Multi-stakeholder innovation ecosystems</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Global Impact Section - White Background as per wireframe -->
+    <section id="impact" class="impact-section section-white">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Global Impact</h2>
+                <p>From USDA's Sustainable Agriculture Research and Education programs to World Bank climate-smart initiatives reaching 2.5 million farmers, our evidence-based approach drives measurable rural transformation.</p>
+            </div>
+            
+            <div class="wireframe-impact-grid">
+                <div class="impact-card-wireframe">
+                    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=500&h=300&fit=crop&q=80" alt="Project One Future - Sustainable rural development and innovation initiatives">
+                    <div class="impact-content-wireframe">
+                        <h3>Project One Future</h3>
+                        <p>Comprehensive rural transformation initiative focusing on sustainable development, technology integration, and community empowerment for creating resilient rural economies.</p>
+                        <div class="wireframe-tags" style="text-align: right; margin-left: auto; display: flex; justify-content: flex-end;">
+                            <a href="/project-one-future/" class="tag-wireframe blue-tag" style="text-decoration: none; color: inherit;">LEARN MORE</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="impact-card-wireframe">
+                    <img src="https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=500&h=300&fit=crop&q=80" alt="Smart Sustainable Gaushala - Modern cow-centric sustainable farming and rural economy">
+                    <div class="impact-content-wireframe">
+                        <h3>Smart Sustainable Gaushala</h3>
+                        <p>Innovative cow-centric sustainable farming model integrating traditional wisdom with modern technology for regenerative agriculture and rural economic development.</p>
+                        <div class="wireframe-tags" style="text-align: right; margin-left: auto; display: flex; justify-content: flex-end;">
+                            <a href="/smart-sustainable-gaushala/" class="tag-wireframe green-tag" style="text-decoration: none; color: inherit;">LEARN MORE</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategic Focus Areas Section - WEF Stories Style - Grey Background -->
+    <section id="strategic-focus" class="strategic-focus-section section-grey">
+        <div class="container">
+            <!-- Focus Area Navigation Tabs -->
+            <div class="focus-nav-container">
+                <div class="focus-nav-tabs">
+                    <button class="focus-tab active" data-focus="all">All Programs</button>
+                    <button class="focus-tab" data-focus="economy">Climate-Smart Ag</button>
+                    <button class="focus-tab" data-focus="agriculture">Precision Tech</button>
+                    <button class="focus-tab" data-focus="sovereignty">Food Systems</button>
+                    <button class="focus-tab" data-focus="bioeconomy">Rural Energy</button>
+                    <button class="focus-tab" data-focus="ancient">AI Innovation</button>
+                    <button class="focus-tab" data-focus="cultural">Policy Research</button>
+                </div>
+            </div>
+            
+            <!-- WEF-Style Stories Grid -->
+            <div class="wef-stories-grid">
+                <!-- Large Story Card 1 - Climate Smart Agriculture -->
+                <div class="story-card large-card" data-category="economy">
+                    <div class="story-image">
+                        <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=800&h=500&fit=crop&q=85" alt="Modern agricultural technology with data analytics and precision farming systems">
+                    </div>
+                    <div class="story-content">
+                        <div class="story-category">CLIMATE-SMART AGRICULTURE</div>
+                        <h3>World Bank $3B Climate Initiative</h3>
+                        <p>Supporting 2.5 million farmers across Angola with climate-resilient technologies, achieving 96% revenue increases and creating 1 million rural jobs through evidence-based agricultural transformation.</p>
+                    </div>
+                </div>
+                
+                <!-- Small Story Card 1 - Data Analytics -->
+                <div class="story-card small-card" data-category="agriculture">
+                    <div class="story-image">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop&q=85" alt="Advanced data analytics and AI-powered agricultural monitoring systems">
+                    </div>
+                    <div class="story-content">
+                        <div class="story-category">DATA ANALYTICS</div>
+                        <h3>AI-Powered Rural Data Systems</h3>
+                    </div>
+                </div>
+                
+                <!-- Large Story Card 2 - Smart Agriculture -->
+                <div class="story-card large-card" data-category="sovereignty">
+                    <div class="story-image">
+                        <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&h=500&fit=crop&q=85" alt="Smart agriculture with IoT sensors and crop monitoring technology">
+                    </div>
+                    <div class="story-content">
+                        <div class="story-category">SMART AGRICULTURE</div>
+                        <h3>IoT-Enabled Crop Monitoring</h3>
+                        <p>Advanced sensor networks providing real-time data on soil health, moisture levels, and crop conditions, enabling precision farming decisions that increase yields by 30% while reducing resource consumption.</p>
+                    </div>
+                </div>
+                
+                <!-- Small Story Card 2 - Solar Energy -->
+                <div class="story-card small-card" data-category="bioeconomy">
+                    <div class="story-image">
+                        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=400&h=300&fit=crop&q=85" alt="Solar panel installation on rural farms providing clean renewable energy">
+                    </div>
+                    <div class="story-content">
+                        <div class="story-category">SOLAR ENERGY</div>
+                        <h3>Rural Solar Initiative</h3>
+                    </div>
+                </div>
+                
+                <!-- Large Story Card 3 - Agricultural Innovation -->
+                <div class="story-card large-card" data-category="ancient">
+                    <div class="story-image">
+                        <img src="https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?w=800&h=500&fit=crop&q=85" alt="Modern agricultural machinery with precision technology and GPS systems">
+                    </div>
+                    <div class="story-content">
+                        <div class="story-category">AGRICULTURAL INNOVATION</div>
+                        <h3>Precision Farming Technology</h3>
+                        <p>Next-generation autonomous farming equipment using GPS guidance, variable-rate application, and machine learning algorithms to optimize planting, fertilization, and harvesting operations.</p>
+                    </div>
+                </div>
+                
+                <!-- Small Story Card 3 - Data Insights -->
+                <div class="story-card small-card" data-category="cultural">
+                    <div class="story-image">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop&q=85" alt="Data analytics dashboard showing agricultural insights and performance metrics">
+                    </div>
+                    <div class="story-content">
+                        <div class="story-category">DATA INSIGHTS</div>
+                        <h3>Rural Analytics Platform</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Centre for Rural Policy Innovation - White Background -->
+    <section id="centre" class="centre-section section-white">
+        <div class="container">
+            <h2 class="section-title">Centre for Rural Policy Innovation</h2>
+            
+            <div class="content-box-grey">
+                <div class="centre-layout">
+                    <div class="centre-main">
+                        <p class="centre-description">Partnering with USDA, World Bank, and leading research institutions to advance evidence-based rural policy through data-driven analysis, multi-stakeholder collaboration, and innovative technology deployment across global agricultural systems.</p>
+                        
+                        <div class="centre-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">890</span>
+                                <span class="stat-label">Projects</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">15</span>
+                                <span class="stat-label">Countries</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">79</span>
+                                <span class="stat-label">Frameworks</span>
+                            </div>
+                        </div>
+                        
+                        <div class="leadership-section">
+                            <h3>Leadership</h3>
+                            <p>Evidence-based decision making through rural innovation networks and quadruple helix partnerships.</p>
+                            <div class="leadership-icons">
+                                <div class="leader-icon"></div>
+                                <div class="leader-icon"></div>
+                                <div class="leader-icon"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="centre-sidebar">
+                        <div class="featured-box">
+                            <h4>Rural X Studio</h4>
+                            <p>AI research lab for precision agriculture, developing autonomous systems and climate-smart technologies for USDA SARE programs.</p>
+                            <button class="cta-btn">Explore Innovation</button>
+                        </div>
+                        
+                        <div class="expertise-box">
+                            <h4>Featured Innovation Expert</h4>
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=250&fit=crop&q=80" alt="USDA agricultural innovation researcher specializing in precision farming and AI systems">
+                            <p>Rural Innovation Expert</p>
+                            <p>Specialized Development</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REF Invest Section - Grey Background with Background Image -->
+    <section id="ref-invest" class="ref-invest-section section-with-bg">
+        <div class="section-background-overlay">
+            <div class="container">
+                <h2 class="ref-title">Accelerating Rural Investment</h2>
+            
+            <div class="ref-categories">
+                <span class="category">Venture</span>
+                <span class="category">Impact</span>
+                <span class="category">Strategy</span>
+                <span class="category">Scaling</span>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Movement Section - With Background Image -->
+    <section id="movement" class="movement-section section-with-bg">
+        <div class="section-background-overlay">
+            <div class="container">
+                <h2 class="movement-title">Join the Movement</h2>
+            <p class="movement-subtitle">Unite with global leaders transforming rural communities through innovative policy and sustainable development initiatives.</p>
+            
+            <div class="content-box-grey">
+                <div class="voices-section">
+                    <h3>Voices of Rural Leaders</h3>
+                    <div class="voices-grid">
+                        <div class="voice-card">
+                            <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600&h=400&fit=crop&q=85" alt="Rural innovation leader implementing precision agriculture and climate-smart farming technologies">
+                            <div class="voice-overlay">
+                                <h4>Rural Innovation Leader</h4>
+                                <p>Transforming communities through technology</p>
+                            </div>
+                        </div>
+                        
+                        <div class="campaign-card">
+                            <div class="campaign-tags-top">
+                                <span class="tag">FELLOWSHIP</span>
+                                <span class="tag">ACCELERATOR</span>
+                                <span class="tag">IMPACT</span>
+                            </div>
+                            <h4>YOUTH for RURAL</h4>
+                            <p>GLOBAL CAMPAIGN</p>
+                            <div class="campaign-silhouette">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section section-white">
+        <div class="container">
+            <h2 class="section-title">REF Gallery</h2>
+            <p class="section-description">Explore moments from our global rural transformation initiatives</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=600&h=400&fit=crop&q=85" alt="Rural innovation lab research">
+                    <div class="gallery-overlay">
+                        <h4>Innovation Research</h4>
+                        <p>Advanced agricultural technology development</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&h=400&fit=crop&q=85" alt="Climate smart agriculture">
+                    <div class="gallery-overlay">
+                        <h4>Climate Smart Agriculture</h4>
+                        <p>Sustainable farming practices</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=600&h=400&fit=crop&q=85" alt="Solar energy systems">
+                    <div class="gallery-overlay">
+                        <h4>Rural Solar Initiative</h4>
+                        <p>Clean energy for rural communities</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1581833971358-2c8b550f87b3?w=600&h=400&fit=crop&q=85" alt="Precision farming">
+                    <div class="gallery-overlay">
+                        <h4>Precision Farming</h4>
+                        <p>Technology-driven agriculture</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop&q=85" alt="Data analytics">
+                    <div class="gallery-overlay">
+                        <h4>Rural Data Analytics</h4>
+                        <p>Evidence-based decision making</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600&h=400&fit=crop&q=85" alt="Community development">
+                    <div class="gallery-overlay">
+                        <h4>Community Development</h4>
+                        <p>Rural transformation initiatives</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Partners Section - White Background -->
+    <section class="platform-partners section-white">
+        <div class="container">
+            <div class="section-header">
+                <h2>Platform Partners</h2>
+            </div>
+            
+            <div class="partners-grid">
+                <div class="partner-card">
+                    <div class="partner-logo">
+                        <img src="{% static 'media/images/logos/logo.f2f560e4aeab7960f1a0.png' %}" alt="India Chamber Logo">
+                    </div>
+                    <div class="partner-content">
+                        <h3>INDIA CHAMBER</h3>
+                        <p class="partner-subtitle">INDIA CHAMBER OF BUSINESS AND COMMERCE</p>
+                    </div>
+                </div>
+                
+                <div class="partner-card">
+                    <div class="partner-label">
+                        <span>Supported by</span>
+                    </div>
+                    <div class="partner-logo">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Emblem_of_India.svg/200px-Emblem_of_India.svg.png" alt="Government of India Emblem">
+                    </div>
+                    <div class="partner-content">
+                        <p class="partner-subtitle">Ministry of Micro, Small and Medium Enterprises<br>Government of INDIA</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer - Dark Blue Background -->
+    <footer class="footer footer-dark">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section footer-main">
+                    <div class="footer-logo">
+                        <img src="{% static 'media/images/logos/logo.f2f560e4aeab7960f1a0.png' %}" alt="IChamber Logo">
+                    </div>
+                    <p>India Chamber facilitates and establishes world-class integration for its global members to create economic and development impact delivered through both public and private sector operations.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about/">About IChamber</a></li>
+                        <li><a href="/platforms/">Platforms</a></li>
+                        <li><a href="/governance/">Governance & Leadership</a></li>
+                        <li><a href="/join/">Join Us</a></li>
+                        <li><a href="/contact/">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Programs</h4>
+                    <ul>
+                        <li><a href="/rural-economic-forum/">Rural Economic Forum</a></li>
+                        <li><a href="/india-health-dialogue/">India Health Dialogue</a></li>
+                        <li><a href="/india-investor-hub/">India Investor Hub</a></li>
+                        <li><a href="/project-one-future/">Project One Future</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Engagements</h4>
+                    <ul>
+                        <li><a href="/news/">Media Room</a></li>
+                        <li><a href="/events/">Event Gallery</a></li>
+                        <li><a href="/press-release/">Press Release</a></li>
+                        <li><a href="/partnerships/">Partnerships</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-legal">
+                <div class="footer-legal-section">
+                    <h5>Legal & Support</h5>
+                    <ul>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Collaborations</a></li>
+                    </ul>
+                    
+                    <div class="contact-info">
+                        <h5>Contact Info:</h5>
+                        <p>Email: info@ichamber.org</p>
+                        <p>Phone: +91 11 4567 8900</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-left">
+                    <p>&copy; 2025 India Chamber. All rights reserved.</p>
+                </div>
+                <div class="footer-bottom-right">
+                    <a href="#">Terms</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

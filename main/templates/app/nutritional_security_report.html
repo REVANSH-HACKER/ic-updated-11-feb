@@ -1,0 +1,678 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Nutritional Security Blueprint - India Chamber</title>
+    <meta name="description" content="Comprehensive blueprint for preventive healthcare and global nutritional security by India Chamber and ICMR">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --wef-navy-dark: #0a1a33;
+            --wef-navy-light: #12294f;
+            --wef-navy-medium: #1e3a5f;
+            --wef-light-blue: #3b82f6;
+            --wef-accent-blue: #60a5fa;
+            --wef-green: #10b981;
+            --wef-accent-green: #34d399;
+            --wef-white: #ffffff;
+            --wef-light-grey: #f8fafc;
+            --wef-medium-grey: #e2e8f0;
+            --wef-text-grey: #64748b;
+            --wef-dark-grey: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--wef-dark-grey);
+            background: var(--wef-white);
+        }
+
+        /* Header */
+        .header {
+            background: var(--wef-white);
+            border-bottom: 1px solid var(--wef-medium-grey);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo img {
+            height: 48px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--wef-navy-dark);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .download-btn {
+            background: var(--wef-green);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .download-btn:hover {
+            background: var(--wef-accent-green);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--wef-navy-dark) 0%, var(--wef-navy-medium) 100%);
+            color: white;
+            padding: 4rem 0;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            padding-right: 2rem;
+        }
+
+        .publication-meta {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--wef-accent-green);
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-download-btn {
+            background: var(--wef-green);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .hero-download-btn:hover {
+            background: var(--wef-accent-green);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+        }
+
+        .social-share {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .social-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .social-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Report Cover */
+        .report-cover {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1rem;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .collaboration-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--wef-navy-dark);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .cover-placeholder {
+            width: fit-content;
+            max-width: 100%;
+            border-radius: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .cover-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+        }
+
+        .cover-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        /* Content Sections */
+        .content-section {
+            padding: 4rem 0;
+            background: var(--wef-white);
+        }
+
+        .content-section:nth-child(even) {
+            background: var(--wef-light-grey);
+        }
+
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--wef-navy-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .section-description {
+            font-size: 1.125rem;
+            line-height: 1.7;
+            color: var(--wef-text-grey);
+            margin-bottom: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--wef-green);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--wef-text-grey);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .key-points {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .key-points li {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--wef-medium-grey);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .key-points li:last-child {
+            border-bottom: none;
+        }
+
+        .key-points i {
+            color: var(--wef-green);
+            margin-top: 0.25rem;
+            font-size: 1.125rem;
+        }
+
+        .point-content {
+            flex: 1;
+        }
+
+        .point-title {
+            font-weight: 600;
+            color: var(--wef-navy-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .point-description {
+            color: var(--wef-text-grey);
+            font-size: 0.9375rem;
+            line-height: 1.6;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-container,
+            .section-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.25rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .social-share {
+                justify-content: center;
+            }
+        }
+
+        /* Animation Effects */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content > * {
+            animation-delay: 0.1s;
+        }
+
+        .report-cover {
+            animation-delay: 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="{% static 'assets/images/new-logo.png' %}" alt="India Chamber Logo">
+                <span class="logo-text">India Chamber</span>
+            </div>
+            <div class="header-actions">
+                <a href="#" class="download-btn">
+                    <i class="fas fa-download"></i>
+                    Download PDF
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content fade-in">
+                <div class="publication-meta">
+                    White Papers • Published September 2025
+                </div>
+                
+                <h1 class="hero-title">Why People Are Getting Sick</h1>
+                
+                <h2 class="hero-subtitle">A Blueprint for Preventive Healthcare & Global Nutritional Security</h2>
+                
+                <p class="hero-description">
+                    Modern food systems are making the world sick, and climate change is amplifying the crisis. 
+                    This comprehensive blueprint presents Project ONE FUTURE - a holistic initiative to transform 
+                    global food and health systems through the "Dark Brown Revolution."
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#" class="hero-download-btn">
+                        <i class="fas fa-download"></i>
+                        Download PDF
+                    </a>
+                    
+                    <div class="social-share">
+                        <a href="#" class="social-btn" title="Share on Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-btn" title="Share on Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-btn" title="Share on LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-btn" title="Copy Link">
+                            <i class="fas fa-link"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="report-cover fade-in">
+                <div class="collaboration-badge">
+                    In collaboration with<br>
+                    <strong>ICMR</strong>
+                </div>
+                
+                <div class="cover-placeholder">
+                    <img src="{% static 'assets/images/nutritional-security-cover.jpg' %}" 
+                         alt="Why People Are Getting Sick - Nutritional Security Report Cover" 
+                         style="max-width: 100%; height: auto; border-radius: 0.75rem; display: block;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Statement Section -->
+    <section class="content-section">
+        <div class="content-container">
+            <div class="section-grid">
+                <div>
+                    <h2 class="section-title">The Global Health Crisis</h2>
+                    <p class="section-description">
+                        Despite abundant food, diets are often nutrient-poor and contaminated. Malnutrition now costs 
+                        the global economy ~US$3.5 trillion per year in lost productivity and health expenses, while 
+                        NCDs account for 70-75% of all deaths globally.
+                    </p>
+                    
+                    <ul class="key-points">
+                        <li>
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div class="point-content">
+                                <div class="point-title">Food System Breakdown</div>
+                                <div class="point-description">Traditional diets replaced with ultra-processed calories</div>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-flask"></i>
+                            <div class="point-content">
+                                <div class="point-title">Chemical Contamination</div>
+                                <div class="point-description">Excessive pesticides, additives, and food adulteration</div>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-seedling"></i>
+                            <div class="point-content">
+                                <div class="point-title">Soil Degradation</div>
+                                <div class="point-description">33% of Earth's soils degraded, reducing nutrient content</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-number">$3.5T</span>
+                            <span class="stat-label">Annual Economic Cost</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">75%</span>
+                            <span class="stat-label">Deaths from NCDs</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">33%</span>
+                            <span class="stat-label">Soils Degraded</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">$133B</span>
+                            <span class="stat-label">India's Healthcare Cost</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Framework Section -->
+    <section class="content-section">
+        <div class="content-container">
+            <div class="section-grid">
+                <div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-number">$3T</span>
+                            <span class="stat-label">Economic Opportunity</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">25</span>
+                            <span class="stat-label">Years Timeline</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">$2T</span>
+                            <span class="stat-label">Global Food Trade</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">$500B</span>
+                            <span class="stat-label">Nutrition Economy</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h2 class="section-title">Project ONE FUTURE</h2>
+                    <p class="section-description">
+                        The "Dark Brown Revolution" proposes to transform food and health systems through integrated 
+                        organic farming, regenerative agriculture, smart gaushalas, AI-driven nutrition platforms, 
+                        and decentralized food processing.
+                    </p>
+                    
+                    <ul class="key-points">
+                        <li>
+                            <i class="fas fa-tractor"></i>
+                            <div class="point-content">
+                                <div class="point-title">Regenerative Agriculture</div>
+                                <div class="point-description">Organic cluster-based farming to restore soil health</div>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-robot"></i>
+                            <div class="point-content">
+                                <div class="point-title">AI-Driven Nutrition</div>
+                                <div class="point-description">Smart platforms for personalized nutrition solutions</div>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-globe"></i>
+                            <div class="point-content">
+                                <div class="point-title">Global Leadership</div>
+                                <div class="point-description">Position India as world's Nutritional Security Hub</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Social sharing functionality
+        document.querySelectorAll('.social-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const icon = btn.querySelector('i');
+                if (icon.classList.contains('fa-facebook-f')) {
+                    window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href));
+                } else if (icon.classList.contains('fa-twitter')) {
+                    window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href) + '&text=' + encodeURIComponent('Global Nutritional Security Blueprint'));
+                } else if (icon.classList.contains('fa-linkedin-in')) {
+                    window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(window.location.href));
+                } else if (icon.classList.contains('fa-link')) {
+                    navigator.clipboard.writeText(window.location.href);
+                    alert('Link copied to clipboard!');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

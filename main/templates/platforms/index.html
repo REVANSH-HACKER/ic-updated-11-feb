@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Platforms - IChamber{% endblock %}
+{% block description %}Explore IChamber's comprehensive business platforms connecting India with global opportunities through strategic partnerships and innovation.{% endblock %}
+
+{% block content %}
+<!-- Platforms Hero Section -->
+<section class="hero-section wef-section-navy-dark">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">Strategic Platforms</h1>
+            <p class="hero-description">Comprehensive business platforms connecting India with global opportunities</p>
+        </div>
+    </div>
+</section>
+
+<!-- Platforms Grid -->
+<section class="platforms-section">
+    <div class="container">
+        <div class="platforms-grid">
+            <div class="platform-card">
+                <div class="platform-image">
+                    <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400" alt="India Investor Hub">
+                </div>
+                <div class="platform-content">
+                    <h3>India Investor Hub</h3>
+                    <p>Connecting global investors with Indian opportunities through comprehensive market intelligence</p>
+                    <a href="/india-investor-hub/" class="platform-link">Explore Platform</a>
+                </div>
+            </div>
+            
+            <div class="platform-card">
+                <div class="platform-image">
+                    <img src="{% static 'images/image_1757942570569.png' %}" alt="India Health Dialogue">
+                </div>
+                <div class="platform-content">
+                    <h3>India Health Dialogue</h3>
+                    <p>Advanced healthcare policy dialogue fostering innovation and sustainable infrastructure</p>
+                    <a href="/india-health-dialogue/" class="platform-link">Explore Platform</a>
+                </div>
+            </div>
+            
+            <div class="platform-card">
+                <div class="platform-image">
+                    <img src="https://images.unsplash.com/photo-1574483649693-3b3e576afc3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400" alt="Rural Economic Forum">
+                </div>
+                <div class="platform-content">
+                    <h3>Rural Economic Forum</h3>
+                    <p>Transforming rural India through sustainable economic innovation and technology</p>
+                    <a href="/rural-economic-forum/" class="platform-link">Explore Platform</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

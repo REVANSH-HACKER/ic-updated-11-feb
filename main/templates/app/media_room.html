@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Media Room - IChamber{% endblock %}
+
+{% block description %}IChamber media room featuring press releases, news updates, and media resources for journalists and stakeholders.{% endblock %}
+
+{% block content %}
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Media Room</h1>
+                <p class="hero-subtitle">Press releases, news updates, and media resources for journalists and stakeholders</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="media-room-section">
+        <div class="container">
+            <div class="media-content">
+                <div class="media-categories">
+                    <div class="category-card">
+                        <h3>Press Releases</h3>
+                        <p>Latest official announcements and press releases from IChamber leadership and initiatives.</p>
+                        <a href="/press-release/" class="learn-more">View Press Releases →</a>
+                    </div>
+                    
+                    <div class="category-card">
+                        <h3>News & Updates</h3>
+                        <p>Current news, updates, and developments related to IChamber programs and partnerships.</p>
+                        <a href="/news/" class="learn-more">View News →</a>
+                    </div>
+                    
+                    <div class="category-card">
+                        <h3>Media Resources</h3>
+                        <p>Downloadable resources including logos, fact sheets, and backgrounders for media use.</p>
+                        <a href="/contact/" class="learn-more">Contact Media Team →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

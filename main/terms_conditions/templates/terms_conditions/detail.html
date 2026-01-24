@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ item.name }} - Terms & Conditions - IChamber{% endblock %}
+
+{% block description %}{{ item.description }}{% endblock %}
+
+{% block content %}
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>{{ item.name }}</h1>
+                <p class="hero-subtitle">{{ item.description }}</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="terms-detail-section">
+        <div class="container">
+            <div class="terms-detail-content">
+                <div class="content-body">
+                    {{ item.content|safe }}
+                </div>
+                
+                <div class="terms-navigation">
+                    <a href="/terms-and-conditions/" class="btn btn-secondary">Back to Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

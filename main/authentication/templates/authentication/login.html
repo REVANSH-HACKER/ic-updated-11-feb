@@ -1,0 +1,50 @@
+{% extends 'authentication/base_auth.html' %}
+
+{% block title %}Sign In{% endblock %}
+
+{% block auth_title %}Sign in or create account{% endblock %}
+
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+    
+    <div class="wef-form-group">
+        <label for="email" class="wef-form-label">Email address</label>
+        <input type="email" id="email" name="email" class="wef-form-input" value="{{ request.GET.email|default:'' }}" required>
+    </div>
+    
+    <div class="wef-form-group">
+        <label for="password" class="wef-form-label">Password</label>
+        <input type="password" id="password" name="password" class="wef-form-input" required>
+    </div>
+
+    {% if recaptcha_public_key %}
+    <div class="wef-form-group">
+        <div class="g-recaptcha" data-sitekey="{{ recaptcha_public_key }}"></div>
+    </div>
+    {% endif %}
+
+    <div class="wef-form-group" style="margin-bottom: 2rem;">
+        <button type="submit" class="wef-btn-primary">
+            Continue with email
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+        </button>
+    </div>
+    
+    <div class="wef-auth-links">
+        <a href="{% url 'authentication:forgot_password' %}" class="wef-auth-link">Forgot your password?</a>
+        <br><br>
+        <a href="{% url 'authentication:signup' %}" class="wef-auth-link">Don't have an account? Create one</a>
+    </div>
+</form>
+
+<div style="text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #e5e7eb;">
+    <p style="color: #64748b; font-size: 0.85rem; line-height: 1.5; margin: 0;">
+        By signing in or creating an account you agree with our 
+        <a href="#" style="color: #2563eb; text-decoration: none;">Terms of use</a> and 
+        <a href="#" style="color: #2563eb; text-decoration: none;">Privacy policy</a>
+    </p>
+</div>
+{% endblock %}

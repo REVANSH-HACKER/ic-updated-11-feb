@@ -1,0 +1,86 @@
+{% extends 'onic/base.html' %}
+{% load static %}
+
+{% block title %}Standards | ONIC - One Nutrition Intelligence Centre{% endblock %}
+
+{% block content %}
+<header class="about-hero">
+    <div class="container">
+        <h1 class="italic-serif uppercase">RESPONSIBLE NUTRITION</h1>
+        <p class="hero-text italic-serif">
+            The One Nutrition Intelligence Centre (ONIC) sets the global benchmark for Responsible Nutrition through a rigorous, AI-driven framework of safety, efficacy, and ethical transparency.
+        </p>
+        <p class="sub-text">
+            Our standards ensure that every nutritional product is scientifically validated, environmentally responsible, and ethically sourced, securing a healthier future for all.
+        </p>
+    </div>
+</header>
+
+<section class="section bg-blue">
+    <div class="container">
+        <div class="text-center" style="margin-bottom: 80px;">
+            <h2 class="title-large italic-serif">Pillars of RNS Certification</h2>
+            <div style="width: 100px; height: 1px; background: white; margin: 20px auto;"></div>
+        </div>
+        <div class="grid-3">
+            <div class="card standard-card">
+                <img src="https://images.unsplash.com/photo-1532187875605-2fe358511423?auto=format&fit=crop&q=80&w=800" class="card-bg" alt="">
+                <h3 class="italic-serif">Evidence Strength</h3>
+                <p>Demonstrates robust scientific backing through multi-population studies and real-world data.</p>
+            </div>
+            <div class="card standard-card">
+                <img src="https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&q=80&w=800" class="card-bg" alt="">
+                <h3 class="italic-serif">Safety & Quality</h3>
+                <p>Meets high safety benchmarks, exceeding standard regulatory compliance for consumer protection.</p>
+            </div>
+            <div class="card standard-card">
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800" class="card-bg" alt="">
+                <h3 class="italic-serif">Transparency</h3>
+                <p>Provides machine-readable transparency and traceability from source to consumption.</p>
+            </div>
+            <div class="card standard-card">
+                <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=800" class="card-bg" alt="">
+                <h3 class="italic-serif">Sustainability</h3>
+                <p>Promotes ecologically responsible practices, aiming for net-zero pathways and ethical sourcing.</p>
+            </div>
+            <div class="card standard-card">
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc51?auto=format&fit=crop&q=80&w=800" class="card-bg" alt="">
+                <h3 class="italic-serif">Data Governance</h3>
+                <p>Ensures the integrity of health data with ethical oversight and privacy-first architecture.</p>
+            </div>
+            <div class="card standard-card">
+                <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&q=80&w=800" class="card-bg" alt="">
+                <h3 class="italic-serif">Inclusion & Access</h3>
+                <p>Addresses diverse nutritional needs across different demographics and geographies.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background: white;">
+    <div class="container">
+        <div class="text-center" style="margin-bottom: 80px;">
+            <h2 class="font-serif uppercase" style="font-size: 56px; color: var(--onic-blue); letter-spacing: -2px;">Certification Tiers</h2>
+            <div style="width: 100px; height: 1px; background: var(--onic-blue); margin: 20px auto;"></div>
+        </div>
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <div class="tier-row">
+                <span class="tier-name italic-serif">Platinum</span>
+                <p class="tier-desc">Multi-population + real-world data; mutual-recognition ready; net-zero pathway; open science contribution.</p>
+            </div>
+            <div class="tier-row">
+                <span class="tier-name italic-serif">Gold</span>
+                <p class="tier-desc">RCT-grade evidence; advanced surveillance; LCA targets met; explainable models.</p>
+            </div>
+            <div class="tier-row">
+                <span class="tier-name italic-serif">Silver</span>
+                <p class="tier-desc">Pilot human data; full contaminants/stability; QR transparency; basic LCA.</p>
+            </div>
+            <div class="tier-row">
+                <span class="tier-name italic-serif">Bronze</span>
+                <p class="tier-desc">Model-backed rationale; baseline safety; basic transparency.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

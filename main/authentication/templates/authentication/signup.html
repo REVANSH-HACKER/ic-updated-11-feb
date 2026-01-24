@@ -1,0 +1,89 @@
+{% extends 'authentication/base_auth.html' %}
+
+{% block title %}Create Account{% endblock %}
+
+{% block modal_controls %}
+<a href="{% url 'authentication:login' %}" class="wef-back-btn">←</a>
+<a href="/" class="auth-close-btn">×</a>
+{% endblock %}
+
+{% block auth_title %}Create an account{% endblock %}
+
+{% block content %}
+<form method="post">
+    {% csrf_token %}
+    
+    <div class="wef-form-group">
+        <label for="first_name" class="wef-form-label">First name</label>
+        <input type="text" id="first_name" name="first_name" class="wef-form-input" required>
+    </div>
+    
+    <div class="wef-form-group">
+        <label for="last_name" class="wef-form-label">Last name</label>
+        <input type="text" id="last_name" name="last_name" class="wef-form-input" required>
+    </div>
+    
+    <div class="wef-form-group">
+        <label for="organization" class="wef-form-label">Organization <span class="wef-optional">(optional)</span></label>
+        <input type="text" id="organization" name="organization" class="wef-form-input">
+    </div>
+    
+    <div class="wef-form-group">
+        <label for="email" class="wef-form-label">Email address</label>
+        <input type="email" id="email" name="email" class="wef-form-input" required>
+        <p class="wef-small-text">You will need to confirm this email is yours</p>
+    </div>
+    
+    <div class="wef-form-group">
+        <label for="password" class="wef-form-label">Password</label>
+        <div style="position: relative;">
+            <input type="password" id="password" name="password" class="wef-form-input" required>
+            <button type="button" onclick="togglePassword()" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #64748b;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                    <path d="m10.73 5.08-1.4.42A5.08 5.08 0 0 0 5 10c0 1.65.63 3.15 1.66 4.27"/>
+                    <path d="M14 5.08c.9.23 1.77.56 2.6 1"/>
+                    <path d="M12 7c1.94 0 3.72.6 5.2 1.6"/>
+                    <path d="m2 2 20 20"/>
+                </svg>
+            </button>
+        </div>
+        <input type="password" name="confirm_password" class="wef-form-input" placeholder="Confirm password" required style="margin-top: 0.75rem;">
+    </div>
+
+    {% if recaptcha_public_key %}
+    <div class="wef-form-group">
+        <div class="g-recaptcha" data-sitekey="{{ recaptcha_public_key }}"></div>
+    </div>
+    {% endif %}
+
+    <div class="wef-form-group" style="margin-bottom: 2rem;">
+        <button type="submit" class="wef-btn-primary">
+            Create an account
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+        </button>
+    </div>
+    
+    <div class="wef-auth-links">
+        <a href="{% url 'authentication:login' %}" class="wef-auth-link">Already have an account? Sign in</a>
+    </div>
+</form>
+
+<div style="text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #e5e7eb;">
+    <p style="color: #64748b; font-size: 0.85rem; line-height: 1.5; margin: 0;">
+        By creating an account you agree with our 
+        <a href="#" style="color: #2563eb; text-decoration: none;">Terms of use</a> and 
+        <a href="#" style="color: #2563eb; text-decoration: none;">Privacy policy</a>
+    </p>
+</div>
+
+<script>
+function togglePassword() {
+    const passwordInput = document.getElementById('password');
+    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+    passwordInput.setAttribute('type', type);
+}
+</script>
+{% endblock %}

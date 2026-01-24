@@ -1,0 +1,1204 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}India Chamber USA Representative Office - Strategic Vision | IChamber{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'assets/css/centers_usa.css' %}">
+<style>
+/* Hero Section */
+.usa-hero-section {
+    position: relative;
+    min-height: 100vh;
+    padding: 4rem 2rem;
+    background-image: url("{% static 'assets/images/leading-voices-bg.png' %}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero-top-logo {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.hero-logo-center {
+    height: 120px;
+    width: auto;
+    filter: brightness(0) invert(1);
+}
+
+.usa-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.usa-hero-text {
+    color: #ffffff;
+}
+
+.usa-hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.usa-hero-image img {
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-top: 3cm;
+    margin-bottom: 3cm;
+}
+
+.usa-hero-image img:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+}
+
+.usa-logo-badge {
+    display: inline-block;
+    margin-bottom: 2rem;
+}
+
+.usa-logo-badge img {
+    width: 100px;
+    height: auto;
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.usa-hero-text h1 {
+    font-size: 4.5rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+    line-height: 1.1;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+}
+
+.usa-hero-text .subtitle {
+    font-size: 2.75rem;
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+    color: #ffffff;
+    text-shadow: 1px 1px 6px rgba(0,0,0,0.3);
+}
+
+.usa-hero-text .hero-description {
+    font-size: 1.375rem;
+    line-height: 1.9;
+    color: rgba(255, 255, 255, 0.95);
+    margin-bottom: 2.5rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+}
+
+.hero-actions {
+    margin-top: 2rem;
+}
+
+.btn-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: #ffffff;
+    color: #1e40af;
+    padding: 1.25rem 2.5rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.125rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(255,255,255,0.2);
+}
+
+.btn-download:hover {
+    background: #e0f2fe;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 40px rgba(255,255,255,0.4);
+}
+
+.pillars-showcase {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2rem;
+    margin-top: 4rem;
+}
+
+.pillar-box {
+    background: white;
+    padding: 2rem 1.5rem;
+    border-radius: 16px;
+    border: 2px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+.pillar-box:hover {
+    background: white;
+    border-color: #3b82f6;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.15);
+}
+
+.pillar-box svg {
+    width: 40px;
+    height: 40px;
+    color: #3b82f6;
+    margin-bottom: 1rem;
+}
+
+.pillar-box h4 {
+    font-size: 1rem;
+    color: #1e293b;
+    font-weight: 600;
+}
+
+/* Light Background Sections */
+.light-section {
+    padding: 5rem 2rem;
+    background: #ffffff;
+}
+
+.light-section-alt {
+    padding: 5rem 2rem;
+    background: #f8fafc;
+}
+
+.section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.section-header-center {
+    text-align: center;
+    margin-bottom: 4rem;
+    position: relative;
+    z-index: 2;
+}
+
+.section-badge-blue {
+    display: inline-block;
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+}
+
+.section-title-dark {
+    font-size: 2.75rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 1rem;
+}
+
+.contact-section-light .section-title-dark {
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.section-subtitle-gray {
+    font-size: 1.125rem;
+    color: #64748b;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.contact-section-light .section-subtitle-gray {
+    color: #e0f2fe;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+/* Image + Content Grid */
+.image-content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 3rem;
+}
+
+.content-image {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.content-text h3 {
+    font-size: 1.75rem;
+    color: #1e293b;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.content-text p {
+    font-size: 1.05rem;
+    color: #475569;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+/* Override for content-text in dark sections */
+.light-section-alt[style*="#1e3a8a"] .content-text h3 {
+    color: #FFFFFF !important;
+    font-size: 1.75rem !important;
+}
+
+.light-section-alt[style*="#1e3a8a"] .content-text p {
+    color: #E0F2FE !important;
+    font-size: 1.05rem !important;
+}
+
+/* Cards Grid */
+.cards-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.cards-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.cards-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.image-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+}
+
+.image-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+}
+
+.image-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.image-card-content {
+    padding: 1.25rem;
+}
+
+.image-card-content h3 {
+    font-size: 1.1rem;
+    color: #1e293b;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+}
+
+.image-card-content p {
+    font-size: 0.9rem;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* Ensure text is visible on dark backgrounds */
+.light-section-alt[style*="background: #1e3a8a"] .image-card-content h3,
+.light-section-alt[style*="background: #1e3a8a"] .image-card-content h3[style*="color"] {
+    color: #000000 !important;
+}
+
+.light-section-alt[style*="background: #1e3a8a"] .image-card-content p,
+.light-section-alt[style*="background: #1e3a8a"] .image-card-content p[style*="color"] {
+    color: #000000 !important;
+}
+
+/* Fix section headers on dark blue background */
+.light-section-alt[style*="background: #1e3a8a"] .section-title-dark {
+    color: #ffffff !important;
+}
+
+.light-section-alt[style*="background: #1e3a8a"] .section-subtitle-gray {
+    color: #e0f2fe !important;
+}
+
+/* Fix content text on dark blue background */
+.light-section-alt[style*="background: #1e3a8a"] .content-text h3 {
+    color: #ffffff !important;
+}
+
+.light-section-alt[style*="background: #1e3a8a"] .content-text p {
+    color: #e0f2fe !important;
+}
+
+/* Fix intro paragraphs on dark blue background */
+.light-section-alt[style*="background: #1e3a8a"] > .section-container > p {
+    color: #e0f2fe !important;
+}
+
+/* Fix cards grid 4 headings on dark background */
+.light-section-alt[style*="background: #1e3a8a"] .cards-grid-4 h3 {
+    color: #ffffff !important;
+}
+
+/* Carousel Styles */
+.carousel-container {
+    display: flex;
+    gap: 1.5rem;
+    overflow: hidden;
+    padding: 1.5rem 0;
+    scrollbar-width: none;
+}
+
+.carousel-container::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel-wrapper {
+    display: flex;
+    gap: 1.5rem;
+    animation: infiniteScroll 20s linear infinite;
+    width: max-content;
+}
+
+@keyframes infiniteScroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.carousel-item {
+    flex: 0 0 280px;
+    scroll-snap-align: start;
+}
+
+@media (max-width: 1024px) {
+    .carousel-item {
+        flex: 0 0 250px;
+    }
+}
+
+@media (max-width: 640px) {
+    .carousel-item {
+        flex: 0 0 220px;
+    }
+}
+
+
+.image-card-content ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 0.5rem;
+}
+
+.image-card-content ul li {
+    padding: 0.3rem 0;
+    color: #475569;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.image-card-content ul li:before {
+    content: "✓";
+    color: #3b82f6;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* Contact Section */
+.contact-section-light {
+    padding: 5rem 2rem;
+    background-image: url("{% static 'assets/images/blue-gradient-bg.png' %}");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.contact-section-light::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(30, 58, 138, 0.85);
+    z-index: 1;
+}
+
+.contact-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+    position: relative;
+    z-index: 2;
+}
+
+.contact-card-white {
+    background: white;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.contact-card-white h3 {
+    font-size: 1.5rem;
+    color: #1e293b;
+    margin-bottom: 1.5rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.contact-icon-blue {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.contact-icon-blue svg {
+    width: 24px;
+    height: 24px;
+    color: white;
+}
+
+.contact-item p {
+    color: #475569;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.cta-buttons-center {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 3rem;
+}
+
+.btn-blue-solid {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-blue-solid:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+}
+
+.btn-blue-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: transparent;
+    color: #1e40af;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid #3b82f6;
+    transition: all 0.3s ease;
+}
+
+.btn-blue-outline:hover {
+    background: #3b82f6;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .usa-hero-text h1 {
+        font-size: 3rem;
+    }
+    
+    .usa-hero-text .subtitle {
+        font-size: 2rem;
+    }
+    
+    .hero-logo-center {
+        height: 100px;
+    }
+    
+    .pillars-showcase {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .image-content-grid,
+    .cards-grid-2,
+    .cards-grid-4,
+    .contact-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .cards-grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .usa-hero-section {
+        min-height: auto;
+        padding: 3rem 1.5rem;
+    }
+    
+    .usa-hero-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .usa-hero-text h1 {
+        font-size: 2.5rem;
+    }
+    
+    .usa-hero-text .subtitle {
+        font-size: 1.75rem;
+    }
+    
+    .hero-logo-center {
+        height: 80px;
+    }
+    
+    .pillars-showcase {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .cards-grid-3 {
+        grid-template-columns: 1fr;
+    }
+    
+    .section-title-dark {
+        font-size: 2rem;
+    }
+}
+
+/* Cover Image Section */
+.cover-image-section {
+    padding: 3rem 2rem;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cover-image-wrapper {
+    max-width: 800px;
+    width: 100%;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+}
+
+.cover-image-wrapper:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+
+.cover-image-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    padding: 3cm 0;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e293b 100%);
+}
+
+@media (max-width: 768px) {
+    .cover-image-wrapper img {
+        padding: 2cm 0;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section - Two Column Layout Like Homepage -->
+<section class="hero-section wef-section-navy-dark wef-text-navy" style="background-image: url('{% static 'assets/images/new-hero-background.png' %}'); background-size: cover; background-position: center; background-repeat: no-repeat; min-height: 85vh; display: flex; align-items: center;">
+
+    <div class="hero-container" style="max-width: 1400px; margin: 0 auto; padding: 0 2rem;">
+        <!-- Two Column Layout: Text Left, Logo Right -->
+        <div class="hero-content-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+            <!-- Left Content -->
+            <div class="hero-text-content" style="padding-top: 2rem;">
+                <h1 class="hero-title font-heading">
+                    India<br>
+                    Chamber<br>
+                    USA
+                </h1>
+                <h2 class="hero-subtitle" style="font-size: 1.75rem; font-weight: 500; color: #ffffff; margin-bottom: 1.5rem; line-height: 1.5; letter-spacing: 0.02em; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                    Representative Office
+                </h2>
+                <p class="hero-description">
+                    India Chamber USA facilitates and establishes world-class integration for India-US economic partnerships to create bilateral impact delivered through strategic collaborations, investment pathways, and sustainable development initiatives.
+                </p>
+                <div class="hero-actions">
+                    <a href="{% static 'assets/documents/usa-brochure.pdf' %}" download class="btn btn-primary">
+                        Download Brochure
+                        <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12,5 19,12 12,19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right: Logo -->
+            <div class="hero-logo-content" style="display: flex; justify-content: center; align-items: center;">
+                <img src="{% static 'assets/images/new-logo.png' %}" alt="India Chamber Logo" style="max-width: 100%; height: auto; max-height: 500px; filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.1));" />
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Strategic Imperative Section -->
+<section class="light-section">
+    <div class="section-container">
+        <div class="section-header-center">
+            <span class="section-badge-blue">The Context</span>
+            <h2 class="section-title-dark">The Strategic Imperative</h2>
+            <p class="section-subtitle-gray">The India–U.S. partnership is at an inflection point</p>
+        </div>
+        
+        <div class="image-content-grid">
+            <img src="{% static 'assets/images/Indian_business_professionals_handshake_92ae97fd.png' %}" alt="Business Partnership" class="content-image">
+            <div class="content-text">
+                <h3>Global Economic Leadership</h3>
+                <p>The United States is the largest source of global innovation and capital, while India is among the fastest-growing large economies, with an expanding middle class, rising innovation ecosystem, and an ambitious vision of a developed state with $25 trillion economic vision.</p>
+                <p>At the same time, the world is witnessing shifts that demand resilient, inclusive, and sustainable models of growth. Supply chains must be traceable, food systems must be safe, economies must be circular, and technology must serve humanity at scale.</p>
+            </div>
+        </div>
+        
+        <div style="margin-top: 4rem; padding: 3rem; background: linear-gradient(135deg, #eff6ff, #dbeafe); border-radius: 20px; border-left: 4px solid #3b82f6;">
+            <p style="font-size: 1.25rem; color: #1e40af; line-height: 1.8; margin: 0; font-weight: 500;">
+                India Chamber USA is uniquely positioned to address this imperative. It will not only facilitate trade and investment but will also shape standards, enable innovation ecosystems, and advance sustainability pathways that align with global SDGs.
+            </p>
+        </div>
+        
+        <div class="cta-buttons-center">
+            <a href="{% static 'assets/documents/usa-brochure.pdf' %}" download class="btn-blue-solid">
+                Download Brochure
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Our Vision Section -->
+<section class="light-section-alt" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e293b 100%) !important; padding: 5rem 0;">
+    <div class="section-container">
+        <div class="section-header-center">
+            <span class="section-badge-blue">Our Mission</span>
+            <h2 class="section-title-dark">Our Vision</h2>
+            <p class="section-subtitle-gray">A Strategic Hub for Economic Transformation</p>
+        </div>
+        
+        <div class="image-content-grid">
+            <div class="content-text">
+                <h3 style="color: #ffffff !important;">Enabling Bilateral Growth</h3>
+                <p style="color: #e0f2fe !important;">The India Chamber USA Representative Office is conceived as a strategic hub for economic transformation, enabling U.S. companies to scale into India while creating pathways for Indian enterprises to expand into the United States and global markets.</p>
+                <p style="color: #e0f2fe !important;">It aligns with the India Chamber's mission of "Accelerating Economic Transformation," by fostering an ecosystem of investment pipelines, innovation, and sustainability partnerships.</p>
+            </div>
+            <img src="{% static 'assets/images/ref2026/Global_Innovation_Platform_Network_3d5e870f.png' %}" alt="Bilateral Growth" class="content-image">
+        </div>
+        
+        <div class="cards-grid-4" style="margin-top: 4rem;">
+            <div class="image-card">
+                <div style="padding: 2rem; text-align: center;">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width: 56px; height: 56px; margin: 0 auto 1rem; color: #3b82f6;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                    <h3 style="font-size: 1.25rem; color: #000000 !important; font-weight: 600;">Innovation</h3>
+                </div>
+            </div>
+            
+            <div class="image-card">
+                <div style="padding: 2rem; text-align: center;">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width: 56px; height: 56px; margin: 0 auto 1rem; color: #3b82f6;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+                    </svg>
+                    <h3 style="font-size: 1.25rem; color: #000000 !important; font-weight: 600;">Trade</h3>
+                </div>
+            </div>
+            
+            <div class="image-card">
+                <div style="padding: 2rem; text-align: center;">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width: 56px; height: 56px; margin: 0 auto 1rem; color: #3b82f6;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                    </svg>
+                    <h3 style="font-size: 1.25rem; color: #000000 !important; font-weight: 600;">Investment</h3>
+                </div>
+            </div>
+            
+            <div class="image-card">
+                <div style="padding: 2rem; text-align: center;">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width: 56px; height: 56px; margin: 0 auto 1rem; color: #3b82f6;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <h3 style="font-size: 1.25rem; color: #000000 !important; font-weight: 600;">Sustainability</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Strategic Purpose Section -->
+<section class="light-section">
+    <div class="section-container">
+        <div class="section-header-center">
+            <span class="section-badge-blue">Strategic Focus</span>
+            <h2 class="section-title-dark">Strategic Purpose</h2>
+            <p class="section-subtitle-gray">Five Pillars of India-US Economic Collaboration</p>
+        </div>
+        
+        <div class="carousel-container">
+            <div class="carousel-wrapper">
+                <div class="carousel-item image-card">
+                    <img src="{% static 'assets/images/ref2026/Innovation_Partnership_Professional_Meeting_2b36ed1d.png' %}" alt="Market Access">
+                    <div class="image-card-content">
+                        <h3>Market Access & Bilateral Business Expansion</h3>
+                        <ul>
+                            <li>Facilitate India entry strategies for U.S. companies in high-growth sectors</li>
+                            <li>Support Indian businesses in scaling into the U.S. ecosystem</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="carousel-item image-card">
+                    <img src="{% static 'assets/images/rupee_currency_graph_2a623c99.jpg' %}" alt="Investment Pipelines">
+                    <div class="image-card-content">
+                        <h3>Investment Pipelines for Growth</h3>
+                        <ul>
+                            <li>Build structured investment pathways to scale businesses across both geographies</li>
+                            <li>Channel global capital into sustainable sectors: nutrition, agri-tech, MedTech, FinTech</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="carousel-item image-card">
+                    <img src="{% static 'assets/images/sustainable_green_en_5c839327.jpg' %}" alt="Energy Transition">
+                    <div class="image-card-content">
+                        <h3>Energy Transition & Green Pathways</h3>
+                        <ul>
+                            <li>Enable joint ventures in renewables, clean hydrogen, and energy storage</li>
+                            <li>Drive climate-smart agriculture, carbon markets, and net-zero initiatives</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="carousel-item image-card">
+                    <img src="{% static 'assets/images/Circular_Economy_Infrastructure_dc155867.png' %}" alt="Circular Economy">
+                    <div class="image-card-content">
+                        <h3>Circular Economy & Sustainability</h3>
+                        <ul>
+                            <li>Create models for waste-to-wealth and regenerative agriculture</li>
+                            <li>Position India Chamber as a global partner in SDG-aligned growth</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="carousel-item image-card">
+                    <img src="{% static 'assets/images/ref2026/Innovation_Ecosystem_Technology_Workplace_36daaa02.png' %}" alt="High-Tech Innovation">
+                    <div class="image-card-content">
+                        <h3>Futuristic & High-Tech Collaborations</h3>
+                        <ul>
+                            <li>Foster partnerships in AI, deep-tech, and biotechnology</li>
+                            <li>Position India and the U.S. as co-leaders in frontier technologies</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Duplicate for infinite scroll -->
+                <div class="carousel-item image-card">
+                    <img src="{% static 'assets/images/ref2026/Innovation_Partnership_Professional_Meeting_2b36ed1d.png' %}" alt="Market Access">
+                    <div class="image-card-content">
+                        <h3>Market Access & Bilateral Business Expansion</h3>
+                        <ul>
+                            <li>Facilitate India entry strategies for U.S. companies in high-growth sectors</li>
+                            <li>Support Indian businesses in scaling into the U.S. ecosystem</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="carousel-item image-card">
+                    <img src="{% static 'assets/images/rupee_currency_graph_2a623c99.jpg' %}" alt="Investment Pipelines">
+                    <div class="image-card-content">
+                        <h3>Investment Pipelines for Growth</h3>
+                        <ul>
+                            <li>Build structured investment pathways to scale businesses across both geographies</li>
+                            <li>Channel global capital into sustainable sectors: nutrition, agri-tech, MedTech, FinTech</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Global Partnerships Section -->
+<section class="light-section-alt" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e293b 100%) !important; padding: 5rem 0;">
+    <div class="section-container">
+        <div class="section-header-center">
+            <span class="section-badge-blue">Global Network</span>
+            <h2 class="section-title-dark">Global Partnerships & Collaborations</h2>
+            <p class="section-subtitle-gray">Connecting India and the U.S. to the World</p>
+        </div>
+        
+        <p style="text-align: center; font-size: 1.05rem; color: #64748b; max-width: 900px; margin: 0 auto 3rem;">
+            India Chamber USA is designed as a hub for global alliances. By partnering with U.S. chambers, think-tanks, universities, corporations, and investors, it will drive high-impact collaborations across sectors.
+        </p>
+        
+        <div class="cards-grid-2">
+            <div class="image-card">
+                <img src="{% static 'assets/images/ref2026/Public_Private_Cooperation_Meeting_9b03dd35.png' %}" alt="Business Partnerships">
+                <div class="image-card-content">
+                    <h3 style="color: #000000 !important;">Business Partnerships</h3>
+                    <p style="color: #000000 !important;">Strategic MoUs with leading U.S. chambers and trade bodies. Providing policy navigation, local partnerships, compliance guidance, and business handholding in India's trillion-dollar marketplace.</p>
+                </div>
+            </div>
+            
+            <div class="image-card">
+                <img src="{% static 'assets/images/Indian_business_executives_meeting_00739a32.png' %}" alt="Investors & Accelerators">
+                <div class="image-card-content">
+                    <h3 style="color: #000000 !important;">Investors & Accelerators</h3>
+                    <p style="color: #000000 !important;">Curating de-risked pipelines aligned with REF, Project ONE, FUTURE, clean energy, and frontier technologies. U.S. venture capital and private equity partnerships for Indian startups.</p>
+                </div>
+            </div>
+            
+            <div class="image-card">
+                <img src="{% static 'assets/images/Indian_business_conference_presentation_6d8cd678.png' %}" alt="Policymakers & Academia">
+                <div class="image-card-content">
+                    <h3 style="color: #000000 !important;">Policymakers & Academia</h3>
+                    <p style="color: #000000 !important;">Neutral platform for thought leadership, standards development, and pilot projects. Collaborating with universities, research institutions, and government agencies.</p>
+                </div>
+            </div>
+
+            <div class="image-card">
+                <img src="{% static 'assets/images/Indian_business_roundtable_discussion_ad41ca87.png' %}" alt="Indian Enterprises & Diaspora">
+                <div class="image-card-content">
+                    <h3 style="color: #000000 !important;">Indian Enterprises & Diaspora</h3>
+                    <p style="color: #000000 !important;">Opening doors to the U.S. ecosystem, enabling scale-up through partnerships. Mobilizing the Indian-American diaspora as investors, mentors, and knowledge partners.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Global Economic Leadership Section -->
+<section class="light-section">
+    <div class="section-container">
+        <div class="section-header-center">
+            <span class="section-badge-blue">Strategic Context</span>
+            <h2 class="section-title-dark">Global Economic Leadership</h2>
+            <p class="section-subtitle-gray">Connecting the world's largest democracies for sustainable economic transformation</p>
+        </div>
+        
+        <div class="image-content-grid">
+            <img src="{% static 'assets/images/global_earth_world_m_dfbbed7b.jpg' %}" alt="Global Economic Leadership" class="content-image">
+            <div class="content-text">
+                <h3>The India–U.S. Partnership</h3>
+                <p>The United States is the largest source of global innovation and capital, while India is among the fastest-growing large economies, with an expanding middle class, rising innovation ecosystem, and an ambitious vision of a developed state with $25 trillion economic vision.</p>
+                <p>India Chamber USA serves as the strategic bridge connecting these two economic powerhouses, creating pathways for trade, investment, and sustainable development that benefit both nations and the global community.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- REF Section -->
+<section class="light-section-alt" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e293b 100%) !important; padding: 5rem 0;">
+    <div class="section-container">
+        <div class="section-header-center">
+            <span class="section-badge-blue">Global Initiative</span>
+            <h2 class="section-title-dark">REF - Our Global Storyline</h2>
+            <p class="section-subtitle-gray">The Rural Economic Forum (REF) is a globally networked platform shaping the future of ruralisation and sustainability</p>
+        </div>
+        
+        <div class="cards-grid-3">
+            <div class="image-card">
+                <img src="{% static 'assets/images/rural-economy-2-theme.jpg' %}" alt="Rural Economy 2.0">
+                <div class="image-card-content">
+                    <h3 style="color: #000000 !important;">Rural Economy 2.0</h3>
+                    <p style="color: #000000 !important;">AI-driven, decentralized, climate-smart economies</p>
+                </div>
+            </div>
+
+            <div class="image-card">
+                <img src="{% static 'assets/images/regenerative-agriculture-theme.jpg' %}" alt="Regenerative Agriculture">
+                <div class="image-card-content">
+                    <h3 style="color: #000000 !important;">Regenerative Agriculture</h3>
+                    <p style="color: #000000 !important;">Soil, seed, water & cow-led resilience</p>
+                </div>
+            </div>
+
+            <div class="image-card">
+                <img src="{% static 'assets/images/nutritional-sovereignty-theme.jpg' %}" alt="Nutritional Sovereignty">
+                <div class="image-card-content">
+                    <h3 style="color: #000000 !important;">Nutritional Sovereignty</h3>
+                    <p style="color: #000000 !important;">Village-to-World food and wellness systems</p>
+                </div>
+            </div>
+
+            <div class="image-card">
+                <img src="{% static 'assets/images/circular-bioeconomy-theme.jpg' %}" alt="Circular & Bioeconomy">
+                <div class="image-card-content">
+                    <h3 style="color: #000000 !important;">Circular & Bioeconomy</h3>
+                    <p style="color: #000000 !important;">Zero-waste villages and biogenic value chains</p>
+                </div>
+            </div>
+
+            <div class="image-card">
+                <img src="{% static 'assets/images/ancient-future-thinking-theme.jpg' %}" alt="Ancient Future Thinking">
+                <div class="image-card-content">
+                    <h3 style="color: #000000 !important;">Ancient Future Thinking</h3>
+                    <p style="color: #000000 !important;">Traditional knowledge meets frontier tech</p>
+                </div>
+            </div>
+
+            <div class="image-card">
+                <img src="{% static 'assets/images/spiritual-cultural-theme.jpg' %}" alt="Spiritual & Cultural Economics">
+                <div class="image-card-content">
+                    <h3 style="color: #000000 !important;">Spiritual & Cultural Economics</h3>
+                    <p style="color: #000000 !important;">Heritage, wellness, and tourism-based rural prosperity</p>
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 3rem; padding: 2.5rem; background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-radius: 16px; border-left: 4px solid #3b82f6; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+            <p style="font-size: 1.125rem; color: #000000 !important; margin: 0; line-height: 1.8;">
+                <strong>Connection to USA:</strong> India Chamber USA will connect U.S. companies, investors, and the diaspora to REF and its initiatives, creating pathways for sustainable rural development, innovation partnerships, and investment opportunities in the rural economic forum.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- The Future We See Section -->
+<section class="light-section-alt" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e293b 100%) !important; padding: 5rem 0;">
+    <div class="section-container">
+        <div class="section-header-center">
+            <span class="section-badge-blue">Vision 2030</span>
+            <h2 class="section-title-dark">The Future We See</h2>
+            <p class="section-subtitle-gray">The India Chamber USA Representative Office will be:</p>
+        </div>
+        
+        <div class="carousel-container">
+            <div class="carousel-wrapper">
+                <div class="carousel-item image-card">
+                    <img src="{% static 'assets/images/diverse_business_peo_7e9a4fbe.jpg' %}" alt="Trusted Entry Point">
+                    <div class="image-card-content">
+                        <h3 style="font-size: 1.125rem; color: #000000 !important; margin-bottom: 0.75rem;">✓ Trusted Entry Point</h3>
+                        <p style="font-size: 1rem; color: #000000 !important;">A trusted entry point for U.S. companies into India's trillion-dollar economy</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item image-card">
+                    <img src="{% static 'assets/images/global-launchpad-rocket.png' %}" alt="Global Launchpad">
+                    <div class="image-card-content">
+                        <h3 style="font-size: 1.125rem; color: #000000 !important; margin-bottom: 0.75rem;">✓ Global Launchpad</h3>
+                        <p style="font-size: 1rem; color: #000000 !important;">A launchpad for Indian enterprises scaling globally</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item image-card">
+                    <img src="{% static 'assets/images/rural_agriculture_fa_080e9804.jpg' %}" alt="REF Catalyst">
+                    <div class="image-card-content">
+                        <h3 style="font-size: 1.125rem; color: #000000 !important; margin-bottom: 0.75rem;">✓ REF Catalyst</h3>
+                        <p style="font-size: 1rem; color: #000000 !important;">A catalyst for REF—connecting innovation with rural hubs</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item image-card">
+                    <img src="{% static 'assets/images/investment-platform-growth.png' %}" alt="Investment Platform">
+                    <div class="image-card-content">
+                        <h3 style="font-size: 1.125rem; color: #000000 !important; margin-bottom: 0.75rem;">✓ Investment Platform</h3>
+                        <p style="font-size: 1rem; color: #000000 !important;">A platform for investment pipelines—scaling sustainable businesses</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item image-card">
+                    <img src="{% static 'assets/images/innovation-beacon-lightbulb.png' %}" alt="Innovation Beacon">
+                    <div class="image-card-content">
+                        <h3 style="font-size: 1.125rem; color: #000000 !important; margin-bottom: 0.75rem;">✓ Innovation Beacon</h3>
+                        <p style="font-size: 1rem; color: #000000 !important;">A beacon of future-ready collaboration in energy and high-tech</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item image-card">
+                    <img src="{% static 'assets/images/diverse_business_peo_6ae28976.jpg' %}" alt="Global Connector">
+                    <div class="image-card-content">
+                        <h3 style="font-size: 1.125rem; color: #000000 !important; margin-bottom: 0.75rem;">✓ Global Connector</h3>
+                        <p style="font-size: 1rem; color: #000000 !important;">Connecting Indian and US entrepreneurs, investors, and policymakers</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item image-card">
+                    <img src="{% static 'assets/images/global_world_map_con_b58238f3.jpg' %}" alt="Bilateral Trade">
+                    <div class="image-card-content">
+                        <h3 style="font-size: 1.125rem; color: #000000 !important; margin-bottom: 0.75rem;">✓ Bilateral Trade & Investment</h3>
+                        <p style="font-size: 1rem; color: #000000 !important;">Promoting bilateral investment & trade flows between India and the United States</p>
+                    </div>
+                </div>
+
+                <!-- Duplicate for infinite scroll -->
+                <div class="carousel-item image-card">
+                    <img src="{% static 'assets/images/diverse_business_peo_7e9a4fbe.jpg' %}" alt="Trusted Entry Point">
+                    <div class="image-card-content">
+                        <h3 style="font-size: 1.125rem; color: #000000 !important; margin-bottom: 0.75rem;">✓ Trusted Entry Point</h3>
+                        <p style="font-size: 1rem; color: #000000 !important;">A trusted entry point for U.S. companies into India's trillion-dollar economy</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item image-card">
+                    <img src="{% static 'assets/images/global-launchpad-rocket.png' %}" alt="Global Launchpad">
+                    <div class="image-card-content">
+                        <h3 style="font-size: 1.125rem; color: #000000 !important; margin-bottom: 0.75rem;">✓ Global Launchpad</h3>
+                        <p style="font-size: 1rem; color: #000000 !important;">A launchpad for Indian enterprises scaling globally</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item image-card">
+                    <img src="{% static 'assets/images/rural_agriculture_fa_080e9804.jpg' %}" alt="REF Catalyst">
+                    <div class="image-card-content">
+                        <h3 style="font-size: 1.125rem; color: #000000 !important; margin-bottom: 0.75rem;">✓ REF Catalyst</h3>
+                        <p style="font-size: 1rem; color: #000000 !important;">A catalyst for REF—connecting innovation with rural hubs</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Get in Touch Section -->
+<section class="contact-section-light">
+    <div class="section-container">
+        <div class="section-header-center">
+            <h2 class="section-title-dark">Get in Touch</h2>
+            <p class="section-subtitle-gray">ACCELERATING GLOBAL TRADE, INNOVATION & INVESTMENT</p>
+        </div>
+        
+        <div class="contact-cards">
+            <div class="contact-card-white">
+                <h3>India Chamber USA Representative Office</h3>
+                
+                <div class="contact-item">
+                    <div class="contact-icon-blue">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <p><strong>Address:</strong><br>142 Belmont Drive, Unit 14<br>Somerset, New Jersey 08873, USA</p>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon-blue">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <p><strong>Email:</strong><br>contact@ichamber.org</p>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon-blue">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+                        </svg>
+                    </div>
+                    <p><strong>Website:</strong><br>ichamber.org</p>
+                </div>
+            </div>
+            
+            <div class="contact-card-white">
+                <h3>India Chamber Headquarters</h3>
+                <p style="color: #64748b; font-size: 1.05rem; margin-bottom: 2rem;">India Chamber of Business & Commerce</p>
+                
+                <div class="contact-item">
+                    <div class="contact-icon-blue">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <p><strong>Address:</strong><br>702, Ashadeep Building<br>9 Hailey Road, Delhi Central<br>Delhi-110001, India</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cta-buttons-center">
+            <a href="{% url 'contact' %}" class="btn-blue-solid">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width: 20px; height: 20px;">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+                Contact Us
+            </a>
+            <a href="{% static 'assets/documents/usa-brochure.pdf' %}" download="India_Chamber_USA_Brochure.pdf" class="btn-blue-outline">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width: 20px; height: 20px;">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                Download Brochure
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,1057 @@
+/* India Health Dialogue V2 CSS - Following Rural Economic Forum Structure */
+
+/* Hero Section */
+.ihd-v2-hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.ihd-v2-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(37, 99, 235, 0.5));
+    z-index: -1;
+}
+
+.ihd-v2-hero .hero-container {
+    position: relative;
+}
+
+.btn-primary-ihd-v2:hover {
+    background: linear-gradient(135deg, #2563eb, #3b82f6) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4) !important;
+}
+
+/* Section Containers */
+.ihd-v2-section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.ihd-v2-section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.ihd-v2-section-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.ihd-v2-section-subtitle {
+    font-size: 1.2rem;
+    color: #64748b;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* About Section */
+.ihd-v2-about {
+    padding: 6rem 0;
+    background: #f8fafc;
+    position: relative;
+}
+
+.ihd-v2-about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-top: 4rem;
+}
+
+.ihd-v2-about-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.ihd-v2-about-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(59, 130, 246, 0.15);
+}
+
+.ihd-v2-card-image {
+    height: 250px;
+    position: relative;
+    overflow: hidden;
+}
+
+.ihd-v2-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.ihd-v2-about-card:hover .ihd-v2-card-image img {
+    transform: scale(1.1);
+}
+
+.ihd-v2-card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(37, 99, 235, 0.5));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.ihd-v2-about-card:hover .ihd-v2-card-overlay {
+    opacity: 1;
+}
+
+.ihd-v2-card-content {
+    padding: 2rem;
+}
+
+.ihd-v2-card-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 1rem;
+}
+
+.ihd-v2-card-description {
+    color: #64748b;
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+/* Vision Section */
+.ihd-v2-vision {
+    padding: 6rem 0;
+    background: white;
+}
+
+.ihd-v2-vision-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 4rem;
+}
+
+.ihd-v2-vision-heading {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 2rem;
+    line-height: 1.3;
+}
+
+.ihd-v2-vision-highlight {
+    color: #3b82f6;
+}
+
+.ihd-v2-vision-description p {
+    font-size: 1.1rem;
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+
+.ihd-v2-vision-pillars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.ihd-v2-pillar {
+    background: linear-gradient(135deg, #3b82f6, #60a5fa);
+    color: white;
+    padding: 0.7rem 1.5rem;
+    border-radius: 25px;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.ihd-v2-vision-img-container {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(59, 130, 246, 0.15);
+}
+
+.ihd-v2-vision-img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.ihd-v2-vision-img-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(37, 99, 235, 0.3));
+}
+
+/* Strategic Pillars Section */
+.ihd-v2-themes {
+    padding: 6rem 0;
+    background: #f8fafc;
+}
+
+.ihd-v2-themes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-top: 4rem;
+}
+
+.ihd-v2-theme-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.ihd-v2-theme-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(59, 130, 246, 0.15);
+}
+
+.ihd-v2-theme-image {
+    height: 250px;
+    position: relative;
+    overflow: hidden;
+}
+
+.ihd-v2-theme-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.ihd-v2-theme-card:hover .ihd-v2-theme-image img {
+    transform: scale(1.1);
+}
+
+.ihd-v2-theme-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(37, 99, 235, 0.5));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.ihd-v2-theme-card:hover .ihd-v2-theme-overlay {
+    opacity: 1;
+}
+
+.ihd-v2-theme-content {
+    padding: 2rem;
+}
+
+.ihd-v2-theme-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 1rem;
+}
+
+.ihd-v2-theme-description {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* Focus Sectors Section */
+.ihd-v2-sectors {
+    padding: 6rem 0;
+    background: white;
+}
+
+.ihd-v2-sectors-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 2rem;
+    margin-top: 4rem;
+}
+
+.ihd-v2-sector-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.ihd-v2-sector-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(59, 130, 246, 0.2);
+}
+
+.ihd-v2-sector-image {
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+}
+
+.ihd-v2-sector-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.ihd-v2-sector-card:hover .ihd-v2-sector-image img {
+    transform: scale(1.1);
+}
+
+.ihd-v2-sector-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.7), rgba(37, 99, 235, 0.8));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.ihd-v2-sector-card:hover .ihd-v2-sector-overlay {
+    opacity: 1;
+}
+
+.ihd-v2-sector-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(59, 130, 246, 0.9));
+    padding: 2rem;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+
+.ihd-v2-sector-card:hover .ihd-v2-sector-content {
+    transform: translateY(0);
+}
+
+.ihd-v2-sector-title {
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0;
+    text-align: center;
+}
+
+/* Objectives Section */
+.ihd-v2-objectives {
+    padding: 6rem 0;
+    background: #f8fafc;
+}
+
+.ihd-v2-objectives-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+    margin-top: 4rem;
+}
+
+.ihd-v2-objective-card {
+    background: linear-gradient(135deg, #3b82f6, #60a5fa);
+    color: white;
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.2);
+}
+
+.ihd-v2-objective-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(59, 130, 246, 0.3);
+}
+
+.ihd-v2-objective-text {
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.ihd-v2-objectives-cta {
+    text-align: center;
+    margin-top: 4rem;
+}
+
+.ihd-v2-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #3b82f6, #60a5fa);
+    color: white;
+    padding: 1.2rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+}
+
+.ihd-v2-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(59, 130, 246, 0.4);
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+}
+
+/* MGMTZ Future Pathways Section */
+.ihd-v2-future-pathways {
+    padding: 6rem 0;
+    background: white;
+}
+
+.ihd-v2-pathways-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 4rem;
+    margin-top: 4rem;
+}
+
+.ihd-v2-pathway-card {
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.ihd-v2-pathway-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(59, 130, 246, 0.15);
+}
+
+.ihd-v2-pathway-image {
+    height: 300px;
+    position: relative;
+    overflow: hidden;
+}
+
+.ihd-v2-pathway-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.ihd-v2-pathway-card:hover .ihd-v2-pathway-image img {
+    transform: scale(1.1);
+}
+
+.ihd-v2-pathway-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(37, 99, 235, 0.5));
+    opacity: 0.5;
+}
+
+.ihd-v2-pathway-number {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 60px;
+    height: 60px;
+    background: rgba(59, 130, 246, 0.9);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    z-index: 2;
+}
+
+.ihd-v2-pathway-content {
+    padding: 2.5rem;
+}
+
+.ihd-v2-pathway-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 1.5rem;
+}
+
+.ihd-v2-pathway-description p {
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+/* Launch Highlights Section */
+.ihd-v2-launch-highlights {
+    padding: 6rem 0;
+    background: #f8fafc;
+}
+
+.ihd-v2-launch-content {
+    margin-top: 4rem;
+}
+
+.ihd-v2-launch-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-bottom: 4rem;
+}
+
+.ihd-v2-launch-image {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.ihd-v2-launch-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.ihd-v2-launch-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(37, 99, 235, 0.3));
+}
+
+.ihd-v2-launch-text h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 1.5rem;
+}
+
+.ihd-v2-launch-text p {
+    font-size: 1.1rem;
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+}
+
+.minister-quote {
+    background: #f1f5f9;
+    border-left: 4px solid #3b82f6;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    font-style: italic;
+    color: #475569;
+    line-height: 1.6;
+    border-radius: 0 10px 10px 0;
+}
+
+.ihd-v2-launch-text cite {
+    color: #3b82f6;
+    font-weight: 600;
+    font-style: normal;
+}
+
+.ihd-v2-launch-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+.ihd-v2-stat-card {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.ihd-v2-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(59, 130, 246, 0.15);
+}
+
+.stat-image {
+    position: relative;
+    height: 200px;
+}
+
+.stat-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.stat-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.8), rgba(37, 99, 235, 0.9));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Global Platform Section */
+.ihd-v2-global-platform {
+    padding: 6rem 0;
+    background: white;
+}
+
+.ihd-v2-global-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-top: 4rem;
+}
+
+.ihd-v2-global-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.ihd-v2-global-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(59, 130, 246, 0.15);
+}
+
+.ihd-v2-global-image {
+    height: 250px;
+    position: relative;
+    overflow: hidden;
+}
+
+.ihd-v2-global-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.ihd-v2-global-card:hover .ihd-v2-global-image img {
+    transform: scale(1.1);
+}
+
+.ihd-v2-global-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(37, 99, 235, 0.5));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.ihd-v2-global-card:hover .ihd-v2-global-overlay {
+    opacity: 1;
+}
+
+.ihd-v2-global-content {
+    padding: 2rem;
+}
+
+.ihd-v2-global-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 1rem;
+}
+
+.ihd-v2-global-description {
+    color: #64748b;
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+/* Sustainable Business Model Section */
+.ihd-v2-sustainable {
+    padding: 6rem 0;
+    background: #f8fafc;
+}
+
+.ihd-v2-sustainable-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 4rem;
+}
+
+.ihd-v2-sustainable-image {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(59, 130, 246, 0.15);
+}
+
+.ihd-v2-sustainable-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.ihd-v2-sustainable-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(37, 99, 235, 0.3));
+}
+
+.ihd-v2-sustainable-text h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 1.5rem;
+}
+
+.ihd-v2-sustainable-text p {
+    font-size: 1.1rem;
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+}
+
+.ihd-v2-sustainable-features {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.feature-item h4 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+.feature-item p {
+    color: #64748b;
+    margin: 0;
+    font-size: 1rem;
+}
+
+/* Global Investment Hub Section */
+.ihd-v2-investment-hub {
+    padding: 6rem 0;
+    background: white;
+}
+
+.ihd-v2-investment-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 4rem;
+}
+
+.ihd-v2-investment-text h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 1.5rem;
+}
+
+.ihd-v2-investment-text p {
+    font-size: 1.1rem;
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+}
+
+.ihd-v2-investment-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.highlight-item {
+    text-align: center;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #3b82f6, #60a5fa);
+    border-radius: 15px;
+    color: white;
+}
+
+.highlight-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.highlight-text {
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.ihd-v2-investment-image {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.ihd-v2-investment-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.ihd-v2-investment-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(37, 99, 235, 0.3));
+}
+
+/* Partners Section */
+.ihd-v2-partners {
+    padding: 6rem 0;
+    background: #f8fafc;
+}
+
+.ihd-v2-partner-tier {
+    margin-bottom: 3rem;
+}
+
+.tier-label {
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tier-lead {
+    color: #3b82f6;
+}
+
+.tier-core {
+    color: #059669;
+}
+
+.tier-support {
+    color: #dc2626;
+}
+
+.lead-partner {
+    display: flex;
+    justify-content: center;
+}
+
+.core-partners,
+.support-partners {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.ihd-v2-partner-card {
+    background: #f8fafc;
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.ihd-v2-partner-card.lead {
+    background: linear-gradient(135deg, #3b82f6, #60a5fa);
+    color: white;
+    padding: 3rem 4rem;
+    max-width: 400px;
+}
+
+.ihd-v2-partner-card.core {
+    border-color: #059669;
+}
+
+.ihd-v2-partner-card.support {
+    border-color: #dc2626;
+}
+
+.ihd-v2-partner-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.ihd-v2-partner-card h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.ihd-v2-partner-card h4 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #1e293b;
+}
+
+.ihd-v2-partner-card p {
+    color: #64748b;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.partner-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.partner-logo img {
+    max-width: 100%;
+    height: auto;
+    filter: brightness(1.1);
+    transition: all 0.3s ease;
+}
+
+.ihd-v2-partner-card:hover .partner-logo img {
+    filter: brightness(1.2) saturate(1.1);
+    transform: scale(1.05);
+}
+
+.ihd-v2-partner-card.lead p {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .ihd-v2-section-title {
+        font-size: 2rem;
+    }
+    
+    .ihd-v2-section-subtitle {
+        font-size: 1rem;
+    }
+    
+    .ihd-v2-about-grid,
+    .ihd-v2-themes-grid,
+    .ihd-v2-sectors-grid,
+    .ihd-v2-objectives-grid,
+    .ihd-v2-global-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .ihd-v2-vision-grid,
+    .ihd-v2-launch-main,
+    .ihd-v2-sustainable-content,
+    .ihd-v2-investment-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .ihd-v2-investment-highlights {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .ihd-v2-pathways-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .ihd-v2-vision-heading {
+        font-size: 2rem;
+    }
+    
+    .hero-container > div:first-child {
+        flex-direction: column;
+        text-align: center;
+        gap: 2rem !important;
+    }
+    
+    .hero-title-container h1 {
+        font-size: 2.5rem !important;
+    }
+    
+    .hero-title-container h1 span:first-child {
+        font-size: 1.8rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .ihd-v2-section-container {
+        padding: 0 1rem;
+    }
+    
+    .ihd-v2-about-grid,
+    .ihd-v2-themes-grid,
+    .ihd-v2-sectors-grid,
+    .ihd-v2-objectives-grid,
+    .ihd-v2-global-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .core-partners,
+    .support-partners {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}

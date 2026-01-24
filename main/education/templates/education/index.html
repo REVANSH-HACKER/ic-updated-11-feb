@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education - IChamber</title>
+    <meta name="description" content="IChamber's educational initiatives and programs for business development and skill enhancement.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Serif+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    {% load static %}<link rel="stylesheet" href="{% static 'assets/css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/animations.css' %}">
+</head>
+<body>
+    <!-- Global Banner -->
+    <div id="global-banner" class="global-banner">
+        <div class="banner-content">
+            <div class="banner-left">
+                <span class="banner-text">Join IChamber Annual Summit 2025 - Register now for exclusive business opportunities</span>
+                <a href="/meetings" class="banner-link">
+                    Learn more
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 17l-7-7 7-7"></path>
+                        <path d="M21 17l-7-7 7-7"></path>
+                    </svg>
+                </a>
+            </div>
+            <button class="banner-close" onclick="this.parentElement.parentElement.style.display='none'">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header" class="header">
+        <div class="header-container">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="logo-container">
+                    <a href="/">
+                        <img src="https://ichamber.org/static/media/logo.f2f560e4aeab7960f1a0.png" alt="India Chamber" class="logo">
+                    </a>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="/about/" class="nav-link">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/education/" class="nav-link active">Education</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/platforms/" class="nav-link">Platforms</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/programs/" class="nav-link">Programs</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/contact/" class="nav-link">Contact</a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Search & Mobile Menu -->
+                <div class="header-actions">
+                    <button id="search-btn" class="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                    <button id="mobile-menu-btn" class="mobile-menu-btn">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="page-hero">
+            <div class="hero-background">
+                <div class="hero-pattern"></div>
+                <div class="hero-gradient"></div>
+            </div>
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Education & Training</h1>
+                    <p class="hero-subtitle">Empowering businesses through comprehensive educational programs and skill development initiatives</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Programs -->
+        <section class="education-programs">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+                <div class="section-header">
+                    <h2 class="section-title">Our Educational Programs</h2>
+                    <p class="section-subtitle">Comprehensive learning solutions for business growth and development</p>
+                </div>
+
+                <div class="programs-grid">
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                            </svg>
+                        </div>
+                        <h3 class="program-title">Business Leadership</h3>
+                        <p class="program-description">Develop strategic leadership skills for modern business challenges</p>
+                    </div>
+
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M16 12l-4-4-4 4"></path>
+                                <path d="M12 16V8"></path>
+                            </svg>
+                        </div>
+                        <h3 class="program-title">Export-Import Training</h3>
+                        <p class="program-description">Master international trade procedures and global market access</p>
+                    </div>
+
+                    <div class="program-card">
+                        <div class="program-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                <path d="M2 17l10 5 10-5"></path>
+                                <path d="M2 12l10 5 10-5"></path>
+                            </svg>
+                        </div>
+                        <h3 class="program-title">Digital Transformation</h3>
+                        <p class="program-description">Navigate the digital economy with cutting-edge technology training</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="https://ichamber.org/static/media/logo.f2f560e4aeab7960f1a0.png" alt="India Chamber" class="footer-logo-img">
+                    </div>
+                    <p class="footer-description">
+                        Leading India's business transformation through innovation, collaboration, and sustainable growth.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="/about/">About</a></li>
+                        <li><a href="/platforms/">Platforms</a></li>
+                        <li><a href="/programs/">Programs</a></li>
+                        <li><a href="/contact/">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Connect</h3>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">LinkedIn</a>
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="#" class="social-link">YouTube</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Indian Chamber of Commerce. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/static/assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Programs - IChamber{% endblock %}
+
+{% block description %}IChamber's comprehensive programs for business development, training, and strategic initiatives.{% endblock %}
+
+{% block content %}
+    <!-- Programs Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Programs</h1>
+                <p class="hero-subtitle">Comprehensive programs for business development, training, and strategic initiatives</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Grid -->
+    <section class="programs-section">
+        <div class="container">
+            <div class="programs-grid">
+                <div class="program-card">
+                    <h3>Business Development</h3>
+                    <p>Comprehensive business development programs designed to accelerate growth and expansion opportunities.</p>
+                    <a href="/platforms/project-one-future/" class="learn-more">Learn More →</a>
+                </div>
+                <div class="program-card">
+                    <h3>Training & Development</h3>
+                    <p>Professional training programs to enhance skills and capabilities across various business domains.</p>
+                    <a href="/education/" class="learn-more">Learn More →</a>
+                </div>
+                <div class="program-card">
+                    <h3>Strategic Initiatives</h3>
+                    <p>Strategic programs focused on long-term sustainable development and transformation.</p>
+                    <a href="/platforms/smart-sustainable-gaushala/" class="learn-more">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

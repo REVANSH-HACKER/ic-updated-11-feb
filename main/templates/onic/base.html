@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ONIC | One Nutrition Intelligence Centre{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'onic/css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="{% url 'onic:home' %}" class="logo">
+                <img src="{% static 'onic/images/logo.png' %}" alt="ONIC Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="{% url 'onic:home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
+                <li><a href="{% url 'onic:about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a></li>
+                <li><a href="{% url 'onic:standards' %}" class="{% if request.resolver_match.url_name == 'standards' %}active{% endif %}">Standards</a></li>
+                <li><a href="{% url 'onic:services' %}" class="{% if request.resolver_match.url_name == 'services' %}active{% endif %}">Services</a></li>
+                <li><a href="{% url 'onic:partners' %}" class="{% if request.resolver_match.url_name == 'partners' %}active{% endif %}">Partners</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="#" class="btn btn-outline">DOWNLOAD BROCHURE</a>
+                <a href="#" class="btn btn-primary">JOIN US</a>
+            </div>
+        </div>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    <footer class="footer">
+        <img src="{% static 'onic/images/wave.png' %}" class="footer-wave" alt="">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h3>ONIC</h3>
+                    <p>Global Centre for Artificial Intelligence in Nutrition & Nutraceutical Innovation. Extending health through intelligence.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>NAVIGATION</h4>
+                    <ul>
+                        <li><a href="{% url 'onic:about' %}">About Us</a></li>
+                        <li><a href="{% url 'onic:services' %}">Our Services</a></li>
+                        <li><a href="{% url 'onic:standards' %}">Standards</a></li>
+                        <li><a href="{% url 'onic:partners' %}">Partners</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>GOVERNANCE</h4>
+                    <ul>
+                        <li><a href="#">India Chamber</a></li>
+                        <li><a href="#">Policy Framework</a></li>
+                        <li><a href="#">Global Nodes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>CONTACT</h4>
+                    <ul>
+                        <li>HQ - New Delhi, India</li>
+                        <li>Global Nodes: USA - UK</li>
+                        <li>info@onic-global.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ONE NUTRITION INTELLIGENCE CENTRE. ALL RIGHTS RESERVED.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'onic/js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

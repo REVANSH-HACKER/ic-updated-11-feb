@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - IChamber</title>
+    <meta name="description" content="IChamber's comprehensive business services including trade facilitation, policy advocacy, and business development.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Serif+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/assets/css/main.css">
+    <link rel="stylesheet" href="/static/assets/css/components.css">
+    <link rel="stylesheet" href="/static/assets/css/animations.css">
+</head>
+<body>
+    <!-- Global Banner -->
+    <div id="global-banner" class="global-banner">
+        <div class="banner-content">
+            <div class="banner-left">
+                <span class="banner-text">Join IChamber Annual Summit 2025 - Register now for exclusive business opportunities</span>
+                <a href="/meetings" class="banner-link">
+                    Learn more
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 17l-7-7 7-7"></path>
+                        <path d="M21 17l-7-7 7-7"></path>
+                    </svg>
+                </a>
+            </div>
+            <button class="banner-close" onclick="this.parentElement.parentElement.style.display='none'">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header" class="header">
+        <div class="header-container">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="logo-container">
+                    <a href="/">
+                        <img src="{% static 'assets/images/ichamber-backup/logos/logo.png' %}" alt="India Chamber" class="logo">
+                    </a>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="/about/" class="nav-link">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/education/" class="nav-link">Education</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/platforms/" class="nav-link">Platforms</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/programs/" class="nav-link">Programs</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/services/" class="nav-link active">Services</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/contact/" class="nav-link">Contact</a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Search & Mobile Menu -->
+                <div class="header-actions">
+                    <button id="search-btn" class="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                    <button id="mobile-menu-btn" class="mobile-menu-btn">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="page-hero">
+            <div class="hero-background">
+                <div class="hero-pattern"></div>
+                <div class="hero-gradient"></div>
+            </div>
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Our Services</h1>
+                    <p class="hero-subtitle">Comprehensive business solutions for your growth and success</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Grid -->
+        <section class="services-section">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+                <div class="services-grid">
+                    <!-- Trade Services -->
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M16 12l-4-4-4 4"></path>
+                                <path d="M12 16V8"></path>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">Trade Services</h3>
+                        <p class="service-description">Comprehensive support for international trade including documentation, logistics, and market entry strategies.</p>
+                        <ul class="service-features">
+                            <li>Export-Import Documentation</li>
+                            <li>Trade Finance Assistance</li>
+                            <li>Market Research & Analysis</li>
+                            <li>Regulatory Compliance</li>
+                        </ul>
+                        <a href="#" class="service-link">Learn More</a>
+                    </div>
+
+                    <!-- Policy Advocacy -->
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">Policy Advocacy</h3>
+                        <p class="service-description">Strategic policy advocacy and government relations to support business-friendly regulatory environment.</p>
+                        <ul class="service-features">
+                            <li>Government Relations</li>
+                            <li>Policy Research & Analysis</li>
+                            <li>Regulatory Submissions</li>
+                            <li>Industry Representation</li>
+                        </ul>
+                        <a href="#" class="service-link">Learn More</a>
+                    </div>
+
+                    <!-- Business Development -->
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                <path d="M2 17l10 5 10-5"></path>
+                                <path d="M2 12l10 5 10-5"></path>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">Business Development</h3>
+                        <p class="service-description">Strategic business development services to help enterprises scale and expand their operations.</p>
+                        <ul class="service-features">
+                            <li>Strategic Planning</li>
+                            <li>Partnership Facilitation</li>
+                            <li>Investment Advisory</li>
+                            <li>Growth Strategy Development</li>
+                        </ul>
+                        <a href="#" class="service-link">Learn More</a>
+                    </div>
+
+                    <!-- Investment Promotion -->
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="1" x2="12" y2="23"></line>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">Investment Promotion</h3>
+                        <p class="service-description">Facilitating foreign direct investment and connecting investors with lucrative opportunities in India.</p>
+                        <ul class="service-features">
+                            <li>Investor Matchmaking</li>
+                            <li>Due Diligence Support</li>
+                            <li>Regulatory Guidance</li>
+                            <li>Investment Facilitation</li>
+                        </ul>
+                        <a href="#" class="service-link">Learn More</a>
+                    </div>
+
+                    <!-- MSME Development -->
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">MSME Development</h3>
+                        <p class="service-description">Specialized support for micro, small, and medium enterprises to enhance their competitiveness and growth.</p>
+                        <ul class="service-features">
+                            <li>Business Incubation</li>
+                            <li>Technology Upgrade</li>
+                            <li>Market Linkages</li>
+                            <li>Skill Development</li>
+                        </ul>
+                        <a href="#" class="service-link">Learn More</a>
+                    </div>
+
+                    <!-- Consulting Services -->
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 11H5a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h4"></path>
+                                <path d="M13 16h6a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2h-6"></path>
+                                <path d="M11 16V8a2 2 0 0 0-2-2h-1"></path>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">Consulting Services</h3>
+                        <p class="service-description">Expert consulting services across various business domains to help enterprises optimize their operations.</p>
+                        <ul class="service-features">
+                            <li>Management Consulting</li>
+                            <li>Financial Advisory</li>
+                            <li>Legal Compliance</li>
+                            <li>Technology Consulting</li>
+                        </ul>
+                        <a href="#" class="service-link">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service Process -->
+        <section class="service-process-section">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+                <div class="section-header">
+                    <h2 class="section-title">Our Service Process</h2>
+                    <p class="section-subtitle">A structured approach to delivering exceptional results</p>
+                </div>
+
+                <div class="process-steps">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <h3 class="step-title">Assessment</h3>
+                        <p class="step-description">We analyze your business needs and challenges to understand requirements.</p>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <h3 class="step-title">Strategy</h3>
+                        <p class="step-description">Develop customized strategies aligned with your business objectives.</p>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <h3 class="step-title">Implementation</h3>
+                        <p class="step-description">Execute solutions with our expert team and proven methodologies.</p>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <h3 class="step-title">Support</h3>
+                        <p class="step-description">Provide ongoing support to ensure sustainable success and growth.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="{% static 'assets/images/ichamber-backup/logos/logo.png' %}" alt="India Chamber" class="footer-logo-img">
+                    </div>
+                    <p class="footer-description">
+                        Leading India's business transformation through innovation, collaboration, and sustainable growth.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="/about/">About</a></li>
+                        <li><a href="/platforms/">Platforms</a></li>
+                        <li><a href="/programs/">Programs</a></li>
+                        <li><a href="/contact/">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Connect</h3>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">LinkedIn</a>
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="#" class="social-link">YouTube</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Indian Chamber of Commerce. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/static/assets/js/main.js"></script>
+</body>
+</html>

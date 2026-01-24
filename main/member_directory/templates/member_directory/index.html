@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Directory - IChamber</title>
+    <meta name="description" content="Explore IChamber's member directory and connect with leading businesses across India.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Serif+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/assets/css/main.css">
+    <link rel="stylesheet" href="/static/assets/css/components.css">
+    <link rel="stylesheet" href="/static/assets/css/animations.css">
+</head>
+<body>
+    <!-- Global Banner -->
+    <div id="global-banner" class="global-banner">
+        <div class="banner-content">
+            <div class="banner-left">
+                <span class="banner-text">Join IChamber Annual Summit 2025 - Register now for exclusive business opportunities</span>
+                <a href="/meetings" class="banner-link">Learn more</a>
+            </div>
+            <button class="banner-close" onclick="this.parentElement.parentElement.style.display='none'">×</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header" class="header">
+        <div class="header-container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <a href="/">
+                        <img src="{% static 'assets/images/ichamber-backup/logos/logo.png' %}" alt="India Chamber" class="logo">
+                    </a>
+                </div>
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="/about/" class="nav-link">About</a></li>
+                        <li class="nav-item"><a href="/platforms/" class="nav-link">Platforms</a></li>
+                        <li class="nav-item"><a href="/programs/" class="nav-link">Programs</a></li>
+                        <li class="nav-item"><a href="/member-directory/" class="nav-link active">Members</a></li>
+                        <li class="nav-item"><a href="/contact/" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <button id="mobile-menu-btn" class="mobile-menu-btn">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="page-hero">
+            <div class="hero-background">
+                <div class="hero-pattern"></div>
+                <div class="hero-gradient"></div>
+            </div>
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Member Directory</h1>
+                    <p class="hero-subtitle">Connect with leading businesses and organizations in IChamber's network</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Filter -->
+        <section class="search-filter-section">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+                <div class="search-filter-container">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search members by company name, industry, or location" class="search-input">
+                        <button class="search-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="filter-controls">
+                        <select class="filter-select">
+                            <option value="">All Industries</option>
+                            <option value="manufacturing">Manufacturing</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="technology">Technology</option>
+                            <option value="agriculture">Agriculture</option>
+                            <option value="services">Services</option>
+                        </select>
+                        
+                        <select class="filter-select">
+                            <option value="">All Locations</option>
+                            <option value="mumbai">Mumbai</option>
+                            <option value="delhi">New Delhi</option>
+                            <option value="bangalore">Bangalore</option>
+                            <option value="chennai">Chennai</option>
+                            <option value="pune">Pune</option>
+                        </select>
+                        
+                        <select class="filter-select">
+                            <option value="">All Sizes</option>
+                            <option value="large">Large Enterprise</option>
+                            <option value="medium">Medium Business</option>
+                            <option value="small">Small Business</option>
+                            <option value="startup">Startup</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Members Grid -->
+        <section class="members-section">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+                <div class="section-header">
+                    <h2 class="section-title">Our Members</h2>
+                    <p class="section-subtitle">Leading organizations driving India's economic growth</p>
+                </div>
+
+                <div class="members-grid">
+                    <!-- Featured Members -->
+                    <div class="member-card featured">
+                        <div class="member-logo">
+                            <img src="https://images.unsplash.com/photo-1560472355-536de3962603?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100" alt="TechCorp Industries">
+                        </div>
+                        <div class="member-info">
+                            <h3 class="member-name">TechCorp Industries</h3>
+                            <p class="member-industry">Technology & Software</p>
+                            <p class="member-location">Bangalore, Karnataka</p>
+                            <div class="member-details">
+                                <span class="member-size">Large Enterprise</span>
+                                <span class="member-year">Member since 2018</span>
+                            </div>
+                            <p class="member-description">Leading technology solutions provider specializing in AI and machine learning applications for enterprise clients.</p>
+                            <div class="member-actions">
+                                <button class="member-contact-btn">Contact</button>
+                                <button class="member-view-btn">View Profile</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="member-card">
+                        <div class="member-logo">
+                            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100" alt="HealthCare Plus">
+                        </div>
+                        <div class="member-info">
+                            <h3 class="member-name">HealthCare Plus</h3>
+                            <p class="member-industry">Healthcare</p>
+                            <p class="member-location">Mumbai, Maharashtra</p>
+                            <div class="member-details">
+                                <span class="member-size">Medium Business</span>
+                                <span class="member-year">Member since 2020</span>
+                            </div>
+                            <p class="member-description">Comprehensive healthcare services with focus on rural healthcare accessibility and telemedicine solutions.</p>
+                            <div class="member-actions">
+                                <button class="member-contact-btn">Contact</button>
+                                <button class="member-view-btn">View Profile</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="member-card">
+                        <div class="member-logo">
+                            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100" alt="AgriTech Solutions">
+                        </div>
+                        <div class="member-info">
+                            <h3 class="member-name">AgriTech Solutions</h3>
+                            <p class="member-industry">Agriculture Technology</p>
+                            <p class="member-location">Pune, Maharashtra</p>
+                            <div class="member-details">
+                                <span class="member-size">Medium Business</span>
+                                <span class="member-year">Member since 2019</span>
+                            </div>
+                            <p class="member-description">Innovative agricultural technology solutions for modern farming and sustainable crop management.</p>
+                            <div class="member-actions">
+                                <button class="member-contact-btn">Contact</button>
+                                <button class="member-view-btn">View Profile</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="member-card">
+                        <div class="member-logo">
+                            <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100" alt="Manufacturing Excel">
+                        </div>
+                        <div class="member-info">
+                            <h3 class="member-name">Manufacturing Excel</h3>
+                            <p class="member-industry">Manufacturing</p>
+                            <p class="member-location">Chennai, Tamil Nadu</p>
+                            <div class="member-details">
+                                <span class="member-size">Large Enterprise</span>
+                                <span class="member-year">Member since 2017</span>
+                            </div>
+                            <p class="member-description">Precision manufacturing solutions for automotive and aerospace industries with global quality standards.</p>
+                            <div class="member-actions">
+                                <button class="member-contact-btn">Contact</button>
+                                <button class="member-view-btn">View Profile</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="member-card">
+                        <div class="member-logo">
+                            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100" alt="Financial Services Pro">
+                        </div>
+                        <div class="member-info">
+                            <h3 class="member-name">Financial Services Pro</h3>
+                            <p class="member-industry">Financial Services</p>
+                            <p class="member-location">New Delhi</p>
+                            <div class="member-details">
+                                <span class="member-size">Medium Business</span>
+                                <span class="member-year">Member since 2021</span>
+                            </div>
+                            <p class="member-description">Comprehensive financial advisory and investment services for SMEs and individual investors.</p>
+                            <div class="member-actions">
+                                <button class="member-contact-btn">Contact</button>
+                                <button class="member-view-btn">View Profile</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="member-card">
+                        <div class="member-logo">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100" alt="Green Energy Systems">
+                        </div>
+                        <div class="member-info">
+                            <h3 class="member-name">Green Energy Systems</h3>
+                            <p class="member-industry">Renewable Energy</p>
+                            <p class="member-location">Hyderabad, Telangana</p>
+                            <div class="member-details">
+                                <span class="member-size">Small Business</span>
+                                <span class="member-year">Member since 2022</span>
+                            </div>
+                            <p class="member-description">Solar and wind energy solutions for residential and commercial applications across South India.</p>
+                            <div class="member-actions">
+                                <button class="member-contact-btn">Contact</button>
+                                <button class="member-view-btn">View Profile</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Load More -->
+                <div class="load-more-section">
+                    <button class="load-more-btn">Load More Members</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Join Call-to-Action -->
+        <section class="join-cta-section">
+            <div class="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12">
+                <div class="cta-content">
+                    <h2 class="cta-title">Join Our Growing Community</h2>
+                    <p class="cta-description">Become part of India's premier business network and connect with industry leaders</p>
+                    <div class="cta-actions">
+                        <a href="/join/" class="btn btn-primary">Become a Member</a>
+                        <a href="/contact/" class="btn btn-outline">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="{% static 'assets/images/ichamber-backup/logos/logo.png' %}" alt="India Chamber" class="footer-logo-img">
+                    </div>
+                    <p class="footer-description">Leading India's business transformation through innovation, collaboration, and sustainable growth.</p>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="/about/">About</a></li>
+                        <li><a href="/platforms/">Platforms</a></li>
+                        <li><a href="/programs/">Programs</a></li>
+                        <li><a href="/contact/">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Connect</h3>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">LinkedIn</a>
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="https://www.youtube.com/channel/UCqYM3toOS7qQesmLqP1p8tg" class="social-link">YouTube</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Indian Chamber of Commerce. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/static/assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+# robots.txt for India Chamber of Commerce
+# https://www.ichamber.org
+
+User-agent: *
+Disallow: /admin/
+Disallow: /api/
+Disallow: /auth/logout/
+Disallow: /auth/verify-email/
+Disallow: /auth/reset-password/
+Disallow: /static/admin/
+Disallow: /media/profile/
+Disallow: /search/
+Disallow: /*?page=
+Disallow: /*?q=
+
+# Allow important pages
+Allow: /
+Allow: /about/
+Allow: /platforms/
+Allow: /events/
+Allow: /contact/
+Allow: /auth/login/
+Allow: /auth/signup/
+
+# Sitemap (add this when you create sitemap)
+# Sitemap: https://www.ichamber.org/sitemap.xml
+
+# Crawl-delay for respectful crawling
+Crawl-delay: 1
+
+# Block bad bots
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+User-agent: SemrushBot
+Crawl-delay: 10
+
+User-agent: DotBot
+Crawl-delay: 10

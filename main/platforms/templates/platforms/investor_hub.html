@@ -1,0 +1,540 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}India Investment Hub - India Chamber{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'assets/css/main.css' %}">
+<link rel="stylesheet" href="{% static 'assets/css/investor-hub.css' %}?v=2.0">
+
+<!-- MOBILE RESPONSIVE STYLES - BIG & READABLE -->
+<style>
+/* Hide mobile logo on desktop */
+.hero-mobile-logo { display: none; }
+
+@media (max-width: 767px) {
+
+    /* ========== HERO SECTION ========== */
+    .hero-section {
+        min-height: auto !important;
+        padding: 2rem 1.5rem 1.5rem 1.5rem !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    .hero-container {
+        padding: 0 1rem !important;
+        width: 100% !important;
+    }
+
+    .hero-content-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 2rem !important;
+    }
+
+    .hero-text-content {
+        padding-top: 2rem !important;
+    }
+
+    /* Mobile logo */
+    .hero-mobile-logo {
+        display: block !important;
+        margin-bottom: 2rem !important;
+    }
+
+    .hero-mobile-logo img {
+        max-width: 130px !important;
+        height: auto !important;
+    }
+
+    /* Hide desktop logo */
+    .hero-logo-content,
+    .hero-logo-desktop {
+        display: none !important;
+    }
+
+    .hero-title,
+    .hero-title.font-heading,
+    h1.hero-title,
+    h1.hero-title.font-heading {
+        font-size: 3.5rem !important;
+        line-height: 0.95 !important;
+        margin-top: -1rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+
+    .hero-subtitle {
+        font-size: 2.2rem !important;
+        line-height: 1.3 !important;
+        margin-bottom: 2.5rem !important;
+    }
+
+    .hero-description,
+    p.hero-description,
+    .hero-text-content .hero-description,
+    .hero-text-content p.hero-description {
+        font-size: 1.1rem !important;
+        line-height: 1.8 !important;
+        margin-bottom: 2.5rem !important;
+        font-weight: 500 !important;
+        letter-spacing: 0.03em !important;
+        color: #ffffff !important;
+        -webkit-font-smoothing: antialiased !important;
+        text-rendering: optimizeLegibility !important;
+    }
+
+    .hero-actions .btn {
+        padding: 0.6rem 1.2rem !important;
+        font-size: 0.9rem !important;
+        width: auto !important;
+        justify-content: center !important;
+        border-radius: 8px !important;
+    }
+
+    /* ========== ABOUT SECTION ========== */
+    .iih-about {
+        min-height: auto !important;
+        padding: 2rem 1rem !important;
+    }
+
+    .iih-container {
+        padding: 0 !important;
+    }
+
+    .iih-section-title {
+        font-size: 1.8rem !important;
+        margin-bottom: 1.5rem !important;
+        text-align: left !important;
+    }
+
+    /* About cards - horizontal scroll, one at a time */
+    .iih-about-grid {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 1rem !important;
+        scrollbar-width: none !important;
+        padding-bottom: 0.5rem !important;
+    }
+    .iih-about-grid::-webkit-scrollbar { display: none !important; }
+
+    .iih-about-card {
+        flex: 0 0 85vw !important;
+        min-width: 85vw !important;
+        scroll-snap-align: center !important;
+        scroll-snap-stop: always !important;
+        border-radius: 12px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+    }
+
+    .iih-card-image {
+        width: 100% !important;
+        height: 180px !important;
+    }
+
+    .iih-card-image img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+    }
+
+    .iih-card-content {
+        padding: 1.25rem !important;
+    }
+
+    .iih-card-title {
+        font-size: 1.3rem !important;
+        margin-bottom: 0.5rem !important;
+        font-weight: 600 !important;
+    }
+
+    .iih-card-text {
+        font-size: 1rem !important;
+        line-height: 1.6 !important;
+    }
+
+    /* ========== PIPELINES - ONE CARD AT A TIME ========== */
+    .iih-pipelines {
+        min-height: auto !important;
+        padding: 2rem 1rem !important;
+    }
+
+    .iih-pipelines-grid {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 1rem !important;
+        scrollbar-width: none !important;
+    }
+    .iih-pipelines-grid::-webkit-scrollbar { display: none !important; }
+
+    .iih-pipeline-card {
+        flex: 0 0 85vw !important;
+        min-width: 85vw !important;
+        scroll-snap-align: center !important;
+        scroll-snap-stop: always !important;
+        border-radius: 12px !important;
+    }
+
+    .iih-pipeline-image {
+        height: 280px !important;
+    }
+
+    .iih-pipeline-overlay {
+        padding: 1.25rem !important;
+        background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 50%, transparent 100%) !important;
+    }
+
+    .iih-pipeline-title {
+        font-size: 1.4rem !important;
+        margin-bottom: 0.5rem !important;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.9) !important;
+        font-weight: 600 !important;
+    }
+
+    .iih-pipeline-desc {
+        font-size: 1rem !important;
+        line-height: 1.5 !important;
+        text-shadow: 0 1px 3px rgba(0,0,0,0.9) !important;
+    }
+
+    /* ========== SERVICES - ONE CARD AT A TIME ========== */
+    .iih-services {
+        min-height: auto !important;
+        padding: 2rem 1rem !important;
+    }
+
+    .iih-services-grid-2x2 {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 1rem !important;
+        scrollbar-width: none !important;
+    }
+    .iih-services-grid-2x2::-webkit-scrollbar { display: none !important; }
+
+    .iih-service-card-large {
+        flex: 0 0 85vw !important;
+        min-width: 85vw !important;
+        min-height: 300px !important;
+        scroll-snap-align: center !important;
+        scroll-snap-stop: always !important;
+        border-radius: 12px !important;
+    }
+
+    .iih-service-content-overlay {
+        padding: 1.5rem !important;
+        background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 60%, transparent 100%) !important;
+    }
+
+    .iih-service-title-large {
+        font-size: 1.4rem !important;
+        margin-bottom: 0.6rem !important;
+        font-weight: 600 !important;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.9) !important;
+    }
+
+    .iih-service-text-large {
+        font-size: 1rem !important;
+        line-height: 1.5 !important;
+        text-shadow: 0 1px 3px rgba(0,0,0,0.9) !important;
+    }
+
+    /* ========== PLATFORM INFO ========== */
+    .iih-platform-info {
+        min-height: auto !important;
+        padding: 2rem 1.5rem !important;
+    }
+
+    .iih-platform-text {
+        font-size: 1.2rem !important;
+        line-height: 1.7 !important;
+    }
+
+    /* ========== CTA SECTION ========== */
+    .iih-cta {
+        min-height: auto !important;
+        padding: 2rem 1.5rem !important;
+        text-align: left !important;
+        padding-left: 2.5rem !important;
+    }
+
+    .iih-cta-title {
+        font-size: 2rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+
+    .iih-cta-text {
+        font-size: 1.2rem !important;
+        margin-bottom: 2rem !important;
+    }
+
+    .iih-cta-buttons {
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 1rem !important;
+        justify-content: flex-start !important;
+        margin-left: 0.5rem !important;
+    }
+
+    .iih-btn-primary,
+    .iih-btn-secondary {
+        padding: 1rem 2rem !important;
+        font-size: 1.1rem !important;
+        border-radius: 10px !important;
+        text-align: center !important;
+        width: 100% !important;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section - Two Column Layout Like Homepage -->
+<section class="hero-section wef-section-navy-dark wef-text-navy" style="background-image: url('{% static 'assets/images/new-hero-background.png' %}'); background-size: cover; background-position: center; background-repeat: no-repeat; min-height: 85vh; display: flex; align-items: center;">
+
+    <div class="hero-container" style="max-width: 1400px; margin: 0 auto; padding: 0 2rem;">
+        <!-- Two Column Layout: Text Left, Logo Right -->
+        <div class="hero-content-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+            <!-- Left Content -->
+            <div class="hero-text-content" style="padding-top: 2rem;">
+                <!-- Mobile Logo - above title -->
+                <div class="hero-mobile-logo">
+                    <img src="{% static 'assets/images/new-logo.png' %}" alt="India Chamber Logo">
+                </div>
+                <h1 class="hero-title font-heading">
+                    India<br>
+                    Investment<br>
+                    Hub
+                </h1>
+                <h2 class="hero-subtitle" style="font-size: 1.75rem; font-weight: 500; color: #ffffff; margin-bottom: 1.5rem; line-height: 1.5; letter-spacing: 0.02em; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                    The Global Platform for Investments in India
+                </h2>
+                <p class="hero-description" style="font-size: 1.3rem;">
+                    A business operating system for global investors, designed to connect capital, policy, and opportunities in India's next-growth sectors. Transforming capital into ecosystems — building $10T of enterprise value by 2047.
+                </p>
+                <div class="hero-actions">
+                    <a href="#opportunities" class="btn btn-primary">
+                        Explore Opportunities
+                        <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12,5 19,12 12,19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right: Logo (visible on both, smaller on mobile) -->
+            <div class="hero-logo-content hero-logo-desktop" style="display: flex; justify-content: center; align-items: center;">
+                <img src="{% static 'assets/images/new-logo.png' %}" alt="India Chamber Logo" style="max-width: 100%; height: auto; max-height: 500px; filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.1));" />
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="iih-about">
+    <div class="iih-container">
+        <h2 class="iih-section-title">About India Investment Hub</h2>
+        
+        <div class="iih-about-grid">
+            <div class="iih-about-card">
+                <div class="iih-card-image">
+                    <img src="{% static 'assets/images/what-is-iih.png' %}" alt="What is IIH">
+                </div>
+                <div class="iih-card-content">
+                    <h3 class="iih-card-title">What is IIH</h3>
+                    <p class="iih-card-text">
+                        The global capital engine of India Chamber, mobilizing investment for ruralization, healthcare, innovation, future tech, and sustainability.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="iih-about-card">
+                <div class="iih-card-image">
+                    <img src="{% static 'assets/images/laptop_computer_show_1b5ff134.jpg' %}" alt="Why it Matters">
+                </div>
+                <div class="iih-card-content">
+                    <h3 class="iih-card-title">Why it Matters</h3>
+                    <p class="iih-card-text">
+                        India is the world's investment engine for the 21st century. IIH transforms capital into ecosystems across manufacturing, digital economy, and green transition.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="iih-about-card">
+                <div class="iih-card-image">
+                    <img src="{% static 'assets/images/business_handshake_w_aa37b116.jpg' %}" alt="Who is Involved">
+                </div>
+                <div class="iih-card-content">
+                    <h3 class="iih-card-title">Who is Involved</h3>
+                    <p class="iih-card-text">
+                        Global investors, sovereign funds, institutional investors, and policy makers collaborating to shape India's investment landscape.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Global Investment Pipelines -->
+<section class="iih-pipelines" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e293b 100%) !important; padding: 5rem 0;">
+    <div class="iih-container">
+        <h2 class="iih-section-title" style="color: #ffffff !important;">Global Investment Pipelines</h2>
+        
+        <div class="iih-pipelines-grid">
+            <div class="iih-pipeline-card">
+                <div class="iih-pipeline-image">
+                    <img src="{% static 'assets/images/green_terraced_rice__08cb8975.jpg' %}" alt="Rural Economy (REF)">
+                    <div class="iih-pipeline-overlay">
+                        <h3 class="iih-pipeline-title">Rural Economy (REF)</h3>
+                        <p class="iih-pipeline-desc">Regenerative agriculture, Project ONE FUTURE, and sustainable rural development initiatives.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="iih-pipeline-card">
+                <div class="iih-pipeline-image">
+                    <img src="{% static 'assets/images/healthcare_medical_p_c05c6c4e.jpg' %}" alt="Healthcare & Nutrition">
+                    <div class="iih-pipeline-overlay">
+                        <h3 class="iih-pipeline-title">Healthcare & Nutrition</h3>
+                        <p class="iih-pipeline-desc">MedTech, nutrition security, and preventive health solutions driving transformation.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="iih-pipeline-card">
+                <div class="iih-pipeline-image">
+                    <img src="{% static 'assets/images/ai_robot_artificial__a532bca4.jpg' %}" alt="Future Tech & Innovation">
+                    <div class="iih-pipeline-overlay">
+                        <h3 class="iih-pipeline-title">Future Tech & Innovation</h3>
+                        <p class="iih-pipeline-desc">AI, robotics, semiconductors, space technology, and innovation accelerators.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="iih-pipeline-card">
+                <div class="iih-pipeline-image">
+                    <img src="{% static 'assets/images/solar_panels_renewab_aaf379d1.jpg' %}" alt="Sustainability & Green Energy">
+                    <div class="iih-pipeline-overlay">
+                        <h3 class="iih-pipeline-title">Sustainability & Green Energy</h3>
+                        <p class="iih-pipeline-desc">Hydrogen economy, EVs, renewables, and circular economy solutions.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="iih-pipeline-card">
+                <div class="iih-pipeline-image">
+                    <img src="{% static 'assets/images/business_people_shak_5eccef21.jpg' %}" alt="MSME & Inclusive Finance">
+                    <div class="iih-pipeline-overlay">
+                        <h3 class="iih-pipeline-title">MSME & Inclusive Finance</h3>
+                        <p class="iih-pipeline-desc">Investment pipelines for MSMEs, women entrepreneurs, and youth-led businesses.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="iih-pipeline-card">
+                <div class="iih-pipeline-image">
+                    <img src="{% static 'assets/images/light_bulb_with_coin_cc85c5f5.jpg' %}" alt="Carbon & Nature Markets">
+                    <div class="iih-pipeline-overlay">
+                        <h3 class="iih-pipeline-title">Carbon & Nature Markets</h3>
+                        <p class="iih-pipeline-desc">Linking finance to sustainability through carbon credits and nature-based solutions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Investor Services -->
+<section class="iih-services">
+    <div class="iih-container">
+        <h2 class="iih-section-title">Investor Services</h2>
+        
+        <div class="iih-services-grid-2x2">
+            <div class="iih-service-card-large">
+                <div class="iih-service-image-bg" style="background-image: url('{% static 'assets/images/business_handshake_p_20c57d18.jpg' %}');">
+                    <div class="iih-service-overlay"></div>
+                    <div class="iih-service-content-overlay">
+                        <h3 class="iih-service-title-large">Curated Project Matchmaking</h3>
+                        <p class="iih-service-text-large">
+                            Access to pre-vetted, high-potential investment opportunities aligned with your capital deployment strategy and sector preferences.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="iih-service-card-large">
+                <div class="iih-service-image-bg" style="background-image: url('{% static 'assets/images/document_papers_risk_3b3d8641.jpg' %}');">
+                    <div class="iih-service-overlay"></div>
+                    <div class="iih-service-content-overlay">
+                        <h3 class="iih-service-title-large">Risk & Due Diligence Support</h3>
+                        <p class="iih-service-text-large">
+                            Comprehensive risk assessment, compliance verification, and due diligence support for informed investment decisions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="iih-service-card-large">
+                <div class="iih-service-image-bg" style="background-image: url('{% static 'assets/images/business_meeting_col_fd6c3e4c.jpg' %}');">
+                    <div class="iih-service-overlay"></div>
+                    <div class="iih-service-content-overlay">
+                        <h3 class="iih-service-title-large">Co-investment Opportunities</h3>
+                        <p class="iih-service-text-large">
+                            Exclusive co-investment opportunities with India Chamber, state governments, and strategic institutional partners.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="iih-service-card-large">
+                <div class="iih-service-image-bg" style="background-image: url('{% static 'assets/images/global_network_digit_3698af8d.jpg' %}');">
+                    <div class="iih-service-overlay"></div>
+                    <div class="iih-service-content-overlay">
+                        <h3 class="iih-service-title-large">Global Policy & Advocacy Networks</h3>
+                        <p class="iih-service-text-large">
+                            Direct access to policy makers, regulatory bodies, and government advocacy networks for strategic alignment.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About India Investment Hub Platform -->
+<section class="iih-platform-info" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e293b 100%) !important; padding: 5rem 0;">
+    <div class="iih-container">
+        <h2 class="iih-section-title" style="color: #ffffff !important;">About India Investment Hub Platform</h2>
+        <p class="iih-platform-text" style="color: rgba(255,255,255,0.9) !important;">
+            The India Investment Hub is more than an investment platform—it's a complete ecosystem designed to connect global capital with India's most transformative opportunities. From rural development to future tech, from healthcare to sustainability, IIH provides investors with curated access to high-impact projects backed by policy support and institutional partnerships.
+        </p>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="iih-cta">
+    <div class="iih-container">
+        <h2 class="iih-cta-title">Ready to Invest in India's Future?</h2>
+        <p class="iih-cta-text">Join the global investor network shaping India's $10T economy by 2047</p>
+        <div class="iih-cta-buttons">
+            <a href="#contact" class="iih-btn-primary">Get Started</a>
+            <a href="#learn" class="iih-btn-secondary">Learn More</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

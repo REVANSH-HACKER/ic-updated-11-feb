@@ -1,0 +1,755 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}IChamber - Indian Chamber of Commerce{% endblock %}
+{% block description %}Indian Chamber of Commerce - Connecting global opportunities with Indian innovation through comprehensive business platforms and strategic partnerships.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/wef-professional.css' %}">
+<link rel="stylesheet" href="{% static 'assets/css/perspectives-new.css' %}">
+<link rel="stylesheet" href="{% static 'css/leading-voices.css' %}">
+
+<!-- MOBILE OVERRIDE STYLES - HIGHEST PRIORITY -->
+<style>
+@media (max-width: 767px) {
+    /* Hide banner */
+    .global-banner { display: none !important; }
+
+    /* LOGO AT VERY TOP */
+    .hero-top-logo {
+        display: block !important;
+        position: absolute !important;
+        top: 0.5rem !important;
+        left: 1rem !important;
+        transform: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        z-index: 100 !important;
+    }
+
+    /* Target logo image directly */
+    .hero-top-logo img,
+    img[alt="India Chamber Logo"],
+    img[src*="new-logo"] {
+        width: 50px !important;
+        max-width: 50px !important;
+        max-height: 35px !important;
+        height: auto !important;
+        filter: none !important;
+    }
+
+    /* Hero section tight */
+    .hero-section {
+        padding: 0 !important;
+    }
+    .hero-container {
+        padding: 0.5rem 1rem !important;
+        min-height: auto !important;
+    }
+    .hero-content-grid {
+        margin-bottom: 1rem !important;
+    }
+
+    /* Title & description */
+    .hero-title {
+        font-size: 1.5rem !important;
+        line-height: 1.3 !important;
+        margin-bottom: 0.5rem !important;
+    }
+    .hero-description {
+        font-size: 0.85rem !important;
+        line-height: 1.4 !important;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section - Navy Dark (Primary) -->
+<section class="hero-section wef-section-navy-dark wef-text-navy" style="background-image: url('{% static 'images/new-hero-background.png' %}'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+
+    <!-- Center Top IChamber Logo -->
+    <div class="hero-top-logo">
+        <img src="{% static 'images/new-logo.png' %}" alt="India Chamber" class="hero-logo-center">
+    </div>
+
+    <div class="hero-container">
+        <div class="hero-content-grid">
+            <!-- Left Content -->
+            <div class="hero-text-content">
+                <h1 class="hero-title font-heading">
+                    Platform for building unique Indian Global Partnership
+                </h1>
+                <p class="hero-description">
+                    India Chamber facilitates and establishes world-class integration for its global members to create economic and development impact delivered through both public and private sector operations, advisory services, and knowledge support.
+                </p>
+                <div class="hero-actions">
+                    <a href="/about/" class="btn btn-primary">
+                        Learn more
+                        <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12,5 19,12 12,19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Rural Economic Forum Section -->
+        <section class="rural-economic-forum-section">
+            <div class="rural-forum-container">
+                <div class="rural-forum-content">
+                    <div class="rural-forum-text">
+                        <div class="rural-forum-badge">Upcoming</div>
+                        <h2 class="rural-forum-title"><img src="{% static 'images/ref-logo.png' %}" alt="REF Logo" style="height: 40px; width: auto; margin-right: 15px; vertical-align: middle;">Rural Economic Forum 2026</h2>
+                        <p class="rural-forum-description">
+                            The Rural Grassroots, the strategic agenda for transforming rural grassroots into an ecosystem.
+                        </p>
+                    </div>
+                    <div class="rural-forum-action">
+                        <button class="rural-forum-btn" onclick="window.location.href='/platforms/summit/'">
+                            <span>Explore</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 18l6-6-6-6"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How we derive impact section - WEF Professional Style (Navy Light) -->
+        <div class="hero-tabs-section wef-section-navy-light" style="margin-top: 4rem; padding: 4rem 2rem; border-radius: 1rem; max-width: 95%; margin-left: auto; margin-right: auto;">
+            <div class="section-header-tabs wef-section-header">
+                <h2 class="impact-section-title wef-heading-2" style="color: var(--wef-white); margin-bottom: 1.5rem;">How we drive impact</h2>
+                <p class="impact-section-subtitle wef-subtitle" style="color: var(--text-navy-secondary); font-size: 1.125rem; margin-bottom: 2.5rem;">We tackle global challenges through our specialized platforms and strategic initiatives.</p>
+            </div>
+            <div class="tabs-header">
+                <button class="tab-btn" data-tab="platforms">
+                    Platforms
+                </button>
+                <button class="tab-btn" data-tab="programs">
+                    Programs
+                </button>
+                <button class="tab-btn" data-tab="strategic-agenda">
+                    Strategic Agenda
+                </button>
+            </div>
+
+            <div class="tabs-content">
+                <div class="tab-panel" id="platforms-panel">
+                    <div class="cards-grid">
+                        <a href="/india-investor-hub/" class="impact-card wef-card-navy" style="text-decoration: none; color: inherit; border-radius: 0.75rem; overflow: hidden;">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=600&q=90" alt="India Investment Growth">
+                            </div>
+                            <div class="card-content" style="padding: 1.5rem;">
+                                <h3 style="color: var(--wef-white); margin-bottom: 0.75rem;">India Investor Hub</h3>
+                                <p style="color: var(--text-navy-secondary); line-height: 1.6;">Connecting global investors with Indian opportunities through comprehensive market intelligence and strategic partnerships</p>
+                            </div>
+                        </a>
+                        <a href="/india-health-dialogue/" class="impact-card wef-card-navy" style="text-decoration: none; color: inherit; border-radius: 0.75rem; overflow: hidden;">
+                            <div class="card-image">
+                                <img src="{% static 'images/image_1757942570569.png' %}" alt="Healthcare Innovation India">
+                            </div>
+                            <div class="card-content" style="padding: 1.5rem;">
+                                <h3 style="color: var(--wef-white); margin-bottom: 0.75rem;">India Health Dialogue</h3>
+                                <p style="color: var(--text-navy-secondary); line-height: 1.6;">Advanced healthcare policy dialogue fostering innovation and sustainable medical infrastructure development</p>
+                            </div>
+                        </a>
+                        <a href="/rural-economic-forum/" class="impact-card wef-card-navy" style="text-decoration: none; color: inherit; border-radius: 0.75rem; overflow: hidden;">
+                            <div class="card-image">
+                                <img src="{% static 'assets/images/Circular_Economy_Infrastructure_dc155867.png' %}" alt="Rural Development India">
+                            </div>
+                            <div class="card-content" style="padding: 1.5rem;">
+                                <h3 style="color: var(--wef-white); margin-bottom: 0.75rem;">Rural Economic Forum</h3>
+                                <p style="color: var(--text-navy-secondary); line-height: 1.6;">Transforming rural India through sustainable economic innovation and technology-driven agricultural modernization</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="tab-panel" id="programs-panel">
+                    <div class="cards-grid">
+                        <a href="/project-one-future/" class="impact-card wef-card-navy" style="text-decoration: none; color: inherit; border-radius: 0.75rem; overflow: hidden;">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500" alt="Project One Future">
+                            </div>
+                            <div class="card-content" style="padding: 1.5rem;">
+                                <h3 style="color: var(--wef-white); margin-bottom: 0.75rem;">Project One Future</h3>
+                                <p style="color: var(--text-navy-secondary); line-height: 1.6;">Sustainable development initiative for rural communities</p>
+                            </div>
+                        </a>
+                        <a href="/smart-sustainable-gaushala/" class="impact-card wef-card-navy" style="text-decoration: none; color: inherit; border-radius: 0.75rem; overflow: hidden;">
+                            <div class="card-image">
+                                <img src="{% static 'assets/images/digital-cow-hero.png' %}" alt="Smart Sustainable Gaushala">
+                            </div>
+                            <div class="card-content" style="padding: 1.5rem;">
+                                <h3 style="color: var(--wef-white); margin-bottom: 0.75rem;">Smart Sustainable Gaushala</h3>
+                                <p style="color: var(--text-navy-secondary); line-height: 1.6;">Modern cow-centric economy and sustainable practices</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="tab-panel" id="strategic-agenda-panel">
+                    <div class="cards-grid-3x2">
+                        <a href="/platforms/brand-india/" class="strategic-impact-card">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1532619675605-1ede6c2ed2b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=1200&q=90" alt="Building Brand India">
+                                <div class="card-overlay"></div>
+                            </div>
+                            <div class="card-content">
+                                <h3>Building Brand India</h3>
+                                <div class="card-discover">
+                                    <span>Discover</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12,5 19,12 12,19"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="/platforms/innovation/" class="strategic-impact-card">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1518640467707-6811f4a6ab73?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=1200&q=90" alt="Innovation">
+                                <div class="card-overlay"></div>
+                            </div>
+                            <div class="card-content">
+                                <h3>Innovation</h3>
+                                <div class="card-discover">
+                                    <span>Discover</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12,5 19,12 12,19"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="/programs/entrepreneurship/" class="strategic-impact-card">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=1200&q=90" alt="Entrepreneurship">
+                                <div class="card-overlay"></div>
+                            </div>
+                            <div class="card-content">
+                                <h3>Entrepreneurship</h3>
+                                <div class="card-discover">
+                                    <span>Discover</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12,5 19,12 12,19"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="/platforms/exim/" class="strategic-impact-card">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=1200&q=90" alt="Global Trade and Commerce">
+                                <div class="card-overlay"></div>
+                            </div>
+                            <div class="card-content">
+                                <h3>Global Trade and Commerce</h3>
+                                <div class="card-discover">
+                                    <span>Discover</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12,5 19,12 12,19"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="/platforms/investments/" class="strategic-impact-card">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=1200&q=90" alt="Investments">
+                                <div class="card-overlay"></div>
+                            </div>
+                            <div class="card-content">
+                                <h3>Investments</h3>
+                                <div class="card-discover">
+                                    <span>Discover</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12,5 19,12 12,19"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="/platforms/sustainability/" class="strategic-impact-card">
+                            <div class="card-image">
+                                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=1200&q=90" alt="Sustainable Business India">
+                                <div class="card-overlay"></div>
+                            </div>
+                            <div class="card-content">
+                                <h3>Sustainability</h3>
+                                <div class="card-discover">
+                                    <span>Discover</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12,5 19,12 12,19"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Perspectives Section -->
+<section class="perspectives-section">
+    <div class="perspectives-container">
+        <div class="perspectives-header">
+            <div class="perspectives-header-left">
+                <h2 class="perspectives-title">Perspectives</h2>
+            </div>
+            <div class="perspectives-header-center">
+                <p class="perspectives-subtitle">Latest analysis, insights and explainers from across the Forum.</p>
+            </div>
+            <div class="perspectives-header-right">
+                <a href="{% url 'app:press_release' %}" class="perspectives-more-link">
+                    More Stories →
+                </a>
+            </div>
+        </div>
+
+        <div class="perspectives-main-grid">
+            <!-- Left: Featured Article -->
+            <a href="{% url 'app:nutritional_security_report' %}" class="perspectives-featured" style="text-decoration: none; color: inherit; cursor: pointer;">
+                <div class="perspectives-image">
+                    <img src="{% static 'assets/images/nutrition_health_foo_4e583e98.jpg' %}" alt="Nutritional Security">
+                    <div class="perspectives-overlay perspectives-overlay-dark"></div>
+                </div>
+                <div class="perspectives-content">
+                    <div class="perspectives-category">NUTRITIONAL SECURITY</div>
+                    <h3 class="perspectives-featured-title">Global Nutritional Security Blueprint</h3>
+                </div>
+            </a>
+
+            <!-- Right: Single Card -->
+            <div class="perspectives-right-stack">
+                <a href="{% url 'app:quantum_ayurveda_report' %}" class="perspectives-card perspectives-card-image" style="text-decoration: none; color: inherit; cursor: pointer; background: url('{% static 'assets/images/quantum-ayurveda-banner.png' %}') center/cover no-repeat; position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(0, 20, 40, 0.6), rgba(10, 50, 80, 0.5));"></div>
+                    <div class="perspectives-card-content" style="position: relative; z-index: 10;">
+                        <div class="perspectives-card-category perspectives-card-category-orange" style="color: #fbbf24;">QUANTUM AYURVEDA</div>
+                        <h3 class="perspectives-card-title" style="color: white;">Engineering Tradition for Global Health Innovation</h3>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Full Width Bottom Card -->
+        <a href="{% url 'app:new_economy_report' %}" class="perspectives-full-width" style="text-decoration: none; color: inherit; cursor: pointer;">
+            <div class="perspectives-image">
+                <img src="{% static 'assets/images/green_plants_growing_42c6a048.jpg' %}" alt="Economic Transformation">
+                <div class="perspectives-overlay perspectives-overlay-gradient"></div>
+            </div>
+            <div class="perspectives-content">
+                <div class="perspectives-category perspectives-category-orange">ECONOMIC TRANSFORMATION</div>
+                <h3 class="perspectives-full-title">Building India's New Economic Future</h3>
+            </div>
+        </a>
+    </div>
+</section>
+
+<!-- Leading Voices Section -->
+<section class="leading-voices-section">
+    <div class="leading-voices-container">
+        <div class="leading-voices-header">
+            <h2 class="leading-voices-title">Leading Voices</h2>
+            <p class="leading-voices-subtitle">Insights from industry leaders and policy makers</p>
+        </div>
+        
+        <div class="voices-carousel-wrapper">
+            <button class="carousel-nav carousel-prev">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </button>
+            
+            <div class="leading-voices-grid">
+                <div class="voice-card">
+                    <div class="voice-video" data-video-src="{% static 'videos/video1.mp4' %}" data-duration="01:15">
+                        <video preload="metadata">
+                            <source src="{% static 'videos/video1.mp4' %}" type="video/mp4">
+                        </video>
+                        <img src="{% static 'assets/images/swami-ji-video1-cover.jpg' %}" alt="Swami Ji" class="video-thumbnail">
+                        <div class="video-duration">01:15</div>
+                        <div class="video-controls">
+                            <button class="play-btn-inline">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <polygon points="5,3 19,12 5,21"></polygon>
+                                </svg>
+                            </button>
+                            <div class="video-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-filled"></div>
+                                </div>
+                                <span class="time-display">0:00 / 2:45</span>
+                            </div>
+                            <div class="control-buttons">
+                                <button class="volume-btn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                    </svg>
+                                </button>
+                                <button class="fullscreen-btn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="voice-content">
+                        <div class="voice-category">ARTS & CULTURE</div>
+                        <h3 class="voice-title">We should not underestimate the power of spiritual...</h3>
+                        <div class="voice-speaker">
+                            <span class="speaker-label">Speaker</span>
+                            <span class="speaker-name">H.H. Pujya Swami Chidanand Saraswati</span>
+                            <span class="speaker-role">Spiritual Leader & Environmental Advocate</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="voice-card">
+                    <div class="voice-video" data-video-src="{% static 'videos/video2.mp4' %}" data-duration="00:57">
+                        <video preload="metadata">
+                            <source src="{% static 'videos/video2.mp4' %}" type="video/mp4">
+                        </video>
+                        <img src="{% static 'assets/images/speaker-video2-cover.jpg' %}" alt="Industry Leader" class="video-thumbnail">
+                        <div class="video-duration">00:57</div>
+                        <div class="video-controls">
+                            <button class="play-btn-inline">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <polygon points="5,3 19,12 5,21"></polygon>
+                                </svg>
+                            </button>
+                            <div class="video-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-filled"></div>
+                                </div>
+                                <span class="time-display">0:00 / 2:18</span>
+                            </div>
+                            <div class="control-buttons">
+                                <button class="volume-btn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                    </svg>
+                                </button>
+                                <button class="fullscreen-btn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="voice-content">
+                        <div class="voice-category">ECONOMIC GROWTH</div>
+                        <h3 class="voice-title">Rethinking capitalism is the only way to align profit wit...</h3>
+                        <div class="voice-speaker">
+                            <span class="speaker-label">Speaker</span>
+                            <span class="speaker-name">Bertrand Badré</span>
+                            <span class="speaker-role">Former CFO, World Bank & Impact Investor</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="voice-card">
+                    <div class="voice-video" data-video-src="{% static 'videos/video3.mp4' %}" data-duration="00:49">
+                        <video preload="metadata">
+                            <source src="{% static 'videos/video3.mp4' %}" type="video/mp4">
+                        </video>
+                        <img src="{% static 'assets/images/speaker-video3-cover.jpg' %}" alt="Healthcare Expert" class="video-thumbnail">
+                        <div class="video-duration">00:49</div>
+                        <div class="video-controls">
+                            <button class="play-btn-inline">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <polygon points="5,3 19,12 5,21"></polygon>
+                                </svg>
+                            </button>
+                            <div class="video-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-filled"></div>
+                                </div>
+                                <span class="time-display">0:00 / 1:56</span>
+                            </div>
+                            <div class="control-buttons">
+                                <button class="volume-btn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                    </svg>
+                                </button>
+                                <button class="fullscreen-btn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="voice-content">
+                        <div class="voice-category">DIGITAL COOPERATION</div>
+                        <h3 class="voice-title">India and Europe must co-create a digital future base...</h3>
+                        <div class="voice-speaker">
+                            <span class="speaker-label">Speaker</span>
+                            <span class="speaker-name">Dr. Sarah Johnson</span>
+                            <span class="speaker-role">Digital Policy Expert</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="voice-card">
+                    <div class="voice-video" data-video-src="{% static 'videos/video4.mp4' %}" data-duration="01:23">
+                        <video preload="metadata">
+                            <source src="{% static 'videos/video4.mp4' %}" type="video/mp4">
+                        </video>
+                        <img src="{% static 'assets/images/speaker-video4-cover.jpg' %}" alt="Policy Maker" class="video-thumbnail">
+                        <div class="video-duration">01:23</div>
+                        <div class="video-controls">
+                            <button class="play-btn-inline">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <polygon points="5,3 19,12 5,21"></polygon>
+                                </svg>
+                            </button>
+                            <div class="video-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-filled"></div>
+                                </div>
+                                <span class="time-display">0:00 / 2:04</span>
+                            </div>
+                            <div class="control-buttons">
+                                <button class="volume-btn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                    </svg>
+                                </button>
+                                <button class="fullscreen-btn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="voice-content">
+                        <div class="voice-category">INNOVATION</div>
+                        <h3 class="voice-title">Innovation leadership in emerging markets</h3>
+                        <div class="voice-speaker">
+                            <span class="speaker-label">Speaker</span>
+                            <span class="speaker-name">Nitin Pangotra</span>
+                            <span class="speaker-role">Technology Leader</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="voice-card">
+                    <div class="voice-video" data-video-src="{% static 'videos/rane sir.mp4' %}" data-duration="00:49">
+                        <video preload="metadata">
+                            <source src="{% static 'videos/rane sir.mp4' %}" type="video/mp4">
+                        </video>
+                        <img src="{% static 'assets/images/rane-sir-cover.jpg' %}" alt="Narayan Rane" class="video-thumbnail">
+                        <div class="video-duration">00:49</div>
+                        <div class="video-controls">
+                            <button class="play-btn-inline">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <polygon points="5,3 19,12 5,21"></polygon>
+                                </svg>
+                            </button>
+                            <div class="video-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-filled"></div>
+                                </div>
+                                <span class="time-display">0:00 / 1:56</span>
+                            </div>
+                            <div class="control-buttons">
+                                <button class="volume-btn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                    </svg>
+                                </button>
+                                <button class="fullscreen-btn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="voice-content">
+                        <div class="voice-category">LEADERSHIP</div>
+                        <h3 class="voice-title">Leadership insights on national development and policy</h3>
+                        <div class="voice-speaker">
+                            <span class="speaker-label">Speaker</span>
+                            <span class="speaker-name">Narayan Rane</span>
+                            <span class="speaker-role">Minister & Policy Leader</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="voice-card">
+                    <div class="voice-video" data-video-src="{% static 'videos/giriraj final.mp4' %}" data-duration="01:23">
+                        <video preload="metadata">
+                            <source src="{% static 'videos/giriraj final.mp4' %}" type="video/mp4">
+                        </video>
+                        <img src="{% static 'assets/images/giriraj-sir-cover.jpg' %}" alt="Giriraj Singh" class="video-thumbnail">
+                        <div class="video-duration">01:23</div>
+                        <div class="video-controls">
+                            <button class="play-btn-inline">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <polygon points="5,3 19,12 5,21"></polygon>
+                                </svg>
+                            </button>
+                            <div class="video-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-filled"></div>
+                                </div>
+                                <span class="time-display">0:00 / 2:04</span>
+                            </div>
+                            <div class="control-buttons">
+                                <button class="volume-btn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                    </svg>
+                                </button>
+                                <button class="fullscreen-btn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="voice-content">
+                        <div class="voice-category">RURAL DEVELOPMENT</div>
+                        <h3 class="voice-title">Perspectives on rural development and entrepreneurship</h3>
+                        <div class="voice-speaker">
+                            <span class="speaker-label">Speaker</span>
+                            <span class="speaker-name">Giriraj Singh</span>
+                            <span class="speaker-role">Minister of Rural Development</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="voice-card">
+                    <div class="voice-video" data-video-src="{% static 'videos/nitin sir.mp4' %}" data-duration="01:15">
+                        <video preload="metadata">
+                            <source src="{% static 'videos/nitin sir.mp4' %}" type="video/mp4">
+                        </video>
+                        <img src="{% static 'assets/images/nitin-sir-cover.jpg' %}" alt="Nitin Gadkari" class="video-thumbnail">
+                        <div class="video-duration">01:15</div>
+                        <div class="video-controls">
+                            <button class="play-btn-inline">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <polygon points="5,3 19,12 5,21"></polygon>
+                                </svg>
+                            </button>
+                            <div class="video-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-filled"></div>
+                                </div>
+                                <span class="time-display">0:00 / 2:45</span>
+                            </div>
+                            <div class="control-buttons">
+                                <button class="volume-btn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                    </svg>
+                                </button>
+                                <button class="fullscreen-btn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="voice-content">
+                        <div class="voice-category">INFRASTRUCTURE</div>
+                        <h3 class="voice-title">Vision for infrastructure and economic transformation</h3>
+                        <div class="voice-speaker">
+                            <span class="speaker-label">Speaker</span>
+                            <span class="speaker-name">Nitin Gadkari</span>
+                            <span class="speaker-role">Minister of Road Transport & Highways</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="carousel-nav carousel-next">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </button>
+        </div>
+        
+        <div class="carousel-indicators">
+            <div class="carousel-indicator active"></div>
+            <div class="carousel-indicator"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="newsletter-section">
+    <div class="newsletter-container">
+        <div class="newsletter-content">
+            <h2 class="newsletter-title">Stay Updated</h2>
+            <p class="newsletter-description">Get the latest insights and updates from IChamber directly to your inbox</p>
+            
+            <form class="newsletter-form" action="/newsletter/subscribe/" method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Enter your email address" required class="newsletter-input">
+                    <button type="submit" class="newsletter-btn">Subscribe</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/universal-navigation.js' %}"></script>
+<script src="{% static 'js/leading-voices.js' %}"></script>
+<script>
+// Tab functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Remove active class from all buttons and panels
+            tabBtns.forEach(b => b.classList.remove('active'));
+            tabPanels.forEach(p => p.classList.remove('active'));
+            
+            // Add active class to clicked button
+            btn.classList.add('active');
+            
+            // Show corresponding panel
+            const targetPanel = document.getElementById(btn.dataset.tab + '-panel');
+            if (targetPanel) {
+                targetPanel.classList.add('active');
+            }
+        });
+    });
+    
+    // Set first tab as active by default
+    if (tabBtns.length > 0) {
+        tabBtns[0].classList.add('active');
+        tabPanels[0].classList.add('active');
+    }
+});
+</script>
+{% endblock %}

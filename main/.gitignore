@@ -1,0 +1,103 @@
+# Django
+*.log
+*.pot
+*.pyc
+__pycache__/
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+
+# Environment - CRITICAL: Never commit these!
+.env
+.env.*
+.env.production
+.env.postgres
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Static files (will be collected on server)
+staticfiles/
+
+# Node modules if any
+node_modules/
+
+# Python
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Unit test / coverage
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Backup files
+*.bak
+*.swp
+*.swo
+backups/
+temp_*/
+*.json.backup
+
+# Logs and temporary files
+logs/
+nul
+userhost.txt
+temp_*.txt
+temp_*.json
+
+# Unnecessary files
+Users/
+cd
+python
+# Only exclude images in root, not in static/
+/*.jfif
+/*.jpg
+/*.png
+/*.jpeg
+/*.gif
+
+# Batch files
+*.bat

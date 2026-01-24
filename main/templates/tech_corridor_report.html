@@ -1,0 +1,787 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Tech & Innovation Corridors - Building India's Global Innovation Footprint{% endblock %}
+
+{% block extra_css %}
+<style>
+    :root {
+        --primary-blue: #1e3a8a;
+        --light-blue: #3b82f6;
+        --dark-navy: #0f172a;
+        --light-gray: #f8fafc;
+        --border-gray: #e2e8f0;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        line-height: 1.8;
+        color: #334155;
+    }
+
+    /* Hero Section */
+    .report-hero {
+        background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-navy) 100%);
+        color: white;
+        padding: 6rem 0 4rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .report-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('{% static "assets/images/grid-pattern.png" %}') center/cover;
+        opacity: 0.05;
+    }
+
+    .report-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .report-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 0.5rem 1.5rem;
+        border-radius: 50px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin-bottom: 1.5rem;
+    }
+
+    .report-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+        letter-spacing: -0.02em;
+    }
+
+    .report-subtitle {
+        font-size: 1.5rem;
+        font-weight: 400;
+        opacity: 0.9;
+        max-width: 800px;
+        line-height: 1.6;
+    }
+
+    /* Content Section */
+    .report-content {
+        background: white;
+        padding: 4rem 0;
+    }
+
+    .content-intro {
+        max-width: 900px;
+        margin: 0 auto 4rem;
+        padding: 0 2rem;
+    }
+
+    .intro-text {
+        font-size: 1.25rem;
+        line-height: 1.8;
+        color: #475569;
+        margin-bottom: 2rem;
+    }
+
+    .intro-highlight {
+        background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        padding: 2rem;
+        border-radius: 12px;
+        border-left: 4px solid var(--light-blue);
+        margin: 2rem 0;
+    }
+
+    .intro-highlight p {
+        font-size: 1.125rem;
+        color: var(--primary-blue);
+        margin: 0;
+        font-weight: 500;
+    }
+
+    /* Corridors Section */
+    .corridors-section {
+        background: var(--light-gray);
+        padding: 5rem 0;
+    }
+
+    .section-header {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 4rem;
+        padding: 0 2rem;
+    }
+
+    .section-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--dark-navy);
+        margin-bottom: 1rem;
+    }
+
+    /* Carousel Container */
+    .corridor-carousel-container {
+        position: relative;
+        overflow: hidden;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 4rem;
+    }
+
+    .corridor-grid {
+        display: flex;
+        gap: 2rem;
+        transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        padding: 1rem 0;
+    }
+
+    .corridor-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        border: 1px solid var(--border-gray);
+        transition: all 0.3s ease;
+        flex: 0 0 calc(33.333% - 1.5rem);
+        min-width: 350px;
+    }
+
+    .corridor-card:hover {
+        box-shadow: 0 12px 24px rgba(30, 58, 138, 0.15);
+        transform: translateY(-4px);
+        border-color: var(--light-blue);
+    }
+
+    .corridor-image {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .corridor-content {
+        padding: 2rem;
+    }
+
+    /* Carousel Controls */
+    .carousel-controls {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    .carousel-btn {
+        background: var(--primary-blue);
+        color: white;
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .carousel-btn:hover {
+        background: var(--light-blue);
+        transform: scale(1.1);
+    }
+
+    .carousel-btn:active {
+        transform: scale(0.95);
+    }
+
+    .carousel-dots {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .carousel-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #cbd5e1;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: none;
+        padding: 0;
+    }
+
+    .carousel-dot.active {
+        background: var(--primary-blue);
+        width: 32px;
+        border-radius: 6px;
+    }
+
+    .corridor-number {
+        display: inline-block;
+        background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+        color: white;
+        font-size: 1rem;
+        font-weight: 700;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+    }
+
+    .corridor-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--dark-navy);
+        margin-bottom: 1rem;
+        line-height: 1.3;
+    }
+
+    .corridor-description {
+        color: #64748b;
+        line-height: 1.8;
+        font-size: 1rem;
+    }
+
+    /* Impact Section */
+    .impact-section {
+        background: white;
+        padding: 5rem 0;
+    }
+
+    .impact-content {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 2rem;
+    }
+
+    .impact-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--dark-navy);
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .impact-text {
+        font-size: 1.125rem;
+        line-height: 1.8;
+        color: #475569;
+        margin-bottom: 1.5rem;
+    }
+
+    .impact-highlight {
+        background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        padding: 2.5rem;
+        border-radius: 16px;
+        margin: 3rem 0;
+        border: 2px solid var(--light-blue);
+        text-align: center;
+    }
+
+    .impact-highlight p {
+        font-size: 1.25rem;
+        color: var(--primary-blue);
+        font-weight: 600;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    /* CTA Section */
+    .cta-section {
+        background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-navy) 100%);
+        color: white;
+        padding: 5rem 0;
+        text-align: center;
+    }
+
+    .cta-title {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+    }
+
+    .cta-buttons {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        margin-top: 2rem;
+        flex-wrap: wrap;
+    }
+
+    .btn-primary {
+        background: white;
+        color: var(--primary-blue);
+        padding: 1rem 2.5rem;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 1.125rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: inline-block;
+    }
+
+    .btn-primary:hover {
+        background: #f1f5f9;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-secondary {
+        background: transparent;
+        color: white;
+        padding: 1rem 2.5rem;
+        border-radius: 12px;
+        border: 2px solid white;
+        font-weight: 600;
+        font-size: 1.125rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: inline-block;
+    }
+
+    .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .report-title {
+            font-size: 2.5rem;
+        }
+
+        .report-subtitle {
+            font-size: 1.125rem;
+        }
+
+        .corridor-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .section-title,
+        .impact-title {
+            font-size: 2rem;
+        }
+
+        .cta-title {
+            font-size: 2rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="report-hero">
+    <div class="report-container">
+        <span class="report-badge">Government Approved Initiative</span>
+        <h1 class="report-title">Tech & Innovation Corridors</h1>
+        <p class="report-subtitle">Building India's Global Innovation Footprint</p>
+    </div>
+</section>
+
+<!-- Introduction -->
+<section class="report-content">
+    <div class="content-intro">
+        <p class="intro-text">
+            In an era where innovation defines power and prosperity, India is emerging as a crucible of change – where technology, tradition, and human potential converge to redefine the world's growth story.
+        </p>
+
+        <p class="intro-text">
+            The India Chamber of Business and Commerce, through its visionary initiative – the <strong>Tech & Innovation Corridors</strong> – is establishing a global framework that connects frontier technologies with inclusive, rural, and regenerative ecosystems.
+        </p>
+
+        <div class="intro-highlight">
+            <p>
+                These corridors are not just verticals of innovation; they are pathways of transformation – creating economic value, social inclusion, and global collaboration. Each corridor is interconnected with the Chamber's flagship missions such as the Rural Economic Forum (REF), Project ONE FUTURE, Global Centre on AI & Nutrition (ONIC), India Health Dialogue (IHD), India Investment Hub (IIH), and the Green Growth Alliance etc. all of which serve as living laboratories for innovation and scale.
+            </p>
+        </div>
+
+        <p class="intro-text">
+            Together, they form India's <strong>Global Innovation Footprint</strong> – an ecosystem designed to generate multi-trillion-dollar value creation by 2047 through technology, investment, and impact.
+        </p>
+    </div>
+</section>
+
+<!-- The Twelve Corridors -->
+<section class="corridors-section">
+    <div class="section-header">
+        <h2 class="section-title">The Twelve Corridors of Innovation</h2>
+    </div>
+
+    <div class="corridor-carousel-container">
+        <div class="corridor-grid" id="corridorCarousel">
+            <!-- Corridor 1: AI & Machine Intelligence -->
+            <div class="corridor-card">
+                <img src="{% static 'assets/images/ai_robot_artificial__a532bca4.jpg' %}" alt="AI & Machine Intelligence" class="corridor-image">
+                <div class="corridor-content">
+                    <span class="corridor-number">01</span>
+                    <h3 class="corridor-title">AI & Machine Intelligence</h3>
+                    <p class="corridor-description">
+                        Artificial Intelligence is not just a tool; it is India's next growth infrastructure. The Chamber's Global Centre on AI & Nutrition (ONIC) and Digital Nutrition Exchange Platform (DNEP) exemplify how AI can be applied for social good – validating nutraceuticals, optimizing health outcomes, and creating new economic models around data and precision nutrition.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Corridor 2: DeepTech & Quantum Innovation -->
+            <div class="corridor-card">
+                <img src="{% static 'assets/images/future_technology_ai_4c5201c4.jpg' %}" alt="DeepTech & Quantum Innovation" class="corridor-image">
+                <div class="corridor-content">
+                    <span class="corridor-number">02</span>
+                    <h3 class="corridor-title">DeepTech & Quantum Innovation</h3>
+                    <p class="corridor-description">
+                        From quantum computing to advanced materials and SpaceTech, DeepTech is redefining strategic industries. The Chamber's innovation governance frameworks support Quantum Ayurveda, AI-driven biotechnology, and Semiconductor readiness, enabling India's transition from technology consumer to global technology originator.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Corridor 3: BioInnovation & Life Sciences -->
+            <div class="corridor-card">
+                <img src="{% static 'assets/images/healthcare_medical_p_c05c6c4e.jpg' %}" alt="BioInnovation & Life Sciences" class="corridor-image">
+                <div class="corridor-content">
+                    <span class="corridor-number">03</span>
+                    <h3 class="corridor-title">BioInnovation & Life Sciences</h3>
+                    <p class="corridor-description">
+                        India Chamber's Project ONE FUTURE and Smart & Sustainable Gaushala Model are building a new paradigm for nutritional security and regenerative agriculture. By integrating Genomics, Precision Nutrition, and Agri-Biotech, the Chamber is developing an ecosystem that transforms biological research into tangible products and global value chains.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Corridor 4: Climate Finance & Green Technologies -->
+            <div class="corridor-card">
+                <img src="{% static 'assets/images/sustainable_green_en_5c839327.jpg' %}" alt="Climate Finance & Green Technologies" class="corridor-image">
+                <div class="corridor-content">
+                    <span class="corridor-number">04</span>
+                    <h3 class="corridor-title">Climate Finance & Green Technologies</h3>
+                    <p class="corridor-description">
+                        Under the Green Growth Alliance, India Chamber is driving a comprehensive agenda for climate finance, carbon markets, and renewable innovation. This corridor connects global investors, policymakers, and green entrepreneurs to accelerate decarbonisation, waste-to-wealth, and energy transition.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Corridor 5: Smart Rural Infrastructure & Digital Villages -->
+            <div class="corridor-card">
+                <img src="{% static 'assets/images/rural_agriculture_fa_080e9804.jpg' %}" alt="Smart Rural Infrastructure" class="corridor-image">
+                <div class="corridor-content">
+                    <span class="corridor-number">05</span>
+                    <h3 class="corridor-title">Smart Rural Infrastructure & Digital Villages</h3>
+                    <p class="corridor-description">
+                        Innovation must begin where humanity lives – in its villages. The Rural Economic Forum (REF) anchors this transformation, creating Smart Village 1000 prototypes that integrate broadband, IoT, renewable energy, and digital governance. Through these initiatives, India Chamber is building Rural Innovation Corridors.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Corridor 6: AgriTech & Food Systems Innovation -->
+            <div class="corridor-card">
+                <img src="{% static 'assets/images/Advanced_Agricultural_Technology_3b06bc23.png' %}" alt="AgriTech & Food Systems" class="corridor-image">
+                <div class="corridor-content">
+                    <span class="corridor-number">06</span>
+                    <h3 class="corridor-title">AgriTech & Food Systems Innovation</h3>
+                    <p class="corridor-description">
+                        Food is the foundation of civilization – and innovation in food systems defines the future of health and trade. India Chamber, through Project ONE FUTURE and REF, is catalyzing AgriTech models that combine Precision Agriculture, Regenerative Farming, and Food Traceability.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Corridor 7: HealthTech & MedTech Innovation -->
+            <div class="corridor-card">
+                <img src="{% static 'assets/images/digital_health_innov_8e1bb248.jpg' %}" alt="HealthTech & MedTech" class="corridor-image">
+                <div class="corridor-content">
+                    <span class="corridor-number">07</span>
+                    <h3 class="corridor-title">HealthTech & MedTech Innovation</h3>
+                    <p class="corridor-description">
+                        The India Health Dialogue (IHD) and Aarogyavan MedTech Valley embody India Chamber's mission to create a globally competitive health innovation ecosystem. This corridor integrates AI diagnostics, wearables, digital therapeutics, and assistive technologies with manufacturing and R&D hubs.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Corridor 8: Circular Economy & Resource Efficiency -->
+            <div class="corridor-card">
+                <img src="{% static 'assets/images/circular_economy_rec_8f3997e9.jpg' %}" alt="Circular Economy" class="corridor-image">
+                <div class="corridor-content">
+                    <span class="corridor-number">08</span>
+                    <h3 class="corridor-title">Circular Economy & Resource Efficiency</h3>
+                    <p class="corridor-description">
+                        Circularity is the new currency of sustainability. India Chamber's Green Growth Alliance and REF promote waste-to-wealth value chains, sustainable packaging, and water technology innovations that convert environmental challenges into opportunities.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Corridor 9: FinTech & Digital Finance Ecosystems -->
+            <div class="corridor-card">
+                <img src="{% static 'assets/images/laptop_computer_show_1b5ff134.jpg' %}" alt="FinTech & Digital Finance" class="corridor-image">
+                <div class="corridor-content">
+                    <span class="corridor-number">09</span>
+                    <h3 class="corridor-title">FinTech & Digital Finance Ecosystems</h3>
+                    <p class="corridor-description">
+                        Financial inclusion is the foundation of equitable innovation. India Chamber's India Investment Hub (IIH) integrates Rural FinTech, Blockchain for Transparency, and Digital Public Infrastructure to expand access to finance and investment.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Corridor 10: Mobility & Energy Transition -->
+            <div class="corridor-card">
+                <img src="{% static 'assets/images/solar_panels_renewab_aaf379d1.jpg' %}" alt="Mobility & Energy Transition" class="corridor-image">
+                <div class="corridor-content">
+                    <span class="corridor-number">10</span>
+                    <h3 class="corridor-title">Mobility & Energy Transition</h3>
+                    <p class="corridor-description">
+                        Mobility is the circulatory system of modern economies. Through partnerships under Green Growth Alliance and IIH, the Chamber is advancing innovations in EV ecosystems, hydrogen energy, and intelligent logistics. These efforts contribute directly to India's net-zero goals.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Corridor 11: Space & Geo-Economic Technologies -->
+            <div class="corridor-card">
+                <img src="{% static 'assets/images/innovation_technolog_88e28869.jpg' %}" alt="Space & Geo-Economic Technologies" class="corridor-image">
+                <div class="corridor-content">
+                    <span class="corridor-number">11</span>
+                    <h3 class="corridor-title">Space & Geo-Economic Technologies</h3>
+                    <p class="corridor-description">
+                        Space is the new strategic frontier. India Chamber's partnerships through India-EU and USA Business Dialogues and IIH are enabling collaboration in satellite systems, geospatial intelligence, and space-startup ecosystems.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Corridor 12: Social & Impact Tech -->
+            <div class="corridor-card">
+                <img src="{% static 'assets/images/diverse_business_peo_7e9a4fbe.jpg' %}" alt="Social & Impact Tech" class="corridor-image">
+                <div class="corridor-content">
+                    <span class="corridor-number">12</span>
+                    <h3 class="corridor-title">Social & Impact Tech</h3>
+                    <p class="corridor-description">
+                        At the heart of innovation lies purpose. The Chamber's commitment to EdTech, SkillTech, Gender-Tech, and Inclusion Tech reaffirms that technology must empower people. Programs under REF and IHD focus on inclusive skilling, health access, and rural entrepreneurship.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carousel Controls -->
+        <div class="carousel-controls">
+            <button class="carousel-btn" id="prevBtn" aria-label="Previous">‹</button>
+            <div class="carousel-dots" id="carouselDots"></div>
+            <button class="carousel-btn" id="nextBtn" aria-label="Next">›</button>
+        </div>
+    </div>
+</section>
+
+<!-- Impact Section -->
+<section class="impact-section">
+    <div class="impact-content">
+        <h2 class="impact-title">Building Global Pathways for Innovation and Impact</h2>
+
+        <p class="impact-text">
+            Each of these corridors functions as part of a single, integrated ecosystem – designed to connect India's innovation potential with global opportunity.
+        </p>
+
+        <p class="impact-text">
+            Through flagship missions such as REF, IHD, ONE FUTURE, Green Growth Alliance, and India Investment Hub, the India Chamber is enabling mass value creation across technology, sustainability, and trade – empowering entrepreneurs, startups, and institutions to collaborate, co-create, and compete globally.
+        </p>
+
+        <div class="impact-highlight">
+            <p>
+                These corridors are not merely programs; they are a national innovation architecture – uniting governments, industries, academia, and investors in a common mission to build a sustainable, inclusive, and intelligent future for humanity.
+            </p>
+        </div>
+
+        <!-- Platform Links Section -->
+        <div style="border-top: 2px solid #E5E7EB; padding-top: 2.5rem; margin-top: 3rem;">
+            <h3 style="font-size: 1.25rem; font-weight: 700; color: #1F2937; margin: 0 0 1.5rem 0;">Related Platforms</h3>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+                <!-- Platform 1 -->
+                <div>
+                    <h4 style="font-size: 1rem; font-weight: 600; color: #1F2937; margin: 0 0 0.75rem 0;">Nutrition & Health</h4>
+                    <a href="{% url 'platforms:health_dialogue_v2' %}" style="color: #2563EB; font-size: 0.95rem; text-decoration: none; display: block; margin-bottom: 0.5rem; transition: color 0.3s;" onmouseover="this.style.color='#1D4ED8'" onmouseout="this.style.color='#2563EB';">India Health Dialogue</a>
+                    <a href="{% url 'platforms:rural_forum' %}" style="color: #2563EB; font-size: 0.95rem; text-decoration: none; display: block; transition: color 0.3s;" onmouseover="this.style.color='#1D4ED8'" onmouseout="this.style.color='#2563EB';">Rural Economic Forum</a>
+                </div>
+
+                <!-- Platform 2 -->
+                <div>
+                    <h4 style="font-size: 1rem; font-weight: 600; color: #1F2937; margin: 0 0 0.75rem 0;">Economic Opportunity</h4>
+                    <a href="{% url 'platforms:investor_hub' %}" style="color: #2563EB; font-size: 0.95rem; text-decoration: none; display: block; margin-bottom: 0.5rem; transition: color 0.3s;" onmouseover="this.style.color='#1D4ED8'" onmouseout="this.style.color='#2563EB';">India Investor Hub</a>
+                    <a href="{% url 'platforms:sustainability' %}" style="color: #2563EB; font-size: 0.95rem; text-decoration: none; display: block; transition: color 0.3s;" onmouseover="this.style.color='#1D4ED8'" onmouseout="this.style.color='#2563EB';">Sustainability Platform</a>
+                </div>
+
+                <!-- Platform 3 -->
+                <div>
+                    <h4 style="font-size: 1rem; font-weight: 600; color: #1F2937; margin: 0 0 0.75rem 0;">Innovation & Technology</h4>
+                    <a href="{% url 'platforms:innovation' %}" style="color: #2563EB; font-size: 0.95rem; text-decoration: none; display: block; margin-bottom: 0.5rem; transition: color 0.3s;" onmouseover="this.style.color='#1D4ED8'" onmouseout="this.style.color='#2563EB';">Innovation & Technology</a>
+                    <a href="{% url 'programs:entrepreneurship' %}" style="color: #2563EB; font-size: 0.95rem; text-decoration: none; display: block; transition: color 0.3s;" onmouseover="this.style.color='#1D4ED8'" onmouseout="this.style.color='#2563EB';">Entrepreneurship Program</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="report-container">
+        <h2 class="cta-title">Join the Movement. Shape the Future.</h2>
+        <div class="cta-buttons">
+            <a href="/contact/" class="btn-primary">Get Involved</a>
+            <a href="{% url 'platforms:investor_hub' %}" class="btn-secondary">Explore Investment Opportunities</a>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const carousel = document.getElementById('corridorCarousel');
+    const cards = carousel.querySelectorAll('.corridor-card');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const dotsContainer = document.getElementById('carouselDots');
+
+    let currentIndex = 0;
+    let cardsPerView = 3;
+    let autoplayInterval;
+    const autoplayDelay = 4000; // 4 seconds
+
+    // Calculate cards per view based on screen width
+    function updateCardsPerView() {
+        if (window.innerWidth < 768) {
+            cardsPerView = 1;
+        } else if (window.innerWidth < 1024) {
+            cardsPerView = 2;
+        } else {
+            cardsPerView = 3;
+        }
+    }
+
+    // Calculate total pages
+    function getTotalPages() {
+        return Math.ceil(cards.length / cardsPerView);
+    }
+
+    // Create dots
+    function createDots() {
+        dotsContainer.innerHTML = '';
+        const totalPages = getTotalPages();
+        for (let i = 0; i < totalPages; i++) {
+            const dot = document.createElement('button');
+            dot.classList.add('carousel-dot');
+            dot.setAttribute('aria-label', `Go to page ${i + 1}`);
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToPage(i));
+            dotsContainer.appendChild(dot);
+        }
+    }
+
+    // Update carousel position
+    function updateCarousel() {
+        const cardWidth = cards[0].offsetWidth;
+        const gap = 32; // 2rem gap
+        const offset = -(currentIndex * cardsPerView * (cardWidth + gap));
+        carousel.style.transform = `translateX(${offset}px)`;
+
+        // Update dots
+        const dots = dotsContainer.querySelectorAll('.carousel-dot');
+        dots.forEach((dot, index) => {
+            dot.classList.toggle('active', index === currentIndex);
+        });
+    }
+
+    // Go to specific page
+    function goToPage(pageIndex) {
+        currentIndex = pageIndex;
+        updateCarousel();
+        resetAutoplay();
+    }
+
+    // Next slide
+    function nextSlide() {
+        const totalPages = getTotalPages();
+        currentIndex = (currentIndex + 1) % totalPages;
+        updateCarousel();
+    }
+
+    // Previous slide
+    function prevSlide() {
+        const totalPages = getTotalPages();
+        currentIndex = (currentIndex - 1 + totalPages) % totalPages;
+        updateCarousel();
+    }
+
+    // Auto-swipe functionality (right to left)
+    function startAutoplay() {
+        autoplayInterval = setInterval(() => {
+            nextSlide();
+        }, autoplayDelay);
+    }
+
+    function stopAutoplay() {
+        clearInterval(autoplayInterval);
+    }
+
+    function resetAutoplay() {
+        stopAutoplay();
+        startAutoplay();
+    }
+
+    // Event listeners
+    prevBtn.addEventListener('click', () => {
+        prevSlide();
+        resetAutoplay();
+    });
+
+    nextBtn.addEventListener('click', () => {
+        nextSlide();
+        resetAutoplay();
+    });
+
+    // Pause autoplay on hover
+    carousel.addEventListener('mouseenter', stopAutoplay);
+    carousel.addEventListener('mouseleave', startAutoplay);
+
+    // Handle window resize
+    window.addEventListener('resize', () => {
+        updateCardsPerView();
+        createDots();
+        currentIndex = 0;
+        updateCarousel();
+    });
+
+    // Initialize
+    updateCardsPerView();
+    createDots();
+    updateCarousel();
+    startAutoplay();
+
+    // Touch/swipe support for mobile
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    carousel.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        stopAutoplay();
+    });
+
+    carousel.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+        startAutoplay();
+    });
+
+    function handleSwipe() {
+        if (touchEndX < touchStartX - 50) {
+            nextSlide();
+        }
+        if (touchEndX > touchStartX + 50) {
+            prevSlide();
+        }
+    }
+});
+</script>
+{% endblock %}

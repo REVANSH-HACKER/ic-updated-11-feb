@@ -1,0 +1,362 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News - IChamber</title>
+    <meta name="description" content="Latest news, updates, and insights from IChamber and the Indian business community.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Serif+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/assets/css/main.css">
+    <link rel="stylesheet" href="/static/assets/css/components.css">
+    <link rel="stylesheet" href="/static/assets/css/animations.css">
+</head>
+<body>
+    <!-- Global Banner -->
+    <div id="global-banner" class="global-banner">
+        <div class="banner-content">
+            <div class="banner-left">
+                <span class="banner-text">Join IChamber Annual Summit 2025 - Register now for exclusive business opportunities</span>
+                <a href="/meetings" class="banner-link">
+                    Learn more
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 17l-7-7 7-7"></path>
+                        <path d="M21 17l-7-7 7-7"></path>
+                    </svg>
+                </a>
+            </div>
+            <button class="banner-close" onclick="this.parentElement.parentElement.style.display='none'">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header" class="header">
+        <div class="header-container">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="logo-container">
+                    <a href="/">
+                        <img src="{% static 'media/images/logos/logo.f2f560e4aeab7960f1a0.png' %}" alt="India Chamber" class="logo">
+                    </a>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="/about/" class="nav-link">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/education/" class="nav-link">Education</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/platforms/" class="nav-link">Platforms</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/programs/" class="nav-link">Programs</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/news/" class="nav-link active">News</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/contact/" class="nav-link">Contact</a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Search & Mobile Menu -->
+                <div class="header-actions">
+                    <button id="search-btn" class="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                    <button id="mobile-menu-btn" class="mobile-menu-btn">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="page-hero">
+            <div class="hero-background">
+                <div class="hero-pattern"></div>
+                <div class="hero-gradient"></div>
+            </div>
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">News & Updates</h1>
+                    <p class="hero-subtitle">Stay informed with the latest developments in Indian business and commerce</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured News -->
+        <section class="featured-news-section">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+                <div class="featured-news-grid">
+                    <article class="featured-article">
+                        <div class="article-image">
+                            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500" alt="IChamber Summit 2025 Announcement">
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta">
+                                <span class="article-category">Summit</span>
+                                <span class="article-date">January 30, 2025</span>
+                            </div>
+                            <h2 class="article-title">IChamber Announces Annual Summit 2025 with Focus on Digital Transformation</h2>
+                            <p class="article-excerpt">The upcoming summit will bring together industry leaders, policymakers, and innovators to discuss India's digital future and economic transformation strategies.</p>
+                            <a href="#" class="article-link">Read More</a>
+                        </div>
+                    </article>
+
+                    <div class="secondary-articles">
+                        <article class="secondary-article">
+                            <div class="article-image">
+                                <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Policy Update">
+                            </div>
+                            <div class="article-content">
+                                <div class="article-meta">
+                                    <span class="article-category">Policy</span>
+                                    <span class="article-date">January 28, 2025</span>
+                                </div>
+                                <h3 class="article-title">New Trade Policy Reforms Boost Export Opportunities</h3>
+                                <a href="#" class="article-link">Read More</a>
+                            </div>
+                        </article>
+
+                        <article class="secondary-article">
+                            <div class="article-image">
+                                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Rural Development">
+                            </div>
+                            <div class="article-content">
+                                <div class="article-meta">
+                                    <span class="article-category">Rural</span>
+                                    <span class="article-date">January 26, 2025</span>
+                                </div>
+                                <h3 class="article-title">Rural Economic Forum Launches New Initiative</h3>
+                                <a href="#" class="article-link">Read More</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Forum in the News Section -->
+        <section class="wef-news-section">
+            <div class="wef-news-container">
+                <div class="wef-news-header">
+                    <h2 class="wef-news-title">Forum in the news</h2>
+                    <a href="/press-release/" class="wef-press-releases">
+                        Press releases
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 18l6-6-6-6"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="wef-news-grid">
+                    <div class="wef-news-column">
+                        <div class="wef-news-item">
+                            <h3>What's told about the future of global economy at Summer Davos 2025</h3>
+                            <a href="#" class="wef-news-source">news.cgtn.com</a>
+                        </div>
+                        <div class="wef-news-item">
+                            <h3>India could become third largest economy in the world this year: Borge Brende</h3>
+                            <a href="#" class="wef-news-source">www.indiatoday.in</a>
+                        </div>
+                    </div>
+
+                    <div class="wef-news-column">
+                        <div class="wef-news-item">
+                            <h3>2025 Summer Davos sees sustainability and AI meet global collaboration</h3>
+                            <a href="#" class="wef-news-source">english.cctv.com</a>
+                        </div>
+                        <div class="wef-news-item">
+                            <h3>A silent energy revolution: Artificial intelligence challenges waste and restores balance</h3>
+                            <a href="#" class="wef-news-source">now.asharq.com</a>
+                        </div>
+                    </div>
+
+                    <div class="wef-news-column">
+                        <div class="wef-news-item">
+                            <h3>Energy transition will change and is an ultramarathon, says expert</h3>
+                            <a href="#" class="wef-news-source">valor.globo.com</a>
+                        </div>
+                        <div class="wef-news-item">
+                            <h3>IChamber Annual Summit 2025 to focus on digital transformation in Indian business</h3>
+                            <a href="#" class="wef-news-source">business.ichamber.org</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Latest News -->
+        <section class="latest-news-section">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+                <div class="section-header">
+                    <h2 class="section-title">Latest News</h2>
+                    <p class="section-subtitle">Recent updates and announcements</p>
+                </div>
+
+                <div class="news-grid">
+                    <article class="news-card">
+                        <div class="news-image">
+                            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" alt="Healthcare Initiative">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span class="news-category">Healthcare</span>
+                                <span class="news-date">January 25, 2025</span>
+                            </div>
+                            <h3 class="news-title">India Health Dialogue Signs MoU with Leading Medical Institutions</h3>
+                            <p class="news-excerpt">Strategic partnership aims to enhance healthcare accessibility and innovation across rural and urban areas...</p>
+                            <a href="#" class="news-link">Read More</a>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-image">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" alt="MSME Support">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span class="news-category">MSME</span>
+                                <span class="news-date">January 23, 2025</span>
+                            </div>
+                            <h3 class="news-title">New MSME Support Program Launched for Emerging Entrepreneurs</h3>
+                            <p class="news-excerpt">Comprehensive support program includes funding, mentorship, and market access for small and medium enterprises...</p>
+                            <a href="#" class="news-link">Read More</a>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-image">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" alt="International Partnership">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span class="news-category">International</span>
+                                <span class="news-date">January 22, 2025</span>
+                            </div>
+                            <h3 class="news-title">IChamber Expands Global Partnership Network</h3>
+                            <p class="news-excerpt">New partnerships with international chambers of commerce to facilitate cross-border trade and investment...</p>
+                            <a href="#" class="news-link">Read More</a>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-image">
+                            <img src="https://images.unsplash.com/photo-1560472355-536de3962603?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" alt="Technology Innovation">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span class="news-category">Technology</span>
+                                <span class="news-date">January 20, 2025</span>
+                            </div>
+                            <h3 class="news-title">Innovation Hub Launches AI-Driven Business Solutions</h3>
+                            <p class="news-excerpt">New artificial intelligence platform helps businesses optimize operations and enhance decision-making processes...</p>
+                            <a href="#" class="news-link">Read More</a>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-image">
+                            <img src="{% static 'assets/images/ichamber-backup/press/press_release.png' %}" alt="Press Release">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span class="news-category">Press Release</span>
+                                <span class="news-date">January 18, 2025</span>
+                            </div>
+                            <h3 class="news-title">IChamber Reports Record Growth in Member Engagement</h3>
+                            <p class="news-excerpt">Annual report highlights significant increase in member participation and successful business facilitation initiatives...</p>
+                            <a href="#" class="news-link">Read More</a>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-image">
+                            <img src="{% static 'assets/images/ichamber-backup/press/partnerships.png' %}" alt="Strategic Partnership">
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span class="news-category">Partnership</span>
+                                <span class="news-date">January 15, 2025</span>
+                            </div>
+                            <h3 class="news-title">Strategic Collaboration with Government Bodies Announced</h3>
+                            <p class="news-excerpt">New partnership framework strengthens policy advocacy and regulatory reform initiatives across key sectors...</p>
+                            <a href="#" class="news-link">Read More</a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Load More Button -->
+                <div class="load-more-section">
+                    <button class="load-more-btn">Load More Articles</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="{% static 'media/images/logos/logo.f2f560e4aeab7960f1a0.png' %}" alt="India Chamber" class="footer-logo-img">
+                    </div>
+                    <p class="footer-description">
+                        Leading India's business transformation through innovation, collaboration, and sustainable growth.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="/about/">About</a></li>
+                        <li><a href="/platforms/">Platforms</a></li>
+                        <li><a href="/programs/">Programs</a></li>
+                        <li><a href="/contact/">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Connect</h3>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">LinkedIn</a>
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="#" class="social-link">YouTube</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Indian Chamber of Commerce. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/static//assets/js/main.js"></script>
+</body>
+</html>

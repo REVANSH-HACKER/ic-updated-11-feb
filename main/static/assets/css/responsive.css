@@ -1,0 +1,809 @@
+/* ============================================
+   IC-CHAMBER MOBILE RESPONSIVE - PROFESSIONAL WEF STYLE
+   NO CENTER ALIGN | HORIZONTAL SCROLL | LEFT ALIGNED
+   ============================================ */
+
+/* BASE RESET */
+* { box-sizing: border-box; }
+html, body { overflow-x: hidden; width: 100%; }
+
+/* ============================================
+   MOBILE STYLES (max-width: 767px)
+   ============================================ */
+@media (max-width: 767px) {
+
+    /* ============================================
+       NO CENTER ALIGNMENT - KEEP LEFT/RIGHT
+       ============================================ */
+    .text-center { text-align: left !important; }
+    section h2, .section-title { text-align: left !important; }
+    .hero-content { text-align: left !important; }
+    .hero-actions { justify-content: flex-start !important; }
+
+    /* ============================================
+       CONTAINERS - TIGHT PADDING
+       ============================================ */
+    .container, .hero-container, .perspectives-container,
+    .leading-voices-container, .section-container {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+        max-width: 100% !important;
+    }
+
+    /* ============================================
+       TYPOGRAPHY - SMALLER BUT READABLE
+       ============================================ */
+    h1, .hero-title {
+        font-size: 1.5rem !important;
+        line-height: 1.3 !important;
+    }
+    h2, .section-title, .perspectives-title, .leading-voices-title {
+        font-size: 1.25rem !important;
+        line-height: 1.3 !important;
+    }
+    h3 { font-size: 1.1rem !important; }
+    p, .hero-description {
+        font-size: 0.85rem !important;
+        line-height: 1.5 !important;
+    }
+
+    /* ============================================
+       LOGO - SMALLER, STAYS AT TOP LEFT
+       ============================================ */
+    .logo, .navbar .logo, .hero-logo-center, .navbar-brand img {
+        max-width: 80px !important;
+        height: auto !important;
+    }
+    .logo img, .hero-logo-center {
+        max-height: 35px !important;
+    }
+    .navbar, .india-chamber-nav {
+        padding: 0.5rem 1rem !important;
+    }
+
+    /* ============================================
+       HERO SECTION - MOBILE LAYOUT
+       Logo top, Title 2 lines full width, Tagline smaller
+       ============================================ */
+    .hero-section, .hero {
+        padding: 0.5rem 1rem 1rem 1rem !important;
+        min-height: auto !important;
+    }
+
+    /* Hide global banner on mobile to save space */
+    .global-banner {
+        display: none !important;
+    }
+
+    /* Navbar compact on mobile */
+    .india-chamber-nav {
+        padding: 0.3rem 0.75rem !important;
+    }
+
+    /* Hero section - no padding */
+    .hero-section, .hero-section.wef-section-navy-dark {
+        padding: 0 1rem !important;
+        margin: 0 !important;
+        min-height: auto !important;
+    }
+
+    /* LOGO AT VERY TOP */
+    .hero-top-logo {
+        display: block !important;
+        visibility: visible !important;
+        position: absolute !important;
+        top: 0.5rem !important;
+        left: 1rem !important;
+        transform: none !important;
+        z-index: 100 !important;
+    }
+
+    .hero-logo-center {
+        display: block !important;
+        width: 50px !important;
+        height: auto !important;
+    }
+
+    /* Hero container - remove the 14rem padding */
+    .hero-container {
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: auto !important;
+    }
+
+    .hero-content-grid {
+        margin-bottom: 1rem !important;
+        gap: 0.5rem !important;
+    }
+
+    /* Hero Title - Full width, 2 lines */
+    .hero-title, h1.hero-title {
+        font-size: 1.6rem !important;
+        line-height: 1.25 !important;
+        width: 100% !important;
+        margin-bottom: 0.75rem !important;
+        text-align: left !important;
+    }
+
+    /* Tagline/Description - Smaller than title */
+    .hero-description, .hero-tagline, .tagline {
+        font-size: 0.85rem !important;
+        line-height: 1.4 !important;
+        width: 100% !important;
+        text-align: left !important;
+        margin-bottom: 1rem !important;
+    }
+
+    .hero-container {
+        padding: 0 !important;
+    }
+
+    .hero-content-grid {
+        display: block !important;
+    }
+
+    .hero-text-content {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* ============================================
+       HOW WE DRIVE IMPACT - SMALLER, COMPACT
+       ============================================ */
+    .hero-tabs-section {
+        padding: 1rem 0.75rem !important;
+        margin-top: 1rem !important;
+    }
+
+    .section-header-tabs h2, .impact-section-title {
+        font-size: 1.1rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    .impact-section-subtitle {
+        font-size: 0.75rem !important;
+        margin-bottom: 1rem !important;
+    }
+
+    .tabs-header {
+        display: flex !important;
+        overflow-x: auto !important;
+        gap: 0.4rem !important;
+        padding-bottom: 0.5rem !important;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+    .tabs-header::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+        flex-shrink: 0 !important;
+        font-size: 0.65rem !important;
+        padding: 0.3rem 0.6rem !important;
+        white-space: nowrap !important;
+    }
+
+    /* IMPACT CARDS - SMALLER, HORIZONTAL SCROLL */
+    .cards-grid, .impact-grid, .platform-grid {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 0.5rem !important;
+        padding: 0.25rem 0 !important;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+    .cards-grid::-webkit-scrollbar,
+    .impact-grid::-webkit-scrollbar,
+    .platform-grid::-webkit-scrollbar { display: none; }
+
+    .impact-card, .wef-card-navy, .platform-card {
+        flex: 0 0 180px !important;
+        min-width: 180px !important;
+        max-width: 180px !important;
+        scroll-snap-align: start;
+    }
+
+    .impact-card .card-image img {
+        height: 90px !important;
+        object-fit: cover;
+    }
+
+    .impact-card .card-content {
+        padding: 0.5rem !important;
+    }
+
+    .impact-card h3 {
+        font-size: 0.75rem !important;
+        margin-bottom: 0.25rem !important;
+    }
+
+    .impact-card p {
+        font-size: 0.65rem !important;
+        line-height: 1.3 !important;
+    }
+
+    /* ============================================
+       STRATEGIC AGENDA - FIT IN FRAME (3x2 GRID)
+       ============================================ */
+    .cards-grid-3x2, .strategic-agenda-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 0.4rem !important;
+        padding: 0.25rem 0 !important;
+        overflow: visible !important;
+    }
+
+    .strategic-impact-card {
+        flex: none !important;
+        min-width: auto !important;
+        max-width: none !important;
+        width: 100% !important;
+    }
+
+    .strategic-impact-card .card-image img {
+        height: 80px !important;
+        object-fit: cover;
+    }
+
+    .strategic-impact-card h3 {
+        font-size: 0.55rem !important;
+        padding: 0.3rem !important;
+        line-height: 1.2 !important;
+    }
+
+    .strategic-impact-card .card-content {
+        padding: 0.25rem !important;
+    }
+
+    .strategic-impact-card .card-discover {
+        display: none !important;
+    }
+
+    /* ============================================
+       PERSPECTIVES - 3 BOXES HORIZONTAL SCROLL
+       ============================================ */
+    .perspectives-section {
+        padding: 1.5rem 1rem !important;
+    }
+
+    .perspectives-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 0.3rem !important;
+        margin-bottom: 1rem !important;
+    }
+
+    .perspectives-title {
+        font-size: 1.25rem !important;
+    }
+
+    .perspectives-subtitle {
+        font-size: 0.75rem !important;
+    }
+
+    /* PERSPECTIVES GRID - HORIZONTAL SCROLL */
+    .perspectives-main-grid, .perspectives-grid {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 0.75rem !important;
+        scrollbar-width: none;
+    }
+    .perspectives-main-grid::-webkit-scrollbar,
+    .perspectives-grid::-webkit-scrollbar { display: none; }
+
+    .perspectives-featured {
+        flex: 0 0 250px !important;
+        min-width: 250px !important;
+        max-width: 250px !important;
+        scroll-snap-align: start;
+        height: 220px !important;
+    }
+
+    .perspectives-featured .perspectives-image img {
+        height: 150px !important;
+        object-fit: cover;
+    }
+
+    .perspectives-featured-title {
+        font-size: 0.85rem !important;
+        padding: 0.5rem !important;
+    }
+
+    .perspectives-right-stack {
+        flex: 0 0 200px !important;
+        min-width: 200px !important;
+        scroll-snap-align: start;
+    }
+
+    .perspectives-card {
+        height: 200px !important;
+    }
+
+    .perspectives-card-title {
+        font-size: 0.8rem !important;
+    }
+
+    .perspectives-full-width {
+        flex: 0 0 260px !important;
+        min-width: 260px !important;
+        scroll-snap-align: start;
+        height: 150px !important;
+    }
+
+    .perspectives-full-title {
+        font-size: 0.85rem !important;
+    }
+
+    /* ============================================
+       LEADING VOICES - ONE VIDEO AT A TIME
+       ============================================ */
+    .leading-voices-section {
+        padding: 1.5rem 1rem !important;
+    }
+
+    .leading-voices-header {
+        margin-bottom: 0.75rem !important;
+    }
+
+    .leading-voices-title {
+        font-size: 1.25rem !important;
+    }
+
+    .leading-voices-subtitle {
+        font-size: 0.75rem !important;
+    }
+
+    /* Hide carousel arrows on mobile */
+    .carousel-nav, .carousel-prev, .carousel-next,
+    .carousel-arrow, .nav-arrow {
+        display: none !important;
+    }
+
+    /* VIDEOS - ONE AT A TIME SCROLL */
+    .leading-voices-grid, .videos-grid, .video-carousel {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        gap: 1rem !important;
+        padding: 0.5rem 0 !important;
+        scrollbar-width: none;
+    }
+    .leading-voices-grid::-webkit-scrollbar,
+    .videos-grid::-webkit-scrollbar,
+    .video-carousel::-webkit-scrollbar { display: none; }
+
+    /* EACH VIDEO TAKES FULL WIDTH - ONE AT A TIME */
+    .voice-card, .video-card, .leading-voice-card {
+        flex: 0 0 calc(100vw - 2rem) !important;
+        min-width: calc(100vw - 2rem) !important;
+        max-width: calc(100vw - 2rem) !important;
+        scroll-snap-align: center;
+        scroll-snap-stop: always;
+    }
+
+    .voice-video, .video-thumbnail-container {
+        height: 180px !important;
+    }
+
+    .voice-video video, .voice-video img,
+    .video-thumbnail, .voice-video iframe {
+        width: 100% !important;
+        height: 180px !important;
+        object-fit: cover;
+    }
+
+    .voice-card h4, .video-card h4 {
+        font-size: 0.9rem !important;
+        margin-top: 0.5rem !important;
+    }
+
+    .voice-card p, .video-card p {
+        font-size: 0.75rem !important;
+    }
+
+    /* ============================================
+       SPOTLIGHT SECTION - SAME GRID AS DESKTOP (JUST SMALLER)
+       ============================================ */
+    .spotlight-section {
+        padding: 1rem 0.5rem !important;
+        display: block !important;
+        visibility: visible !important;
+    }
+
+    .spotlight-container {
+        display: block !important;
+        padding: 0 0.5rem !important;
+        max-width: 100% !important;
+    }
+
+    .spotlight-header {
+        margin-bottom: 0.75rem !important;
+        padding-bottom: 0.5rem !important;
+    }
+
+    .spotlight-title {
+        font-size: 1rem !important;
+        color: #fff !important;
+    }
+
+    .spotlight-subtitle {
+        font-size: 0.65rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    .spotlight-more-link {
+        font-size: 0.6rem !important;
+    }
+
+    /* KEEP ENTANGLED GRID LAYOUT - SAME AS DESKTOP */
+    .spotlight-grid {
+        display: grid !important;
+        grid-template-columns: 1.5fr 1fr !important;
+        grid-template-rows: 90px 90px !important;
+        gap: 6px !important;
+        min-height: 186px !important;
+        height: auto !important;
+    }
+
+    .spotlight-featured {
+        grid-column: 1 !important;
+        grid-row: 1 / 3 !important;
+        position: relative !important;
+        overflow: hidden !important;
+        border-radius: 6px !important;
+        min-height: 186px !important;
+    }
+
+    .spotlight-secondary {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        position: relative !important;
+        overflow: hidden !important;
+        border-radius: 6px !important;
+        height: 90px !important;
+    }
+
+    .spotlight-single {
+        grid-column: 2 !important;
+        grid-row: 2 !important;
+        position: relative !important;
+        overflow: hidden !important;
+        border-radius: 6px !important;
+        height: 90px !important;
+    }
+
+    .spotlight-image {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .spotlight-image img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+    }
+
+    .spotlight-content {
+        position: absolute !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        padding: 0.4rem !important;
+        z-index: 10 !important;
+        background: linear-gradient(transparent, rgba(0,0,0,0.7)) !important;
+    }
+
+    .spotlight-category {
+        font-size: 0.5rem !important;
+        margin-bottom: 0.25rem !important;
+    }
+
+    .spotlight-featured-title {
+        font-size: 0.7rem !important;
+        line-height: 1.2 !important;
+        color: #fff !important;
+    }
+
+    .spotlight-title-text {
+        font-size: 0.55rem !important;
+        line-height: 1.2 !important;
+        color: #fff !important;
+    }
+
+    /* insights spotlight grid - separate */
+    .insights-spotlight-section {
+        padding: 1.5rem 1rem !important;
+    }
+
+    .insights-spotlight-grid {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 0.6rem !important;
+        scrollbar-width: none;
+    }
+    .insights-spotlight-grid::-webkit-scrollbar { display: none; }
+
+    .spotlight-card, .insights-spotlight-card {
+        flex: 0 0 200px !important;
+        min-width: 200px !important;
+        max-width: 200px !important;
+        scroll-snap-align: start;
+    }
+
+    .spotlight-card iframe,
+    .spotlight-card video,
+    .spotlight-card img {
+        height: 110px !important;
+        width: 100% !important;
+        object-fit: cover;
+    }
+
+    .spotlight-card h4 {
+        font-size: 0.8rem !important;
+        padding: 0.4rem !important;
+    }
+
+    .spotlight-card p {
+        font-size: 0.7rem !important;
+    }
+
+    /* ============================================
+       REF PAGE - RURAL ECONOMIC FORUM
+       ============================================ */
+    .ref-hero-mockup, .ref-hero-section {
+        padding: 1rem !important;
+        min-height: auto !important;
+    }
+
+    .ref-hero-container {
+        padding: 0.75rem !important;
+    }
+
+    .ref-logo {
+        max-width: 60px !important;
+    }
+
+    .ref-hero-title {
+        font-size: 1.25rem !important;
+        text-align: left !important;
+    }
+
+    .ref-tagline {
+        font-size: 0.75rem !important;
+        line-height: 1.4 !important;
+    }
+
+    .ref-cards-grid {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory;
+        gap: 0.6rem !important;
+        scrollbar-width: none;
+    }
+    .ref-cards-grid::-webkit-scrollbar { display: none; }
+
+    .ref-card {
+        flex: 0 0 160px !important;
+        min-width: 160px !important;
+        scroll-snap-align: start;
+        padding: 0.75rem !important;
+    }
+
+    .ref-card h3 {
+        font-size: 0.85rem !important;
+    }
+
+    .ref-card p {
+        font-size: 0.7rem !important;
+    }
+
+    /* ============================================
+       IHD V2 - PILLARS HORIZONTAL SCROLL
+       ============================================ */
+    .ihd-pillars-grid {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 0.75rem !important;
+        scrollbar-width: none;
+    }
+    .ihd-pillars-grid::-webkit-scrollbar { display: none; }
+
+    .ihd-pillar-card {
+        flex: 0 0 220px !important;
+        min-width: 220px !important;
+        max-width: 220px !important;
+        height: 260px !important;
+        scroll-snap-align: start;
+    }
+
+    .ihd-pillar-content {
+        padding: 1rem !important;
+    }
+
+    .ihd-pillar-content h3 {
+        font-size: 0.9rem !important;
+    }
+
+    .ihd-pillar-content p {
+        font-size: 0.75rem !important;
+    }
+
+    /* ============================================
+       RURAL FORUM SECTION ON HOME
+       ============================================ */
+    .rural-economic-forum-section {
+        padding: 1rem !important;
+    }
+
+    .rural-forum-container {
+        padding: 0.75rem !important;
+    }
+
+    .rural-forum-title {
+        font-size: 1.1rem !important;
+    }
+
+    .rural-forum-title img {
+        height: 25px !important;
+        margin-right: 8px !important;
+    }
+
+    .rural-forum-description {
+        font-size: 0.75rem !important;
+    }
+
+    /* ============================================
+       NAVBAR - COMPACT
+       ============================================ */
+    .navbar, .india-chamber-nav {
+        padding: 0.4rem 0.75rem !important;
+    }
+
+    .menu, .nav-menu, .desktop-menu {
+        display: none !important;
+    }
+
+    .mobile-menu-button, .hamburger, .menu-toggle {
+        display: flex !important;
+    }
+
+    /* ============================================
+       BUTTONS - SMALLER
+       ============================================ */
+    .btn, .button, .rural-forum-btn {
+        padding: 0.5rem 1rem !important;
+        font-size: 0.8rem !important;
+    }
+
+    /* ============================================
+       SECTIONS - LESS PADDING
+       ============================================ */
+    section {
+        padding: 1.5rem 1rem !important;
+    }
+
+    /* ============================================
+       FOOTER - COMPACT
+       ============================================ */
+    .footer, footer {
+        padding: 1rem !important;
+    }
+
+    .footer-content {
+        flex-direction: column !important;
+        gap: 1rem !important;
+    }
+
+    .footer p, .footer a {
+        font-size: 0.75rem !important;
+    }
+
+    /* ============================================
+       IMAGES - RESPONSIVE
+       ============================================ */
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* ============================================
+       ENGAGEMENT CARDS
+       ============================================ */
+    .engagement-grid, .engagements-grid {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory;
+        gap: 0.75rem !important;
+        scrollbar-width: none;
+    }
+    .engagement-grid::-webkit-scrollbar,
+    .engagements-grid::-webkit-scrollbar { display: none; }
+
+    .engagement-card {
+        flex: 0 0 240px !important;
+        min-width: 240px !important;
+        scroll-snap-align: start;
+    }
+
+} /* END MOBILE STYLES */
+
+/* ============================================
+   TABLET (768px - 1023px)
+   ============================================ */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .leading-voices-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .perspectives-main-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ============================================
+   DESKTOP (1024px+) - NORMAL BEHAVIOR
+   ============================================ */
+@media (min-width: 1024px) {
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        overflow: visible;
+    }
+
+    .cards-grid-3x2 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        overflow: visible;
+    }
+
+    .perspectives-main-grid {
+        display: grid;
+        overflow: visible;
+    }
+
+    .leading-voices-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        overflow: visible;
+    }
+
+    .ihd-pillars-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        overflow: visible;
+    }
+
+    .impact-card, .strategic-impact-card, .voice-card, .ihd-pillar-card {
+        flex: none;
+        min-width: auto;
+        max-width: none;
+    }
+}

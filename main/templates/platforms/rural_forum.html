@@ -1,0 +1,2057 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Rural Economic Forum - IChamber{% endblock %}
+
+{% block meta_description %}Rural Economic Forum - Setting the Global Agenda for Ruralisation and Sustainability. Reimagining the Global Future from the Grassroots.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'assets/css/rural-economic-forum.css' %}">
+<style>
+/* REF at Glance Section - Complete Standalone Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Page-specific variables */
+:root {
+    --ref-green: #10b981;
+    --ref-green-dark: #059669;
+    --ref-green-light: #34d399;
+    --ref-slate-900: #0f172a;
+    --ref-slate-800: #1e293b;
+    --ref-blue-900: #1e3a8a;
+}
+
+/* REF at Glance Section */
+.ref-at-glance {
+    background: linear-gradient(135deg, #0a1628 0%, #0f1f3d 50%, #0a1628 100%);
+    padding: 3rem 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.ref-glance-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Section Heading */
+.ref-glance-header {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.ref-glance-title {
+    font-size: 2.75rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    margin: 0;
+    position: relative;
+    display: inline-block;
+}
+
+.ref-glance-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--ref-green), var(--ref-green-light));
+    margin: 0.75rem auto 0;
+    border-radius: 2px;
+}
+
+/* Main Carousel Section */
+.ref-glance-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.ref-glance-carousel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    width: 100%;
+}
+
+/* Stacked Image Deck */
+.ref-carousel-images {
+    position: relative;
+    height: 420px;
+    perspective: 1200px;
+    width: 100%;
+    max-width: 500px;
+}
+
+.ref-carousel-card {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.ref-carousel-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Card Stack Positions */
+.ref-carousel-card[data-position="front"] {
+    z-index: 4;
+    transform: translateZ(0) scale(1);
+    opacity: 1;
+}
+
+.ref-carousel-card[data-position="back1"] {
+    z-index: 3;
+    transform: translateZ(-60px) translateY(15px) scale(0.95);
+    opacity: 0.7;
+}
+
+.ref-carousel-card[data-position="back2"] {
+    z-index: 2;
+    transform: translateZ(-120px) translateY(30px) scale(0.9);
+    opacity: 0.4;
+}
+
+.ref-carousel-card[data-position="back3"] {
+    z-index: 1;
+    transform: translateZ(-180px) translateY(45px) scale(0.85);
+    opacity: 0.2;
+}
+
+/* Content Panel */
+.ref-carousel-content {
+    padding: 2rem 0;
+}
+
+.ref-carousel-label {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    border-radius: 2rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ref-green-light);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+}
+
+.ref-carousel-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 1.25rem;
+    line-height: 1.2;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.ref-carousel-description {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Navigation Controls */
+.ref-carousel-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.ref-carousel-arrow {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.ref-carousel-arrow:hover {
+    background: var(--ref-green);
+    border-color: var(--ref-green);
+    transform: scale(1.1);
+}
+
+.ref-carousel-dots {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 180px;
+}
+
+.ref-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.ref-dot:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.ref-dot.active {
+    background: var(--ref-green);
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.6);
+    transform: scale(1.2);
+}
+
+/* Bottom Bands */
+.ref-glance-bands {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.ref-band {
+    padding: 1.5rem 2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+}
+
+.ref-band:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(34, 197, 94, 0.2);
+}
+
+.ref-band-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.ref-band-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 0.5rem;
+    background: rgba(34, 197, 94, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ref-green-light);
+}
+
+.ref-band-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0;
+}
+
+/* Partners Band */
+.ref-partner-logos {
+    display: flex;
+    align-items: stretch;
+    gap: 1rem;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.ref-partner-logo-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 1.25rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+    flex: 1;
+    min-width: 100px;
+}
+
+.ref-partner-logo-item:hover {
+    background: rgba(34, 197, 94, 0.1);
+    transform: translateY(-2px);
+}
+
+.ref-partner-logo-img {
+    height: 100px;
+    width: auto;
+    max-width: 180px;
+    object-fit: contain;
+    opacity: 1;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.ref-partner-logo-item:hover .ref-partner-logo-img {
+    opacity: 1;
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+}
+
+.ref-partner-name {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+    text-align: center;
+}
+
+.ref-partner-logo-item:hover .ref-partner-name {
+    color: var(--ref-green-light);
+}
+
+/* Report Covers */
+.ref-report-covers {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    height: auto;
+    min-height: 150px;
+    overflow: visible;
+}
+
+.ref-report-cover {
+    display: block;
+    width: 120px;
+    height: 160px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    flex: 0 0 auto;
+}
+
+.ref-report-cover:hover {
+    transform: translateY(-5px) scale(1.02);
+}
+
+.ref-report-cover-inner {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 8px;
+    border: 2px solid rgba(59, 130, 246, 0.5);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.ref-report-cover:hover .ref-report-cover-inner {
+    border-color: rgba(34, 197, 94, 0.6);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 20px rgba(34, 197, 94, 0.2);
+}
+
+.ref-report-cover-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.3) 50%, rgba(0, 0, 0, 0.5) 100%);
+    z-index: 1;
+}
+
+.ref-report-corner-fold {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, transparent 50%, #1a1a2e 50%);
+    z-index: 3;
+}
+
+.ref-report-corner-fold::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 30px 30px 0;
+    border-color: transparent #0a1628 transparent transparent;
+}
+
+.ref-report-cover-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0.75rem;
+    text-align: left;
+    z-index: 2;
+}
+
+.ref-report-title-text {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.4;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.ref-report-cover:hover .ref-report-title-text {
+    color: var(--ref-green-light);
+}
+
+/* Gallery Indicator */
+.gallery-indicator {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(34, 197, 94, 0.9);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.gallery-indicator::before {
+    content: '';
+    width: 14px;
+    height: 14px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Crect x='3' y='3' width='18' height='18' rx='2' ry='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpolyline points='21 15 16 10 5 21'/%3E%3C/svg%3E");
+    background-size: contain;
+}
+
+.ref-carousel-card:hover .gallery-indicator {
+    background: rgba(34, 197, 94, 1);
+    transform: scale(1.05);
+}
+
+.ref-carousel-card[data-gallery] {
+    cursor: pointer;
+}
+
+/* Gallery Modal */
+.gallery-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10000;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-modal.active {
+    display: flex;
+    opacity: 1;
+}
+
+.gallery-modal-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+}
+
+.gallery-modal-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 80px;
+}
+
+.gallery-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.gallery-close:hover {
+    background: rgba(34, 197, 94, 0.8);
+    border-color: #22c55e;
+    transform: rotate(90deg);
+}
+
+.gallery-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.gallery-prev {
+    left: 20px;
+}
+
+.gallery-next {
+    right: 20px;
+}
+
+.gallery-nav:hover {
+    background: rgba(34, 197, 94, 0.8);
+    border-color: #22c55e;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.gallery-nav svg {
+    stroke: white;
+}
+
+.gallery-image-container {
+    max-width: 90%;
+    max-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gallery-image {
+    max-width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+    animation: galleryFadeIn 0.3s ease;
+}
+
+@keyframes galleryFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.gallery-counter {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(34, 197, 94, 0.9);
+    color: white;
+    padding: 10px 24px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+}
+
+.gallery-dots {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.gallery-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.gallery-dot:hover {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.gallery-dot.active {
+    background: #22c55e;
+    transform: scale(1.2);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .ref-glance-carousel {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .ref-carousel-images {
+        height: 350px;
+        order: -1;
+        max-width: 450px;
+    }
+
+    .ref-carousel-content {
+        text-align: center;
+    }
+
+    .ref-carousel-nav {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .ref-at-glance {
+        padding: 2rem 0;
+        min-height: auto;
+    }
+
+    .ref-glance-bands {
+        grid-template-columns: 1fr;
+    }
+
+    .ref-carousel-images {
+        height: 320px;
+        max-width: 380px;
+    }
+
+    .ref-carousel-title {
+        font-size: 1.75rem;
+    }
+
+    .ref-carousel-description {
+        font-size: 1rem;
+    }
+
+    .ref-partner-logos {
+        gap: 1rem;
+        justify-content: center;
+    }
+
+    .ref-partner-logo-img {
+        height: 60px;
+    }
+
+    .ref-report-covers {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .ref-report-cover {
+        flex: 0 0 auto;
+        width: 110px;
+        height: 150px;
+    }
+
+    .gallery-modal-content {
+        padding: 50px 20px;
+    }
+
+    .gallery-nav {
+        width: 45px;
+        height: 45px;
+    }
+
+    .gallery-prev {
+        left: 10px;
+    }
+
+    .gallery-next {
+        right: 10px;
+    }
+
+    .gallery-close {
+        top: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+        font-size: 24px;
+    }
+
+    .gallery-counter {
+        bottom: 70px;
+        padding: 8px 18px;
+        font-size: 0.9rem;
+    }
+
+    .gallery-dots {
+        bottom: 25px;
+    }
+
+    .gallery-dot {
+        width: 10px;
+        height: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ref-glance-container {
+        padding: 0 1rem;
+    }
+
+    .ref-carousel-images {
+        height: 280px;
+        max-width: 320px;
+    }
+
+    .ref-carousel-arrow {
+        width: 40px;
+        height: 40px;
+    }
+
+    .ref-band {
+        padding: 1rem 1.25rem;
+    }
+
+    .ref-partner-logo-item {
+        padding: 0.75rem 1rem;
+    }
+
+    .ref-partner-logo-img {
+        height: 50px;
+    }
+
+    .ref-report-cover {
+        flex: 0 0 auto;
+        width: 90px;
+        height: 130px;
+    }
+
+    .ref-report-covers {
+        gap: 0.5rem;
+        min-height: 140px;
+    }
+
+    .ref-report-cover-content {
+        padding: 0.5rem;
+    }
+
+    .ref-report-title-text {
+        font-size: 0.7rem;
+    }
+
+    .ref-report-corner-fold,
+    .ref-report-corner-fold::before {
+        width: 20px;
+        height: 20px;
+    }
+
+    .ref-report-corner-fold::before {
+        border-width: 0 20px 20px 0;
+    }
+
+    .gallery-indicator {
+        padding: 4px 8px;
+        font-size: 0.65rem;
+    }
+
+    .gallery-indicator::before {
+        width: 12px;
+        height: 12px;
+    }
+}
+
+/* CTA Section */
+.cta-section {
+    background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+    color: white;
+    padding: 5rem 0;
+    text-align: center;
+}
+
+.cta-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    background: white;
+    color: #1e3a8a;
+    padding: 1rem 2.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1.125rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.btn-primary:hover {
+    background: #f1f5f9;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: white;
+    padding: 1rem 2.5rem;
+    border-radius: 12px;
+    border: 2px solid white;
+    font-weight: 600;
+    font-size: 1.125rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .cta-title {
+        font-size: 2rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+        <!-- Hero Section - Enhanced Layout with Background Image -->
+        <section class="ref-hero" style="background: url('{% static 'assets/images/ref-blue-wave-bg.png' %}') center/cover no-repeat; padding: 4rem 0; min-height: 80vh; display: flex; align-items: center; justify-content: center; position: relative;">
+            
+            <div class="hero-container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem; width: 100%;">
+                
+                <!-- Top section with logo, title, and tagline -->
+                <div style="display: flex; align-items: center; gap: 2rem; margin-bottom: 3rem; justify-content: center; flex-wrap: wrap; padding: 0 1rem; max-width: 100%;">
+
+                    <!-- Logo on the left -->
+                    <div class="hero-logo" style="flex: 0 0 auto; max-width: 200px; width: 100%;">
+                        <img src="{% static 'assets/images/ref-logo-symbol.png' %}" alt="Rural Economic Forum Logo" style="width: 100%; max-width: 200px; height: auto; object-fit: contain;">
+                    </div>
+
+                    <!-- Title text -->
+                    <div class="hero-title-container" style="flex: 0 0 auto; max-width: 100%;">
+                        <h1 style="font-family: 'Inter', sans-serif; font-size: clamp(1.75rem, 5vw, 3.5rem); font-weight: 700; line-height: 1.1; margin: 0; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">
+                            <span style="color: #ffffff; font-weight: 800; display: block;">Rural</span>
+                            <span style="color: #ffffff; font-weight: 800; display: block;">Economic</span>
+                            <span style="color: #ffffff; font-weight: 800; display: block;">Forum</span>
+                        </h1>
+                    </div>
+
+                    <!-- Vertical line separator -->
+                    <div style="width: 2px; height: 180px; background: rgba(255, 255, 255, 0.4); flex: 0 0 auto;"></div>
+
+                    <!-- Tagline on the right -->
+                    <div class="hero-tagline-container" style="flex: 0 0 auto;">
+                        <div style="font-family: 'Inter', sans-serif; font-size: 2rem; font-weight: 600; line-height: 1.3; margin: 0; color: #ffffff; text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">
+                            <div style="display: block; margin-bottom: 0.2rem;">BUILDING</div>
+                            <div style="display: block; margin-bottom: 0.2rem;">GLOBAL</div>
+                            <div style="display: block; margin-bottom: 0.2rem;">PATHWAYS</div>
+                            <div style="display: block; margin-bottom: 0.2rem;">FOR</div>
+                            <div style="display: block;">RURAL ECONOMY</div>
+                        </div>
+                    </div>
+                    
+                </div>
+
+                <!-- Content below logo and title -->
+                <div class="hero-content" style="text-align: center; max-width: 900px; margin: 0 auto;">
+                    
+                    <div class="hero-badge" style="margin-bottom: 2rem;">
+                        <span class="badge-text" style="background: rgba(34, 197, 94, 0.9); color: white; padding: 0.5rem 1rem; border-radius: 2rem; font-weight: 500;">Setting the Global Agenda for Ruralisation</span>
+                    </div>
+
+                    <div class="detailed-description" style="margin-bottom: 3rem;">
+                        <p style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.9); line-height: 1.6; text-shadow: 1px 1px 2px rgba(0,0,0,0.7);">India's premier platform for rural economic transformation, bringing together policymakers, entrepreneurs, and innovators to reshape rural prosperity through sustainable, technology-enabled solutions. Reimagining the Global Future from the Grassroots.</p>
+                    </div>
+
+                    <!-- CTA Button -->
+                    <div class="hero-actions" style="margin-bottom: 3rem;">
+                        <a href="/ref-2026-registration/" class="btn btn-primary-ref" style="background: linear-gradient(135deg, #22c55e, #16a34a); color: white; padding: 1.2rem 3rem; border-radius: 0.75rem; text-decoration: none; display: inline-block; font-weight: 600; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3); transition: all 0.3s ease;">Join REF 2026</a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- About REF Section -->
+        <section id="ref-about" class="ref-about">
+            <div class="ref-section-container">
+                <div class="ref-section-header">
+                    <h2 class="ref-section-title">About REF</h2>
+                </div>
+                
+                <div class="ref-about-grid">
+                    <div class="ref-about-card">
+                        <div class="ref-card-image">
+                            <img src="{% static 'assets/images/what-is-ref.png' %}" alt="What is REF">
+                            <div class="ref-card-overlay"></div>
+                        </div>
+                        <div class="ref-card-content">
+                            <h3 class="ref-card-title">What is REF</h3>
+                            <p class="ref-card-description">
+                                India's premier platform for rural economic transformation, bringing together policymakers, entrepreneurs, and innovators to reshape rural prosperity through sustainable, technology-enabled solutions.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="ref-about-card">
+                        <div class="ref-card-image">
+                            <img src="{% static 'assets/images/why-ref-matters.png' %}" alt="Why it Matters">
+                            <div class="ref-card-overlay"></div>
+                        </div>
+                        <div class="ref-card-content">
+                            <h3 class="ref-card-title">Why it Matters</h3>
+                            <p class="ref-card-description">
+                                Rural India holds the key to sustainable global development. By empowering rural economies with modern tools and ancient wisdom, we create pathways to planetary well-being and inclusive prosperity.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="ref-about-card">
+                        <div class="ref-card-image">
+                            <img src="{% static 'assets/images/who-is-involved.png' %}" alt="Who is Involved">
+                            <div class="ref-card-overlay"></div>
+                        </div>
+                        <div class="ref-card-content">
+                            <h3 class="ref-card-title">Who is Involved</h3>
+                            <p class="ref-card-description">
+                                A diverse coalition of rural entrepreneurs, technology innovators, policy experts, agricultural scientists, and cultural leaders working together to build India's rural economic renaissance.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REF at Glance Section -->
+        <section class="ref-at-glance" id="ref-at-glance">
+            <div class="ref-glance-container">
+                <!-- Section Heading -->
+                <div class="ref-glance-header">
+                    <h2 class="ref-glance-title">REF at Glance</h2>
+                </div>
+
+                <!-- Main Events Carousel -->
+                <div class="ref-glance-main">
+                    <div class="ref-glance-carousel">
+                        <!-- Stacked Image Deck -->
+                        <div class="ref-carousel-images">
+                            <!-- Tweet 1: Video -->
+                            <div class="ref-carousel-card" data-index="0" data-video="{% static 'assets/images/ref-glance/tweet1-video.mp4' %}" style="cursor: pointer;">
+                                <img src="{% static 'assets/images/ref-glance/Gl1CfQIacAAdDfj.jfif' %}" alt="Project ONE FUTURE Launch Video">
+                                <div class="gallery-indicator" style="background: rgba(255, 0, 0, 0.9);"><span>▶ Video</span></div>
+                            </div>
+
+                            <!-- Tweet 2: 3 images gallery -->
+                            <div class="ref-carousel-card" data-index="1" data-gallery="tweet2" data-images="{% static 'assets/images/ref-glance/1_2.jfif' %},{% static 'assets/images/ref-glance/1_3.jfif' %},{% static 'assets/images/ref-glance/1_4.jfif' %}">
+                                <img src="{% static 'assets/images/ref-glance/1_2.jfif' %}" alt="Honored to Host Ministers at REF 2025">
+                                <div class="gallery-indicator"><span>3 photos</span></div>
+                            </div>
+
+                            <!-- Tweet 3: 4 images gallery -->
+                            <div class="ref-carousel-card" data-index="2" data-gallery="tweet3" data-images="{% static 'assets/images/ref-glance/2_1.jfif' %},{% static 'assets/images/ref-glance/2_2.jfif' %},{% static 'assets/images/ref-glance/2_3.jfif' %},{% static 'assets/images/ref-glance/2_4.jfif' %}">
+                                <img src="{% static 'assets/images/ref-glance/2_1.jfif' %}" alt="REF 2025 Summit Glimpse">
+                                <div class="gallery-indicator"><span>4 photos</span></div>
+                            </div>
+
+                            <!-- Tweet 4: 4 images gallery -->
+                            <div class="ref-carousel-card" data-index="3" data-gallery="tweet4" data-images="{% static 'assets/images/ref-glance/3_1.jfif' %},{% static 'assets/images/ref-glance/3_2.jfif' %},{% static 'assets/images/ref-glance/3_3.jfif' %},{% static 'assets/images/ref-glance/3_4.jfif' %}">
+                                <img src="{% static 'assets/images/ref-glance/3_1.jfif' %}" alt="Major Announcement Project ONE FUTURE">
+                                <div class="gallery-indicator"><span>4 photos</span></div>
+                            </div>
+
+                            <!-- Tweet 5: 1 image -->
+                            <div class="ref-carousel-card" data-index="4">
+                                <img src="{% static 'assets/images/ref-glance/4_1.png' %}" alt="Nitin Pangotra Times Group Podcast">
+                            </div>
+
+                            <!-- Tweet 6: 3 images gallery -->
+                            <div class="ref-carousel-card" data-index="5" data-gallery="tweet6" data-images="{% static 'assets/images/ref-glance/5_1.jfif' %},{% static 'assets/images/ref-glance/5_2.jfif' %},{% static 'assets/images/ref-glance/5_3.jfif' %}">
+                                <img src="{% static 'assets/images/ref-glance/5_1.jfif' %}" alt="Rural Health Session at REF 2025">
+                                <div class="gallery-indicator"><span>3 photos</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Content Panel -->
+                        <div class="ref-carousel-content">
+                            <div class="ref-carousel-label">REF 2025</div>
+                            <h2 class="ref-carousel-title">Rural Economic Forum - Setting the Global Agenda for Ruralisation</h2>
+                            <p class="ref-carousel-description">
+                                Rural Economic Forum 2025 marked a transformative milestone—launching Project ONE FUTURE, building sustainable business models with Smart & Sustainable Gaushalas, empowering rural entrepreneurship, and creating global supply chains rooted in local economies. Setting the agenda for rural India's economic renaissance.
+                            </p>
+
+                            <!-- Navigation -->
+                            <div class="ref-carousel-nav">
+                                <button class="ref-carousel-arrow ref-arrow-prev" aria-label="Previous">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M15 18l-6-6 6-6"/>
+                                    </svg>
+                                </button>
+                                <div class="ref-carousel-dots">
+                                    <span class="ref-dot active" data-index="0"></span>
+                                    <span class="ref-dot" data-index="1"></span>
+                                    <span class="ref-dot" data-index="2"></span>
+                                    <span class="ref-dot" data-index="3"></span>
+                                    <span class="ref-dot" data-index="4"></span>
+                                    <span class="ref-dot" data-index="5"></span>
+                                </div>
+                                <button class="ref-carousel-arrow ref-arrow-next" aria-label="Next">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 18l6-6-6-6"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Bands: Partners & Reports -->
+                <div class="ref-glance-bands">
+                    <!-- Partners Band -->
+                    <div class="ref-band ref-band-partners">
+                        <div class="ref-band-header">
+                            <span class="ref-band-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                </svg>
+                            </span>
+                            <h3 class="ref-band-title">Platform Partners</h3>
+                        </div>
+                        <div class="ref-band-logos ref-partner-logos">
+                            <div class="ref-partner-logo-item">
+                                <img src="{% static 'assets/images/msme-logo.png' %}" alt="Ministry of MSME" class="ref-partner-logo-img">
+                                <span class="ref-partner-name">Ministry of MSME</span>
+                            </div>
+                            <div class="ref-partner-logo-item">
+                                <img src="{% static 'media/images/logos/logo_black.9e68837707eb30c0ae2f.png' %}" alt="India Chamber" class="ref-partner-logo-img">
+                                <span class="ref-partner-name">India Chamber</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reports Band -->
+                    <div class="ref-band ref-band-reports">
+                        <div class="ref-band-header">
+                            <span class="ref-band-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                    <line x1="16" y1="13" x2="8" y2="13"/>
+                                    <line x1="16" y1="17" x2="8" y2="17"/>
+                                    <polyline points="10 9 9 9 8 9"/>
+                                </svg>
+                            </span>
+                            <h3 class="ref-band-title">Latest Reports</h3>
+                        </div>
+                        <div class="ref-report-covers">
+                            <a href="{% static 'assets/pdfs/ref-summit-report-2024.pdf' %}" target="_blank" class="ref-report-cover" title="Rural Economy Outlook 2024">
+                                <div class="ref-report-cover-inner" style="background-image: url('{% static 'assets/images/rural-economy-2-theme.jpg' %}');">
+                                    <div class="ref-report-corner-fold"></div>
+                                    <div class="ref-report-cover-overlay"></div>
+                                    <div class="ref-report-cover-content">
+                                        <span class="ref-report-title-text">Rural Economy Outlook 2024</span>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="{% url 'new_economy_report' %}" class="ref-report-cover" title="New Economy Reports">
+                                <div class="ref-report-cover-inner" style="background-image: url('{% static 'assets/images/rural-innovation-digital.jpg' %}');">
+                                    <div class="ref-report-corner-fold"></div>
+                                    <div class="ref-report-cover-overlay"></div>
+                                    <div class="ref-report-cover-content">
+                                        <span class="ref-report-title-text">New Economy Reports</span>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="{% url 'nutritional_security_report' %}" class="ref-report-cover" title="Nutritional Security Report">
+                                <div class="ref-report-cover-inner" style="background-image: url('{% static 'assets/images/rural-enterprise-drone.jpg' %}');">
+                                    <div class="ref-report-corner-fold"></div>
+                                    <div class="ref-report-cover-overlay"></div>
+                                    <div class="ref-report-cover-content">
+                                        <span class="ref-report-title-text">Nutritional Security Report</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fullscreen Image Gallery Slider Modal -->
+        <div id="galleryModal" class="gallery-modal">
+            <div class="gallery-modal-backdrop"></div>
+            <div class="gallery-modal-content">
+                <button class="gallery-close" aria-label="Close gallery">&times;</button>
+                <button class="gallery-nav gallery-prev" aria-label="Previous image">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                </button>
+                <div class="gallery-image-container">
+                    <img id="galleryImage" src="" alt="Gallery Image" class="gallery-image">
+                    <video id="galleryVideo" class="gallery-video" controls style="display: none; max-width: 90%; max-height: 90vh;">
+                        <source src="" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <button class="gallery-nav gallery-next" aria-label="Next image">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                </button>
+                <div class="gallery-counter">
+                    <span id="galleryCurrentIndex">1</span> / <span id="galleryTotalCount">5</span>
+                </div>
+                <div class="gallery-dots" id="galleryDots"></div>
+            </div>
+        </div>
+
+        <!-- Vision Section -->
+        <section class="ref-vision">
+            <div class="ref-section-container">
+                <div class="ref-section-header">
+                    <h2 class="ref-section-title" style="color: #ffffff;">Future in Focus</h2>
+                </div>
+
+                <div class="ref-vision-grid">
+                    <!-- Left Side - Vision Statement -->
+                    <div class="ref-vision-content">
+                        <div class="ref-vision-text">
+                            <h3 class="ref-vision-heading" style="font-size: 3.5rem; line-height: 1.15; margin-bottom: 3rem; font-weight: 600;">
+                                <span class="ref-vision-highlight" style="
+                                    font-size: 3.5rem;
+                                    font-weight: 600;
+                                    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+                                    -webkit-background-clip: text;
+                                    -webkit-text-fill-color: transparent;
+                                    background-clip: text;
+                                    display: block;
+                                    letter-spacing: -1px;
+                                    line-height: 1.15;
+                                    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+                                ">Building global pathways for rural economy and setting the agenda for sustainability.</span>
+                            </h3>
+
+                            <div class="ref-vision-description" style="margin-top: 2.5rem;">
+                                <p>
+                                    The Rural Economic Forum (REF) is a flagship initiative, designed as a globally networked platform to build new economic pathways, unlock investments, and lead global discourse on the transformation of rural economies.
+                                </p>
+                                <p>
+                                    REF will serve as a premier global platform to shape the future of ruralisation—a new model of development where technology meets tradition, sustainability meets scale, and local becomes global.
+                                </p>
+                                <p>
+                                    The forum convenes world leaders, policymakers, innovators, spiritual leaders, and development institutions to articulate a global rural agenda—building sustainable business models, regenerative agriculture systems, climate-resilient economies, and nature-centric development pathways.
+                                </p>
+                                <p>
+                                    This Forum is about redefining how the world grows, nourishes, heals, and thrives.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="ref-vision-pillars">
+                            <span class="ref-pillar">Climate Resilience</span>
+                            <span class="ref-pillar">Food Security</span>
+                            <span class="ref-pillar">Economic Prosperity</span>
+                            <span class="ref-pillar">Sustainable Innovation</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Side - Vision Image -->
+                    <div class="ref-vision-image">
+                        <div class="ref-vision-img-container">
+                            <img 
+                                src="{% static 'assets/images/why-ref-matters.png' %}"
+                                alt="Rural Renaissance Vision"
+                                class="ref-vision-img"
+                            />
+                            <div class="ref-vision-img-overlay"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+
+        <!-- Strategic Pillars Section -->
+        <section class="ref-themes">
+            <div class="ref-section-container">
+                <div class="ref-section-header">
+                    <h2 class="ref-section-title">Strategic Pillars</h2>
+                    <p class="ref-section-subtitle">Three foundational pillars driving rural transformation across the globe</p>
+                </div>
+                
+                <div class="ref-themes-grid">
+                    <div class="ref-theme-card">
+                        <div class="ref-theme-image">
+                            <img src="{% static 'assets/images/rural-enterprise-drone.jpg' %}" alt="Rural Enterprise Development">
+                            <div class="ref-theme-overlay"></div>
+                        </div>
+                        <div class="ref-theme-content">
+                            <h3 class="ref-theme-title">Rural Enterprise Development</h3>
+                            <p class="ref-theme-description">Sustainable business models for MSMEs, SHGs, cooperatives, and startups with credit access, market integration, skilling, and value-chain development.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="ref-theme-card">
+                        <div class="ref-theme-image">
+                            <img src="{% static 'assets/images/rural-industrialisation.jpg' %}" alt="Rural Industrialisation">
+                            <div class="ref-theme-overlay"></div>
+                        </div>
+                        <div class="ref-theme-content">
+                            <h3 class="ref-theme-title">Rural Industrialisation</h3>
+                            <p class="ref-theme-description">Scaling rural technologies and manufacturing clusters including agro-based industries, food processing, handicrafts, and village industries.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="ref-theme-card">
+                        <div class="ref-theme-image">
+                            <img src="{% static 'assets/images/rural-innovation-digital.jpg' %}" alt="Rural Innovation & Digital Ecosystem">
+                            <div class="ref-theme-overlay"></div>
+                        </div>
+                        <div class="ref-theme-content">
+                            <h3 class="ref-theme-title">Rural Innovation & Digital Ecosystem</h3>
+                            <p class="ref-theme-description">Smart villages, digital public infrastructure, AI for rural development with tech incubators, innovation hubs, and grassroots innovators.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Focus Sectors Section -->
+        <section class="ref-future-pathways">
+            <div class="ref-section-container">
+                <div class="ref-section-header">
+                    <h2 class="ref-section-title">Focus Sectors</h2>
+                </div>
+                
+                <div class="ref-pathways-scroll-container">
+                    <div class="ref-pathways-grid">
+                        <div class="ref-pathway-card">
+                            <div class="ref-pathway-image">
+                                <img src="{% static 'assets/images/global-finance-rural-futures.png' %}" alt="Global Finance for Rural Futures">
+                                <div class="ref-pathway-overlay"></div>
+                            </div>
+                            <div class="ref-pathway-number">01</div>
+                            <div class="ref-pathway-content">
+                                <h3 class="ref-pathway-title">Global Finance for Rural Futures</h3>
+                                <div class="ref-pathway-description">
+                                    <p>Close finance gaps through blended capital, REF Capital Stack, and always-on Dealroom pipelines.</p>
+                                    <p>Mobilising $500B+ by 2040 for rural transformation.</p>
+                                    <p>Positioning ruralisation as the next frontier of global investment.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ref-pathway-card">
+                            <div class="ref-pathway-image">
+                                <img src="{% static 'assets/images/high-tech-ruralisation.png' %}" alt="High-Tech for Ruralisation">
+                                <div class="ref-pathway-overlay"></div>
+                            </div>
+                            <div class="ref-pathway-number">02</div>
+                            <div class="ref-pathway-content">
+                                <h3 class="ref-pathway-title">High-Tech for Ruralisation</h3>
+                                <div class="ref-pathway-description">
+                                    <p>AI agronomy, drones, satellites, robotics, and biotech driving resilience.</p>
+                                    <p>Evidence of yield gains and climate risk reduction.</p>
+                                    <p>Making rural economies digitally intelligent and future-ready.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ref-pathway-card">
+                            <div class="ref-pathway-image">
+                                <img src="{% static 'assets/images/smart-villages-infrastructure.png' %}" alt="Smart Villages & Resilient Infrastructure">
+                                <div class="ref-pathway-overlay"></div>
+                            </div>
+                            <div class="ref-pathway-number">03</div>
+                            <div class="ref-pathway-content">
+                                <h3 class="ref-pathway-title">Smart Villages & Resilient Infrastructure</h3>
+                                <div class="ref-pathway-description">
+                                    <p>Net-zero microgrids, broadband connectivity, and smart housing.</p>
+                                    <p>Climate-proof supply chains with circular logistics.</p>
+                                    <p>Turning villages into globally integrated hubs of resilience.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ref-pathway-card">
+                            <div class="ref-pathway-image">
+                                <img src="{% static 'assets/images/rural-innovation-digitalisation.png' %}" alt="Rural Innovation & Digitalisation">
+                                <div class="ref-pathway-overlay"></div>
+                            </div>
+                            <div class="ref-pathway-number">04</div>
+                            <div class="ref-pathway-content">
+                                <h3 class="ref-pathway-title">Rural Innovation & Digitalisation</h3>
+                                <div class="ref-pathway-description">
+                                    <p>Rural Digital Public Infrastructure for identity, payments, and data.</p>
+                                    <p>Blockchain traceability and rural fintech expansion.</p>
+                                    <p>Empowering startups to create digital-first rural economies.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ref-pathway-card">
+                            <div class="ref-pathway-image">
+                                <img src="{% static 'assets/images/circular-bioeconomy-agriculture.png' %}" alt="Circular Bioeconomy & Regenerative Agriculture">
+                                <div class="ref-pathway-overlay"></div>
+                            </div>
+                            <div class="ref-pathway-number">05</div>
+                            <div class="ref-pathway-content">
+                                <h3 class="ref-pathway-title">Circular Bioeconomy & Regenerative Agriculture</h3>
+                                <div class="ref-pathway-description">
+                                    <p>Waste-to-value systems and soil carbon regeneration.</p>
+                                    <p>Cow-centric clusters and Project ONE FUTURE.</p>
+                                    <p>Scaling regenerative agriculture for nutrition and climate goals.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ref-pathway-card">
+                            <div class="ref-pathway-image">
+                                <img src="{% static 'assets/images/nutrition-health-security.png' %}" alt="Nutrition & Health Security">
+                                <div class="ref-pathway-overlay"></div>
+                            </div>
+                            <div class="ref-pathway-number">06</div>
+                            <div class="ref-pathway-content">
+                                <h3 class="ref-pathway-title">Nutrition & Health Security</h3>
+                                <div class="ref-pathway-description">
+                                    <p>Tackling malnutrition economics with functional foods.</p>
+                                    <p>Driving the Dark Brown Revolution and food-as-medicine.</p>
+                                    <p>Making India the global hub for nutrition security.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ref-pathway-card">
+                            <div class="ref-pathway-image">
+                                <img src="{% static 'assets/images/culture-wisdom-economy.png' %}" alt="Culture & Wisdom Economy">
+                                <div class="ref-pathway-overlay"></div>
+                            </div>
+                            <div class="ref-pathway-number">07</div>
+                            <div class="ref-pathway-content">
+                                <h3 class="ref-pathway-title">Culture & Wisdom Economy</h3>
+                                <div class="ref-pathway-description">
+                                    <p>Ayurveda, crafts, and eco-tourism monetised globally.</p>
+                                    <p>Heritage and wellness as economic drivers.</p>
+                                    <p>Blending cultural wisdom with new rural value chains.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ref-pathway-card">
+                            <div class="ref-pathway-image">
+                                <img src="{% static 'assets/images/climate-resilience-commons.png' %}" alt="Climate Resilience & Global Commons">
+                                <div class="ref-pathway-overlay"></div>
+                            </div>
+                            <div class="ref-pathway-number">08</div>
+                            <div class="ref-pathway-content">
+                                <h3 class="ref-pathway-title">Climate Resilience & Global Commons</h3>
+                                <div class="ref-pathway-description">
+                                    <p>Watershed restoration and biodiversity credits.</p>
+                                    <p>Blue-green corridors to secure ecosystems.</p>
+                                    <p>Rural leadership in protecting global commons.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ref-pathway-card">
+                            <div class="ref-pathway-image">
+                                <img src="{% static 'assets/images/rural-skills-talent.png' %}" alt="Rural Skills & Talent 2035">
+                                <div class="ref-pathway-overlay"></div>
+                            </div>
+                            <div class="ref-pathway-number">09</div>
+                            <div class="ref-pathway-content">
+                                <h3 class="ref-pathway-title">Rural Skills & Talent 2035</h3>
+                                <div class="ref-pathway-description">
+                                    <p>AI-based skill mapping and micro-credentialing.</p>
+                                    <p>Care economy and youth/women employment.</p>
+                                    <p>Building a globally competitive rural workforce.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Future in Focus Section -->
+        <section class="forum-news-section" style="background: #ffffff; color: #000000; padding: 5rem 0;">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+                <!-- Header -->
+                <div class="forum-header" style="display: flex; justify-content: center; align-items: center; margin-bottom: 3rem;">
+                    <h2 class="forum-title" style="color: #000000; font-size: 2.5rem; font-weight: 600; margin: 0;">Our Key Drivers</h2>
+                </div>
+
+                <!-- News Grid Container -->
+                <div class="news-grid-container" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                    <!-- Featured Large Card (Left) - Shape Global Rural Agenda -->
+                    <div class="news-card-featured" style="background-image: url('{% static 'assets/images/green_rice_terraced__1acefae5.jpg' %}'); background-size: cover; background-position: center; border-radius: 1rem; padding: 2.5rem; display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none; transition: all 0.3s ease; min-height: 400px; position: relative; overflow: hidden;" onmouseover="this.style.transform='translateY(-4px)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.3) 100%)'" onmouseout="this.style.transform='translateY(0)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%)'">
+                        <div class="card-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%); transition: all 0.3s ease; border-radius: 1rem;"></div>
+                        <div style="position: relative; z-index: 2;">
+                            <h3 style="color: #ffffff; font-size: 2.25rem; font-weight: 700; margin: 0 0 1rem 0; line-height: 1.2; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">Shape Global Rural Agenda</h3>
+                            <p style="color: rgba(255, 255, 255, 0.95); font-size: 1.2rem; line-height: 1.6; margin: 0; text-shadow: 1px 1px 4px rgba(0,0,0,0.5);">Institutionalize REF as the global platform for thought leadership, policy advocacy, and collaborative action on ruralisation.</p>
+                        </div>
+                    </div>
+
+                    <!-- Right Column - Invest in Rural Futures -->
+                    <div class="news-card" style="background-image: url('{% static 'assets/images/global-finance-rural-futures.png' %}'); background-size: cover; background-position: center; border-radius: 1rem; padding: 2rem; display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none; transition: all 0.3s ease; min-height: 400px; position: relative; overflow: hidden;" onmouseover="this.style.transform='translateY(-4px)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.3) 100%)'" onmouseout="this.style.transform='translateY(0)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%)'">
+                        <div class="card-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%); transition: all 0.3s ease; border-radius: 1rem;"></div>
+                        <div style="position: relative; z-index: 2;">
+                            <h3 style="color: #ffffff; font-size: 1.5rem; font-weight: 700; margin: 0 0 0.75rem 0; line-height: 1.3; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">Invest in Rural Futures</h3>
+                            <p style="color: rgba(255, 255, 255, 0.95); font-size: 1.05rem; line-height: 1.5; margin: 0; text-shadow: 1px 1px 4px rgba(0,0,0,0.5);">Mobilize ₹10 lakh crore+ in investment and value creation across priority sectors in Indian and global rural economies over five years.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Row - Three Cards (Objectives 3, 4, 5) -->
+                <div class="news-grid-bottom" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+                    <!-- Transform Rural Business Ecosystems -->
+                    <div class="news-card" style="background-image: url('{% static 'assets/images/rural-innovation-digital.jpg' %}'); background-size: cover; background-position: center; border-radius: 1rem; padding: 2rem; display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none; transition: all 0.3s ease; min-height: 280px; position: relative; overflow: hidden;" onmouseover="this.style.transform='translateY(-4px)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.3) 100%)'" onmouseout="this.style.transform='translateY(0)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%)'">
+                        <div class="card-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%); transition: all 0.3s ease; border-radius: 1rem;"></div>
+                        <div style="position: relative; z-index: 2;">
+                            <h3 style="color: #ffffff; font-size: 1.3rem; font-weight: 700; margin: 0 0 0.75rem 0; line-height: 1.3; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">Transform Rural Business Ecosystems</h3>
+                            <p style="color: rgba(255, 255, 255, 0.95); font-size: 1rem; line-height: 1.5; margin: 0; text-shadow: 1px 1px 4px rgba(0,0,0,0.5);">Build end-to-end rural enterprise value chains integrating innovation, skilling, finance, infrastructure, and global market access.</p>
+                        </div>
+                    </div>
+
+                    <!-- Drive Global Collaboration -->
+                    <div class="news-card" style="background-image: url('{% static 'assets/images/global_business_netw_46ba8ea5.jpg' %}'); background-size: cover; background-position: center; border-radius: 1rem; padding: 2rem; display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none; transition: all 0.3s ease; min-height: 280px; position: relative; overflow: hidden;" onmouseover="this.style.transform='translateY(-4px)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.3) 100%)'" onmouseout="this.style.transform='translateY(0)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%)'">
+                        <div class="card-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%); transition: all 0.3s ease; border-radius: 1rem;"></div>
+                        <div style="position: relative; z-index: 2;">
+                            <h3 style="color: #ffffff; font-size: 1.3rem; font-weight: 700; margin: 0 0 0.75rem 0; line-height: 1.3; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">Drive Global Collaboration</h3>
+                            <p style="color: rgba(255, 255, 255, 0.95); font-size: 1rem; line-height: 1.5; margin: 0; text-shadow: 1px 1px 4px rgba(0,0,0,0.5);">Forge partnerships for joint innovation, technology transfer, and rural supply chain integration through India–Global alliances.</p>
+                        </div>
+                    </div>
+
+                    <!-- Build India as a Global Rural Innovation Hub -->
+                    <div class="news-card" style="background-image: url('{% static 'assets/images/Circular_Economy_Infrastructure_dc155867.png' %}'); background-size: cover; background-position: center; border-radius: 1rem; padding: 2rem; display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none; transition: all 0.3s ease; min-height: 280px; position: relative; overflow: hidden;" onmouseover="this.style.transform='translateY(-4px)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.3) 100%)'" onmouseout="this.style.transform='translateY(0)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%)'">
+                        <div class="card-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%); transition: all 0.3s ease; border-radius: 1rem;"></div>
+                        <div style="position: relative; z-index: 2;">
+                            <h3 style="color: #ffffff; font-size: 1.3rem; font-weight: 700; margin: 0 0 0.75rem 0; line-height: 1.3; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">Build India as a Global Rural Innovation Hub</h3>
+                            <p style="color: rgba(255, 255, 255, 0.95); font-size: 1rem; line-height: 1.5; margin: 0; text-shadow: 1px 1px 4px rgba(0,0,0,0.5);">Position India's indigenous models, grassroots innovations, and entrepreneurial ecosystems as templates for global rural transformation.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ticker -->
+                <div class="news-ticker" style="background: rgba(0, 0, 0, 0.05); border-radius: 0.5rem; padding: 1rem; margin-top: 2rem; overflow: hidden; position: relative;">
+                    <div class="ticker-content" style="display: flex; gap: 3rem; animation: scroll-ticker 30s linear infinite; white-space: nowrap;">
+                        <span style="color: rgba(0, 0, 0, 0.7); font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.5rem;">
+                            <svg width="6" height="6" viewBox="0 0 6 6" fill="#5294ff"><circle cx="3" cy="3" r="3"/></svg>
+                            REF: Shaping the Global Rural Agenda
+                        </span>
+                        <span style="color: rgba(0, 0, 0, 0.7); font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.5rem;">
+                            <svg width="6" height="6" viewBox="0 0 6 6" fill="#5294ff"><circle cx="3" cy="3" r="3"/></svg>
+                            ₹10 Lakh Crore+ Investment Vision for Rural India
+                        </span>
+                        <span style="color: rgba(0, 0, 0, 0.7); font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.5rem;">
+                            <svg width="6" height="6" viewBox="0 0 6 6" fill="#5294ff"><circle cx="3" cy="3" r="3"/></svg>
+                            Building India as Global Rural Innovation Hub
+                        </span>
+                        <span style="color: rgba(0, 0, 0, 0.7); font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.5rem;">
+                            <svg width="6" height="6" viewBox="0 0 6 6" fill="#5294ff"><circle cx="3" cy="3" r="3"/></svg>
+                            REF: Shaping the Global Rural Agenda
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <style>
+                @keyframes scroll-ticker {
+                    0% {
+                        transform: translateX(0);
+                    }
+                    100% {
+                        transform: translateX(-50%);
+                    }
+                }
+
+                @media (max-width: 1024px) {
+                    .news-grid-container {
+                        grid-template-columns: 1fr !important;
+                    }
+                    .news-grid-bottom {
+                        grid-template-columns: 1fr !important;
+                    }
+                }
+            </style>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="ref-section-container" style="max-width: 1000px; margin: 0 auto; padding: 0 2rem;">
+                <div style="margin-bottom: 2.5rem;">
+                    <p style="font-size: 1.25rem; line-height: 1.8; margin-bottom: 1.5rem; color: rgba(255, 255, 255, 0.9);">
+                        It is a convergence point—where capital meets consciousness, innovation meets tradition, and local solutions scale global impact.
+                    </p>
+                    <p style="font-size: 1.25rem; line-height: 1.8; margin-bottom: 2rem; color: rgba(255, 255, 255, 0.9);">
+                        India Chamber engages stakeholders through the annual summit of REF and a series of curated engagements, dialogues, research collaborations, and partnership accelerators throughout the year.
+                    </p>
+                </div>
+
+                <h2 class="cta-title" style="font-size: 3.5rem; font-weight: 700; line-height: 1.2; margin-bottom: 2rem; letter-spacing: -1px; font-style: italic;">
+                    THE FUTURE IS RURAL. THE FUTURE IS REGENERATIVE.<br>
+                    THE FUTURE IS NOW.
+                </h2>
+
+                <div class="cta-buttons">
+                    <a href="/contact/" class="btn-primary">Get Involved</a>
+                    <a href="{% url 'platforms:investor_hub' %}" class="btn-secondary">Explore Investment Opportunities</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <!-- Main Footer Content -->
+                <div class="footer-grid">
+                    <!-- Brand Section -->
+                    <div class="footer-brand">
+                        <div class="footer-logo">
+                            <img src="{% static 'media/images/logos/logo.f2f560e4aeab7960f1a0.png' %}" alt="India Chamber" class="footer-logo-img">
+                        </div>
+                        <p class="footer-description">
+                            India Chamber of Commerce - Building bridges between Indian enterprise and global opportunities through innovative business platforms and strategic partnerships.
+                        </p>
+                        <div class="footer-social">
+                            <a href="#" class="social-link" aria-label="LinkedIn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                    <rect x="2" y="9" width="4" height="12"></rect>
+                                    <circle cx="4" cy="4" r="2"></circle>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Twitter">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Facebook">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-link" aria-label="YouTube">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                                    <polygon points="9.75,15.02 15.5,11.75 9.75,8.48"></polygon>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="footer-section">
+                        <h3 class="footer-title">Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="/about/" class="footer-link">About Us</a></li>
+                            <li><a href="/platforms/" class="footer-link">Business Platforms</a></li>
+                            <li><a href="/programs/" class="footer-link">Programs</a></li>
+                            <li><a href="/services/" class="footer-link">Services</a></li>
+                            <li><a href="/events/" class="footer-link">Events</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Services -->
+                    <div class="footer-section">
+                        <h3 class="footer-title">Services</h3>
+                        <ul class="footer-links">
+                            <li><a href="/platforms/policy-advocacy/" class="footer-link">Policy Advocacy</a></li>
+                            <li><a href="/platforms/trade-services/" class="footer-link">Trade Services</a></li>
+                            <li><a href="/platforms/investment-promotion/" class="footer-link">Investment Promotion</a></li>
+                            <li><a href="/platforms/export-promotion/" class="footer-link">Export Promotion</a></li>
+                            <li><a href="/member-directory/" class="footer-link">Member Directory</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="footer-section">
+                        <h3 class="footer-title">Contact Info</h3>
+                        <div class="footer-contact">
+                            <div class="contact-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                                <span>New Delhi, India</span>
+                            </div>
+                            <div class="contact-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                                <span>+91 11 2573 8750</span>
+                            </div>
+                            <div class="contact-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                                <span>info@ichamber.org</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Section -->
+                <div class="footer-bottom">
+                    <div class="footer-bottom-content">
+                        <p class="footer-copyright">
+                            © 2024 India Chamber of Commerce. All rights reserved.
+                        </p>
+                        <div class="footer-legal">
+                            <a href="#" class="legal-link">Privacy Policy</a>
+                            <a href="#" class="legal-link">Terms of Service</a>
+                            <a href="#" class="legal-link">Cookie Policy</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/static/assets/js/main.js"></script>
+    <script src="/static/assets/js/rural-economic-forum.js"></script>
+
+    <!-- REF at Glance JavaScript -->
+    <script>
+// REF at Glance - Carousel and Gallery JavaScript
+
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('🔍 TEMPLATE INFO: platforms/templates/platforms/rural_forum.html | UPDATED: 2025-12-08 | VERSION: FIXED-URLS-AND-CAROUSEL');
+    initRefGlanceCarousel();
+    initImageGallery();
+});
+
+// REF at Glance Carousel
+function initRefGlanceCarousel() {
+    const carouselImages = document.querySelector('.ref-carousel-images');
+    const cards = document.querySelectorAll('.ref-carousel-card');
+    const dots = document.querySelectorAll('.ref-dot');
+    const prevBtn = document.querySelector('.ref-arrow-prev');
+    const nextBtn = document.querySelector('.ref-arrow-next');
+    const titleEl = document.querySelector('.ref-carousel-title');
+    const descEl = document.querySelector('.ref-carousel-description');
+
+    if (!cards.length || !dots.length) return;
+
+    let currentIndex = 0;
+    const totalSlides = cards.length;
+
+    // Event data for REF 2025 - 6 Tweets
+    const events = [
+        {
+            title: "Project ONE FUTURE – Smart & Sustainable Gaushalas Launch",
+            description: "Launched at Rural Economic Forum 2025! Empowering the rural economy, globalizing local growth, rehabilitating destitute cows, and making cows the nucleus of prosperity. A bold step towards Vocal for Local, Local for Global."
+        },
+        {
+            title: "Honored to Host Hon'ble Ministers at REF 2025",
+            description: "Honored to host you at Rural Economic Forum 2025 and grateful for your inspiring leadership and profound support for the initiative. Looking forward to future collaborations on Rural Economic Forum and Project ONE FUTURE to empower rural India and build a sustainable future together!"
+        },
+        {
+            title: "Rural Economic Forum Annual Global Summit 2025 - Glimpse",
+            description: "The inaugural session of #REF2025 set the stage for a transformative vision—building sustainable business models in rural India with the Smart & Sustainable Gaushala Model at its core. By integrating cow-based economies with global supply chains, we're paving the way for nutritional security, economic self-reliance, and immense value creation in rural India."
+        },
+        {
+            title: "Major Announcement - Project ONE FUTURE at REF 2025",
+            description: "The world's most significant green initiative to transform the rural sector. Key Focus: Smart & Sustainable Gaushala models for destitute cow rehabilitation, global supply chains for nutritional security, circular economy—waste to wealth, empowering rural entrepreneurship & innovation, doubling farmer income & building global pathways for the local economy."
+        },
+        {
+            title: "India Leading Global Nutrition Innovation Through Cow Economy",
+            description: "Sh. Nitin Pangotra ji – President & CEO of India Chamber – featured on the Times Group's prestigious Speaking Tree podcast. He explores how India can lead global nutrition innovation through the cow economy, strengthen the rural economy, and champion the Dark Brown Revolution—setting a compelling agenda for ruralisation, sustainability, and placing Bharat at the centre of the global development narrative."
+        },
+        {
+            title: "Rural Health – A Holistic Approach to Public Health",
+            description: "Session 4 at #REF2025: India's top health experts, including the AIIMS Director, senior ICMR scientists, and leaders from disruptive health startups, shared insights on innovative healthcare models, digital health interventions, and policy frameworks transforming rural healthcare. Exploring traditional & preventive healthcare, nutritional security, telemedicine, AI-driven healthcare, & community wellness programs—creating a self-reliant, scalable model that strengthens Bharat's healthcare while fostering economic growth."
+        }
+    ];
+
+    function updateCarousel(index) {
+        // Update active card - SHOW ONLY ONE IMAGE AT A TIME
+        cards.forEach((card, i) => {
+            card.classList.remove('active', 'prev', 'next');
+
+            if (i === index) {
+                // Current active image - fully visible
+                card.classList.add('active');
+                card.style.transform = 'translateX(0) scale(1)';
+                card.style.opacity = '1';
+                card.style.zIndex = '10';
+                card.style.display = 'block';
+            } else {
+                // All other images - completely hidden
+                card.style.transform = 'translateX(0) scale(1)';
+                card.style.opacity = '0';
+                card.style.zIndex = '1';
+                card.style.display = 'none';
+            }
+        });
+
+        // Update dots
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === index);
+        });
+
+        // Update text content with fade effect
+        if (titleEl && descEl && events[index]) {
+            titleEl.style.opacity = '0';
+            descEl.style.opacity = '0';
+
+            setTimeout(() => {
+                titleEl.textContent = events[index].title;
+                descEl.textContent = events[index].description;
+                titleEl.style.opacity = '1';
+                descEl.style.opacity = '1';
+            }, 300);
+        }
+
+        currentIndex = index;
+    }
+
+    function goToSlide(index) {
+        if (index < 0) index = totalSlides - 1;
+        if (index >= totalSlides) index = 0;
+        updateCarousel(index);
+    }
+
+    function nextSlide() {
+        goToSlide(currentIndex + 1);
+    }
+
+    function prevSlide() {
+        goToSlide(currentIndex - 1);
+    }
+
+    // Event listeners
+    if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+    if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+
+    dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => goToSlide(i));
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        const carouselSection = document.querySelector('.ref-at-glance');
+        if (carouselSection) {
+            const rect = carouselSection.getBoundingClientRect();
+            const isInView = rect.top < window.innerHeight && rect.bottom > 0;
+
+            if (isInView) {
+                if (e.key === 'ArrowLeft') prevSlide();
+                if (e.key === 'ArrowRight') nextSlide();
+            }
+        }
+    });
+
+    // Touch/swipe support
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    if (carouselImages) {
+        carouselImages.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        carouselImages.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) nextSlide();
+                else prevSlide();
+            }
+        });
+    }
+
+    // Auto-play (every 6 seconds)
+    let autoplayInterval = setInterval(nextSlide, 6000);
+
+    // Pause on hover
+    const carousel = document.querySelector('.ref-glance-carousel');
+    if (carousel) {
+        carousel.addEventListener('mouseenter', () => {
+            clearInterval(autoplayInterval);
+        });
+
+        carousel.addEventListener('mouseleave', () => {
+            autoplayInterval = setInterval(nextSlide, 6000);
+        });
+    }
+
+    // Initialize first slide
+    updateCarousel(0);
+}
+
+// Image Gallery Slider
+function initImageGallery() {
+    const modal = document.getElementById('galleryModal');
+    const galleryImage = document.getElementById('galleryImage');
+    const galleryVideo = document.getElementById('galleryVideo');
+    const currentIndexEl = document.getElementById('galleryCurrentIndex');
+    const totalCountEl = document.getElementById('galleryTotalCount');
+    const dotsContainer = document.getElementById('galleryDots');
+    const closeBtn = document.querySelector('.gallery-close');
+    const prevBtn = document.querySelector('.gallery-prev');
+    const nextBtn = document.querySelector('.gallery-next');
+    const backdrop = document.querySelector('.gallery-modal-backdrop');
+
+    if (!modal) return;
+
+    let currentImages = [];
+    let currentGalleryIndex = 0;
+    let isVideo = false;
+
+    // Handle video cards
+    const videoCards = document.querySelectorAll('.ref-carousel-card[data-video]');
+    videoCards.forEach(card => {
+        card.addEventListener('click', function(e) {
+            if (this.classList.contains('active')) {
+                e.preventDefault();
+                e.stopPropagation();
+                const videoSrc = this.getAttribute('data-video');
+                if (videoSrc) {
+                    openVideoModal(videoSrc);
+                }
+            }
+        });
+    });
+
+    // Find all carousel cards with gallery data
+    const galleryCards = document.querySelectorAll('.ref-carousel-card[data-gallery]');
+
+    galleryCards.forEach(card => {
+        card.classList.add('has-gallery');
+
+        card.addEventListener('click', function(e) {
+            if (this.classList.contains('active')) {
+                e.preventDefault();
+                e.stopPropagation();
+                const imagesAttr = this.getAttribute('data-images');
+                if (imagesAttr) {
+                    currentImages = imagesAttr.split(',').map(img => img.trim());
+                    currentGalleryIndex = 0;
+                    isVideo = false;
+                    openGallery();
+                }
+            }
+        });
+    });
+
+    function openVideoModal(videoSrc) {
+        isVideo = true;
+        galleryImage.style.display = 'none';
+        galleryVideo.style.display = 'block';
+        galleryVideo.querySelector('source').src = videoSrc;
+        galleryVideo.load();
+
+        prevBtn.style.display = 'none';
+        nextBtn.style.display = 'none';
+        dotsContainer.style.display = 'none';
+        document.querySelector('.gallery-counter').style.display = 'none';
+
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+
+        setTimeout(() => {
+            modal.classList.add('active');
+            galleryVideo.play();
+        }, 10);
+    }
+
+    function openGallery() {
+        if (currentImages.length === 0) return;
+
+        // Ensure image mode (not video)
+        galleryVideo.style.display = 'none';
+        galleryImage.style.display = 'block';
+        prevBtn.style.display = '';
+        nextBtn.style.display = '';
+        dotsContainer.style.display = '';
+        document.querySelector('.gallery-counter').style.display = '';
+
+        totalCountEl.textContent = currentImages.length;
+
+        dotsContainer.innerHTML = '';
+        currentImages.forEach((_, i) => {
+            const dot = document.createElement('span');
+            dot.className = 'gallery-dot' + (i === 0 ? ' active' : '');
+            dot.addEventListener('click', () => goToImage(i));
+            dotsContainer.appendChild(dot);
+        });
+
+        updateGalleryImage();
+
+        modal.style.display = 'flex';
+        setTimeout(() => {
+            modal.classList.add('active');
+        }, 10);
+
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeGallery() {
+        modal.classList.remove('active');
+
+        // Stop and reset video if playing
+        if (isVideo && galleryVideo) {
+            galleryVideo.pause();
+            galleryVideo.currentTime = 0;
+            galleryVideo.style.display = 'none';
+            galleryImage.style.display = 'block';
+
+            // Restore navigation controls
+            prevBtn.style.display = '';
+            nextBtn.style.display = '';
+            dotsContainer.style.display = '';
+            document.querySelector('.gallery-counter').style.display = '';
+        }
+
+        setTimeout(() => {
+            modal.style.display = 'none';
+        }, 300);
+        document.body.style.overflow = '';
+    }
+
+    function updateGalleryImage() {
+        galleryImage.style.opacity = '0';
+        galleryImage.style.transform = 'scale(0.95)';
+
+        setTimeout(() => {
+            galleryImage.src = currentImages[currentGalleryIndex];
+            galleryImage.style.opacity = '1';
+            galleryImage.style.transform = 'scale(1)';
+        }, 150);
+
+        currentIndexEl.textContent = currentGalleryIndex + 1;
+
+        const dots = dotsContainer.querySelectorAll('.gallery-dot');
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === currentGalleryIndex);
+        });
+    }
+
+    function goToImage(index) {
+        if (index < 0) index = currentImages.length - 1;
+        if (index >= currentImages.length) index = 0;
+        currentGalleryIndex = index;
+        updateGalleryImage();
+    }
+
+    function nextImage() {
+        goToImage(currentGalleryIndex + 1);
+    }
+
+    function prevImage() {
+        goToImage(currentGalleryIndex - 1);
+    }
+
+    // Event listeners
+    if (closeBtn) closeBtn.addEventListener('click', closeGallery);
+    if (backdrop) backdrop.addEventListener('click', closeGallery);
+    if (prevBtn) prevBtn.addEventListener('click', prevImage);
+    if (nextBtn) nextBtn.addEventListener('click', nextImage);
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('active')) return;
+
+        if (e.key === 'Escape') closeGallery();
+        if (e.key === 'ArrowLeft') prevImage();
+        if (e.key === 'ArrowRight') nextImage();
+    });
+
+    // Touch/swipe support
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    modal.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+    });
+
+    modal.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+
+        if (Math.abs(diff) > 50) {
+            if (diff > 0) nextImage();
+            else prevImage();
+        }
+    });
+}
+    </script>
+</body>
+</html>
+{% endblock %}

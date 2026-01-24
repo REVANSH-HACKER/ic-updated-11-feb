@@ -1,0 +1,170 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                 IC CHAMBER - AWS DEPLOYMENT                          ║
+║                   QUICK START GUIDE                                  ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+📌 PRE-DEPLOYMENT (आज रात - 5 mins)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. SECRET_KEY - ✅ DONE
+   Already configured in .env.production
+
+2. reCAPTCHA Keys - ✅ DONE
+   Already configured for ichamber.org and www.ichamber.org
+
+3. Create ZIP:
+   cd C:\Users\dell\Desktop\IC-\main
+   Compress-Archive -Path * -DestinationPath ichamber_deploy.zip
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 DEPLOYMENT DAY (कल सुबह - 1 hour)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1: AWS EC2 (15 mins)
+───────────────────────────
+→ Launch Ubuntu 22.04 LTS
+→ t2.medium or larger  
+→ 30GB storage
+→ Security Group: SSH(22), HTTP(80), HTTPS(443)
+→ Note down PUBLIC IP
+
+STEP 2: Connect (2 mins)
+────────────────────────
+ssh -i "your-key.pem" ubuntu@YOUR-EC2-IP
+
+STEP 3: Upload Files (5 mins)
+─────────────────────────────
+# From Windows:
+scp -i "your-key.pem" ichamber_deploy.zip ubuntu@YOUR-EC2-IP:/home/ubuntu/
+
+# On EC2:
+cd /home/ubuntu
+unzip ichamber_deploy.zip -d ichamber
+cd ichamber
+
+STEP 4: Configure (3 mins)
+──────────────────────────
+nano .env.production
+# Update ONLY:
+- ALLOWED_HOSTS=<EC2-IP>,ichamber.org,www.ichamber.org
+- DATABASE_URL password (change CHANGE_DB_PASSWORD)
+
+nano deploy_aws.sh
+# Update: DB_PASSWORD="your_password"
+
+nano nginx_ichamber.conf
+# Replace YOUR_EC2_IP with actual IP
+
+# SECRET_KEY & reCAPTCHA already configured! ✅
+
+STEP 5: Deploy! (20 mins)
+─────────────────────────
+chmod +x deploy_aws.sh
+./deploy_aws.sh
+
+⏳ Coffee break... script runs automatically!
+
+STEP 6: Verify (2 mins)
+──────────────────────
+sudo systemctl status gunicorn nginx
+# Both should be "active (running)"
+
+Open browser: http://YOUR-EC2-IP
+✅ Site loading? SUCCESS!
+
+STEP 7: Domain & SSL (10 mins)
+──────────────────────────────
+# Update DNS A records to EC2 IP
+
+# Install SSL:
+sudo certbot --nginx -d ichamber.org -d www.ichamber.org
+
+🎉 DONE! Site is LIVE!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🆘 IF SOMETHING BREAKS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Check logs:
+   sudo journalctl -u gunicorn -n 50
+   sudo tail -f /var/log/nginx/ichamber_error.log
+
+2. Restart services:
+   sudo systemctl restart gunicorn nginx
+
+3. Check Django:
+   cd /home/ubuntu/ichamber
+   source venv/bin/activate
+   python manage.py check
+
+4. Re-collect static files:
+   python manage.py collectstatic --noinput
+   sudo systemctl restart nginx
+
+5. Fix permissions:
+   sudo chown -R ubuntu:www-data /home/ubuntu/ichamber
+   sudo systemctl restart gunicorn nginx
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 POST-LAUNCH CHECKLIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+□ Site loads on domain
+□ All pages working
+□ Forms submitting
+□ Static files loading (CSS/JS/images)
+□ reCAPTCHA working
+□ Admin panel accessible: https://ichamber.org/admin
+□ No errors in logs
+□ SSL certificate active (HTTPS working)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💡 USEFUL COMMANDS TO REMEMBER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Restart everything:
+sudo systemctl restart gunicorn nginx
+
+# View logs:
+sudo journalctl -u gunicorn -f
+
+# Update code:
+cd /home/ubuntu/ichamber
+git pull
+source venv/bin/activate  
+python manage.py migrate
+python manage.py collectstatic --noinput
+sudo systemctl restart gunicorn nginx
+
+# Create admin user:
+cd /home/ubuntu/ichamber
+source venv/bin/activate
+python manage.py createsuperuser
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📞 NEED HELP?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Read DEPLOYMENT_GUIDE.md for detailed explanations.
+
+All files ready in: C:\Users\dell\Desktop\IC-\main\
+
+Files you need tomorrow:
+✓ ichamber_deploy.zip (upload to EC2)
+✓ your-key.pem (EC2 SSH key)
+✓ SECRET_KEY - Already in .env.production ✅
+✓ reCAPTCHA keys - Already in .env.production ✅
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Total Time: ~1 hour
+Difficulty: Easy (just copy-paste commands!)
+
+Good luck with tomorrow's launch! 🚀
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

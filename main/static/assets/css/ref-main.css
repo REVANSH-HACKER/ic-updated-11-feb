@@ -1,0 +1,564 @@
+/* REF Main Page - Mockup Design CSS */
+
+/* Hero Section - Rewriting the Rural Future */
+.ref-hero-mockup {
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #1e3a8a 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.ref-hero-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.ref-hero-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    width: 100%;
+    align-items: center;
+}
+
+/* Left Side - Hero Image with Overlay */
+.ref-hero-left {
+    position: relative;
+    height: 80vh;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.ref-hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.hero-bg-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ref-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(30, 64, 175, 0.9) 0%, rgba(59, 130, 246, 0.8) 100%);
+    z-index: 2;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+}
+
+.ref-hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: white;
+}
+
+.ref-hero-subtitle {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* 4-Card Grid */
+.ref-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.ref-card {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.ref-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.ref-card-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    color: white;
+}
+
+.ref-card h3 {
+    font-size: 0.875rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: white;
+    letter-spacing: 0.05em;
+}
+
+.ref-card p {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.4;
+}
+
+/* Card-specific colors */
+.policy-card .ref-card-icon {
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+}
+
+.innovation-card .ref-card-icon {
+    background: linear-gradient(135deg, #06b6d4, #0891b2);
+}
+
+.investment-card .ref-card-icon {
+    background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.collaboration-card .ref-card-icon {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.ref-tagline {
+    margin-top: 2rem;
+}
+
+.ref-tagline p {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-style: italic;
+}
+
+/* Right Side - Stats Widget */
+.ref-hero-right {
+    display: flex;
+    flex-direction: column;
+    height: 80vh;
+}
+
+.ref-stats-widget {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 1rem;
+    padding: 2rem;
+    height: 100%;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.ref-stats-widget h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #1e40af;
+}
+
+.ref-stats-widget > p {
+    font-size: 0.875rem;
+    color: #64748b;
+    margin-bottom: 2rem;
+    line-height: 1.5;
+}
+
+.ref-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.ref-stat-item {
+    text-align: center;
+    padding: 1rem;
+    background: rgba(30, 64, 175, 0.05);
+    border-radius: 0.5rem;
+    border: 1px solid rgba(30, 64, 175, 0.1);
+}
+
+.ref-stat-number {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #1e40af;
+    margin-bottom: 0.25rem;
+}
+
+.ref-stat-label {
+    font-size: 0.625rem;
+    font-weight: 600;
+    color: #64748b;
+    letter-spacing: 0.05em;
+}
+
+.ref-leadership {
+    margin-top: auto;
+}
+
+.ref-leadership h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #1e40af;
+}
+
+.ref-leaders {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.ref-leader-avatar {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.ref-leadership p {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+/* Global Impact Section */
+.ref-global-impact {
+    padding: 4rem 0;
+    background: #f8fafc;
+}
+
+.ref-section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.ref-section-header h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1e40af;
+    margin-bottom: 1rem;
+}
+
+.ref-section-header p {
+    font-size: 1.125rem;
+    color: #64748b;
+}
+
+.ref-impact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.ref-impact-card {
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.ref-impact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.ref-impact-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.ref-impact-content {
+    padding: 1.5rem;
+}
+
+.ref-impact-content h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1e40af;
+    margin-bottom: 0.5rem;
+}
+
+.ref-impact-content p {
+    color: #64748b;
+    font-size: 0.875rem;
+}
+
+/* REF Invest Section */
+.ref-invest-section {
+    background: linear-gradient(135deg, #475569 0%, #334155 100%);
+    padding: 4rem 0;
+    color: white;
+}
+
+.ref-invest-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.ref-invest-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.ref-invest-left h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: white;
+}
+
+.ref-invest-nav {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.ref-invest-nav .nav-item {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.5rem 0;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.ref-invest-nav .nav-item:hover,
+.ref-invest-nav .nav-item.active {
+    color: white;
+    border-bottom-color: #3b82f6;
+}
+
+.ref-featured-section h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: white;
+}
+
+.ref-project-item {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    backdrop-filter: blur(10px);
+}
+
+.ref-project-info h4 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.ref-project-info p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+}
+
+.ref-project-stats {
+    display: flex;
+    gap: 2rem;
+}
+
+.ref-project-stats .stat .number {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+}
+
+.ref-project-stats .stat .label {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.ref-project-image img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 0.5rem;
+}
+
+.ref-invest-right img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 1rem;
+}
+
+/* Movement Section */
+.ref-movement-section {
+    background: #0f172a;
+    color: white;
+    padding: 4rem 0;
+}
+
+.ref-movement-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.ref-movement-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.ref-movement-left h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.ref-movement-left > p {
+    font-size: 1.125rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 2rem;
+}
+
+.ref-movement-image img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 1rem;
+}
+
+.ref-voices-section h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    color: white;
+}
+
+.ref-voices-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.ref-voice-card {
+    border-radius: 1rem;
+    overflow: hidden;
+    aspect-ratio: 1;
+}
+
+.ref-voice-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ref-voice-card.large {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+.ref-youth-banner h4 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.ref-youth-banner p {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .ref-hero-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .ref-hero-left {
+        height: 50vh;
+    }
+    
+    .ref-hero-right {
+        height: auto;
+    }
+    
+    .ref-hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .ref-invest-content,
+    .ref-movement-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .ref-project-item {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .ref-hero-container {
+        padding: 1rem;
+        height: auto;
+        min-height: 100vh;
+    }
+    
+    .ref-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .ref-stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .ref-impact-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .ref-voices-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .ref-hero-title {
+        font-size: 2rem;
+    }
+}

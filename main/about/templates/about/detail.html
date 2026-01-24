@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ item.name }} - About - IChamber{% endblock %}
+
+{% block description %}{{ item.description }}{% endblock %}
+
+{% block content %}
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>{{ item.name }}</h1>
+                <p class="hero-subtitle">{{ item.description }}</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-detail-section">
+        <div class="container">
+            <div class="about-detail-content">
+                <div class="content-body">
+                    {{ item.content|safe }}
+                </div>
+                
+                <div class="about-navigation">
+                    <a href="/about/" class="btn btn-secondary">Back to About</a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

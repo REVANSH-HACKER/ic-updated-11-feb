@@ -1,0 +1,48 @@
+{% extends 'onic/base.html' %}
+{% load static %}
+
+{% block title %}Partners | ONIC - One Nutrition Intelligence Centre{% endblock %}
+
+{% block content %}
+<header class="partners-hero">
+    <div class="container">
+        <div style="max-width: 800px;">
+            <h1 class="italic-serif" style="font-size: 64px; margin-bottom: 24px; color: var(--onic-blue);">Partners & Ecosystem</h1>
+            <p style="font-size: 20px; color: #6b7280;">Collaborating with global leaders to build a responsible nutrition future.</p>
+        </div>
+    </div>
+</header>
+
+<section class="section">
+    <div class="container">
+        <div class="grid-2" style="gap: 80px;">
+            <div>
+                <h2 class="italic-serif" style="font-size: 32px; margin-bottom: 32px; color: var(--onic-blue);">Strategic Governance</h2>
+                <div style="padding: 48px; border: 1px solid #eee;">
+                    <h3 style="font-size: 24px; margin-bottom: 8px; color: var(--onic-blue);">India Chamber of Business & Commerce</h3>
+                    <p style="color: #6b7280; font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em;">Governing Body</p>
+                </div>
+            </div>
+            <div>
+                <h2 class="italic-serif" style="font-size: 32px; margin-bottom: 32px; color: var(--onic-blue);">Global Policy Alignment</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="policy-tag">WHO Alignment</div>
+                    <div class="policy-tag">FAO Frameworks</div>
+                    <div class="policy-tag">ICMR Standards</div>
+                    <div class="policy-tag">Codex Compliance</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 120px; text-align: center;">
+            <h2 class="italic-serif" style="font-size: 32px; margin-bottom: 48px; color: var(--onic-blue);">Institutional Network</h2>
+            <div class="grid-4" style="opacity: 0.6;">
+                <div class="placeholder-logo">Research Institutions</div>
+                <div class="placeholder-logo">Industry Bodies</div>
+                <div class="placeholder-logo">Govt. Agencies</div>
+                <div class="placeholder-logo">Global Forums</div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

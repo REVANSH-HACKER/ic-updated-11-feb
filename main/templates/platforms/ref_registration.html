@@ -1,0 +1,346 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}REF 2026 Registration - Join the Global Ruralisation Compact - IChamber{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'assets/css/ref-2026-summit.css' %}">
+<style>
+    :root {
+        --form-bg: rgba(30, 41, 59, 0.8);
+        --form-border: rgba(52, 65, 85, 0.6);
+        --input-bg: rgba(15, 23, 42, 0.9);
+        --input-border: rgba(52, 65, 85, 0.8);
+        --input-focus: var(--summit-green-500);
+    }
+
+    /* Registration Form Specific Styles */
+    .registration-section {
+        padding: 5rem 0;
+        background: var(--summit-slate-900);
+    }
+
+    .registration-form-container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: var(--form-bg);
+        backdrop-filter: blur(20px);
+        border-radius: 1.5rem;
+        border: 1px solid var(--form-border);
+        padding: 3rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .form-title {
+        font-size: 2rem;
+        font-weight: 600;
+        color: var(--summit-white);
+        margin-bottom: 0.5rem;
+    }
+
+    .form-subtitle {
+        color: var(--summit-gray-300);
+        font-size: 1.125rem;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    @media (min-width: 768px) {
+        .form-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group.full-width {
+        grid-column: span 2;
+    }
+
+    .form-label {
+        color: var(--summit-green-300);
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .form-input {
+        background: var(--input-bg);
+        border: 1px solid var(--input-border);
+        border-radius: 0.5rem;
+        padding: 0.75rem 1rem;
+        color: var(--summit-white);
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-input:focus {
+        outline: none;
+        border-color: var(--input-focus);
+        box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        background: linear-gradient(135deg, var(--summit-green-600), var(--summit-green-500));
+        border: none;
+        border-radius: 0.75rem;
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .submit-btn:hover {
+        background: linear-gradient(135deg, var(--summit-green-500), var(--summit-green-400));
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
+    }
+
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <section class="summit-hero">
+        <div class="summit-hero-background">
+            <div class="summit-hero-gradient"></div>
+        </div>
+        <div class="summit-hero-container">
+            <div class="summit-hero-content-grid">
+                <div class="summit-hero-text">
+                    <div class="summit-hero-content">
+                        <div class="summit-hero-title-section">
+                            <img src="{% static 'assets/images/ref-logo.png' %}" 
+                                 alt="REF Logo" class="summit-ref-logo">
+                            <div class="summit-title-content">
+                                <h1 class="summit-hero-title">
+                                    RURAL ECONOMIC
+                                    <br>
+                                    <span class="summit-forum-text">FORUM</span>
+                                </h1>
+                                <p class="summit-year-text">Registration 2026</p>
+                            </div>
+                        </div>
+                        
+                        <p class="summit-theme">
+                            Theme: Ruralisation 2.0 – Local Wisdom, Global Impact
+                        </p>
+                        <p class="summit-description">
+                            Register now to be part of the world's leading platform for rural economic transformation and sustainable development.
+                        </p>
+                    </div>
+                    
+                    <div class="summit-event-details">
+                        <div class="summit-detail-item">
+                            <svg class="detail-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <div class="detail-content">
+                                <p class="detail-label">Event Date</p>
+                                <p class="detail-value">March 2026</p>
+                            </div>
+                        </div>
+
+                        <div class="summit-detail-item">
+                            <svg class="detail-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <div class="detail-content">
+                                <p class="detail-label">Location</p>
+                                <p class="detail-value">New Delhi, India</p>
+                            </div>
+                        </div>
+
+                        <div class="summit-detail-item">
+                            <svg class="detail-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                            <div class="detail-content">
+                                <p class="detail-label">Expected Attendees</p>
+                                <p class="detail-value">2000+ Leaders</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Register for REF 2026 Section -->
+    <section class="summit-introduction" style="background: var(--summit-slate-900); padding: 5rem 0;">
+        <div class="summit-section-container">
+            <div class="summit-section-header" style="text-align: center; margin-bottom: 3rem;">
+                <h2 class="summit-section-title" style="font-size: 2.5rem; font-weight: 600; color: var(--summit-white); margin-bottom: 1rem;">Why Register for REF 2026?</h2>
+                <p class="summit-section-description" style="color: var(--summit-gray-300); font-size: 1.125rem; max-width: 700px; margin: 0 auto;">
+                    Join world leaders, policymakers, entrepreneurs, and innovators in shaping the future of rural economic development.
+                </p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr; gap: 2rem; max-width: 900px; margin: 0 auto;">
+                <div style="background: rgba(52, 65, 85, 0.5); border-radius: 1rem; padding: 2rem; text-align: center;">
+                    <div style="width: 3rem; height: 3rem; background: var(--summit-green-600); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                        <svg style="width: 1.5rem; height: 1.5rem; color: white;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 style="font-size: 1.25rem; font-weight: 500; color: var(--summit-white); margin-bottom: 0.5rem;">Network with Global Leaders</h3>
+                    <p style="color: var(--summit-gray-300); line-height: 1.5;">Connect with 2,500+ leaders from 50+ countries working on rural transformation</p>
+                </div>
+                
+                <div style="background: rgba(52, 65, 85, 0.5); border-radius: 1rem; padding: 2rem; text-align: center;">
+                    <div style="width: 3rem; height: 3rem; background: var(--summit-green-600); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                        <svg style="width: 1.5rem; height: 1.5rem; color: white;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h3 style="font-size: 1.25rem; font-weight: 500; color: var(--summit-white); margin-bottom: 0.5rem;">Access Cutting-Edge Insights</h3>
+                    <p style="color: var(--summit-gray-300); line-height: 1.5;">Learn about the latest innovations in rural technology, sustainable agriculture, and economic development</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section class="registration-section">
+        <div class="summit-section-container">
+            <div class="registration-form-container">
+                <div class="form-header">
+                    <h2 class="form-title">Register for REF 2026</h2>
+                    <p class="form-subtitle">Secure your place at the Global Ruralisation Compact</p>
+                </div>
+
+                <!-- Registration Types -->
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 2rem 0;">
+                    <div style="background: rgba(52, 65, 85, 0.3); border: 2px solid rgba(34, 197, 94, 0.5); border-radius: 1rem; padding: 1.5rem; text-align: center; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="font-weight: 600; color: var(--summit-white); margin-bottom: 0.5rem;">Delegate</h4>
+                        <p style="font-size: 1.5rem; font-weight: 700; color: var(--summit-green-400); margin-bottom: 0.5rem;">$1,200</p>
+                        <p style="color: var(--summit-gray-300); font-size: 0.875rem;">Full access to all sessions, networking events, and materials</p>
+                    </div>
+                    
+                    <div style="background: rgba(52, 65, 85, 0.3); border: 2px solid transparent; border-radius: 1rem; padding: 1.5rem; text-align: center; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="font-weight: 600; color: var(--summit-white); margin-bottom: 0.5rem;">Student</h4>
+                        <p style="font-size: 1.5rem; font-weight: 700; color: var(--summit-green-400); margin-bottom: 0.5rem;">$300</p>
+                        <p style="color: var(--summit-gray-300); font-size: 0.875rem;">Special rate for students with valid ID (limited sessions)</p>
+                    </div>
+                    
+                    <div style="background: rgba(52, 65, 85, 0.3); border: 2px solid transparent; border-radius: 1rem; padding: 1.5rem; text-align: center; cursor: pointer; transition: all 0.3s ease;">
+                        <h4 style="font-weight: 600; color: var(--summit-white); margin-bottom: 0.5rem;">VIP</h4>
+                        <p style="font-size: 1.5rem; font-weight: 700; color: var(--summit-green-400); margin-bottom: 0.5rem;">$2,500</p>
+                        <p style="color: var(--summit-gray-300); font-size: 0.875rem;">Premium access including exclusive dinners and one-on-one meetings</p>
+                    </div>
+                </div>
+
+                {% if success %}
+                <div style="padding: 2rem; background: #dcfce7; border: 2px solid #16a34a; border-radius: 1rem; margin-bottom: 2rem; text-align: center;">
+                    <h3 style="color: #166534; margin: 0 0 0.5rem 0; font-size: 1.5rem;">✓ Registration Successful!</h3>
+                    <p style="color: #166534; margin: 0; font-size: 1.1rem;">Thank you for registering for REF 2026! A confirmation email has been sent to you.</p>
+                </div>
+                {% endif %}
+
+                <form id="registrationForm" action="{% url 'platforms:ref_registration' %}" method="POST">
+                    {% csrf_token %}
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label class="form-label" for="full_name">Full Name *</label>
+                            <input type="text" id="full_name" name="full_name" class="form-input" required placeholder="Enter your full name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" class="form-input" required placeholder="your@email.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" class="form-input" required placeholder="+1234567890">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="organization">Organization *</label>
+                            <input type="text" id="organization" name="organization" class="form-input" required placeholder="Your organization">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="position">Position/Designation *</label>
+                            <input type="text" id="position" name="position" class="form-input" required placeholder="Your position">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="country">Country *</label>
+                            <input type="text" id="country" name="country" class="form-input" required placeholder="Your country">
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label class="form-label" for="area_of_interest">Area of Interest *</label>
+                            <textarea id="area_of_interest" name="area_of_interest" class="form-input" rows="3" required placeholder="Describe your areas of interest for the summit"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="dietary_requirements">Dietary Requirements</label>
+                            <input type="text" id="dietary_requirements" name="dietary_requirements" class="form-input" placeholder="Any dietary requirements (optional)">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="payment_mode">Payment Mode *</label>
+                            <select id="payment_mode" name="payment_mode" class="form-input" required>
+                                <option value="">Select Payment Mode</option>
+                                <option value="bank_transfer">Bank Transfer</option>
+                                <option value="credit_card">Credit Card</option>
+                                <option value="paypal">PayPal</option>
+                                <option value="wire_transfer">Wire Transfer</option>
+                                <option value="cash">Cash</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="accommodation_needed" style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" id="accommodation_needed" name="accommodation_needed" value="true" style="width: auto; margin: 0;">
+                                Accommodation Needed
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions" style="display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem;">
+                        <a href="{% url 'platforms:summit' %}" style="display: flex; align-items: center; gap: 0.5rem; padding: 1rem 2rem; background: rgba(52, 65, 85, 0.5); border: 2px solid var(--summit-gray-600); border-radius: 0.75rem; color: white; text-decoration: none; font-weight: 600; transition: all 0.3s ease; flex: 1; justify-content: center;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 12H5M12 19l-7-7 7-7"/>
+                            </svg>
+                            Back to Summit
+                        </a>
+                        
+                        <button type="submit" class="submit-btn" style="flex: 1;">
+                            Complete Registration
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+{% endblock %}

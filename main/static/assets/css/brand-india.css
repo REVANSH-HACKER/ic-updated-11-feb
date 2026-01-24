@@ -1,0 +1,254 @@
+/* Brand India Page Styles */
+
+/* Hero Section */
+.brand-india-hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+    overflow: hidden;
+}
+
+.brand-india-hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
+}
+
+.brand-india-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.brand-india-particles::before {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 15%;
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.8), transparent);
+    border-radius: 50%;
+    animation: orbitFloatBI1 24s linear infinite;
+}
+
+.brand-india-particles::after {
+    content: '';
+    position: absolute;
+    top: 70%;
+    right: 20%;
+    width: 8px;
+    height: 8px;
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.7), transparent);
+    border-radius: 50%;
+    animation: orbitFloatBI2 20s linear infinite reverse;
+}
+
+@keyframes orbitFloatBI1 {
+    0% { transform: rotate(0deg) translateX(280px) rotate(0deg); }
+    100% { transform: rotate(360deg) translateX(280px) rotate(-360deg); }
+}
+
+@keyframes orbitFloatBI2 {
+    0% { transform: rotate(0deg) translateX(220px) rotate(0deg); }
+    100% { transform: rotate(360deg) translateX(220px) rotate(-360deg); }
+}
+
+.brand-india-hero-content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+    animation: slideInUp 1s ease-out;
+}
+
+.brand-india-hero-text {
+    margin-bottom: 3rem;
+}
+
+.brand-india-main-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 40%, #c7d2fe 70%, rgba(255, 255, 255, 0.9) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family: 'Inter', sans-serif;
+    text-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
+    position: relative;
+}
+
+@media (min-width: 640px) {
+    .brand-india-main-title {
+        font-size: 4rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .brand-india-main-title {
+        font-size: 5rem;
+    }
+}
+
+.brand-india-hero-subtitle {
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 3rem;
+    font-weight: 400;
+    font-family: 'Inter', sans-serif;
+}
+
+.brand-india-hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.brand-india-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 2.5rem;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+    color: white;
+    text-decoration: none;
+    border-radius: 1rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 
+        0 15px 35px rgba(59, 130, 246, 0.4),
+        0 5px 15px rgba(139, 92, 246, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.brand-india-cta-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent, rgba(255, 255, 255, 0.05));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.brand-india-cta-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 
+        0 25px 50px rgba(59, 130, 246, 0.5),
+        0 10px 25px rgba(139, 92, 246, 0.4),
+        0 0 40px rgba(236, 72, 153, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    text-decoration: none;
+    color: white;
+}
+
+.brand-india-cta-btn:hover::before {
+    opacity: 1;
+}
+
+/* Content Section */
+.brand-india-content-section {
+    padding: 120px 0;
+    background: linear-gradient(180deg, #0a0a0a 0%, #0d1117 50%, #0a0a0a 100%);
+    position: relative;
+}
+
+.brand-india-content-placeholder {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.brand-india-content-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(139, 92, 246, 0.05));
+    opacity: 0.5;
+}
+
+.placeholder-icon {
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.placeholder-icon svg {
+    color: rgba(255, 255, 255, 0.6);
+    width: 64px;
+    height: 64px;
+}
+
+.placeholder-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    font-family: 'Inter', sans-serif;
+    position: relative;
+    z-index: 2;
+}
+
+.placeholder-description {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.7);
+    font-family: 'Inter', sans-serif;
+    position: relative;
+    z-index: 2;
+}
+
+/* Animations */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .brand-india-main-title {
+        font-size: 2.5rem;
+    }
+    
+    .brand-india-hero-subtitle {
+        font-size: 1.125rem;
+    }
+    
+    .brand-india-cta-btn {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+    }
+    
+    .placeholder-title {
+        font-size: 2rem;
+    }
+    
+    .placeholder-description {
+        font-size: 1.125rem;
+    }
+}

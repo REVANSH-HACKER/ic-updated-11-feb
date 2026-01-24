@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publications - IChamber</title>
+    <meta name="description" content="Access IChamber's research publications, reports, and policy papers on Indian business and economic development.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Serif+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    {% load static %}<link rel="stylesheet" href="{% static 'assets/css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/animations.css' %}">
+</head>
+<body>
+    <!-- Global Banner -->
+    <div id="global-banner" class="global-banner">
+        <div class="banner-content">
+            <div class="banner-left">
+                <span class="banner-text">Join IChamber Annual Summit 2025 - Register now for exclusive business opportunities</span>
+                <a href="/meetings" class="banner-link">Learn more</a>
+            </div>
+            <button class="banner-close" onclick="this.parentElement.parentElement.style.display='none'">×</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header" class="header">
+        <div class="header-container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <a href="/">
+                        <img src="{% static 'assets/images/ichamber-backup/logos/logo.png' %}" alt="India Chamber" class="logo">
+                    </a>
+                </div>
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="/about/" class="nav-link">About</a></li>
+                        <li class="nav-item"><a href="/platforms/" class="nav-link">Platforms</a></li>
+                        <li class="nav-item"><a href="/programs/" class="nav-link">Programs</a></li>
+                        <li class="nav-item"><a href="/publications/" class="nav-link active">Publications</a></li>
+                        <li class="nav-item"><a href="/contact/" class="nav-link">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <button id="mobile-menu-btn" class="mobile-menu-btn">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="page-hero">
+            <div class="hero-background">
+                <div class="hero-pattern"></div>
+                <div class="hero-gradient"></div>
+            </div>
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Publications</h1>
+                    <p class="hero-subtitle">Research insights and policy papers on Indian business and economic development</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Publication -->
+        <section class="featured-publication-section">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+                <div class="featured-publication">
+                    <div class="publication-image">
+                        <img src="{% static 'assets/images/ichamber-backup/publications/ref-summit-cover.png' %}" alt="REF Summit Report" class="publication-cover">
+                    </div>
+                    <div class="publication-content">
+                        <div class="publication-badge">Featured Report</div>
+                        <h2 class="publication-title">Rural Economic Forum - Summit Report 2024</h2>
+                        <p class="publication-description">
+                            Comprehensive report on global pathways for rural economy development, featuring insights from the flagship Rural Economic Forum initiative.
+                        </p>
+                        <div class="publication-meta">
+                            <span class="publication-date">December 2024</span>
+                            <span class="publication-type">Summit Report</span>
+                            <span class="publication-pages">45 pages</span>
+                        </div>
+                        <div class="publication-actions">
+                            <a href="{% static 'assets/images/ichamber-backup/publications/ref-summit-report.pdf' %}" target="_blank" class="btn btn-primary">
+                                Download PDF
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7,10 12,15 17,10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Publications Grid -->
+        <section class="publications-section">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+                <div class="section-header">
+                    <h2 class="section-title">Research Publications</h2>
+                    <p class="section-subtitle">Explore our comprehensive collection of research and policy papers</p>
+                </div>
+
+                <div class="publications-grid">
+                    <div class="publication-card">
+                        <div class="publication-card-image">
+                            <img src="{% static 'assets/images/ichamber-backup/press/press_release.png' %}" alt="Policy Brief" class="card-cover">
+                        </div>
+                        <div class="publication-card-content">
+                            <div class="publication-card-meta">
+                                <span class="card-type">Policy Brief</span>
+                                <span class="card-date">January 2025</span>
+                            </div>
+                            <h3 class="publication-card-title">India's Trade Policy Reforms: Impact Assessment</h3>
+                            <p class="publication-card-description">Analysis of recent trade policy changes and their implications for Indian businesses.</p>
+                            <a href="#" class="publication-card-link">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="publication-card">
+                        <div class="publication-card-image">
+                            <img src="https://ichamber.org/static/media/partnerships.5e197f18a8f3b1a21dc9.png" alt="Partnership Report" class="card-cover">
+                        </div>
+                        <div class="publication-card-content">
+                            <div class="publication-card-meta">
+                                <span class="card-type">Research Report</span>
+                                <span class="card-date">December 2024</span>
+                            </div>
+                            <h3 class="publication-card-title">Global Partnership Networks in Business</h3>
+                            <p class="publication-card-description">Strategic insights on building international business partnerships.</p>
+                            <a href="#" class="publication-card-link">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="publication-card">
+                        <div class="publication-card-image">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" alt="Economic Analysis" class="card-cover">
+                        </div>
+                        <div class="publication-card-content">
+                            <div class="publication-card-meta">
+                                <span class="card-type">Economic Analysis</span>
+                                <span class="card-date">November 2024</span>
+                            </div>
+                            <h3 class="publication-card-title">MSME Sector Growth Trends 2024</h3>
+                            <p class="publication-card-description">Comprehensive analysis of micro, small, and medium enterprise performance.</p>
+                            <a href="#" class="publication-card-link">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="publication-card">
+                        <div class="publication-card-image">
+                            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" alt="Healthcare Policy" class="card-cover">
+                        </div>
+                        <div class="publication-card-content">
+                            <div class="publication-card-meta">
+                                <span class="card-type">White Paper</span>
+                                <span class="card-date">October 2024</span>
+                            </div>
+                            <h3 class="publication-card-title">Healthcare Innovation Framework</h3>
+                            <p class="publication-card-description">Policy recommendations for healthcare sector transformation.</p>
+                            <a href="#" class="publication-card-link">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="publication-card">
+                        <div class="publication-card-image">
+                            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" alt="Rural Development" class="card-cover">
+                        </div>
+                        <div class="publication-card-content">
+                            <div class="publication-card-meta">
+                                <span class="card-type">Case Study</span>
+                                <span class="card-date">September 2024</span>
+                            </div>
+                            <h3 class="publication-card-title">Rural Economic Development Models</h3>
+                            <p class="publication-card-description">Successful rural development initiatives and their scalability.</p>
+                            <a href="#" class="publication-card-link">Read More</a>
+                        </div>
+                    </div>
+
+                    <div class="publication-card">
+                        <div class="publication-card-image">
+                            <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" alt="Technology Report" class="card-cover">
+                        </div>
+                        <div class="publication-card-content">
+                            <div class="publication-card-meta">
+                                <span class="card-type">Technology Report</span>
+                                <span class="card-date">August 2024</span>
+                            </div>
+                            <h3 class="publication-card-title">Digital Transformation in Indian Industry</h3>
+                            <p class="publication-card-description">Impact assessment of digital technologies on business operations.</p>
+                            <a href="#" class="publication-card-link">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Subscription -->
+        <section class="newsletter-subscription-section">
+            <div class="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12">
+                <div class="newsletter-content">
+                    <h2 class="newsletter-title">Stay Updated</h2>
+                    <p class="newsletter-description">Get the latest publications and research insights delivered to your inbox</p>
+                    
+                    <form class="newsletter-form">
+                        <div class="form-group">
+                            <input type="email" placeholder="Enter your email address" class="newsletter-input" required>
+                            <button type="submit" class="newsletter-btn">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="{% static 'assets/images/ichamber-backup/logos/logo.png' %}" alt="India Chamber" class="footer-logo-img">
+                    </div>
+                    <p class="footer-description">Leading India's business transformation through innovation, collaboration, and sustainable growth.</p>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="/about/">About</a></li>
+                        <li><a href="/platforms/">Platforms</a></li>
+                        <li><a href="/programs/">Programs</a></li>
+                        <li><a href="/contact/">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Connect</h3>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">LinkedIn</a>
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="https://www.youtube.com/channel/UCqYM3toOS7qQesmLqP1p8tg" class="social-link">YouTube</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Indian Chamber of Commerce. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/static/assets/js/main.js"></script>
+</body>
+</html>
