@@ -663,6 +663,193 @@
         padding: 2cm 0;
     }
 }
+
+/* ========== MOBILE RESPONSIVE ========== */
+@media (max-width: 767px) {
+    /* HERO SECTION */
+    .hero-section {
+        min-height: auto !important;
+        padding: 2rem 1rem !important;
+    }
+
+    .hero-container {
+        padding: 0 1rem !important;
+    }
+
+    .hero-content-grid {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+        text-align: left !important;
+    }
+
+    .hero-text-content {
+        padding-top: 1rem !important;
+        padding-left: 0.5cm !important;
+    }
+
+    .hero-title {
+        font-size: 2.5rem !important;
+        line-height: 1.1 !important;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem !important;
+        margin-bottom: 1rem !important;
+    }
+
+    .hero-description {
+        font-size: 0.95rem !important;
+        line-height: 1.5 !important;
+    }
+
+    .hero-logo-content {
+        display: none !important;
+    }
+
+    .hero-actions .btn {
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    /* SECTIONS */
+    .light-section,
+    .light-section-alt,
+    .contact-section-light {
+        padding: 2.5rem 1rem !important;
+    }
+
+    .section-container {
+        padding: 0 !important;
+    }
+
+    .section-header-center {
+        margin-bottom: 2rem !important;
+        text-align: left !important;
+        padding-left: 0.5cm !important;
+    }
+
+    .section-badge-blue {
+        font-size: 0.7rem !important;
+        padding: 0.4rem 1rem !important;
+    }
+
+    .section-title-dark {
+        font-size: 1.6rem !important;
+        text-align: left !important;
+    }
+
+    .section-subtitle-gray {
+        font-size: 0.9rem !important;
+        text-align: left !important;
+    }
+
+    /* IMAGE CONTENT GRID */
+    .image-content-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+    }
+
+    .content-image {
+        height: 220px !important;
+        border-radius: 12px !important;
+    }
+
+    .content-text h3 {
+        font-size: 1.3rem !important;
+    }
+
+    .content-text p {
+        font-size: 0.9rem !important;
+    }
+
+    /* CARDS GRIDS - VERTICAL STACK */
+    .cards-grid-2,
+    .cards-grid-3,
+    .cards-grid-4 {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 2.5cm !important;
+    }
+
+    .image-card {
+        border-radius: 12px !important;
+    }
+
+    .image-card img {
+        height: 180px !important;
+    }
+
+    .image-card-content {
+        padding: 1rem !important;
+    }
+
+    .image-card-content h3 {
+        font-size: 1.1rem !important;
+    }
+
+    .image-card-content p {
+        font-size: 0.85rem !important;
+    }
+
+    /* CAROUSEL */
+    .carousel-container {
+        padding: 1rem 0 !important;
+    }
+
+    .carousel-wrapper {
+        gap: 1rem !important;
+    }
+
+    .carousel-item {
+        flex: 0 0 85vw !important;
+    }
+
+    /* CONTACT SECTION */
+    .contact-cards {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+    }
+
+    .contact-card-white {
+        padding: 1.5rem !important;
+        border-radius: 12px !important;
+    }
+
+    .contact-card-white h3 {
+        font-size: 1.2rem !important;
+    }
+
+    .contact-item p {
+        font-size: 0.9rem !important;
+    }
+
+    .cta-buttons-center {
+        flex-direction: column !important;
+        gap: 0.8rem !important;
+        padding: 0 1rem !important;
+    }
+
+    .btn-blue-solid,
+    .btn-blue-outline {
+        width: 100% !important;
+        justify-content: center !important;
+        padding: 0.9rem 1.5rem !important;
+    }
+
+    /* PILLARS */
+    .pillars-showcase {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 1rem !important;
+    }
+
+    .pillar-box {
+        padding: 1.2rem 1rem !important;
+    }
+
+    .pillar-box h4 {
+        font-size: 0.85rem !important;
+    }
+}
 </style>
 {% endblock %}
 
