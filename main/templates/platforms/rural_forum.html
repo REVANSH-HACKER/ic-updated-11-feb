@@ -876,6 +876,578 @@
         font-size: 2rem;
     }
 }
+
+/* ========== REF MOBILE RESPONSIVE ========== */
+@media (max-width: 767px) {
+
+    /* HERO SECTION - FULL SCREEN, PROFESSIONAL */
+    .ref-hero {
+        min-height: 100vh !important;
+        height: auto !important;
+        padding: 3rem 1rem 2rem 1rem !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    .hero-container {
+        padding: 0 0.5rem !important;
+        width: 100% !important;
+    }
+
+    /* Hero layout - STACKED VERTICALLY */
+    .ref-hero .hero-container > div:first-child {
+        flex-direction: column !important;
+        gap: 0.5cm !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+    }
+
+    /* HIDE vertical separator on mobile */
+    .ref-hero div[style*="width: 2px"] {
+        display: none !important;
+    }
+
+    /* Logo - CENTERED, PROFESSIONAL SIZE */
+    .hero-logo {
+        max-width: 160px !important;
+        width: 160px !important;
+        margin: 0 auto 1rem auto !important;
+    }
+
+    .hero-logo img {
+        max-width: 160px !important;
+        width: 160px !important;
+    }
+
+    /* Title - PROFESSIONAL */
+    .hero-title-container h1 {
+        font-size: 3.5rem !important;
+        text-align: center !important;
+        line-height: 1.05 !important;
+        font-weight: 700 !important;
+    }
+
+    .hero-title-container h1 span {
+        display: block !important;
+    }
+
+    /* HIDE Tagline on mobile */
+    .hero-tagline-container {
+        display: none !important;
+    }
+
+    /* Hero content - centered */
+    .hero-content {
+        padding: 0 0.5rem !important;
+        text-align: center !important;
+    }
+
+    .hero-content p {
+        font-size: 1.1rem !important;
+        line-height: 1.5 !important;
+    }
+
+    .hero-badge {
+        margin-bottom: 0.5cm !important;
+    }
+
+    .hero-badge .badge-text {
+        font-size: 0.85rem !important;
+        padding: 0.4rem 1rem !important;
+    }
+
+    .btn-primary-ref {
+        padding: 1rem 2rem !important;
+        font-size: 1rem !important;
+    }
+
+    /* ALL SECTIONS - FULL SCREEN HEIGHT */
+    .ref-about,
+    .ref-vision,
+    .ref-themes,
+    .ref-future-pathways {
+        min-height: 100vh !important;
+        padding: 1.5rem 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+    }
+
+    .ref-section-container {
+        padding: 0 1rem !important;
+    }
+
+    /* SECTION HEADERS - PROFESSIONAL WEIGHT */
+    .ref-section-header {
+        margin-bottom: 1.5rem !important;
+    }
+
+    .ref-section-title {
+        font-size: 2rem !important;
+        font-weight: 600 !important;
+        margin-bottom: 0.3rem !important;
+    }
+
+    .ref-section-subtitle {
+        font-size: 0.95rem !important;
+        line-height: 1.4 !important;
+    }
+
+    /* ABOUT REF - HORIZONTAL SCROLL WITH PADDING */
+    .ref-about {
+        overflow: visible !important;
+    }
+
+    .ref-about-grid {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: scroll !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 12px !important;
+        padding: 0 1rem !important;
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+        margin: 0 !important;
+        width: 100% !important;
+    }
+
+    .ref-about-grid::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    .ref-about-card {
+        flex: 0 0 85vw !important;
+        min-width: 85vw !important;
+        max-width: 85vw !important;
+        scroll-snap-align: start !important;
+        height: 50vh !important;
+        border-radius: 16px !important;
+        position: relative !important;
+        overflow: hidden !important;
+    }
+
+    /* IMAGE COVER PROPERLY */
+    .ref-about-card .ref-card-image {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .ref-about-card .ref-card-image img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+    }
+
+    .ref-about-card .ref-card-overlay {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 50%, transparent 100%) !important;
+    }
+
+    .ref-about-card .ref-card-content {
+        position: absolute !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        padding: 1.5rem !important;
+        z-index: 2 !important;
+    }
+
+    .ref-card-title {
+        font-size: 1.4rem !important;
+        font-weight: 600 !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    .ref-card-description {
+        font-size: 0.95rem !important;
+        line-height: 1.5 !important;
+    }
+
+    /* STRATEGIC PILLARS - HORIZONTAL SCROLL WITH PADDING */
+    .ref-themes {
+        overflow: visible !important;
+    }
+
+    .ref-themes-grid {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: scroll !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 12px !important;
+        padding: 0 1rem !important;
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+        margin: 0 !important;
+        width: 100% !important;
+    }
+
+    .ref-themes-grid::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    .ref-theme-card {
+        flex: 0 0 85vw !important;
+        min-width: 85vw !important;
+        max-width: 85vw !important;
+        scroll-snap-align: start !important;
+        aspect-ratio: auto !important;
+        height: 50vh !important;
+        border-radius: 16px !important;
+    }
+
+    .ref-theme-title {
+        font-size: 1.4rem !important;
+        font-weight: 600 !important;
+    }
+
+    .ref-theme-description {
+        font-size: 0.95rem !important;
+        line-height: 1.5 !important;
+    }
+
+    /* FOCUS SECTORS / PATHWAYS - HORIZONTAL SCROLL WITH PADDING */
+    .ref-future-pathways {
+        overflow: visible !important;
+    }
+
+    .ref-pathways-scroll-container {
+        overflow: visible !important;
+        width: 100% !important;
+        margin-left: 0 !important;
+        padding: 0 !important;
+    }
+
+    .ref-pathways-grid {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: scroll !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 12px !important;
+        padding: 0 1rem !important;
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .ref-pathways-grid::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    .ref-pathway-card {
+        flex: 0 0 85vw !important;
+        min-width: 85vw !important;
+        max-width: 85vw !important;
+        width: 85vw !important;
+        scroll-snap-align: start !important;
+        border-radius: 16px !important;
+        min-height: 55vh !important;
+        height: 55vh !important;
+        margin: 0 !important;
+        padding: 1.5rem !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+    }
+
+    .ref-pathway-number {
+        font-size: 2rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    .ref-pathway-title {
+        font-size: 1.5rem !important;
+        font-weight: 600 !important;
+        margin-bottom: 1rem !important;
+    }
+
+    .ref-pathway-description {
+        font-size: 1rem !important;
+        line-height: 1.6 !important;
+    }
+
+    .ref-pathway-description p {
+        margin-bottom: 0.6rem !important;
+    }
+
+    /* VISION SECTION - STACK, FULL SCREEN */
+    .ref-vision {
+        min-height: 100vh !important;
+        padding: 2rem 0 !important;
+    }
+
+    .ref-vision-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 1.5rem !important;
+    }
+
+    .ref-vision-heading,
+    .ref-vision-highlight {
+        font-size: 1.6rem !important;
+        line-height: 1.3 !important;
+    }
+
+    .ref-vision-description p {
+        font-size: 1rem !important;
+        line-height: 1.5 !important;
+        margin-bottom: 1rem !important;
+    }
+
+    .ref-vision-pillars {
+        flex-wrap: wrap !important;
+        gap: 0.5rem !important;
+        justify-content: center !important;
+    }
+
+    .ref-pillar {
+        font-size: 0.8rem !important;
+        padding: 0.4rem 0.8rem !important;
+    }
+
+    .ref-vision-img {
+        height: 200px !important;
+    }
+
+    /* OUR KEY DRIVERS - SINGLE LINE HORIZONTAL SWIPE */
+    .forum-news-section {
+        padding: 2rem 0 !important;
+        overflow: visible !important;
+    }
+
+    .forum-header {
+        margin-bottom: 1.5rem !important;
+        padding: 0 1rem !important;
+    }
+
+    .forum-title {
+        font-size: 2rem !important;
+        font-weight: 600 !important;
+    }
+
+    /* HIDE second grid on mobile - use single row */
+    .news-grid-bottom {
+        display: none !important;
+    }
+
+    /* Single horizontal scroll */
+    .news-grid-container {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: scroll !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 12px !important;
+        margin: 0 !important;
+        padding: 0 1rem !important;
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+        width: 100% !important;
+    }
+
+    .news-grid-container::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    /* Cards with padding - 85vw shows peek of next */
+    .news-card-featured,
+    .news-card {
+        flex: 0 0 85vw !important;
+        min-width: 85vw !important;
+        max-width: 85vw !important;
+        min-height: 45vh !important;
+        height: 45vh !important;
+        padding: 1.2rem !important;
+        scroll-snap-align: start !important;
+        border-radius: 16px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+    }
+
+    .news-card-featured h3,
+    .news-card h3 {
+        font-size: 1.3rem !important;
+        line-height: 1.3 !important;
+        margin-bottom: 0.5rem !important;
+        font-weight: 600 !important;
+    }
+
+    .news-card-featured p,
+    .news-card p {
+        font-size: 0.9rem !important;
+        line-height: 1.4 !important;
+        display: -webkit-box !important;
+        -webkit-line-clamp: 3 !important;
+        -webkit-box-orient: vertical !important;
+        overflow: hidden !important;
+    }
+
+    /* CTA SECTION */
+    .cta-section {
+        padding: 2.5rem 0 !important;
+    }
+
+    .cta-title {
+        font-size: 1.8rem !important;
+        font-weight: 500 !important;
+    }
+
+    .cta-buttons {
+        flex-direction: column !important;
+        gap: 0.75rem !important;
+        align-items: center !important;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 80% !important;
+        text-align: center !important;
+        padding: 0.9rem 1.5rem !important;
+    }
+
+    /* REF AT GLANCE - FULL MOBILE OPTIMIZATION */
+    .ref-at-glance {
+        min-height: auto !important;
+        padding: 2rem 0 !important;
+    }
+
+    .ref-glance-container {
+        padding: 0 1rem !important;
+        gap: 1.5rem !important;
+    }
+
+    .ref-glance-title {
+        font-size: 2rem !important;
+        font-weight: 500 !important;
+    }
+
+    .ref-glance-carousel {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+    }
+
+    .ref-carousel-images {
+        height: 280px !important;
+        max-width: 100% !important;
+        order: -1 !important;
+    }
+
+    .ref-carousel-content {
+        text-align: center !important;
+        padding: 1rem 0 !important;
+    }
+
+    .ref-carousel-label {
+        font-size: 0.75rem !important;
+        padding: 0.4rem 0.8rem !important;
+        margin-bottom: 1rem !important;
+    }
+
+    .ref-carousel-title {
+        font-size: 1.4rem !important;
+        font-weight: 500 !important;
+        margin-bottom: 0.8rem !important;
+    }
+
+    .ref-carousel-description {
+        font-size: 0.95rem !important;
+        line-height: 1.5 !important;
+        margin-bottom: 1.5rem !important;
+    }
+
+    .ref-carousel-nav {
+        justify-content: center !important;
+    }
+
+    .ref-carousel-arrow {
+        width: 40px !important;
+        height: 40px !important;
+    }
+
+    /* PARTNERS & REPORTS BANDS */
+    .ref-glance-bands {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+    }
+
+    .ref-band {
+        padding: 1rem !important;
+    }
+
+    .ref-band-title {
+        font-size: 0.9rem !important;
+    }
+
+    .ref-partner-logos {
+        gap: 0.75rem !important;
+        justify-content: center !important;
+    }
+
+    .ref-partner-logo-item {
+        padding: 0.5rem !important;
+        min-width: 80px !important;
+    }
+
+    .ref-partner-logo-img {
+        height: 45px !important;
+        padding: 4px !important;
+    }
+
+    .ref-partner-name {
+        font-size: 0.65rem !important;
+    }
+
+    .ref-report-covers {
+        gap: 0.5rem !important;
+        min-height: 120px !important;
+    }
+
+    .ref-report-cover {
+        width: 75px !important;
+        height: 100px !important;
+    }
+
+    .ref-report-title-text {
+        font-size: 0.6rem !important;
+    }
+
+    .ref-carousel-description {
+        font-size: 0.95rem !important;
+    }
+
+    /* PARTNER LOGOS - SMALLER */
+    .ref-partner-logo-img {
+        height: 50px !important;
+        padding: 4px !important;
+    }
+
+    .ref-partner-name {
+        font-size: 0.7rem !important;
+    }
+
+    /* REPORT COVERS - SMALLER */
+    .ref-report-cover {
+        width: 80px !important;
+        height: 110px !important;
+    }
+
+    .ref-report-title-text {
+        font-size: 0.65rem !important;
+    }
+}
 </style>
 {% endblock %}
 
@@ -1571,117 +2143,9 @@
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer id="footer" class="footer">
-        <div class="footer-container">
-            <div class="footer-content">
-                <!-- Main Footer Content -->
-                <div class="footer-grid">
-                    <!-- Brand Section -->
-                    <div class="footer-brand">
-                        <div class="footer-logo">
-                            <img src="{% static 'media/images/logos/logo.f2f560e4aeab7960f1a0.png' %}" alt="India Chamber" class="footer-logo-img">
-                        </div>
-                        <p class="footer-description">
-                            India Chamber of Commerce - Building bridges between Indian enterprise and global opportunities through innovative business platforms and strategic partnerships.
-                        </p>
-                        <div class="footer-social">
-                            <a href="#" class="social-link" aria-label="LinkedIn">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                                    <rect x="2" y="9" width="4" height="12"></rect>
-                                    <circle cx="4" cy="4" r="2"></circle>
-                                </svg>
-                            </a>
-                            <a href="#" class="social-link" aria-label="Twitter">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
-                                </svg>
-                            </a>
-                            <a href="#" class="social-link" aria-label="Facebook">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                                </svg>
-                            </a>
-                            <a href="#" class="social-link" aria-label="YouTube">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
-                                    <polygon points="9.75,15.02 15.5,11.75 9.75,8.48"></polygon>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
+{% endblock %}
 
-                    <!-- Quick Links -->
-                    <div class="footer-section">
-                        <h3 class="footer-title">Quick Links</h3>
-                        <ul class="footer-links">
-                            <li><a href="/about/" class="footer-link">About Us</a></li>
-                            <li><a href="/platforms/" class="footer-link">Business Platforms</a></li>
-                            <li><a href="/programs/" class="footer-link">Programs</a></li>
-                            <li><a href="/services/" class="footer-link">Services</a></li>
-                            <li><a href="/events/" class="footer-link">Events</a></li>
-                        </ul>
-                    </div>
-
-                    <!-- Services -->
-                    <div class="footer-section">
-                        <h3 class="footer-title">Services</h3>
-                        <ul class="footer-links">
-                            <li><a href="/platforms/policy-advocacy/" class="footer-link">Policy Advocacy</a></li>
-                            <li><a href="/platforms/trade-services/" class="footer-link">Trade Services</a></li>
-                            <li><a href="/platforms/investment-promotion/" class="footer-link">Investment Promotion</a></li>
-                            <li><a href="/platforms/export-promotion/" class="footer-link">Export Promotion</a></li>
-                            <li><a href="/member-directory/" class="footer-link">Member Directory</a></li>
-                        </ul>
-                    </div>
-
-                    <!-- Contact Info -->
-                    <div class="footer-section">
-                        <h3 class="footer-title">Contact Info</h3>
-                        <div class="footer-contact">
-                            <div class="contact-item">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                    <circle cx="12" cy="10" r="3"></circle>
-                                </svg>
-                                <span>New Delhi, India</span>
-                            </div>
-                            <div class="contact-item">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                                </svg>
-                                <span>+91 11 2573 8750</span>
-                            </div>
-                            <div class="contact-item">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                                    <polyline points="22,6 12,13 2,6"></polyline>
-                                </svg>
-                                <span>info@ichamber.org</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Bottom Section -->
-                <div class="footer-bottom">
-                    <div class="footer-bottom-content">
-                        <p class="footer-copyright">
-                            © 2024 India Chamber of Commerce. All rights reserved.
-                        </p>
-                        <div class="footer-legal">
-                            <a href="#" class="legal-link">Privacy Policy</a>
-                            <a href="#" class="legal-link">Terms of Service</a>
-                            <a href="#" class="legal-link">Cookie Policy</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Scripts -->
+{% block extra_js %}
     <script src="/static/assets/js/main.js"></script>
     <script src="/static/assets/js/rural-economic-forum.js"></script>
 
@@ -2052,6 +2516,4 @@ function initImageGallery() {
     });
 }
     </script>
-</body>
-</html>
 {% endblock %}

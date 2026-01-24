@@ -1,0 +1,434 @@
+# India Chamber Project - Complete Context Document
+
+**Last Updated:** November 9, 2025
+**Project Location:** `D:\IC-\main`
+**Django Version:** 5.2.6
+**Python Version:** 3.x
+
+---
+
+## PROJECT OVERVIEW
+
+**India Chamber** is a Django-based website for the India Chamber organization. It features:
+- Multiple platforms (India Investor Hub, India Health Dialogue, Rural Economic Forum, etc.)
+- Strategic Agendas section
+- Event management and registration
+- Centers in different countries
+- Programs and initiatives
+- Contact forms and email functionality
+
+**Live Server:** Currently running on `http://127.0.0.1:8080/`
+
+---
+
+## PROJECT STRUCTURE
+
+```
+D:\IC-\main/
+├── core/                  # Main Django project settings
+│   ├── settings.py       # Project configuration
+│   └── urls.py           # Root URL configuration
+├── platforms/            # Platforms app
+│   ├── models.py        # REFRegistration, REFSummit models
+│   ├── views.py         # Platform views
+│   ├── urls.py          # Platform URLs
+│   └── templates/       # Platform templates
+├── programs/             # Programs app
+│   ├── views.py
+│   ├── urls.py
+│   └── templates/
+├── centers/              # Centers app (Germany, Russia, Singapore, UAE, USA)
+├── events/               # Events app
+├── app/                  # Main app
+│   ├── forms.py         # REFRegistrationForm, ContactForm
+│   └── views.py         # Main views
+├── authentication/       # Auth app with email utilities
+│   └── email_utils.py   # Email sending functions
+├── templates/
+│   ├── base.html        # Base template
+│   ├── pages/
+│   │   └── index.html   # Homepage with Leading Voices
+│   └── platforms/       # Platform-specific templates
+├── static/
+│   └── assets/
+│       ├── css/         # Stylesheets
+│       ├── js/          # JavaScript files
+│       ├── images/      # Image assets
+│       └── videos/      # Video files (Leading Voices)
+└── staticfiles/         # Collected static files (via collectstatic)
+```
+
+---
+
+## RECENT WORK COMPLETED (Last 3 Days)
+
+### Session 1: Leading Voices Section
+**Goal:** Make Leading Voices videos visible on homepage
+
+**Changes Made:**
+1. Updated `templates/pages/index.html`:
+   - Made all 7 Leading Voices video cards visible
+   - Applied full-bleed video overlay styling
+   - Videos now overlay entire card with dark gradient
+   - Removed category badges and titles as requested
+
+2. **Speaker Information Updated:**
+   - Video 1: H.H. Pujya Swami Chidanand Saraswatiji
+   - Video 2: Bertrand Badré
+   - Video 3: Hubert François (Secretary General, Indo-European Digital Federation)
+   - Video 4: Romain Faroux (was incorrectly assigned, now corrected)
+   - Video 5: Narayan Rane
+   - Video 6: Giriraj Singh (Union Cabinet Minister of Textiles)
+   - Video 7: Nitin Pangotra
+
+3. **Cover Images Updated:**
+   - Giriraj Singh: `giriraj-sir-cover.jpg` (from webp base64)
+   - Nitin Pangotra: `nitin-sir-cover.jpg` (from PNG)
+
+4. **Avatar Images Created:**
+   Created 7 circular avatar images (200x200px) from cover photos:
+   - `swami-ji-avatar.jpg`
+   - `speaker-video2-avatar.jpg`
+   - `speaker-video3-avatar.jpg`
+   - `speaker-video4-avatar.jpg`
+   - `rane-sir-avatar.jpg`
+   - `giriraj-sir-avatar.jpg`
+   - `nitin-sir-avatar.jpg`
+
+**Files Modified:**
+- `templates/pages/index.html` (lines 680-850+)
+- Created/Updated 9 image files in `static/assets/images/`
+
+---
+
+### Session 2: Duplicate Code Cleanup & India Health Dialogue
+
+**Issues Found:**
+1. 7 unused template files from disabled modules
+2. Duplicate code for same pages
+3. Broken views referencing non-existent templates
+
+**Actions Taken:**
+
+1. **Removed Unused Templates:**
+   - `templates/education/list.html`
+   - `templates/media_center/list.html`
+   - `templates/member_directory/list.html`
+   - `templates/publications/list.html`
+   - `templates/rural_policy/list.html`
+   - `templates/services/list.html`
+   - `templates/stories/list.html`
+
+2. **India Health Dialogue Page:**
+   - User wanted v2 version of IHD page
+   - Discovered original at `platforms/templates/platforms/health_dialogue_v2.html`
+   - Copied to correct location: `templates/platforms/health_dialogue_v2.html`
+   - Removed old `health_dialogue()` view
+   - Updated URLs to only use v2
+   - File size: 46KB
+
+3. **Files Removed/Cleaned:**
+   - Old `india_health_dialogue.html` (58KB)
+   - Broken views that referenced non-existent templates
+   - Duplicate entrepreneurship template
+
+**Files Modified:**
+- `platforms/views.py` - Removed old health_dialogue view
+- `platforms/urls.py` - Updated to v2 only
+- `core/urls.py` - Redirect points to v2
+
+---
+
+### Session 3: Strategic Agendas Content Update
+
+**Goal:** Update all Strategic Agenda pages with new content and structure
+
+**Changes Made:**
+
+1. **Removed Pages:**
+   - EXIM Initiative (view, URL, template)
+   - Healthcare (view, URL, template)
+
+2. **Created New Page:**
+   - **Global Trade and Commerce** (`platforms/global_trade.html`)
+   - URL: `/platforms/global-trade/`
+   - View: `global_trade()`
+
+3. **Updated All Strategic Agenda Pages** (Same structure as Brand India):
+
+   **a) Brand India** (`/platforms/brand-india/`)
+   - 6 agenda items updated with user-provided content
+   - ON THE AGENDA section
+   - Impact cards section
+
+   **b) Innovation** (`/platforms/innovation/`)
+   - 8 agenda items
+   - Focus: Innovation ecosystem, startups, R&D
+
+   **c) Entrepreneurship** (`/programs/entrepreneurship/`)
+   - 2 agenda items
+   - Focus: Government-Industry-Academia alliance
+
+   **d) Global Trade and Commerce** (`/platforms/global-trade/`) **[NEW]**
+   - 3 agenda items
+   - Focus: Economic convergence, business ecosystem
+
+   **e) Investments** (`/platforms/investments/`)
+   - 3 agenda items
+   - Focus: Investment climate, opportunity reports
+
+   **f) Sustainability** (`/platforms/sustainability/`)
+   - 4 agenda items
+   - Focus: Green economy, circular economy
+
+**All pages now have:**
+- Enhanced hero section with title and description
+- "ON THE AGENDA" section with numbered items
+- Impact cards section with icons
+- Consistent structure and styling
+
+**Files Modified:**
+- `platforms/views.py` - Added global_trade view, removed exim/healthcare
+- `platforms/urls.py` - Updated URL patterns
+- Created 5 new template files
+- Updated 1 existing template (brand_india.html)
+
+---
+
+### Session 4: Strategic Agenda Images Update
+
+**Goal:** Replace strategic agenda card images with photos from "best photos" folder
+
+**Source Images:** `D:\IC-\best photos\` (9 photos total)
+
+**Images Created & Deployed:**
+
+1. **Homepage Strategic Agenda Cards** (`templates/pages/index.html`):
+   - `brand-india-earth.jpg` - Earth from space (Building Brand India)
+   - `innovation-ideas.jpg` - Two heads with lightbulbs (Innovation)
+   - `entrepreneurship-innovation.jpg` - Hand holding network lightbulb (Entrepreneurship)
+   - `global-trade-network.jpg` - Digital globe with binary (Global Trade)
+   - `investments-network.jpg` - Network globe at sunset (Investments)
+   - `sustainability-care.jpg` - Hands protecting heart (Sustainability)
+
+2. **India Health Dialogue Key Pillars** (`templates/platforms/health_dialogue_v2.html`):
+   - `innovation-ideas.jpg` - Government & Policy Leadership
+   - `entrepreneurship-innovation.jpg` - Industry & Enterprises
+   - `technology-innovation.jpg` - Technology & Innovation Network
+   - `research-lab.jpg` - Academic & Research Institutions
+   - `medical-technology.jpg` - Healthcare Leaders & Experts
+   - `investments-network.jpg` - Investors & Financial Institutions
+
+**Files Deployed:**
+- 6 images to `static/assets/images/`
+- 3 images to `static/assets/images/ihd/`
+- Total: 9 files deployed via `collectstatic`
+
+**Files Modified:**
+- `templates/pages/index.html` (lines 196-295) - Strategic Agenda cards
+- `templates/platforms/health_dialogue_v2.html` (lines 1145-1187) - Key Pillars
+
+---
+
+## CURRENT STRATEGIC AGENDAS (6 Total)
+
+| # | Name | URL | Template | Status |
+|---|------|-----|----------|--------|
+| 1 | Building Brand India | `/platforms/brand-india/` | `platforms/brand_india.html` | ✅ Complete |
+| 2 | Innovation | `/platforms/innovation/` | `platforms/innovation.html` | ✅ Complete |
+| 3 | Entrepreneurship | `/programs/entrepreneurship/` | `programs/entrepreneurship.html` | ✅ Complete |
+| 4 | Global Trade and Commerce | `/platforms/global-trade/` | `platforms/global_trade.html` | ✅ Complete |
+| 5 | Investments | `/platforms/investments/` | `platforms/investments.html` | ✅ Complete |
+| 6 | Sustainability | `/platforms/sustainability/` | `platforms/sustainability.html` | ✅ Complete |
+
+---
+
+## KEY FILES & THEIR PURPOSE
+
+### Settings & Configuration
+- **`core/settings.py`** - Main settings, DEBUG=True, ALLOWED_HOSTS, INSTALLED_APPS
+- **`core/urls.py`** - Root URLs, includes all app URLs, redirects
+
+### Models
+- **`platforms/models.py`**:
+  - `REFSummit` - Rural Economic Forum summit details
+  - `REFRegistration` - Registration submissions for REF 2026
+
+### Forms
+- **`app/forms.py`**:
+  - `REFRegistrationForm` - REF 2026 registration form
+  - `ContactForm` - Contact page form
+
+### Email
+- **`authentication/email_utils.py`**:
+  - `send_ref_registration_user_email()` - Confirmation to user
+  - `send_ref_registration_admin_email()` - Notification to admin
+
+### Templates
+- **`templates/base.html`** - Base template with navbar, footer
+- **`templates/pages/index.html`** - Homepage with:
+  - Leading Voices section (7 videos)
+  - How We Derive Impact tabs
+  - Strategic Agendas cards
+- **`templates/platforms/health_dialogue_v2.html`** - IHD page (46KB)
+
+### Static Files
+- **CSS:** `static/assets/css/` - All stylesheets
+- **Images:** `static/assets/images/` - All images including avatars, covers
+- **Videos:** `static/videos/` - Leading Voices MP4 files
+- **Deployed:** `staticfiles/` - Collected static files
+
+---
+
+## DEPLOYMENT PREPARATION (PENDING)
+
+**Current State:** Project runs locally on Django development server
+
+**Next Steps for Render.com Deployment:**
+
+### Files Needed (Not Created Yet):
+1. `requirements.txt` - Python dependencies list
+2. `render.yaml` - Render configuration
+3. `build.sh` - Build/deployment script
+4. `.env.production` - Production environment variables
+5. Updated `settings.py` - Production settings
+
+### Changes Needed:
+1. Database migration from SQLite to PostgreSQL
+2. Environment variables setup
+3. Static files configuration (WhiteNoise already installed)
+4. ALLOWED_HOSTS update
+5. DEBUG = False for production
+6. SECRET_KEY from environment
+
+### Manual Steps Required (User):
+1. Create GitHub account (if not exists)
+2. Push code to GitHub
+3. Create Render.com account
+4. Connect GitHub repo to Render
+5. Configure environment variables
+6. Update GoDaddy DNS settings
+
+---
+
+## IMPORTANT NOTES
+
+### Email Configuration
+- Uses Django's email backend
+- Settings in `core/settings.py`
+- SMTP configuration required for production
+- Test emails sent for REF registration
+
+### Static Files
+- WhiteNoise middleware installed
+- `collectstatic` deploys to `staticfiles/`
+- Development: Django serves static files
+- Production: WhiteNoise will serve
+
+### Database
+- Current: SQLite (`db.sqlite3`)
+- Contains REF registrations and summit data
+- Production: Will need PostgreSQL migration
+
+### Videos
+- Located in `static/videos/`
+- 7 Leading Voices MP4 files
+- Also in `staticfiles/videos/` after collectstatic
+
+---
+
+## COMMON COMMANDS
+
+```bash
+# Run development server
+cd "D:\IC-\main"
+python manage.py runserver 127.0.0.1:8080
+
+# Collect static files
+python manage.py collectstatic --noinput
+
+# Make migrations
+python manage.py makemigrations
+
+# Apply migrations
+python manage.py migrate
+
+# Create superuser
+python manage.py createsuperuser
+```
+
+---
+
+## KNOWN ISSUES & SOLUTIONS
+
+### Issue: NoReverseMatch for URLs
+**Solution:** Check that URL name exists in urls.py and namespace is correct
+
+### Issue: Static files not loading
+**Solution:** Run `collectstatic` command
+
+### Issue: Template not found
+**Solution:** Check template path and app INSTALLED_APPS
+
+---
+
+## USER PREFERENCES & REQUIREMENTS
+
+1. **User speaks Hindi/Hinglish** - Responds well to Hindi mixed with English
+2. **Wants automatic solutions** - Prefers minimal manual intervention
+3. **Brand consistency** - All strategic pages should have same structure
+4. **Image quality** - Uses provided "best photos" for professional look
+5. **Content accuracy** - Specific speaker names and designations must be exact
+
+---
+
+## NEXT ACTIONS IF CHAT CRASHES
+
+1. **Read this file completely** - Understand all work done
+2. **Check current project state:**
+   ```bash
+   cd "D:\IC-\main"
+   python manage.py runserver 127.0.0.1:8080
+   ```
+3. **Verify recent changes:**
+   - Check homepage `/` - Leading Voices should be visible
+   - Check `/platforms/brand-india/` - Should have new structure
+   - Check `/platforms/health_dialogue_v2.html` - IHD page
+   - Check strategic agendas - All 6 should work
+
+4. **If deployment needed:**
+   - Start from "DEPLOYMENT PREPARATION" section above
+   - Ask user for domain name
+   - Create necessary deployment files
+
+5. **Communication style:**
+   - Use Hindi/Hinglish mix
+   - Be direct and action-oriented
+   - Minimize questions, maximize doing
+   - Use "bhai" casually
+
+---
+
+## PROJECT BACKUP INFO
+
+**Backup Location:** Will be created in next step
+**Backup Contents:**
+- All source code
+- Database file
+- Static files
+- This context document
+
+---
+
+## CONTACT & DOMAIN INFO
+
+**Domain Provider:** GoDaddy
+**Current Hosting:** GoDaddy Website Builder (incompatible with Django)
+**Target Deployment:** Render.com (recommended)
+**Domain Name:** [TO BE PROVIDED BY USER]
+
+---
+
+**END OF CONTEXT DOCUMENT**
+
+*This document should enable any new Claude instance to understand the complete project state and continue work seamlessly.*

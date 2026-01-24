@@ -1670,3 +1670,355 @@ body {
     color: var(--wef-blue) !important;
     background-color: var(--wef-navy-light) !important;
 }
+
+/* ========================================
+   MOBILE RESPONSIVE - PROFESSIONAL WEF STYLE
+   ======================================== */
+@media (max-width: 767px) {
+
+    /* HERO SECTION - LOGO ON TOP, CENTERED */
+    .pof-hero {
+        min-height: 100vh !important;
+        padding: 2rem 1rem !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    .pof-hero .hero-container {
+        padding: 0 0.5rem !important;
+        width: 100% !important;
+    }
+
+    /* Stack logo and title vertically */
+    .pof-hero .hero-container > div:first-child {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 1rem !important;
+    }
+
+    /* Logo on top - centered */
+    .pof-hero .hero-logo {
+        margin: 0 auto 1rem auto !important;
+        width: 160px !important;
+    }
+
+    .pof-hero .hero-logo img {
+        width: 160px !important;
+        height: auto !important;
+    }
+
+    /* Title centered below logo */
+    .pof-hero .hero-title-container {
+        text-align: center !important;
+    }
+
+    .pof-hero .hero-title-container h1 {
+        font-size: 3rem !important;
+        text-align: center !important;
+        line-height: 1.1 !important;
+    }
+
+    .pof-hero .hero-title-container h1 span {
+        display: block !important;
+        text-align: center !important;
+    }
+
+    /* Hero content */
+    .pof-hero .hero-content {
+        text-align: center !important;
+        padding: 0 0.5rem !important;
+    }
+
+    .pof-hero .hero-badge {
+        margin-bottom: 1rem !important;
+    }
+
+    .pof-hero .hero-badge .badge-text {
+        font-size: 0.8rem !important;
+        padding: 0.4rem 1rem !important;
+    }
+
+    .pof-hero .hero-description {
+        font-size: 1.2rem !important;
+        margin-bottom: 1rem !important;
+        text-align: center !important;
+    }
+
+    .pof-hero .detailed-description p {
+        font-size: 0.95rem !important;
+        line-height: 1.5 !important;
+    }
+
+    .pof-hero .hero-actions {
+        flex-direction: column !important;
+        gap: 1rem !important;
+        margin-bottom: 2rem !important;
+        align-items: center !important;
+    }
+
+    .pof-hero .btn-primary-future,
+    .pof-hero .btn-outline-future {
+        width: 100% !important;
+        padding: 0.9rem 1.5rem !important;
+        font-size: 0.95rem !important;
+        text-align: center !important;
+    }
+
+    /* ALL SECTIONS - PROPER SPACING */
+    .wef-section-grey-light,
+    .wef-section-navy-light,
+    .wef-section-navy-dark,
+    .vision-mission-section,
+    .strategic-agenda-section,
+    .features-section,
+    .ecosystem-section {
+        padding: 2.5rem 0 !important;
+        min-height: auto !important;
+    }
+
+    .wef-section-container,
+    .container {
+        padding: 0 1rem !important;
+    }
+
+    /* SECTION HEADERS */
+    .wef-section-header,
+    .section-header {
+        margin-bottom: 1.5rem !important;
+    }
+
+    .wef-heading-2,
+    .section-title {
+        font-size: 1.8rem !important;
+        font-weight: 600 !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    .wef-subtitle,
+    .section-subtitle {
+        font-size: 0.95rem !important;
+        line-height: 1.4 !important;
+    }
+
+    /* VISION & MISSION - HORIZONTAL SCROLL */
+    .vision-mission-section .wef-section-container {
+        padding: 0 !important;
+    }
+
+    .vision-mission-section .wef-section-header {
+        padding: 0 1rem !important;
+    }
+
+    .vision-mission-section .wef-card-grey {
+        margin: 0 1rem 1rem 1rem !important;
+    }
+
+    .wef-card-grey,
+    .wef-card-navy {
+        padding: 1.5rem !important;
+        border-radius: 16px !important;
+    }
+
+    .wef-card-header {
+        margin-bottom: 1rem !important;
+    }
+
+    .wef-card-title {
+        font-size: 1.3rem !important;
+    }
+
+    .wef-card-text {
+        font-size: 0.95rem !important;
+        line-height: 1.5 !important;
+    }
+
+    .wef-mission-list {
+        font-size: 0.9rem !important;
+    }
+
+    .wef-mission-list li {
+        margin-bottom: 0.5rem !important;
+    }
+
+    /* STRATEGIC AGENDA - HORIZONTAL SCROLL */
+    .strategic-agenda-section .wef-section-container {
+        padding: 0 !important;
+    }
+
+    .strategic-agenda-section .wef-section-header {
+        padding: 0 1rem !important;
+    }
+
+    .agenda-grid {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: scroll !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 12px !important;
+        padding: 0 1rem !important;
+        margin-top: 1.5rem !important;
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+    }
+
+    .agenda-grid::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    .agenda-grid .wef-card-navy,
+    .agenda-grid > div {
+        flex: 0 0 85vw !important;
+        min-width: 85vw !important;
+        max-width: 85vw !important;
+        scroll-snap-align: start !important;
+        border-radius: 16px !important;
+    }
+
+    .agenda-grid .agenda-image,
+    .agenda-image {
+        height: 180px !important;
+        margin-bottom: 0 !important;
+    }
+
+    .agenda-content {
+        padding: 1.2rem !important;
+    }
+
+    .agenda-title {
+        font-size: 1.2rem !important;
+        margin-bottom: 0.8rem !important;
+    }
+
+    .agenda-description {
+        font-size: 0.9rem !important;
+        line-height: 1.5 !important;
+    }
+
+    /* KEY FEATURES - HORIZONTAL SCROLL */
+    .features-section .container {
+        padding: 0 !important;
+    }
+
+    .features-section .section-header {
+        padding: 0 1rem !important;
+    }
+
+    .features-grid {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: scroll !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 12px !important;
+        padding: 0 1rem !important;
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+    }
+
+    .features-grid::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    .feature-card {
+        flex: 0 0 85vw !important;
+        min-width: 85vw !important;
+        max-width: 85vw !important;
+        scroll-snap-align: start !important;
+        border-radius: 16px !important;
+        padding: 1.2rem !important;
+    }
+
+    .feature-image {
+        height: 150px !important;
+        margin-bottom: 1rem !important;
+        border-radius: 12px !important;
+    }
+
+    .feature-title {
+        font-size: 1.2rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    .feature-description {
+        font-size: 0.9rem !important;
+        line-height: 1.5 !important;
+    }
+
+    /* ECOSYSTEM SECTION */
+    .ecosystem-content {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+    }
+
+    .ecosystem-text {
+        text-align: left !important;
+    }
+
+    .ecosystem-title {
+        font-size: 1.8rem !important;
+        text-align: left !important;
+    }
+
+    .ecosystem-description {
+        font-size: 0.95rem !important;
+        text-align: left !important;
+    }
+
+    .ecosystem-description p {
+        margin-bottom: 1rem !important;
+        text-align: left !important;
+    }
+
+    .ecosystem-image img {
+        max-height: 250px !important;
+        object-fit: contain !important;
+    }
+
+    /* FOOTER - Same as home */
+    .main-footer {
+        padding: 2rem 1rem 1rem !important;
+    }
+
+    .main-footer .footer-content {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+    }
+
+    .main-footer .footer-section {
+        text-align: center !important;
+    }
+
+    .main-footer .footer-logo {
+        justify-content: center !important;
+        display: flex !important;
+    }
+
+    .main-footer .footer-description {
+        text-align: center !important;
+    }
+
+    .main-footer .footer-social {
+        justify-content: center !important;
+    }
+
+    .main-footer .footer-title {
+        text-align: center !important;
+    }
+
+    .main-footer .footer-links {
+        text-align: center !important;
+    }
+
+    .main-footer .footer-bottom {
+        padding-top: 1rem !important;
+        font-size: 0.85rem !important;
+    }
+
+    .main-footer .footer-bottom-content {
+        flex-direction: column !important;
+        gap: 0.5rem !important;
+    }
+}
