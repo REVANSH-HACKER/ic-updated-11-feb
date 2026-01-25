@@ -1,683 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Leadership and Governance - Rural Economic Forum</title>
-    <meta name="description" content="Meet the distinguished leadership of Rural Economic Forum - visionary leaders driving rural economic transformation and sustainable development across India.">
-    
-    <!-- CSS -->
-    {% load static %}<link rel="stylesheet" href="{% static 'assets/css/main.css' %}">
-    <link rel="stylesheet" href="{% static 'assets/css/components.css' %}">
-    <link rel="stylesheet" href="{% static 'assets/css/animations.css' %}">
-    <link rel="stylesheet" href="{% static 'assets/css/india-health-dialogue.css' %}">
-    
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <style>
-        /* Leadership and Governance Styles */
-        body {
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            padding: 0;
-            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #cbd5e1 100%);
-            color: #1e293b;
-        }
+{% extends 'base.html' %}
+{% load static %}
 
-        .header {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-        }
+{% block title %}Leadership and Governance - Rural Economic Forum{% endblock %}
 
-        .header-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+{% block meta_description %}Meet the distinguished leadership of Rural Economic Forum - visionary leaders driving rural economic transformation and sustainable development across India.{% endblock %}
 
-        .logo {
-            height: 50px;
-            width: auto;
-        }
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'assets/css/governance-professional.css' %}">
+{% endblock %}
 
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        .nav-link {
-            color: #64748b;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s ease;
-        }
-
-        .nav-link:hover,
-        .nav-link.active {
-            color: #3b82f6;
-        }
-
-        /* Hero Section with REF Branding */
-        .leadership-hero {
-            background: url('{% static 'assets/images/governance-hero-bg.jpg' %}') center/cover no-repeat;
-            padding: 6rem 0;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .leadership-hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('../assets/images/ref-blue-wave-bg.png') center/cover no-repeat;
-            opacity: 0.1;
-            z-index: 1;
-        }
-
-
-        /* Leadership Section */
-        .leadership-section {
-            background: #ffffff;
-            padding: 6rem 0;
-            position: relative;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 5rem;
-        }
-
-        .section-title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: #1e293b;
-            margin: 0 0 1rem;
-            text-align: center;
-        }
-
-        .section-subtitle {
-            font-size: 1.1rem;
-            color: #64748b;
-            max-width: 800px;
-            margin: 0 auto 4rem;
-            line-height: 1.6;
-            text-align: center;
-        }
-
-        /* Featured Officer - Nitin Pangrotra */
-        .featured-officer {
-            max-width: 1000px;
-            margin: 0 auto 6rem;
-            padding: 0 2rem;
-        }
-
-        .featured-officer-card {
-            background: #ffffff;
-            border: 1px solid rgba(59, 130, 246, 0.2);
-            border-radius: 16px;
-            overflow: hidden;
-            transition: all 0.4s ease;
-            position: relative;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
-            padding: 0;
-            margin: 0;
-        }
-
-        .featured-officer-card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(59, 130, 246, 0.4);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
-        }
-
-        .featured-officer-content {
-            display: grid;
-            grid-template-columns: auto 1fr;
-            gap: 0;
-            align-items: center;
-            height: 100%;
-        }
-
-        .featured-officer-image-container {
-            width: fit-content;
-            height: fit-content;
-            align-self: center;
-            position: relative;
-            overflow: hidden;
-            background: none;
-            border-radius: 0;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .featured-officer-image {
-            width: auto;
-            height: auto;
-            max-width: 320px;
-            max-height: 400px;
-            object-fit: contain;
-            object-position: center;
-            transition: all 0.4s ease;
-            opacity: 0.95;
-            display: block;
-            margin: 0;
-            padding: 0;
-            border: none;
-            outline: none;
-            border-radius: 8px;
-        }
-
-        .featured-officer-card:hover .featured-officer-image {
-            transform: scale(1.05);
-            opacity: 1;
-        }
-
-        .featured-officer-info {
-            padding: 3rem 3rem 3rem 3rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .featured-officer-name {
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: #1e293b;
-            margin: 0 0 0.5rem;
-            letter-spacing: 1px;
-        }
-
-        .featured-officer-title {
-            font-size: 1.1rem;
-            color: #3b82f6;
-            font-weight: 600;
-            margin: 0 0 1rem;
-            line-height: 1.4;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .featured-officer-description {
-            font-size: 1rem;
-            color: #64748b;
-            line-height: 1.7;
-            margin: 0 0 1.5rem 0;
-        }
-
-        .featured-officer-description p {
-            margin-bottom: 1rem;
-        }
-
-        .featured-officer-description p:last-child {
-            margin-bottom: 0;
-        }
-
-        .featured-officer-action {
-            margin-top: 2rem;
-        }
-
-        .learn-more-btn {
-            background: linear-gradient(135deg, #3b82f6, #60a5fa);
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-        }
-
-        .learn-more-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
-            background: linear-gradient(135deg, #2563eb, #3b82f6);
-        }
-
-        .learn-more-icon {
-            transition: transform 0.3s ease;
-        }
-
-        .learn-more-btn:hover .learn-more-icon {
-            transform: translateX(4px);
-        }
-
-        .featured-officer-divider {
-            width: 80px;
-            height: 3px;
-            background: linear-gradient(90deg, #3b82f6, #60a5fa);
-            margin: 1.5rem 0;
-            border-radius: 2px;
-        }
-
-        /* Leadership Grid - WEF Style */
-        .leadership-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2.5rem;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        /* MOBILE - VERTICAL STACK, ONE BY ONE */
-        @media (max-width: 767px) {
-            .leadership-grid {
-                display: flex !important;
-                flex-direction: column !important;
-                gap: 1rem !important;
-                padding: 0 1rem !important;
-                max-width: 100% !important;
-            }
-
-            .leadership-card {
-                width: 100% !important;
-                border-radius: 12px !important;
-            }
-
-            .leadership-image-container {
-                height: 250px !important;
-            }
-        }
-
-        .leadership-card {
-            background: #ffffff;
-            border: 1px solid rgba(226, 232, 240, 0.8);
-            border-radius: 12px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            position: relative;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-        }
-
-        .leadership-card:hover {
-            transform: translateY(-6px);
-            border-color: rgba(59, 130, 246, 0.3);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-        }
-
-        .leadership-image-container {
-            height: 280px;
-            position: relative;
-            overflow: hidden;
-            background: #f8fafc;
-        }
-
-
-        .leadership-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center center;
-            transition: all 0.3s ease;
-        }
-
-        .leadership-card:hover .leadership-image {
-            transform: scale(1.03);
-        }
-
-
-
-        .leadership-info {
-            padding: 1.5rem;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .leadership-name {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: #1e293b;
-            margin: 0 0 0.5rem;
-            line-height: 1.3;
-        }
-
-        .leadership-title {
-            font-size: 0.9rem;
-            color: #3b82f6;
-            font-weight: 500;
-            margin: 0 0 0.75rem;
-            line-height: 1.4;
-            text-transform: uppercase;
-            letter-spacing: 0.25px;
-        }
-
-        .leadership-divider {
-            width: 40px;
-            height: 1px;
-            background: #3b82f6;
-            margin: 0.75rem 0;
-            border-radius: 1px;
-        }
-
-        .leadership-description {
-            font-size: 0.85rem;
-            color: #64748b;
-            line-height: 1.5;
-            margin: 0;
-            flex: 1;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 1024px) {
-            .officers-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .hero-title {
-                font-size: 2.5rem;
-            }
-
-            .hero-stats {
-                flex-direction: column;
-                gap: 2rem;
-                align-items: center;
-            }
-
-            .featured-officer-content {
-                grid-template-columns: 1fr;
-                gap: 0;
-            }
-
-            .featured-officer-image-container {
-                height: 300px;
-                align-self: auto;
-            }
-
-            .featured-officer-info {
-                padding: 2rem;
-            }
-
-            .learn-more-btn {
-                padding: 10px 20px;
-                font-size: 0.9rem;
-            }
-
-            .featured-officer-name {
-                font-size: 2rem;
-            }
-
-            .officers-grid {
-                grid-template-columns: 1fr;
-                max-width: 400px;
-                margin: 0 auto;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .nav-links {
-                display: none;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero-title {
-                font-size: 2rem;
-            }
-
-            .officer-image-container {
-                height: 250px;
-            }
-
-            .officer-info {
-                padding: 1.5rem;
-            }
-        }
-
-        /* ========== MOBILE RESPONSIVE - PROFESSIONAL ========== */
-        @media (max-width: 767px) {
-
-            /* HERO - FULL SCREEN */
-            .leadership-hero {
-                min-height: 100vh !important;
-                padding: 2rem 1rem !important;
-                display: flex !important;
-                align-items: center !important;
-                justify-content: center !important;
-            }
-
-            .hero-content {
-                text-align: center !important;
-            }
-
-            .hero-badge {
-                margin-bottom: 1rem !important;
-            }
-
-            .badge-text {
-                font-size: 0.8rem !important;
-                padding: 0.4rem 1rem !important;
-            }
-
-            .hero-title {
-                font-size: 2.5rem !important;
-                line-height: 1.1 !important;
-            }
-
-            .title-line {
-                display: block !important;
-            }
-
-            .hero-description {
-                font-size: 1rem !important;
-                line-height: 1.5 !important;
-                padding: 0 0.5rem !important;
-            }
-
-            .hero-actions {
-                flex-direction: column !important;
-                gap: 0.8rem !important;
-                align-items: center !important;
-            }
-
-            .hero-actions .btn {
-                width: 80% !important;
-                text-align: center !important;
-            }
-
-            .scroll-indicator {
-                display: none !important;
-            }
-
-            /* SECTION HEADERS */
-            .section-header {
-                margin-bottom: 1.5rem !important;
-                padding: 0 1rem !important;
-            }
-
-            .section-title {
-                font-size: 1.8rem !important;
-                font-weight: 600 !important;
-            }
-
-            .section-subtitle {
-                font-size: 0.95rem !important;
-                line-height: 1.5 !important;
-                margin-bottom: 2rem !important;
-            }
-
-            /* FEATURED OFFICER - STACK VERTICALLY */
-            .featured-officer {
-                padding: 0 !important;
-                margin-bottom: 3rem !important;
-            }
-
-            .featured-officer-card {
-                border-radius: 0 !important;
-                margin: 0 !important;
-            }
-
-            .featured-officer-content {
-                grid-template-columns: 1fr !important;
-            }
-
-            .featured-officer-image-container {
-                height: auto !important;
-                max-height: 350px !important;
-            }
-
-            .featured-officer-image {
-                max-width: 100% !important;
-                max-height: 350px !important;
-                border-radius: 0 !important;
-            }
-
-            .featured-officer-info {
-                padding: 1.5rem !important;
-                text-align: center !important;
-            }
-
-            .featured-officer-name {
-                font-size: 1.6rem !important;
-            }
-
-            .featured-officer-title {
-                font-size: 0.95rem !important;
-            }
-
-            .featured-officer-divider {
-                margin: 1rem auto !important;
-            }
-
-            .learn-more-btn {
-                width: 100% !important;
-                justify-content: center !important;
-            }
-
-            /* LEADERSHIP GRID - VERTICAL STACK */
-            .leadership-section {
-                padding: 2rem 0 !important;
-            }
-
-            .leadership-info {
-                padding: 1.2rem !important;
-            }
-
-            .leadership-name {
-                font-size: 1.1rem !important;
-            }
-
-            .leadership-title {
-                font-size: 0.85rem !important;
-            }
-
-            .leadership-description {
-                font-size: 0.9rem !important;
-                line-height: 1.5 !important;
-            }
-
-            /* HEADER */
-            .header-container {
-                padding: 0.8rem 1rem !important;
-            }
-
-            .logo {
-                height: 40px !important;
-            }
-
-            .nav-links {
-                display: none !important;
-            }
-
-            /* FOOTER */
-            .footer {
-                padding: 2rem 1rem !important;
-            }
-
-            .footer-logo {
-                height: 50px !important;
-            }
-
-            .footer-text {
-                font-size: 0.9rem !important;
-            }
-        }
-
-        /* Footer */
-        .footer {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            padding: 4rem 0 2rem;
-        }
-
-        .footer-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            text-align: center;
-        }
-
-        .footer-logo {
-            height: 60px;
-            margin-bottom: 2rem;
-        }
-
-        .footer-text {
-            color: #cbd5e1;
-            max-width: 600px;
-            margin: 0 auto 2rem;
-            line-height: 1.6;
-        }
-
-        .footer-bottom {
-            border-top: 1px solid rgba(59, 130, 246, 0.2);
-            padding-top: 2rem;
-            margin-top: 2rem;
-            color: #94a3b8;
-            font-size: 0.9rem;
-        }
-    </style>
-</head>
-<body>
-    <!-- Header -->
-    <header class="header">
-        <div class="header-container">
-            <div class="logo-container">
-                <a href="/">
-                    <img src="{% static 'assets/images/ref-logo-symbol.png' %}" alt="Rural Economic Forum" class="logo">
-                </a>
-            </div>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="/" class="nav-link">Home</a></li>
-                    <li><a href="/about/" class="nav-link">About</a></li>
-                    <li><a href="/platforms/" class="nav-link">Platforms</a></li>
-                    <li><a href="/governance/" class="nav-link active">Leadership</a></li>
-                    <li><a href="/contact/" class="nav-link">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
+{% block content %}
     <!-- Hero Section - Leadership Design -->
     <section class="leadership-hero">
         <div class="hero-bg">
@@ -718,7 +50,7 @@
                     <!-- Enhanced CTA Buttons -->
                     <div class="hero-actions">
                         <a href="#leadership" class="btn btn-primary-health">Meet Our Leaders</a>
-                        <a href="/about/" class="btn btn-outline-health">Learn About Us</a>
+                        <a href="{% url 'about:list' %}" class="btn btn-outline-health">Learn About Us</a>
                     </div>
 
                 </div>
@@ -740,10 +72,10 @@
             <h2 class="section-title">Leadership and Governance</h2>
             <p class="section-subtitle">World-class leadership driving rural economic transformation through strategic vision, sustainable innovation, and comprehensive stakeholder engagement across India and beyond.</p>
         </div>
-        
+
         <!-- Featured Officer -->
         <div class="featured-officer">
-            <div class="featured-officer-card" onclick="window.location.href='/governance/nitin-pangrotra/'">
+            <div class="featured-officer-card" onclick="window.location.href='{% url 'governance:nitin_pangrotra' %}'">
                 <div class="featured-officer-content">
                     <div class="featured-officer-image-container">
                         <img src="{% static 'assets/images/nitin-pangrotra.png' %}" alt="Nitin Pangrotra" class="featured-officer-image" width="320" height="400" loading="lazy">
@@ -760,11 +92,11 @@
         <div class="section-header" style="margin-top: 5rem; margin-bottom: 3rem;">
             <h3 class="section-title" style="font-size: 2rem;">Board of Trustees & Strategic Leadership</h3>
         </div>
-        
+
         <div class="leadership-grid">
 
             <!-- Board Member: Chandeep Singh -->
-            <div class="leadership-card" onclick="window.location.href='/governance/chandeep-singh/'">
+            <div class="leadership-card" onclick="window.location.href='{% url 'governance:chandeep_singh' %}'">
                 <div class="leadership-image-container">
                     <img src="{% static 'assets/images/chandeep-singh.png' %}" alt="Chandeep Singh" class="leadership-image">
                 </div>
@@ -777,7 +109,7 @@
             </div>
 
             <!-- Board Member: Paras Arora -->
-            <div class="leadership-card" onclick="window.location.href='/governance/paras-arora/'">
+            <div class="leadership-card" onclick="window.location.href='{% url 'governance:paras_arora' %}'">
                 <div class="leadership-image-container">
                     <img src="{% static 'assets/images/paras-arora.png' %}" alt="Paras Arora" class="leadership-image">
                 </div>
@@ -790,7 +122,7 @@
             </div>
 
             <!-- Board Member: Dr. Sahajanand Prashad -->
-            <div class="leadership-card" onclick="window.location.href='/governance/dr-sahajanand-prashad/'">
+            <div class="leadership-card" onclick="window.location.href='{% url 'governance:dr_sahajanand_prashad' %}'">
                 <div class="leadership-image-container">
                     <img src="{% static 'assets/images/dr-sahajanand-parshad.png' %}" alt="Dr. Sahajanand Prashad" class="leadership-image">
                 </div>
@@ -803,7 +135,7 @@
             </div>
 
             <!-- Board Member: Dr. Ravinder Singh -->
-            <div class="leadership-card" onclick="window.location.href='/governance/dr-ravinder-singh/'">
+            <div class="leadership-card" onclick="window.location.href='{% url 'governance:dr_ravinder_singh' %}'">
                 <div class="leadership-image-container">
                     <img src="{% static 'assets/images/business_leaders.jpg' %}" alt="Dr. Ravinder Singh" class="leadership-image">
                 </div>
@@ -816,7 +148,7 @@
             </div>
 
             <!-- Board Member: Atul Dayal -->
-            <div class="leadership-card" onclick="window.location.href='/governance/atul-dayal/'">
+            <div class="leadership-card" onclick="window.location.href='{% url 'governance:atul_dayal' %}'">
                 <div class="leadership-image-container">
                     <img src="{% static 'assets/images/business_leaders_pro_1064f3e3.jpg' %}" alt="Atul Dayal" class="leadership-image">
                 </div>
@@ -829,7 +161,7 @@
             </div>
 
             <!-- Board Member: Amit Srivastava -->
-            <div class="leadership-card" onclick="window.location.href='/governance/amit-srivastava/'">
+            <div class="leadership-card" onclick="window.location.href='{% url 'governance:amit_srivastava' %}'">
                 <div class="leadership-image-container">
                     <img src="{% static 'assets/images/amit-srivastava.jpg' %}" alt="Amit Srivastava" class="leadership-image" width="280" height="280" loading="lazy">
                 </div>
@@ -844,7 +176,7 @@
             </div>
 
             <!-- Board Member: Raj Kumar -->
-            <div class="leadership-card" onclick="window.location.href='/governance/raj-kumar/'">
+            <div class="leadership-card" onclick="window.location.href='{% url 'governance:raj_kumar' %}'">
                 <div class="leadership-image-container">
                     <img src="{% static 'assets/images/raj-kumar.png' %}" alt="Raj Kumar" class="leadership-image" width="280" height="280" loading="lazy">
                 </div>
@@ -857,7 +189,7 @@
             </div>
 
             <!-- Board Member: Dr. Anand Swaroop -->
-            <div class="leadership-card" onclick="window.location.href='/governance/anand-swaroop/'">
+            <div class="leadership-card" onclick="window.location.href='{% url 'governance:anand_swaroop' %}'">
                 <div class="leadership-image-container">
                     <img src="{% static 'assets/images/anand-swaroop.jpg' %}" alt="Dr. Anand Swaroop" class="leadership-image" width="280" height="280" loading="lazy">
                 </div>
@@ -870,56 +202,44 @@
             </div>
         </div>
     </section>
+{% endblock %}
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-content">
-            <img src="{% static 'assets/images/ref-logo-symbol.png' %}" alt="Rural Economic Forum" class="footer-logo">
-            <p class="footer-text">
-                Rural Economic Forum builds pathways for rural prosperity through strategic leadership, sustainable innovation, and global economic integration, transforming rural economies with world-class expertise.
-            </p>
-            <div class="footer-bottom">
-                <p>&copy; 2024 Rural Economic Forum. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // Add smooth hover animations
-        document.addEventListener('DOMContentLoaded', function() {
-            // Animate stats on scroll
-            const statNumbers = document.querySelectorAll('.stat-number');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const target = parseInt(entry.target.textContent);
-                        animateNumber(entry.target, target);
-                        observer.unobserve(entry.target);
-                    }
-                });
+{% block extra_js %}
+<script>
+    // Add smooth hover animations
+    document.addEventListener('DOMContentLoaded', function() {
+        // Animate stats on scroll
+        const statNumbers = document.querySelectorAll('.stat-number');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.textContent);
+                    animateNumber(entry.target, target);
+                    observer.unobserve(entry.target);
+                }
             });
-
-            statNumbers.forEach(stat => observer.observe(stat));
         });
 
-        function animateNumber(element, target) {
-            // Skip animation for non-numeric values
-            if (isNaN(target)) {
-                return;
-            }
-            
-            let current = 0;
-            const increment = target / 50;
-            const timer = setInterval(() => {
-                current += increment;
-                if (current >= target) {
-                    element.textContent = target + (target === 10 ? '' : '+');
-                    clearInterval(timer);
-                } else {
-                    element.textContent = Math.floor(current);
-                }
-            }, 30);
+        statNumbers.forEach(stat => observer.observe(stat));
+    });
+
+    function animateNumber(element, target) {
+        // Skip animation for non-numeric values
+        if (isNaN(target)) {
+            return;
         }
-    </script>
-</body>
-</html>
+
+        let current = 0;
+        const increment = target / 50;
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                element.textContent = target + (target === 10 ? '' : '+');
+                clearInterval(timer);
+            } else {
+                element.textContent = Math.floor(current);
+            }
+        }, 30);
+    }
+</script>
+{% endblock %}
