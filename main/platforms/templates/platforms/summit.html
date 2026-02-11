@@ -1,119 +1,22 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>REF 2026 Summit - Rural Economic Forum - IChamber</title>
-    <meta name="description" content="Rural Economic Forum 2026 Summit: Ruralisation 2.0 - Local Wisdom, Global Impact. Join the most influential gathering of rural economic leaders, innovators, and change-makers.">
-    
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Serif+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Styles -->
-    <link rel="stylesheet" href="{% static 'assets/css/main.css' %}">
-    <link rel="stylesheet" href="{% static 'assets/css/components.css' %}">
-    <link rel="stylesheet" href="{% static 'assets/css/animations.css' %}">
-    <link rel="stylesheet" href="{% static 'assets/css/ref-2026-summit.css' %}">
-</head>
-<body>
-    <!-- Global Banner -->
-    <div id="global-banner" class="global-banner">
-        <div class="banner-content">
-            <div class="banner-left">
-                <span class="banner-text">Join IChamber Annual Summit 2025 - Register now for exclusive business opportunities</span>
-                <a href="/meetings" class="banner-link">
-                    Learn more
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M7 17l-7-7 7-7"></path>
-                        <path d="M21 17l-7-7 7-7"></path>
-                    </svg>
-                </a>
-            </div>
-            <button class="banner-close" onclick="this.parentElement.parentElement.style.display='none'">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </button>
-        </div>
-    </div>
 
-    <!-- Header -->
-    <header id="header" class="header">
-        <div class="header-container">
-            <div class="header-content">
-                <!-- Logo -->
-                <div class="logo-container">
-                    <a href="/">
-                        <img src="{% static 'media/images/logos/logo.f2f560e4aeab7960f1a0.png' %}" alt="India Chamber" class="logo">
-                    </a>
-                </div>
+{% block title %}REF 2026 Summit - Rural Economic Forum - IChamber{% endblock %}
 
-                <!-- Navigation -->
-                <nav class="main-nav">
-                    <ul class="nav-list">
-                        <li class="nav-item">
-                            <a href="/about/" class="nav-link">About</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="/education/" class="nav-link">Education</a>
-                        </li>
-                        <li class="nav-item has-dropdown">
-                            <a href="/platforms/" class="nav-link">
-                                Platforms
-                                <svg class="dropdown-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <polyline points="6,9 12,15 18,9"></polyline>
-                                </svg>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="/programs/" class="nav-link">Programs</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="/services/" class="nav-link">Services</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="/events/" class="nav-link">Events</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="/member-directory/" class="nav-link">Members</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="/news/" class="nav-link">News</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="/publications/" class="nav-link">Publications</a>
-                        </li>
-                    </ul>
-                </nav>
+{% block meta_description %}Rural Economic Forum 2026 Summit: Ruralisation 2.0 - Local Wisdom, Global Impact. Join the most influential gathering of rural economic leaders, innovators, and change-makers.{% endblock %}
 
-                <!-- Header Actions -->
-                <div class="header-actions">
-                    <button id="search-btn" class="search-btn">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <path d="m21 21-4.35-4.35"></path>
-                        </svg>
-                    </button>
-                    <button id="mobile-menu-btn" class="mobile-menu-btn">
-                        <span class="hamburger-line"></span>
-                        <span class="hamburger-line"></span>
-                        <span class="hamburger-line"></span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </header>
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Serif+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'assets/css/ref-2026-summit.css' %}">
+{% endblock %}
 
-    <!-- Main Content -->
-    <main id="main-content">
+{% block content %}
         <!-- Hero Section - REF 2026 Summit -->
         <section class="summit-hero">
             <div class="summit-hero-background">
                 <div class="summit-hero-gradient"></div>
             </div>
-            
+
             <div class="summit-hero-container">
                 <div class="summit-hero-content-grid">
                     <!-- Left Side - Text Content with Logo -->
@@ -121,11 +24,10 @@
                         <div class="summit-hero-content">
                             <!-- Title with Logo -->
                             <div class="summit-hero-title-section">
-                                <img 
-                                    src="{% static 'media/images/programs/REF_logo.89ebcb8bf4093684d7cc.png' %}"
+                                <img
+                                    src="{% static 'assets/images/ref-logo-symbol.png' %}"
                                     alt="Rural Economic Forum Logo"
                                     class="summit-ref-logo"
-                                    style="width: 400px; height: auto;"
                                 />
                                 <div class="summit-title-content">
                                     <h1 class="summit-hero-title">
@@ -136,7 +38,7 @@
                                     <p class="summit-year-text">2026 SUMMIT</p>
                                 </div>
                             </div>
-                            
+
                             <p class="summit-theme">
                                 "Ruralisation 2.0: Local Wisdom, Global Impact"
                             </p>
@@ -144,7 +46,7 @@
                                 Join the most influential gathering of rural economic leaders, innovators, and change-makers as we shape the future of rural prosperity worldwide.
                             </p>
                         </div>
-                        
+
                         <div class="summit-hero-actions">
                             <button class="summit-btn-primary">
                                 Register Now
@@ -206,14 +108,14 @@
                 <div class="summit-section-header">
                     <h2 class="summit-section-title">About REF 2026 Summit</h2>
                     <p class="summit-section-description">
-                        As the world confronts climate change, food insecurity, economic inequality, and cultural dislocation, 
-                        there is an urgent call for new economic paradigms rooted in resilience, regeneration, and inclusivity. 
-                        Rural Economic Forum serves as a premier global platform to shape the future of ruralisation—where 
+                        As the world confronts climate change, food insecurity, economic inequality, and cultural dislocation,
+                        there is an urgent call for new economic paradigms rooted in resilience, regeneration, and inclusivity.
+                        Rural Economic Forum serves as a premier global platform to shape the future of ruralisation—where
                         technology meets tradition, sustainability meets scale, and local becomes global.
                     </p>
                     <p class="summit-section-description">
-                        REF 2026 Annual Global Summit will convene world leaders, policymakers, innovators, spiritual leaders, 
-                        and global investors to articulate a global rural agenda—building sustainable business models, 
+                        REF 2026 Annual Global Summit will convene world leaders, policymakers, innovators, spiritual leaders,
+                        and global investors to articulate a global rural agenda—building sustainable business models,
                         regenerative agriculture systems, climate-resilient economies, and nature-centric development pathways.
                     </p>
                     <div class="summit-agenda-box">
@@ -229,7 +131,7 @@
                                         <p>AI-driven, decentralized, climate-smart economies</p>
                                     </div>
                                 </div>
-                                
+
                                 <div class="summit-pillar-card">
                                     <div class="pillar-image">
                                         <img src="{% static 'assets/images/regenerative-agriculture-theme.jpg' %}" alt="Regenerative Agriculture">
@@ -239,7 +141,7 @@
                                         <p>Soil, seed, water & cow-led resilience</p>
                                     </div>
                                 </div>
-                                
+
                                 <div class="summit-pillar-card">
                                     <div class="pillar-image">
                                         <img src="{% static 'assets/images/nutritional-sovereignty-theme.jpg' %}" alt="Nutritional Sovereignty">
@@ -249,7 +151,7 @@
                                         <p>Village-to-World food and wellness systems</p>
                                     </div>
                                 </div>
-                                
+
                                 <div class="summit-pillar-card">
                                     <div class="pillar-image">
                                         <img src="{% static 'assets/images/circular-bioeconomy-theme.jpg' %}" alt="Circular & Bioeconomy">
@@ -259,7 +161,7 @@
                                         <p>Zero-waste villages and biogenic value chains</p>
                                     </div>
                                 </div>
-                                
+
                                 <div class="summit-pillar-card">
                                     <div class="pillar-image">
                                         <img src="{% static 'assets/images/ancient-future-thinking-theme.jpg' %}" alt="Ancient Future Thinking">
@@ -269,7 +171,7 @@
                                         <p>Traditional knowledge meets frontier tech</p>
                                     </div>
                                 </div>
-                                
+
                                 <div class="summit-pillar-card">
                                     <div class="pillar-image">
                                         <img src="{% static 'assets/images/spiritual-cultural-theme.jpg' %}" alt="Spiritual & Cultural Economics">
@@ -279,7 +181,7 @@
                                         <p>Heritage, wellness, and tourism-based rural prosperity</p>
                                     </div>
                                 </div>
-                                
+
                                 <!-- Duplicate cards for seamless loop -->
                                 <div class="summit-pillar-card">
                                     <div class="pillar-image">
@@ -290,7 +192,7 @@
                                         <p>AI-driven, decentralized, climate-smart economies</p>
                                     </div>
                                 </div>
-                                
+
                                 <div class="summit-pillar-card">
                                     <div class="pillar-image">
                                         <img src="{% static 'assets/images/regenerative-agriculture-theme.jpg' %}" alt="Regenerative Agriculture">
@@ -300,7 +202,7 @@
                                         <p>Soil, seed, water & cow-led resilience</p>
                                     </div>
                                 </div>
-                                
+
                                 <div class="summit-pillar-card">
                                     <div class="pillar-image">
                                         <img src="{% static 'assets/images/nutritional-sovereignty-theme.jpg' %}" alt="Nutritional Sovereignty">
@@ -310,7 +212,7 @@
                                         <p>Village-to-World food and wellness systems</p>
                                     </div>
                                 </div>
-                                
+
                                 <div class="summit-pillar-card">
                                     <div class="pillar-image">
                                         <img src="{% static 'assets/images/circular-bioeconomy-theme.jpg' %}" alt="Circular & Bioeconomy">
@@ -320,7 +222,7 @@
                                         <p>Zero-waste villages and biogenic value chains</p>
                                     </div>
                                 </div>
-                                
+
                                 <div class="summit-pillar-card">
                                     <div class="pillar-image">
                                         <img src="{% static 'assets/images/ancient-future-thinking-theme.jpg' %}" alt="Ancient Future Thinking">
@@ -330,7 +232,7 @@
                                         <p>Traditional knowledge meets frontier tech</p>
                                     </div>
                                 </div>
-                                
+
                                 <div class="summit-pillar-card">
                                     <div class="pillar-image">
                                         <img src="{% static 'assets/images/spiritual-cultural-theme.jpg' %}" alt="Spiritual & Cultural Economics">
@@ -344,7 +246,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="summit-stats-grid">
                     <div class="summit-stat-card">
                         <div class="stat-icon">
@@ -403,10 +305,10 @@
                         Experience three days of transformative sessions, groundbreaking announcements, and unparalleled networking opportunities
                     </p>
                 </div>
-                
+
                 <div class="summit-highlights-grid">
                     <div class="highlight-card">
-                        <img 
+                        <img
                             src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=300&h=200&fit=crop&crop=center"
                             alt="Nutritional Innovation Summit"
                             class="highlight-image"
@@ -424,9 +326,9 @@
                             </p>
                         </div>
                     </div>
-                    
+
                     <div class="highlight-card">
-                        <img 
+                        <img
                             src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=300&h=200&fit=crop&crop=center"
                             alt="Global Circular Economy Dialogue"
                             class="highlight-image"
@@ -444,10 +346,10 @@
                             </p>
                         </div>
                     </div>
-                    
+
                     <div class="highlight-card">
-                        <img 
-                            src="/static/assets/images/regenerative-agriculture-theme.jpg"
+                        <img
+                            src="{% static 'assets/images/regenerative-agriculture-theme.jpg' %}"
                             alt="Cow-Centric Economy Conclave"
                             class="highlight-image"
                         />
@@ -464,9 +366,9 @@
                             </p>
                         </div>
                     </div>
-                    
+
                     <div class="highlight-card">
-                        <img 
+                        <img
                             src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=300&h=200&fit=crop&crop=center"
                             alt="MONK Conference"
                             class="highlight-image"
@@ -484,9 +386,9 @@
                             </p>
                         </div>
                     </div>
-                    
+
                     <div class="highlight-card">
-                        <img 
+                        <img
                             src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=300&h=200&fit=crop&crop=center"
                             alt="Rural Innovation and Startup Pavilion"
                             class="highlight-image"
@@ -504,9 +406,9 @@
                             </p>
                         </div>
                     </div>
-                    
+
                     <div class="highlight-card">
-                        <img 
+                        <img
                             src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&h=200&fit=crop&crop=center"
                             alt="Sustainability for the Future"
                             class="highlight-image"
@@ -532,11 +434,11 @@
         <section class="ref-impact-section" style="background: #12294f; padding: 5rem 0;">
             <div class="summit-section-container">
                 <div class="hero-tabs-section" style="padding: 4rem 2rem; border-radius: 1rem;">
-                    <div class="section-header-tabs">
+                    <div class="section-header-tabs" style="text-align: center;">
                         <h2 class="impact-section-title" style="color: #ffffff; margin-bottom: 1.5rem; font-size: 2.5rem; font-weight: 600;">REF Connect - REF Universe</h2>
                         <p class="impact-section-subtitle" style="color: rgba(255, 255, 255, 0.85); font-size: 1.125rem; margin-bottom: 2.5rem;">Meet our distinguished speakers, partners, and explore our strategic agenda for rural transformation.</p>
                     </div>
-                    <div class="tabs-header" style="display: flex; gap: 1rem; margin-bottom: 3rem; border-bottom: 2px solid rgba(255, 255, 255, 0.1);">
+                    <div class="tabs-header" style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 3rem; border-bottom: 2px solid rgba(255, 255, 255, 0.1);">
                         <button class="tab-btn active" data-tab="speakers" style="background: transparent; border: none; color: rgba(255, 255, 255, 0.7); padding: 1rem 2rem; font-size: 1.1rem; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.3s ease;">
                             Speakers
                         </button>
@@ -549,9 +451,9 @@
                     </div>
 
                     <div class="tabs-content">
-                        <div class="tab-panel active" id="speakers-panel" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+                        <div class="tab-panel active" id="speakers-panel" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; padding: 1rem;">
                             <!-- Speaker Card 1 - Placeholder for photos -->
-                            <div class="impact-card" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; overflow: hidden; transition: transform 0.3s ease;">
+                            <div class="impact-card" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; overflow: hidden; transition: transform 0.3s ease; scroll-snap-align: start; flex-shrink: 0;">
                                 <div class="card-image" style="height: 250px; background: linear-gradient(135deg, #3b82f6, #60a5fa); display: flex; align-items: center; justify-content: center;">
                                     <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
                                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -563,9 +465,9 @@
                                     <p style="color: rgba(255, 255, 255, 0.85); line-height: 1.6;">Leading voices in rural economic transformation and sustainable development</p>
                                 </div>
                             </div>
-                            
+
                             <!-- Speaker Card 2 -->
-                            <div class="impact-card" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; overflow: hidden; transition: transform 0.3s ease;">
+                            <div class="impact-card" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; overflow: hidden; transition: transform 0.3s ease; scroll-snap-align: start; flex-shrink: 0;">
                                 <div class="card-image" style="height: 250px; background: linear-gradient(135deg, #22c55e, #16a34a); display: flex; align-items: center; justify-content: center;">
                                     <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
                                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -577,9 +479,9 @@
                                     <p style="color: rgba(255, 255, 255, 0.85); line-height: 1.6;">Experts shaping policy frameworks for rural prosperity and innovation</p>
                                 </div>
                             </div>
-                            
+
                             <!-- Speaker Card 3 -->
-                            <div class="impact-card" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; overflow: hidden; transition: transform 0.3s ease;">
+                            <div class="impact-card" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; overflow: hidden; transition: transform 0.3s ease; scroll-snap-align: start; flex-shrink: 0;">
                                 <div class="card-image" style="height: 250px; background: linear-gradient(135deg, #f59e0b, #d97706); display: flex; align-items: center; justify-content: center;">
                                     <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
                                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -593,9 +495,9 @@
                             </div>
                         </div>
 
-                        <div class="tab-panel" id="partners-panel" style="display: none; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+                        <div class="tab-panel" id="partners-panel" style="display: none; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; padding: 1rem;">
                             <!-- Partner Card 1 - Placeholder for logos -->
-                            <div class="impact-card" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; overflow: hidden; transition: transform 0.3s ease;">
+                            <div class="impact-card" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; overflow: hidden; transition: transform 0.3s ease; scroll-snap-align: start; flex-shrink: 0;">
                                 <div class="card-image" style="height: 250px; background: rgba(255, 255, 255, 0.95); display: flex; align-items: center; justify-content: center;">
                                     <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.5">
                                         <circle cx="12" cy="12" r="10"></circle>
@@ -608,9 +510,9 @@
                                     <p style="color: rgba(255, 255, 255, 0.85); line-height: 1.6;">Global organizations supporting rural economic transformation</p>
                                 </div>
                             </div>
-                            
+
                             <!-- Partner Card 2 -->
-                            <div class="impact-card" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; overflow: hidden; transition: transform 0.3s ease;">
+                            <div class="impact-card" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; overflow: hidden; transition: transform 0.3s ease; scroll-snap-align: start; flex-shrink: 0;">
                                 <div class="card-image" style="height: 250px; background: rgba(255, 255, 255, 0.95); display: flex; align-items: center; justify-content: center;">
                                     <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.5">
                                         <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
@@ -622,9 +524,9 @@
                                     <p style="color: rgba(255, 255, 255, 0.85); line-height: 1.6;">Organizations delivering on-ground solutions for rural communities</p>
                                 </div>
                             </div>
-                            
+
                             <!-- Partner Card 3 -->
-                            <div class="impact-card" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; overflow: hidden; transition: transform 0.3s ease;">
+                            <div class="impact-card" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; overflow: hidden; transition: transform 0.3s ease; scroll-snap-align: start; flex-shrink: 0;">
                                 <div class="card-image" style="height: 250px; background: rgba(255, 255, 255, 0.95); display: flex; align-items: center; justify-content: center;">
                                     <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.5">
                                         <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
@@ -637,11 +539,11 @@
                             </div>
                         </div>
 
-                        <div class="tab-panel" id="strategic-agenda-ref-panel" style="display: none; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                        <div class="tab-panel" id="strategic-agenda-ref-panel" style="display: none; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; padding: 1rem;">
                             <!-- Strategic Agenda Card 1 -->
                             <div class="strategic-impact-card" style="position: relative; border-radius: 0.75rem; overflow: hidden; height: 400px; cursor: pointer;">
                                 <div class="card-image" style="position: absolute; inset: 0;">
-                                    <img src="/static/assets/images/rural-enterprise-drone.jpg" alt="Rural Economic Development" style="width: 100%; height: 100%; object-fit: cover;">
+                                    <img src="{% static 'assets/images/rural-enterprise-drone.jpg' %}" alt="Rural Economic Development" style="width: 100%; height: 100%; object-fit: cover;">
                                     <div class="card-overlay" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.7) 100%);"></div>
                                 </div>
                                 <div class="card-content" style="position: absolute; bottom: 0; left: 0; right: 0; padding: 2rem; z-index: 2;">
@@ -649,11 +551,11 @@
                                     <p style="color: rgba(255, 255, 255, 0.9); font-size: 0.95rem;">Building sustainable business models for rural prosperity</p>
                                 </div>
                             </div>
-                            
+
                             <!-- Strategic Agenda Card 2 -->
                             <div class="strategic-impact-card" style="position: relative; border-radius: 0.75rem; overflow: hidden; height: 400px; cursor: pointer;">
                                 <div class="card-image" style="position: absolute; inset: 0;">
-                                    <img src="/static/assets/images/rural-innovation-digital.jpg" alt="Digital Innovation" style="width: 100%; height: 100%; object-fit: cover;">
+                                    <img src="{% static 'assets/images/rural-innovation-digital.jpg' %}" alt="Digital Innovation" style="width: 100%; height: 100%; object-fit: cover;">
                                     <div class="card-overlay" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.7) 100%);"></div>
                                 </div>
                                 <div class="card-content" style="position: absolute; bottom: 0; left: 0; right: 0; padding: 2rem; z-index: 2;">
@@ -661,11 +563,11 @@
                                     <p style="color: rgba(255, 255, 255, 0.9); font-size: 0.95rem;">Smart villages and AI-powered rural development</p>
                                 </div>
                             </div>
-                            
+
                             <!-- Strategic Agenda Card 3 -->
                             <div class="strategic-impact-card" style="position: relative; border-radius: 0.75rem; overflow: hidden; height: 400px; cursor: pointer;">
                                 <div class="card-image" style="position: absolute; inset: 0;">
-                                    <img src="/static/assets/images/rural-industrialisation.jpg" alt="Rural Industrialisation" style="width: 100%; height: 100%; object-fit: cover;">
+                                    <img src="{% static 'assets/images/rural-industrialisation.jpg' %}" alt="Rural Industrialisation" style="width: 100%; height: 100%; object-fit: cover;">
                                     <div class="card-overlay" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.7) 100%);"></div>
                                 </div>
                                 <div class="card-content" style="position: absolute; bottom: 0; left: 0; right: 0; padding: 2rem; z-index: 2;">
@@ -685,15 +587,15 @@
                 <div class="summit-section-header">
                     <h2 class="summit-section-title">Key Themes</h2>
                     <p class="summit-section-description">
-                        Explore the revolutionary themes shaping rural economic transformation. 
+                        Explore the revolutionary themes shaping rural economic transformation.
                         Discover each theme in our interactive experience.
                     </p>
                 </div>
-                
+
                 <div class="summit-themes-grid">
                     <div class="theme-card">
                         <div class="theme-image">
-                            <img src="/static/assets/images/rural-economy-2-theme.jpg" alt="Rural Economy 2.0">
+                            <img src="{% static 'assets/images/rural-economy-2-theme.jpg' %}" alt="Rural Economy 2.0">
                             <div class="theme-overlay"></div>
                         </div>
                         <div class="theme-content">
@@ -701,10 +603,10 @@
                             <p class="theme-description">AI-driven, decentralized, climate-smart economies</p>
                         </div>
                     </div>
-                    
+
                     <div class="theme-card">
                         <div class="theme-image">
-                            <img src="/static/assets/images/regenerative-agriculture-theme.jpg" alt="Regenerative Agriculture">
+                            <img src="{% static 'assets/images/regenerative-agriculture-theme.jpg' %}" alt="Regenerative Agriculture">
                             <div class="theme-overlay"></div>
                         </div>
                         <div class="theme-content">
@@ -712,10 +614,10 @@
                             <p class="theme-description">Soil, seed, water & cow-led resilience</p>
                         </div>
                     </div>
-                    
+
                     <div class="theme-card">
                         <div class="theme-image">
-                            <img src="/static/assets/images/nutritional-sovereignty-theme.jpg" alt="Nutritional Sovereignty">
+                            <img src="{% static 'assets/images/nutritional-sovereignty-theme.jpg' %}" alt="Nutritional Sovereignty">
                             <div class="theme-overlay"></div>
                         </div>
                         <div class="theme-content">
@@ -723,10 +625,10 @@
                             <p class="theme-description">Village-to-World food and wellness systems</p>
                         </div>
                     </div>
-                    
+
                     <div class="theme-card">
                         <div class="theme-image">
-                            <img src="/static/assets/images/circular-bioeconomy-theme.jpg" alt="Circular & Bioeconomy">
+                            <img src="{% static 'assets/images/circular-bioeconomy-theme.jpg' %}" alt="Circular & Bioeconomy">
                             <div class="theme-overlay"></div>
                         </div>
                         <div class="theme-content">
@@ -734,10 +636,10 @@
                             <p class="theme-description">Zero-waste villages and biogenic value chains</p>
                         </div>
                     </div>
-                    
+
                     <div class="theme-card">
                         <div class="theme-image">
-                            <img src="/static/assets/images/ancient-future-thinking-theme.jpg" alt="Ancient Future Thinking">
+                            <img src="{% static 'assets/images/ancient-future-thinking-theme.jpg' %}" alt="Ancient Future Thinking">
                             <div class="theme-overlay"></div>
                         </div>
                         <div class="theme-content">
@@ -745,10 +647,10 @@
                             <p class="theme-description">Traditional knowledge meets frontier tech</p>
                         </div>
                     </div>
-                    
+
                     <div class="theme-card">
                         <div class="theme-image">
-                            <img src="/static/assets/images/spiritual-cultural-theme.jpg" alt="Spiritual & Cultural Economics">
+                            <img src="{% static 'assets/images/spiritual-cultural-theme.jpg' %}" alt="Spiritual & Cultural Economics">
                             <div class="theme-overlay"></div>
                         </div>
                         <div class="theme-content">
@@ -769,11 +671,11 @@
                         REF 2026 will deliver transformative outcomes that will shape rural economic development worldwide
                     </p>
                 </div>
-                
+
                 <div class="summit-outcomes-grid">
                     <div class="outcome-card">
-                        <img 
-                            src="/static/assets/images/ref-declaration-outcome.jpg"
+                        <img
+                            src="{% static 'assets/images/ref-declaration-outcome.jpg' %}"
                             alt="REF 2026 Declaration"
                             class="outcome-image"
                         />
@@ -785,10 +687,10 @@
                             </p>
                         </div>
                     </div>
-                    
+
                     <div class="outcome-card">
-                        <img 
-                            src="/static/assets/images/rural-accelerator-outcome.jpg"
+                        <img
+                            src="{% static 'assets/images/rural-accelerator-outcome.jpg' %}"
                             alt="Rural Transformation Accelerator"
                             class="outcome-image"
                         />
@@ -800,10 +702,10 @@
                             </p>
                         </div>
                     </div>
-                    
+
                     <div class="outcome-card">
-                        <img 
-                            src="/static/assets/images/global-coalition-outcome.jpg"
+                        <img
+                            src="{% static 'assets/images/global-coalition-outcome.jpg' %}"
                             alt="Global Coalition"
                             class="outcome-image"
                         />
@@ -815,10 +717,10 @@
                             </p>
                         </div>
                     </div>
-                    
+
                     <div class="outcome-card">
-                        <img 
-                            src="/static/assets/images/investment-mous-outcome.png"
+                        <img
+                            src="{% static 'assets/images/investment-mous-outcome.png' %}"
                             alt="Investment Partnership"
                             class="outcome-image"
                         />
@@ -857,139 +759,45 @@
                 </div>
             </div>
         </section>
-    </main>
+{% endblock %}
 
-    <!-- Footer -->
-    <footer id="footer" class="footer">
-        <div class="footer-container">
-            <div class="footer-content">
-                <!-- Main Footer Content -->
-                <div class="footer-grid">
-                    <!-- Brand Section -->
-                    <div class="footer-brand">
-                        <div class="footer-logo">
-                            <img src="{% static 'media/images/logos/logo.f2f560e4aeab7960f1a0.png' %}" alt="India Chamber" class="footer-logo-img">
-                        </div>
-                        <p class="footer-description">
-                            India Chamber of Commerce - Building bridges between Indian enterprise and global opportunities through innovative business platforms and strategic partnerships.
-                        </p>
-                        <div class="footer-social">
-                            <a href="#" class="social-link" aria-label="LinkedIn">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                                    <rect x="2" y="9" width="4" height="12"></rect>
-                                    <circle cx="4" cy="4" r="2"></circle>
-                                </svg>
-                            </a>
-                            <a href="#" class="social-link" aria-label="Twitter">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
-                                </svg>
-                            </a>
-                            <a href="#" class="social-link" aria-label="Instagram">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
+{% block extra_js %}
+<!-- Tab Functionality for REF Impact Section -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const tabButtons = document.querySelectorAll('.ref-impact-section .tab-btn');
+        const tabPanels = document.querySelectorAll('.ref-impact-section .tab-panel');
 
-                    <!-- Quick Links -->
-                    <div class="footer-column">
-                        <h3 class="footer-column-title">Quick Links</h3>
-                        <ul class="footer-links">
-                            <li><a href="/about/" class="footer-link">About IChamber</a></li>
-                            <li><a href="/programs/" class="footer-link">Programs</a></li>
-                            <li><a href="/services/" class="footer-link">Services</a></li>
-                            <li><a href="/events/" class="footer-link">Events</a></li>
-                            <li><a href="/member-directory/" class="footer-link">Member Directory</a></li>
-                        </ul>
-                    </div>
+        tabButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const targetTab = this.getAttribute('data-tab');
 
-                    <!-- Business -->
-                    <div class="footer-column">
-                        <h3 class="footer-column-title">Business</h3>
-                        <ul class="footer-links">
-                            <li><a href="/platforms/" class="footer-link">Business Platforms</a></li>
-                            <li><a href="/education/" class="footer-link">Education</a></li>
-                            <li><a href="/rural-economic-forum/" class="footer-link">Rural Economic Forum</a></li>
-                            <li><a href="/news/" class="footer-link">News & Updates</a></li>
-                            <li><a href="/publications/" class="footer-link">Publications</a></li>
-                        </ul>
-                    </div>
-
-                    <!-- Contact -->
-                    <div class="footer-column">
-                        <h3 class="footer-column-title">Contact</h3>
-                        <ul class="footer-links">
-                            <li><a href="/contact/" class="footer-link">Contact Us</a></li>
-                            <li><a href="#" class="footer-link">Support</a></li>
-                            <li><a href="#" class="footer-link">Partnership</a></li>
-                            <li><a href="#" class="footer-link">Media Inquiries</a></li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Footer Bottom -->
-                <div class="footer-bottom">
-                    <div class="footer-bottom-content">
-                        <p class="footer-copyright">
-                            © 2024 India Chamber of Commerce. All rights reserved.
-                        </p>
-                        <div class="footer-bottom-links">
-                            <a href="#" class="footer-bottom-link">Privacy Policy</a>
-                            <a href="#" class="footer-bottom-link">Terms of Service</a>
-                            <a href="#" class="footer-bottom-link">Cookie Policy</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Scripts -->
-    <script src="/static/assets/js/main.js"></script>
-    <script src="/static/assets/js/animations.js"></script>
-    
-    <!-- Tab Functionality for REF Impact Section -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const tabButtons = document.querySelectorAll('.ref-impact-section .tab-btn');
-            const tabPanels = document.querySelectorAll('.ref-impact-section .tab-panel');
-            
-            tabButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    const targetTab = this.getAttribute('data-tab');
-                    
-                    // Remove active class from all buttons
-                    tabButtons.forEach(btn => {
-                        btn.classList.remove('active');
-                        btn.style.color = 'rgba(255, 255, 255, 0.7)';
-                        btn.style.borderBottomColor = 'transparent';
-                    });
-                    
-                    // Add active class to clicked button
-                    this.classList.add('active');
-                    this.style.color = '#ffffff';
-                    this.style.borderBottomColor = '#3b82f6';
-                    
-                    // Hide all panels
-                    tabPanels.forEach(panel => {
-                        panel.classList.remove('active');
-                        panel.style.display = 'none';
-                    });
-                    
-                    // Show target panel
-                    const targetPanel = document.getElementById(targetTab + '-panel');
-                    if (targetPanel) {
-                        targetPanel.classList.add('active');
-                        targetPanel.style.display = 'grid';
-                    }
+                // Remove active class from all buttons
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.style.color = 'rgba(255, 255, 255, 0.7)';
+                    btn.style.borderBottomColor = 'transparent';
                 });
+
+                // Add active class to clicked button
+                this.classList.add('active');
+                this.style.color = '#ffffff';
+                this.style.borderBottomColor = '#3b82f6';
+
+                // Hide all panels
+                tabPanels.forEach(panel => {
+                    panel.classList.remove('active');
+                    panel.style.display = 'none';
+                });
+
+                // Show target panel
+                const targetPanel = document.getElementById(targetTab + '-panel');
+                if (targetPanel) {
+                    targetPanel.classList.add('active');
+                    targetPanel.style.display = 'grid';
+                }
             });
         });
-    </script>
-</body>
-</html>
+    });
+</script>
+{% endblock %}

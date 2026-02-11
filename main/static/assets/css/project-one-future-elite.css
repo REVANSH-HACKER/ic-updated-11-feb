@@ -16,8 +16,8 @@
     --pof-gray-light: #6b7280;        /* Light Gray */
     --pof-white: #ffffff;             /* Pure White */
     
-    /* Typography */
-    --font-primary: 'Geist Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    /* Typography - Standardized to Inter (global standard) */
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-secondary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     
     /* Spacing & Layout */
@@ -845,7 +845,7 @@ body {
     box-shadow: 0 20px 60px rgba(16, 185, 129, 0.2);
 }
 
-/* Enhanced Footer */
+/* Enhanced Footer - scoped to .pof-footer only to avoid interfering with base.html footer */
 .pof-footer {
     background: var(--pof-gray-dark);
     border-top: 1px solid rgba(16, 185, 129, 0.1);
@@ -853,63 +853,63 @@ body {
     position: relative;
 }
 
-.footer-content {
+.pof-footer .footer-content {
     display: grid;
     grid-template-columns: 1fr 2fr;
     gap: 60px;
     margin-bottom: 40px;
 }
 
-.footer-brand {
+.pof-footer .footer-brand {
     text-align: center;
 }
 
-.footer-logo {
+.pof-footer .footer-logo {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-bottom: 20px;
 }
 
-.footer-description {
+.pof-footer .footer-description {
     color: rgba(255, 255, 255, 0.7);
     line-height: 1.6;
     text-align: center;
 }
 
-.footer-links {
+.pof-footer .footer-links {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 40px;
 }
 
-.footer-section h4 {
+.pof-footer .footer-section h4 {
     color: var(--pof-white);
     font-weight: 600;
     margin-bottom: 16px;
     text-align: center;
 }
 
-.footer-section ul {
+.pof-footer .footer-section ul {
     list-style: none;
 }
 
-.footer-section ul li {
+.pof-footer .footer-section ul li {
     margin-bottom: 8px;
 }
 
-.footer-section ul li a {
+.pof-footer .footer-section ul li a {
     color: rgba(255, 255, 255, 0.7);
     text-decoration: none;
     transition: var(--transition-fast);
     text-align: center;
 }
 
-.footer-section ul li a:hover {
+.pof-footer .footer-section ul li a:hover {
     color: var(--pof-accent);
 }
 
-.footer-bottom {
+.pof-footer .footer-bottom {
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     padding-top: 20px;
     text-align: center;
@@ -1019,12 +1019,12 @@ body {
         grid-template-columns: 1fr;
     }
     
-    .footer-content {
+    .pof-footer .footer-content {
         grid-template-columns: 1fr;
         gap: 40px;
     }
-    
-    .footer-links {
+
+    .pof-footer .footer-links {
         grid-template-columns: 1fr;
         gap: 30px;
     }
@@ -1672,6 +1672,171 @@ body {
 }
 
 /* ========================================
+   POF VISION/MISSION GRID (platforms version)
+   Mobile-first: stacked by default, 2-col on desktop
+   ======================================== */
+.pof-vision-mission-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.agenda-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .pof-vision-mission-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem;
+    }
+    .agenda-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+}
+
+/* ========================================
+   POF SPOTLIGHT SECTION
+   ======================================== */
+.pof-spotlight {
+    padding: 5rem 0;
+    background: #0f172a;
+}
+
+.pof-spotlight-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.pof-spotlight-header {
+    margin-bottom: 3rem;
+}
+
+.pof-spotlight-header h2 {
+    color: #ffffff;
+    margin-bottom: 0.75rem;
+}
+
+.pof-spotlight-header p {
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+.pof-spotlight-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .pof-spotlight-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+}
+
+.pof-spotlight-card {
+    position: relative;
+    border-radius: 1rem;
+    overflow: hidden;
+    min-height: 360px;
+    display: flex;
+    align-items: flex-end;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pof-spotlight-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.pof-spotlight-card--catalyst {
+    background:
+        linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 58, 138, 0.7) 50%, rgba(59, 130, 246, 0.5) 100%),
+        linear-gradient(45deg, #0f172a 0%, #1e3a8a 50%, #3b82f6 100%);
+}
+
+.pof-spotlight-card--ecosystem {
+    background:
+        linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(5, 150, 105, 0.7) 50%, rgba(16, 185, 129, 0.5) 100%),
+        linear-gradient(45deg, #0f172a 0%, #065f46 50%, #10b981 100%);
+}
+
+.pof-spotlight-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.04) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.02) 0%, transparent 50%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.pof-spotlight-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 70%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.pof-spotlight-content {
+    position: relative;
+    z-index: 2;
+    padding: 2.5rem;
+    width: 100%;
+}
+
+.pof-spotlight-label {
+    display: inline-block;
+    padding: 0.35rem 0.85rem;
+    border-radius: 2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    backdrop-filter: blur(8px);
+}
+
+.pof-spotlight-card--catalyst .pof-spotlight-label {
+    background: rgba(59, 130, 246, 0.25);
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.pof-spotlight-card--ecosystem .pof-spotlight-label {
+    background: rgba(16, 185, 129, 0.25);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.pof-spotlight-content h3 {
+    color: #ffffff;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    line-height: 1.25;
+}
+
+.pof-spotlight-content p {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.7;
+}
+
+/* ========================================
    MOBILE RESPONSIVE - PROFESSIONAL WEF STYLE
    ======================================== */
 @media (max-width: 767px) {
@@ -1802,17 +1967,45 @@ body {
         line-height: 1.4 !important;
     }
 
-    /* VISION & MISSION - HORIZONTAL SCROLL */
+    /* VISION & MISSION - STACK FULL WIDTH ON MOBILE */
     .vision-mission-section .wef-section-container {
-        padding: 0 !important;
-    }
-
-    .vision-mission-section .wef-section-header {
         padding: 0 1rem !important;
     }
 
+    .vision-mission-section .wef-section-header {
+        padding: 0 !important;
+    }
+
     .vision-mission-section .wef-card-grey {
-        margin: 0 1rem 1rem 1rem !important;
+        margin: 0 0 1rem 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .vision-mission-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 1rem !important;
+        grid-template-columns: 1fr !important;
+    }
+
+    .vision-mission-card {
+        min-width: 100% !important;
+        width: 100% !important;
+    }
+
+    /* POF Vision/Mission grid (platforms version with inline styles) */
+    .pof-vision-mission-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 1.5rem !important;
+        grid-template-columns: 1fr !important;
+    }
+
+    .pof-vm-card {
+        width: 100% !important;
+        min-width: 100% !important;
     }
 
     .wef-card-grey,
@@ -1842,38 +2035,32 @@ body {
         margin-bottom: 0.5rem !important;
     }
 
-    /* STRATEGIC AGENDA - HORIZONTAL SCROLL */
+    /* STRATEGIC AGENDA - STACK VERTICALLY ON MOBILE */
     .strategic-agenda-section .wef-section-container {
-        padding: 0 !important;
+        padding: 0 1rem !important;
     }
 
     .strategic-agenda-section .wef-section-header {
-        padding: 0 1rem !important;
+        padding: 0 !important;
     }
 
     .agenda-grid {
         display: flex !important;
-        flex-wrap: nowrap !important;
-        overflow-x: scroll !important;
-        scroll-snap-type: x mandatory !important;
-        -webkit-overflow-scrolling: touch !important;
-        gap: 12px !important;
-        padding: 0 1rem !important;
+        flex-direction: column !important;
+        flex-wrap: wrap !important;
+        gap: 1rem !important;
+        padding: 0 !important;
         margin-top: 1.5rem !important;
-        scrollbar-width: none !important;
-        -ms-overflow-style: none !important;
-    }
-
-    .agenda-grid::-webkit-scrollbar {
-        display: none !important;
+        overflow: visible !important;
+        grid-template-columns: 1fr !important;
     }
 
     .agenda-grid .wef-card-navy,
     .agenda-grid > div {
-        flex: 0 0 85vw !important;
-        min-width: 85vw !important;
-        max-width: 85vw !important;
-        scroll-snap-align: start !important;
+        flex: none !important;
+        min-width: 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
         border-radius: 16px !important;
     }
 
@@ -1897,42 +2084,36 @@ body {
         line-height: 1.5 !important;
     }
 
-    /* KEY FEATURES - HORIZONTAL SCROLL */
+    /* KEY FEATURES - STACK VERTICALLY ON MOBILE */
     .features-section .container {
-        padding: 0 !important;
+        padding: 0 1rem !important;
     }
 
     .features-section .section-header {
-        padding: 0 1rem !important;
+        padding: 0 !important;
     }
 
     .features-grid {
         display: flex !important;
-        flex-wrap: nowrap !important;
-        overflow-x: scroll !important;
-        scroll-snap-type: x mandatory !important;
-        -webkit-overflow-scrolling: touch !important;
-        gap: 12px !important;
-        padding: 0 1rem !important;
-        scrollbar-width: none !important;
-        -ms-overflow-style: none !important;
-    }
-
-    .features-grid::-webkit-scrollbar {
-        display: none !important;
+        flex-direction: column !important;
+        flex-wrap: wrap !important;
+        gap: 1rem !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        grid-template-columns: 1fr !important;
     }
 
     .feature-card {
-        flex: 0 0 85vw !important;
-        min-width: 85vw !important;
-        max-width: 85vw !important;
-        scroll-snap-align: start !important;
+        flex: none !important;
+        min-width: 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
         border-radius: 16px !important;
         padding: 1.2rem !important;
     }
 
     .feature-image {
-        height: 150px !important;
+        height: 180px !important;
         margin-bottom: 1rem !important;
         border-radius: 12px !important;
     }
@@ -1975,6 +2156,36 @@ body {
     .ecosystem-image img {
         max-height: 250px !important;
         object-fit: contain !important;
+    }
+
+    /* POF SPOTLIGHT - STACK ON MOBILE */
+    .pof-spotlight {
+        padding: 3rem 0 !important;
+    }
+
+    .pof-spotlight-container {
+        padding: 0 1rem !important;
+    }
+
+    .pof-spotlight-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+    }
+
+    .pof-spotlight-card {
+        min-height: 280px !important;
+    }
+
+    .pof-spotlight-content {
+        padding: 1.5rem !important;
+    }
+
+    .pof-spotlight-content h3 {
+        font-size: 1.3rem !important;
+    }
+
+    .pof-spotlight-content p {
+        font-size: 0.9rem !important;
     }
 
     /* FOOTER - Same as home */

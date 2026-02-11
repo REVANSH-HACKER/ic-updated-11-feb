@@ -118,6 +118,118 @@
         box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
     }
 
+    /* Registration Types Grid - Vertical Stack */
+    .registration-types-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin: 2rem 0;
+    }
+
+    .registration-type-card {
+        background: rgba(52, 65, 85, 0.3);
+        border: 2px solid transparent;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .registration-type-card.selected {
+        border-color: rgba(34, 197, 94, 0.5);
+    }
+
+    .registration-type-card h4 {
+        font-weight: 600;
+        color: var(--summit-white);
+        margin-bottom: 0.5rem;
+    }
+
+    .registration-type-card .price {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--summit-green-400);
+        margin-bottom: 0.5rem;
+    }
+
+    .registration-type-card p {
+        color: var(--summit-gray-300);
+        font-size: 0.875rem;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+        .registration-section {
+            padding: 2rem 0;
+        }
+
+        .registration-form-container {
+            padding: 1.5rem;
+            margin: 0 1rem;
+            border-radius: 1rem;
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+        }
+
+        .form-subtitle {
+            font-size: 1rem;
+        }
+
+        .registration-type-card {
+            padding: 1rem;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr !important;
+        }
+
+        .form-group.full-width {
+            grid-column: span 1;
+        }
+
+        .form-actions {
+            flex-direction: column !important;
+        }
+
+        .form-actions a,
+        .form-actions button {
+            width: 100% !important;
+            flex: none !important;
+        }
+
+        .summit-section-header h2 {
+            font-size: 1.75rem !important;
+        }
+
+        .why-register-grid {
+            grid-template-columns: 1fr !important;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .registration-form-container {
+            padding: 1rem;
+            margin: 0 0.5rem;
+        }
+
+        .form-title {
+            font-size: 1.25rem;
+        }
+
+        .form-input {
+            padding: 0.625rem 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .submit-btn {
+            padding: 0.875rem 1.5rem;
+            font-size: 1rem;
+        }
+    }
+
 </style>
 {% endblock %}
 
@@ -199,7 +311,7 @@
                 </p>
             </div>
             
-            <div style="display: grid; grid-template-columns: 1fr; gap: 2rem; max-width: 900px; margin: 0 auto;">
+            <div class="why-register-grid" style="display: grid; grid-template-columns: 1fr; gap: 2rem; max-width: 900px; margin: 0 auto; padding: 0 1rem;">
                 <div style="background: rgba(52, 65, 85, 0.5); border-radius: 1rem; padding: 2rem; text-align: center;">
                     <div style="width: 3rem; height: 3rem; background: var(--summit-green-600); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
                         <svg style="width: 1.5rem; height: 1.5rem; color: white;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -233,23 +345,23 @@
                 </div>
 
                 <!-- Registration Types -->
-                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 2rem 0;">
-                    <div style="background: rgba(52, 65, 85, 0.3); border: 2px solid rgba(34, 197, 94, 0.5); border-radius: 1rem; padding: 1.5rem; text-align: center; cursor: pointer; transition: all 0.3s ease;">
-                        <h4 style="font-weight: 600; color: var(--summit-white); margin-bottom: 0.5rem;">Delegate</h4>
-                        <p style="font-size: 1.5rem; font-weight: 700; color: var(--summit-green-400); margin-bottom: 0.5rem;">$1,200</p>
-                        <p style="color: var(--summit-gray-300); font-size: 0.875rem;">Full access to all sessions, networking events, and materials</p>
+                <div class="registration-types-grid">
+                    <div class="registration-type-card selected">
+                        <h4>Delegate</h4>
+                        <p class="price">$1,200</p>
+                        <p>Full access to all sessions, networking events, and materials</p>
                     </div>
-                    
-                    <div style="background: rgba(52, 65, 85, 0.3); border: 2px solid transparent; border-radius: 1rem; padding: 1.5rem; text-align: center; cursor: pointer; transition: all 0.3s ease;">
-                        <h4 style="font-weight: 600; color: var(--summit-white); margin-bottom: 0.5rem;">Student</h4>
-                        <p style="font-size: 1.5rem; font-weight: 700; color: var(--summit-green-400); margin-bottom: 0.5rem;">$300</p>
-                        <p style="color: var(--summit-gray-300); font-size: 0.875rem;">Special rate for students with valid ID (limited sessions)</p>
+
+                    <div class="registration-type-card">
+                        <h4>Student</h4>
+                        <p class="price">$300</p>
+                        <p>Special rate for students with valid ID (limited sessions)</p>
                     </div>
-                    
-                    <div style="background: rgba(52, 65, 85, 0.3); border: 2px solid transparent; border-radius: 1rem; padding: 1.5rem; text-align: center; cursor: pointer; transition: all 0.3s ease;">
-                        <h4 style="font-weight: 600; color: var(--summit-white); margin-bottom: 0.5rem;">VIP</h4>
-                        <p style="font-size: 1.5rem; font-weight: 700; color: var(--summit-green-400); margin-bottom: 0.5rem;">$2,500</p>
-                        <p style="color: var(--summit-gray-300); font-size: 0.875rem;">Premium access including exclusive dinners and one-on-one meetings</p>
+
+                    <div class="registration-type-card">
+                        <h4>VIP</h4>
+                        <p class="price">$2,500</p>
+                        <p>Premium access including exclusive dinners and one-on-one meetings</p>
                     </div>
                 </div>
 

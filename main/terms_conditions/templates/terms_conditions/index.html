@@ -1,331 +1,157 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terms and Conditions | IChamber - Indian Chamber of Commerce</title>
-    <meta name="description" content="Terms and conditions for IChamber - Indian Chamber of Commerce. Government-approved terms governing the use of our website and services.">
 
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Serif+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+{% block title %}Terms and Conditions | IChamber - Indian Chamber of Commerce{% endblock %}
+{% block description %}Terms and conditions for IChamber - Indian Chamber of Commerce. Government-approved terms governing the use of our website and services.{% endblock %}
 
-    <!-- Styles -->
-    <link rel="stylesheet" href="/static/assets/css/main.css">
-    <link rel="stylesheet" href="/static/assets/css/components.css">
-    <link rel="stylesheet" href="/static/assets/css/animations.css">
-    <link rel="stylesheet" href="/static/assets/css/india-chamber-navbar.css">
+{% block extra_css %}
+<style>
+    .terms-content-section {
+        background: var(--wef-white);
+        padding: 4rem 0;
+    }
 
-    <style>
-        /* Terms-specific styles */
-        .terms-hero-section {
-            background: linear-gradient(135deg, var(--wef-navy-dark) 0%, var(--wef-navy-medium) 100%);
-            padding: 6rem 0 4rem 0;
-            position: relative;
-            overflow: hidden;
-            color: var(--wef-white);
-        }
+    .terms-content-wrapper {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 2rem;
+    }
 
-        .terms-hero-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            text-align: center;
-            position: relative;
-            z-index: 2;
-        }
+    .terms-content {
+        background: var(--wef-white);
+        border-radius: 1rem;
+        padding: 3rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        line-height: 1.7;
+    }
 
-        .terms-hero-image {
-            width: 100%;
-            max-width: 800px;
-            height: 300px;
-            object-fit: cover;
-            border-radius: 1rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-        }
+    .terms-section-title {
+        color: var(--wef-navy-dark);
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 2rem;
+        text-align: center;
+        padding-bottom: 1rem;
+        border-bottom: 3px solid var(--wef-blue);
+    }
 
-        .terms-hero-title {
-            font-size: 3rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            color: var(--wef-white);
-        }
+    .terms-subsection-title {
+        color: var(--wef-navy-dark);
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin: 2.5rem 0 1.5rem 0;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--wef-light-grey);
+    }
 
-        .terms-hero-subtitle {
-            font-size: 1.25rem;
-            color: var(--text-navy-secondary);
-            margin-bottom: 2rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
+    .terms-text {
+        color: #374151;
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
 
-        .terms-content-section {
-            background: var(--wef-white);
-            padding: 4rem 0;
+    .terms-text p {
+        margin-bottom: 1rem;
+    }
+
+    .terms-list {
+        list-style: none;
+        padding-left: 0;
+    }
+
+    .terms-list li {
+        position: relative;
+        padding-left: 1.5rem;
+        margin-bottom: 1rem;
+        color: #374151;
+    }
+
+    .terms-list li:before {
+        content: "•";
+        color: var(--wef-blue);
+        font-weight: bold;
+        position: absolute;
+        left: 0;
+    }
+
+    .terms-important {
+        background: var(--wef-accent-blue);
+        border-left: 4px solid var(--wef-blue);
+        padding: 1rem 1.5rem;
+        margin: 2rem 0;
+        border-radius: 0 0.5rem 0.5rem 0;
+    }
+
+    .terms-important p {
+        margin: 0;
+        color: var(--wef-navy-dark);
+        font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+        .terms-content {
+            padding: 2rem 1.5rem;
         }
 
         .terms-content-wrapper {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 0 2rem;
+            padding: 0 1rem;
         }
+    }
+</style>
+{% endblock %}
 
-        .terms-content {
-            background: var(--wef-white);
-            border-radius: 1rem;
-            padding: 3rem;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-            border: 1px solid rgba(0, 0, 0, 0.05);
-            line-height: 1.7;
-        }
+{% block content %}
+<!-- Content Section -->
+<section class="terms-content-section">
+    <div class="terms-content-wrapper">
+        <div class="terms-content">
+            <h1 class="terms-section-title">Terms and Conditions</h1>
 
-        .terms-section-title {
-            color: var(--wef-navy-dark);
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 2rem;
-            text-align: center;
-            padding-bottom: 1rem;
-            border-bottom: 3px solid var(--wef-blue);
-        }
+            <div class="terms-text">
+                <p>If you continue to browse and use this website you are agreeing to comply with and be bound by the following terms and conditions of use, which together with our privacy policy govern India Chamber's relationship with you in relation to this website.</p>
 
-        .terms-subsection-title {
-            color: var(--wef-navy-dark);
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin: 2.5rem 0 1.5rem 0;
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid var(--wef-light-grey);
-        }
+                <p>The term 'India Chamber', 'us' or 'we' refers to the owner of the website whose registered office is in Delhi, India. The term 'you' refers to the user or viewer of our website.</p>
 
-        .terms-text {
-            color: #374151;
-            font-size: 1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .terms-text p {
-            margin-bottom: 1rem;
-        }
-
-        .terms-list {
-            list-style: none;
-            padding-left: 0;
-        }
-
-        .terms-list li {
-            position: relative;
-            padding-left: 1.5rem;
-            margin-bottom: 1rem;
-            color: #374151;
-        }
-
-        .terms-list li:before {
-            content: "•";
-            color: var(--wef-blue);
-            font-weight: bold;
-            position: absolute;
-            left: 0;
-        }
-
-        .terms-important {
-            background: var(--wef-accent-blue);
-            border-left: 4px solid var(--wef-blue);
-            padding: 1rem 1.5rem;
-            margin: 2rem 0;
-            border-radius: 0 0.5rem 0.5rem 0;
-        }
-
-        .terms-important p {
-            margin: 0;
-            color: var(--wef-navy-dark);
-            font-weight: 500;
-        }
-
-        @media (max-width: 768px) {
-            .terms-hero-title {
-                font-size: 2rem;
-            }
-            
-            .terms-content {
-                padding: 2rem 1.5rem;
-            }
-            
-            .terms-content-wrapper {
-                padding: 0 1rem;
-            }
-        }
-    </style>
-</head>
-<body>
-    <!-- Global Banner -->
-    <div id="global-banner" class="global-banner">
-        <div class="banner-content">
-            <div class="banner-left">
-                <span class="banner-text">Join IChamber Annual Summit 2025 - Register now for exclusive business opportunities</span>
-                <a href="/meetings" class="banner-link">
-                    Learn more
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M7 17l-7-7 7-7"></path>
-                        <path d="M21 17l-7-7 7-7"></path>
-                    </svg>
-                </a>
+                <p>Specifically, we use Personal Data for the following purposes:</p>
             </div>
-            <button class="banner-close" onclick="this.parentElement.parentElement.style.display='none'">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </button>
+
+            <h2 class="terms-subsection-title">Terms of Use</h2>
+            <ul class="terms-list">
+                <li>The content of the pages of this website is for your general information and use only. It is subject to change without notice.</li>
+                <li>Neither we nor any third parties provide any warranty or guarantee as to the accuracy, timeliness, performance, completeness or suitability of the information and materials found or offered on this website for any particular purpose.</li>
+                <li>You acknowledge that such information and materials may contain inaccuracies or errors and we expressly exclude liability for any such inaccuracies or errors to the fullest extent permitted by law.</li>
+                <li>To facilitate, operate, and provide our Services;</li>
+                <li>Your use of any information or materials on this website is entirely at your own risk, for which we shall not be liable.</li>
+                <li>It shall be your own responsibility to ensure that any products, services or information available through this website meet your specific requirements.</li>
+                <li>This website contains material which is owned by or licensed to us. This material includes, but is not limited to, the design, layout, look, appearance, and graphics. Reproduction is prohibited other than in accordance with the copyright notice, which forms part of these terms and conditions.</li>
+                <li>All trademarks reproduced in this website, which are not the property of, or licensed to the operator, are acknowledged on the website.</li>
+                <li>Unauthorized use of this website may give rise to a claim for damages and/or be a criminal offence.</li>
+                <li>From time to time this website may also include links to other websites. These links are provided for your convenience to provide further information.</li>
+                <li>They do not signify that we endorse the website(s). We have no responsibility for the content of the linked website(s).</li>
+                <li>You may not create a link to this website from another website or document without India Chamber's prior written consent.</li>
+                <li>To create aggregated statistical data, inferred non-personal data or anonymized or pseudonymized data (rendered non-personal), which we or our business partners may use to provide and improve our respective services.</li>
+            </ul>
+
+            <h2 class="terms-subsection-title">Refund Policy</h2>
+            <div class="terms-important">
+                <p>Payment once collected are not refundable. However, payments can be adjusted against future events in 'select cases' subject to Management Approval. 'Select case' criteria will differ from event to event.</p>
+            </div>
+            <div class="terms-text">
+                <p><strong>*For membership:</strong> – Payment once collected are not refundable.</p>
+            </div>
+
+            <h2 class="terms-subsection-title">Disclaimer</h2>
+            <div class="terms-text">
+                <p>The Websites may contain features including blog, report and newsletter services, event, issue and community pages, member areas and other applications that may be available from time to time.</p>
+
+                <p>Any person that accesses or uses the Websites agrees to be bound by the terms and conditions of these Terms of Use. These Terms of Use contain conditions, disclaimers and other provisions, some of which limit the Forum's liability.</p>
+            </div>
+
+            <ul class="terms-list">
+                <li>Any person that does not agree or comply with these Terms of Use should not access or use the Websites.</li>
+            </ul>
         </div>
     </div>
-
-    <!-- Header -->
-    <nav class="india-chamber-nav">
-        <div class="navbar">
-            <!-- Logo -->
-            <div class="logo">
-                <img src="{% static 'media/images/logos/logo_black.9e68837707eb30c0ae2f.png' %}" alt="Logo" />
-                INDIA CHAMBER
-            </div>
-
-            <!-- Menu -->
-            <div class="menu">
-                <a href="/">Home</a>
-
-                <div class="dropdown">
-                    <a href="#">Platforms ▾</a>
-                    <div class="dropdown-content">
-                        <a href="/india-investor-hub/">India Investor Hub</a>
-                        <a href="/india-health-dialogue/">India Health Dialogue</a>
-                        <a href="/rural-economic-forum/">Rural Economic Forum</a>
-                    </div>
-                </div>
-
-                <div class="dropdown">
-                    <a href="#">Program ▾</a>
-                    <div class="dropdown-content">
-                        <a href="/project-one-future/">Project One Future</a>
-                        <a href="/smart-sustainable-gaushala/">Smart Sustainable Gaushala (SSG)</a>
-                    </div>
-                </div>
-
-                <a href="/contact/">Contact Us</a>
-                <a href="/terms-and-conditions/">Terms</a>
-            </div>
-
-            <!-- Right Icons -->
-            <div class="right-icons">
-                <a href="/join/" class="join-btn">Join Us</a>
-                <button class="icon-btn" id="hamburger">☰</button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Sidebar -->
-    <div class="sidebar" id="sidebar">
-        <button class="close-btn" id="closeSidebar">✖</button>
-        <h3>Quick Links</h3>
-        <a href="/">Home</a>
-        <a href="/india-investor-hub/">India Investor Hub</a>
-        <a href="/india-health-dialogue/">India Health Dialogue</a>
-        <a href="/rural-economic-forum/">Rural Economic Forum</a>
-        <a href="/project-one-future/">Project One Future</a>
-        <a href="/smart-sustainable-gaushala/">Smart Sustainable Gaushala (SSG)</a>
-        <a href="/contact/">Contact Us</a>
-        <a href="/terms-and-conditions/">Terms and Conditions</a>
-        <a href="/join/" class="join-btn">Join Us</a>
-    </div>
-
-    <!-- Main Content -->
-    <main>
-        <!-- Hero Section -->
-        <section class="terms-hero-section">
-            <div class="terms-hero-content">
-                <img src="/attached_assets/generated_images/Legal_terms_hero_image_7322399b.png" alt="Terms and Conditions" class="terms-hero-image">
-                <h1 class="terms-hero-title">TERMS AND CONDITIONS</h1>
-                <p class="terms-hero-subtitle">Welcome to our website. Please read these terms carefully as they govern your use of our services.</p>
-            </div>
-        </section>
-
-        <!-- Content Section -->
-        <section class="terms-content-section">
-            <div class="terms-content-wrapper">
-                <div class="terms-content">
-                    <div class="terms-text">
-                        <p>If you continue to browse and use this website you are agreeing to comply with and be bound by the following terms and conditions of use, which together with our privacy policy govern India Chamber's relationship with you in relation to this website.</p>
-                        
-                        <p>The term 'India Chamber', 'us' or 'we' refers to the owner of the website whose registered office is in Delhi, India. The term 'you' refers to the user or viewer of our website.</p>
-                        
-                        <p>Specifically, we use Personal Data for the following purposes:</p>
-                    </div>
-
-                    <h2 class="terms-subsection-title">Terms of Use</h2>
-                    <ul class="terms-list">
-                        <li>The content of the pages of this website is for your general information and use only. It is subject to change without notice.</li>
-                        <li>Neither we nor any third parties provide any warranty or guarantee as to the accuracy, timeliness, performance, completeness or suitability of the information and materials found or offered on this website for any particular purpose.</li>
-                        <li>You acknowledge that such information and materials may contain inaccuracies or errors and we expressly exclude liability for any such inaccuracies or errors to the fullest extent permitted by law.</li>
-                        <li>To facilitate, operate, and provide our Services;</li>
-                        <li>Your use of any information or materials on this website is entirely at your own risk, for which we shall not be liable.</li>
-                        <li>It shall be your own responsibility to ensure that any products, services or information available through this website meet your specific requirements.</li>
-                        <li>This website contains material which is owned by or licensed to us. This material includes, but is not limited to, the design, layout, look, appearance, and graphics. Reproduction is prohibited other than in accordance with the copyright notice, which forms part of these terms and conditions.</li>
-                        <li>All trademarks reproduced in this website, which are not the property of, or licensed to the operator, are acknowledged on the website.</li>
-                        <li>Unauthorized use of this website may give rise to a claim for damages and/or be a criminal offence.</li>
-                        <li>From time to time this website may also include links to other websites. These links are provided for your convenience to provide further information.</li>
-                        <li>They do not signify that we endorse the website(s). We have no responsibility for the content of the linked website(s).</li>
-                        <li>You may not create a link to this website from another website or document without India Chamber's prior written consent.</li>
-                        <li>To create aggregated statistical data, inferred non-personal data or anonymized or pseudonymized data (rendered non-personal), which we or our business partners may use to provide and improve our respective services.</li>
-                    </ul>
-
-                    <h2 class="terms-subsection-title">Refund Policy</h2>
-                    <div class="terms-important">
-                        <p>Payment once collected are not refundable. However, payments can be adjusted against future events in 'select cases' subject to Management Approval. 'Select case' criteria will differ from event to event.</p>
-                    </div>
-                    <div class="terms-text">
-                        <p><strong>*For membership:</strong> – Payment once collected are not refundable.</p>
-                    </div>
-
-                    <h2 class="terms-subsection-title">Disclaimer</h2>
-                    <div class="terms-text">
-                        <p>The Websites may contain features including blog, report and newsletter services, event, issue and community pages, member areas and other applications that may be available from time to time.</p>
-                        
-                        <p>Any person that accesses or uses the Websites agrees to be bound by the terms and conditions of these Terms of Use. These Terms of Use contain conditions, disclaimers and other provisions, some of which limit the Forum's liability.</p>
-                    </div>
-                    
-                    <ul class="terms-list">
-                        <li>Any person that does not agree or comply with these Terms of Use should not access or use the Websites.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Scripts -->
-    <script src="/static/assets/js/main.js"></script>
-    <script>
-        // Hamburger menu functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            const hamburger = document.getElementById('hamburger');
-            const sidebar = document.getElementById('sidebar');
-            const closeSidebar = document.getElementById('closeSidebar');
-
-            hamburger.addEventListener('click', function() {
-                sidebar.style.display = 'block';
-            });
-
-            closeSidebar.addEventListener('click', function() {
-                sidebar.style.display = 'none';
-            });
-
-            // Close sidebar when clicking outside
-            document.addEventListener('click', function(event) {
-                if (!sidebar.contains(event.target) && !hamburger.contains(event.target)) {
-                    sidebar.style.display = 'none';
-                }
-            });
-        });
-    </script>
-</body>
-</html>
+</section>
+{% endblock %}

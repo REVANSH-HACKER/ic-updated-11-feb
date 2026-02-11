@@ -1,4 +1,5 @@
 from django.urls import path
+from django.views.generic import RedirectView
 from . import views
 
 app_name = 'platforms'
@@ -9,7 +10,8 @@ urlpatterns = [
     path('india-health-dialogue-v2/', views.health_dialogue_v2, name='health_dialogue_v2'),
     path('rural-economic-forum/', views.rural_forum, name='rural_forum'),
     path('project-one-future/', views.project_future, name='project_future'),
-    path('smart-sustainable-gaushala/', views.gaushala, name='gaushala'),
+    # SSG Removed - redirect to homepage
+    path('smart-sustainable-gaushala/', RedirectView.as_view(url='/', permanent=True), name='gaushala'),
     path('ref-2026-summit/', views.summit, name='summit'),
     path('ref-2025-summit/', views.ref_2025_summit, name='ref_2025_summit'),
     path('ref-2024-summit/', views.ref_2024_summit, name='ref_2024_summit'),

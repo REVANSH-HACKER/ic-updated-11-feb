@@ -1,0 +1,350 @@
+{% extends 'authentication/base_auth.html' %}
+{% load static %}
+
+{% block title %}Account Details{% endblock %}
+
+{% block auth_title %}Account Details{% endblock %}
+
+{% block auth_subtitle %}
+<p class="wef-auth-subtitle">View your profile and membership information</p>
+{% endblock %}
+
+{% block modal_controls %}
+<a href="/" class="auth-close-btn">&times;</a>
+{% endblock %}
+
+{% block content %}
+<style>
+    .wef-auth-modal {
+        max-width: 700px;
+    }
+
+    .account-section {
+        margin-bottom: 2rem;
+    }
+
+    .account-section-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #1e293b;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #e2e8f0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .account-section-title svg {
+        color: #3b82f6;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .info-item {
+        background: #f8fafc;
+        padding: 1rem;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .info-item.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .info-label {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.25rem;
+    }
+
+    .info-value {
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: #1e293b;
+        word-break: break-word;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .status-pending {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .status-approved {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .status-rejected {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .status-payment_pending {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+
+    .status-active {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .no-membership {
+        text-align: center;
+        padding: 2rem;
+        background: #f8fafc;
+        border-radius: 8px;
+        border: 1px dashed #cbd5e1;
+    }
+
+    .no-membership p {
+        color: #64748b;
+        margin-bottom: 1rem;
+    }
+
+    .btn-join {
+        display: inline-block;
+        background: #3b82f6;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+
+    .btn-join:hover {
+        background: #2563eb;
+    }
+
+    .membership-card {
+        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        color: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+    }
+
+    .membership-card .tier-name {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+    }
+
+    .membership-card .category {
+        font-size: 0.85rem;
+        opacity: 0.9;
+        margin-bottom: 1rem;
+    }
+
+    .membership-card .price {
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    .membership-card .scope-badge {
+        display: inline-block;
+        background: rgba(255,255,255,0.2);
+        padding: 0.25rem 0.75rem;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        margin-top: 0.5rem;
+    }
+
+    @media (max-width: 640px) {
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<!-- User Profile Section -->
+<div class="account-section">
+    <h3 class="account-section-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        Profile Information
+    </h3>
+    <div class="info-grid">
+        <div class="info-item">
+            <div class="info-label">First Name</div>
+            <div class="info-value">{{ user.first_name|default:"Not provided" }}</div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Last Name</div>
+            <div class="info-value">{{ user.last_name|default:"Not provided" }}</div>
+        </div>
+        <div class="info-item full-width">
+            <div class="info-label">Email Address</div>
+            <div class="info-value">{{ user.email }}</div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Username</div>
+            <div class="info-value">{{ user.username }}</div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Member Since</div>
+            <div class="info-value">{{ user.date_joined|date:"F d, Y" }}</div>
+        </div>
+    </div>
+</div>
+
+<!-- Membership Section -->
+<div class="account-section">
+    <h3 class="account-section-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        Membership Status
+    </h3>
+
+    {% if latest_membership %}
+        <!-- Membership Card -->
+        <div class="membership-card">
+            <div class="tier-name">{{ latest_membership.membership_tier_name }}</div>
+            <div class="category">{{ latest_membership.get_membership_category_display }}</div>
+            <div class="price">{{ latest_membership.membership_price }}</div>
+            <div class="scope-badge">
+                {{ latest_membership.get_membership_scope_display }} Membership
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">Application Status</div>
+                <div class="info-value">
+                    <span class="status-badge status-{{ latest_membership.status }}">
+                        {{ latest_membership.get_status_display }}
+                    </span>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Applied On</div>
+                <div class="info-value">{{ latest_membership.created_at|date:"F d, Y" }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Organization</div>
+                <div class="info-value">{{ latest_membership.org_name }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Industry</div>
+                <div class="info-value">{{ latest_membership.org_industry }}</div>
+            </div>
+            {% if latest_membership.has_referral_code %}
+            <div class="info-item">
+                <div class="info-label">Referral Code Used</div>
+                <div class="info-value">{{ latest_membership.referral_code_used }}</div>
+            </div>
+            {% endif %}
+            {% if latest_membership.referrer_name %}
+            <div class="info-item">
+                <div class="info-label">Referred By</div>
+                <div class="info-value">{{ latest_membership.referrer_name }}</div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Status Message based on application status -->
+        {% if latest_membership.status == 'pending' %}
+        <div style="margin-top: 1rem; padding: 1rem; background: #fef3c7; border-radius: 8px; border: 1px solid #fcd34d;">
+            <p style="margin: 0; color: #92400e; font-size: 0.9rem;">
+                <strong>Under Review:</strong> Your membership application is being reviewed by our team. We will notify you via email once a decision has been made.
+            </p>
+        </div>
+        {% elif latest_membership.status == 'payment_pending' %}
+        <div style="margin-top: 1rem; padding: 1rem; background: #dbeafe; border-radius: 8px; border: 1px solid #93c5fd;">
+            <p style="margin: 0; color: #1e40af; font-size: 0.9rem;">
+                <strong>Payment Pending:</strong> Your application has been approved! Please complete the payment to activate your membership.
+            </p>
+        </div>
+        {% elif latest_membership.status == 'approved' or latest_membership.status == 'active' %}
+        <div style="margin-top: 1rem; padding: 1rem; background: #d1fae5; border-radius: 8px; border: 1px solid #6ee7b7;">
+            <p style="margin: 0; color: #065f46; font-size: 0.9rem;">
+                <strong>Active Member:</strong> Welcome to India Chamber! You now have access to all member benefits and resources.
+            </p>
+        </div>
+        {% elif latest_membership.status == 'rejected' %}
+        <div style="margin-top: 1rem; padding: 1rem; background: #fee2e2; border-radius: 8px; border: 1px solid #fca5a5;">
+            <p style="margin: 0; color: #991b1b; font-size: 0.9rem;">
+                <strong>Application Not Approved:</strong> Unfortunately, your application was not approved. Please contact us for more details or submit a new application.
+            </p>
+        </div>
+        {% endif %}
+
+    {% else %}
+        <div class="no-membership">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" style="margin-bottom: 1rem;">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <p>You haven't applied for membership yet.</p>
+            <a href="{% url 'app:joinus' %}" class="btn-join">Apply for Membership</a>
+        </div>
+    {% endif %}
+</div>
+
+<!-- All Applications History (if more than one) -->
+{% if membership_applications.count > 1 %}
+<div class="account-section">
+    <h3 class="account-section-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14,2 14,8 20,8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+        Application History
+    </h3>
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+            <thead>
+                <tr style="background: #f1f5f9;">
+                    <th style="padding: 0.75rem; text-align: left; font-weight: 600; color: #475569;">Date</th>
+                    <th style="padding: 0.75rem; text-align: left; font-weight: 600; color: #475569;">Tier</th>
+                    <th style="padding: 0.75rem; text-align: left; font-weight: 600; color: #475569;">Amount</th>
+                    <th style="padding: 0.75rem; text-align: left; font-weight: 600; color: #475569;">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in membership_applications %}
+                <tr style="border-bottom: 1px solid #e2e8f0;">
+                    <td style="padding: 0.75rem; color: #64748b;">{{ app.created_at|date:"M d, Y" }}</td>
+                    <td style="padding: 0.75rem; color: #1e293b;">{{ app.membership_tier_name }}</td>
+                    <td style="padding: 0.75rem; color: #1e293b;">{{ app.membership_price }}</td>
+                    <td style="padding: 0.75rem;">
+                        <span class="status-badge status-{{ app.status }}">{{ app.get_status_display }}</span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

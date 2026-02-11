@@ -49,7 +49,7 @@
 
 /* Section Heading */
 .ref-glance-header {
-    text-align: center;
+    text-align: left;
     margin-bottom: 1rem;
 }
 
@@ -83,8 +83,8 @@
 
 .ref-glance-carousel {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.5rem;
     align-items: center;
     width: 100%;
 }
@@ -92,10 +92,10 @@
 /* Stacked Image Deck */
 .ref-carousel-images {
     position: relative;
-    height: 420px;
+    height: 450px;
     perspective: 1200px;
     width: 100%;
-    max-width: 500px;
+    max-width: 620px;
 }
 
 .ref-carousel-card {
@@ -1006,6 +1006,7 @@
         overflow-x: scroll !important;
         scroll-snap-type: x mandatory !important;
         -webkit-overflow-scrolling: touch !important;
+        touch-action: pan-x !important;
         gap: 12px !important;
         padding: 0 1rem !important;
         scrollbar-width: none !important;
@@ -1084,6 +1085,7 @@
         overflow-x: scroll !important;
         scroll-snap-type: x mandatory !important;
         -webkit-overflow-scrolling: touch !important;
+        touch-action: pan-x !important;
         gap: 12px !important;
         padding: 0 1rem !important;
         scrollbar-width: none !important;
@@ -1134,6 +1136,7 @@
         overflow-x: scroll !important;
         scroll-snap-type: x mandatory !important;
         -webkit-overflow-scrolling: touch !important;
+        touch-action: pan-x !important;
         gap: 12px !important;
         padding: 0 1rem !important;
         scrollbar-width: none !important;
@@ -1663,8 +1666,8 @@
                                 <span class="ref-partner-name">Ministry of MSME</span>
                             </div>
                             <div class="ref-partner-logo-item">
-                                <img src="{% static 'media/images/logos/logo_black.9e68837707eb30c0ae2f.png' %}" alt="India Chamber" class="ref-partner-logo-img">
-                                <span class="ref-partner-name">India Chamber</span>
+                                <img src="{% static 'assets/images/ichamber-backup/logos/logo_black.png' %}" alt="India Chamber of Businesses and Commerce" class="ref-partner-logo-img">
+                                <span class="ref-partner-name">India Chamber of Businesses and Commerce</span>
                             </div>
                         </div>
                     </div>
@@ -1684,24 +1687,25 @@
                             <h3 class="ref-band-title">Latest Reports</h3>
                         </div>
                         <div class="ref-report-covers">
-                            <a href="{% static 'assets/pdfs/ref-summit-report-2024.pdf' %}" target="_blank" class="ref-report-cover" title="Rural Economy Outlook 2024">
+                            <a href="{% static 'assets/pdfs/ref-summit-report-2024.pdf' %}" target="_blank" class="ref-report-cover" title="REF 2024 Report">
                                 <div class="ref-report-cover-inner" style="background-image: url('{% static 'assets/images/rural-economy-2-theme.jpg' %}');">
                                     <div class="ref-report-corner-fold"></div>
                                     <div class="ref-report-cover-overlay"></div>
                                     <div class="ref-report-cover-content">
-                                        <span class="ref-report-title-text">Rural Economy Outlook 2024</span>
+                                        <span class="ref-report-title-text">REF 2024 Report</span>
                                     </div>
                                 </div>
                             </a>
-                            <a href="{% url 'new_economy_report' %}" class="ref-report-cover" title="New Economy Reports">
+                            <div class="ref-report-cover" style="pointer-events: none; opacity: 0.6; position: relative;" title="Project One Future Report - Coming Soon">
                                 <div class="ref-report-cover-inner" style="background-image: url('{% static 'assets/images/rural-innovation-digital.jpg' %}');">
                                     <div class="ref-report-corner-fold"></div>
                                     <div class="ref-report-cover-overlay"></div>
                                     <div class="ref-report-cover-content">
-                                        <span class="ref-report-title-text">New Economy Reports</span>
+                                        <span class="ref-report-title-text">Project One Future Report</span>
                                     </div>
                                 </div>
-                            </a>
+                                <div style="position: absolute; top: 12px; left: 12px; background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; padding: 0.3rem 0.8rem; border-radius: 0.4rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; z-index: 10;">Upcoming</div>
+                            </div>
                             <a href="{% url 'nutritional_security_report' %}" class="ref-report-cover" title="Nutritional Security Report">
                                 <div class="ref-report-cover-inner" style="background-image: url('{% static 'assets/images/rural-enterprise-drone.jpg' %}');">
                                     <div class="ref-report-corner-fold"></div>
@@ -2019,14 +2023,14 @@
         <section class="forum-news-section" style="background: #ffffff; color: #000000; padding: 5rem 0;">
             <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
                 <!-- Header -->
-                <div class="forum-header" style="display: flex; justify-content: center; align-items: center; margin-bottom: 3rem;">
-                    <h2 class="forum-title" style="color: #000000; font-size: 2.5rem; font-weight: 600; margin: 0;">Our Key Drivers</h2>
+                <div class="forum-header" style="display: flex; justify-content: flex-start; align-items: center; margin-bottom: 3rem;">
+                    <h2 class="forum-title" style="color: #000000; margin: 0;">Our Key Drivers</h2>
                 </div>
 
                 <!-- News Grid Container -->
                 <div class="news-grid-container" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
                     <!-- Featured Large Card (Left) - Shape Global Rural Agenda -->
-                    <div class="news-card-featured" style="background-image: url('{% static 'assets/images/green_rice_terraced__1acefae5.jpg' %}'); background-size: cover; background-position: center; border-radius: 1rem; padding: 2.5rem; display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none; transition: all 0.3s ease; min-height: 400px; position: relative; overflow: hidden;" onmouseover="this.style.transform='translateY(-4px)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.3) 100%)'" onmouseout="this.style.transform='translateY(0)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%)'">
+                    <div class="news-card-featured" style="background-image: url('{% static 'assets/images/green_rice_terraced__1acefae5.jpg' %}'); background-size: cover; background-position: center; border-radius: 1rem; padding: 2.5rem; display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none; transition: all 0.3s ease; min-height: 450px; position: relative; overflow: hidden;" onmouseover="this.style.transform='translateY(-4px)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.3) 100%)'" onmouseout="this.style.transform='translateY(0)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%)'">
                         <div class="card-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%); transition: all 0.3s ease; border-radius: 1rem;"></div>
                         <div style="position: relative; z-index: 2;">
                             <h3 style="color: #ffffff; font-size: 2.25rem; font-weight: 700; margin: 0 0 1rem 0; line-height: 1.2; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">Shape Global Rural Agenda</h3>
@@ -2035,7 +2039,7 @@
                     </div>
 
                     <!-- Right Column - Invest in Rural Futures -->
-                    <div class="news-card" style="background-image: url('{% static 'assets/images/global-finance-rural-futures.png' %}'); background-size: cover; background-position: center; border-radius: 1rem; padding: 2rem; display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none; transition: all 0.3s ease; min-height: 400px; position: relative; overflow: hidden;" onmouseover="this.style.transform='translateY(-4px)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.3) 100%)'" onmouseout="this.style.transform='translateY(0)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%)'">
+                    <div class="news-card" style="background-image: url('{% static 'assets/images/global-finance-rural-futures.png' %}'); background-size: cover; background-position: center; border-radius: 1rem; padding: 2rem; display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none; transition: all 0.3s ease; min-height: 450px; position: relative; overflow: hidden;" onmouseover="this.style.transform='translateY(-4px)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.3) 100%)'" onmouseout="this.style.transform='translateY(0)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%)'">
                         <div class="card-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%); transition: all 0.3s ease; border-radius: 1rem;"></div>
                         <div style="position: relative; z-index: 2;">
                             <h3 style="color: #ffffff; font-size: 1.5rem; font-weight: 700; margin: 0 0 0.75rem 0; line-height: 1.3; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">Invest in Rural Futures</h3>
@@ -2047,7 +2051,7 @@
                 <!-- Bottom Row - Three Cards (Objectives 3, 4, 5) -->
                 <div class="news-grid-bottom" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
                     <!-- Transform Rural Business Ecosystems -->
-                    <div class="news-card" style="background-image: url('{% static 'assets/images/rural-innovation-digital.jpg' %}'); background-size: cover; background-position: center; border-radius: 1rem; padding: 2rem; display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none; transition: all 0.3s ease; min-height: 280px; position: relative; overflow: hidden;" onmouseover="this.style.transform='translateY(-4px)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.3) 100%)'" onmouseout="this.style.transform='translateY(0)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%)'">
+                    <div class="news-card" style="background-image: url('{% static 'assets/images/rural-innovation-digital.jpg' %}'); background-size: cover; background-position: center; border-radius: 1rem; padding: 2rem; display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none; transition: all 0.3s ease; min-height: 350px; position: relative; overflow: hidden;" onmouseover="this.style.transform='translateY(-4px)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.3) 100%)'" onmouseout="this.style.transform='translateY(0)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%)'">
                         <div class="card-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%); transition: all 0.3s ease; border-radius: 1rem;"></div>
                         <div style="position: relative; z-index: 2;">
                             <h3 style="color: #ffffff; font-size: 1.3rem; font-weight: 700; margin: 0 0 0.75rem 0; line-height: 1.3; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">Transform Rural Business Ecosystems</h3>
@@ -2056,7 +2060,7 @@
                     </div>
 
                     <!-- Drive Global Collaboration -->
-                    <div class="news-card" style="background-image: url('{% static 'assets/images/global_business_netw_46ba8ea5.jpg' %}'); background-size: cover; background-position: center; border-radius: 1rem; padding: 2rem; display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none; transition: all 0.3s ease; min-height: 280px; position: relative; overflow: hidden;" onmouseover="this.style.transform='translateY(-4px)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.3) 100%)'" onmouseout="this.style.transform='translateY(0)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%)'">
+                    <div class="news-card" style="background-image: url('{% static 'assets/images/global_business_netw_46ba8ea5.jpg' %}'); background-size: cover; background-position: center; border-radius: 1rem; padding: 2rem; display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none; transition: all 0.3s ease; min-height: 350px; position: relative; overflow: hidden;" onmouseover="this.style.transform='translateY(-4px)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.3) 100%)'" onmouseout="this.style.transform='translateY(0)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%)'">
                         <div class="card-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%); transition: all 0.3s ease; border-radius: 1rem;"></div>
                         <div style="position: relative; z-index: 2;">
                             <h3 style="color: #ffffff; font-size: 1.3rem; font-weight: 700; margin: 0 0 0.75rem 0; line-height: 1.3; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">Drive Global Collaboration</h3>
@@ -2065,7 +2069,7 @@
                     </div>
 
                     <!-- Build India as a Global Rural Innovation Hub -->
-                    <div class="news-card" style="background-image: url('{% static 'assets/images/Circular_Economy_Infrastructure_dc155867.png' %}'); background-size: cover; background-position: center; border-radius: 1rem; padding: 2rem; display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none; transition: all 0.3s ease; min-height: 280px; position: relative; overflow: hidden;" onmouseover="this.style.transform='translateY(-4px)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.3) 100%)'" onmouseout="this.style.transform='translateY(0)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%)'">
+                    <div class="news-card" style="background-image: url('{% static 'assets/images/Circular_Economy_Infrastructure_dc155867.png' %}'); background-size: cover; background-position: center; border-radius: 1rem; padding: 2rem; display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none; transition: all 0.3s ease; min-height: 350px; position: relative; overflow: hidden;" onmouseover="this.style.transform='translateY(-4px)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.3) 100%)'" onmouseout="this.style.transform='translateY(0)'; this.querySelector('.card-overlay').style.background='linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%)'">
                         <div class="card-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.2) 100%); transition: all 0.3s ease; border-radius: 1rem;"></div>
                         <div style="position: relative; z-index: 2;">
                             <h3 style="color: #ffffff; font-size: 1.3rem; font-weight: 700; margin: 0 0 0.75rem 0; line-height: 1.3; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">Build India as a Global Rural Innovation Hub</h3>
@@ -2074,27 +2078,6 @@
                     </div>
                 </div>
 
-                <!-- Ticker -->
-                <div class="news-ticker" style="background: rgba(0, 0, 0, 0.05); border-radius: 0.5rem; padding: 1rem; margin-top: 2rem; overflow: hidden; position: relative;">
-                    <div class="ticker-content" style="display: flex; gap: 3rem; animation: scroll-ticker 30s linear infinite; white-space: nowrap;">
-                        <span style="color: rgba(0, 0, 0, 0.7); font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.5rem;">
-                            <svg width="6" height="6" viewBox="0 0 6 6" fill="#5294ff"><circle cx="3" cy="3" r="3"/></svg>
-                            REF: Shaping the Global Rural Agenda
-                        </span>
-                        <span style="color: rgba(0, 0, 0, 0.7); font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.5rem;">
-                            <svg width="6" height="6" viewBox="0 0 6 6" fill="#5294ff"><circle cx="3" cy="3" r="3"/></svg>
-                            ₹10 Lakh Crore+ Investment Vision for Rural India
-                        </span>
-                        <span style="color: rgba(0, 0, 0, 0.7); font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.5rem;">
-                            <svg width="6" height="6" viewBox="0 0 6 6" fill="#5294ff"><circle cx="3" cy="3" r="3"/></svg>
-                            Building India as Global Rural Innovation Hub
-                        </span>
-                        <span style="color: rgba(0, 0, 0, 0.7); font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.5rem;">
-                            <svg width="6" height="6" viewBox="0 0 6 6" fill="#5294ff"><circle cx="3" cy="3" r="3"/></svg>
-                            REF: Shaping the Global Rural Agenda
-                        </span>
-                    </div>
-                </div>
             </div>
 
             <style>
@@ -2515,5 +2498,37 @@ function initImageGallery() {
         }
     });
 }
+
+    // Touch swipe support for all horizontal scroll sections
+    function enableTouchSwipe(selector) {
+        const el = document.querySelector(selector);
+        if (!el) return;
+        let startX = 0;
+        let scrollLeft = 0;
+        let isDragging = false;
+
+        el.addEventListener('touchstart', function(e) {
+            startX = e.touches[0].pageX;
+            scrollLeft = el.scrollLeft;
+            isDragging = true;
+        }, { passive: true });
+
+        el.addEventListener('touchmove', function(e) {
+            if (!isDragging) return;
+            const x = e.touches[0].pageX;
+            const diff = startX - x;
+            el.scrollLeft = scrollLeft + diff;
+        }, { passive: true });
+
+        el.addEventListener('touchend', function() {
+            isDragging = false;
+        }, { passive: true });
+    }
+
+    // Enable touch swipe on all horizontal scroll grids
+    enableTouchSwipe('.ref-about-grid');
+    enableTouchSwipe('.ref-themes-grid');
+    enableTouchSwipe('.ref-pathways-grid');
+    enableTouchSwipe('.ref-key-drivers-grid');
     </script>
 {% endblock %}

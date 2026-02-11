@@ -1,575 +1,651 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Partnerships - IChamber - Indian Chamber of Commerce</title>
-    <meta name="description" content="Strategic partnerships and collaborations with government ministries, organizations, and institutions for economic development and policy advocacy.">
-    
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Serif+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Styles -->
-    <link rel="stylesheet" href="/static/assets/css/main.css">
-    <link rel="stylesheet" href="/static/assets/css/components.css">
-    <link rel="stylesheet" href="/static/assets/css/animations.css">
-    <link rel="stylesheet" href="/static/assets/css/react-sections.css">
-    <link rel="stylesheet" href="/static/assets/css/partnerships.css">
-    <link rel="stylesheet" href="/static/assets/css/india-chamber-navbar.css">
-</head>
-<body>
-    <!-- Global Banner -->
-    <div id="global-banner" class="global-banner">
-        <div class="banner-content">
-            <div class="banner-left">
-                <span class="banner-emoji">🎯</span>
-                <span class="banner-text">Join IChamber Annual Summit 2025 - Register now for exclusive business opportunities</span>
-                <a href="/meetings" class="banner-link">
-                    Learn more
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M7 17l-7-7 7-7"></path>
-                        <path d="M21 17l-7-7 7-7"></path>
-                    </svg>
-                </a>
-            </div>
-            <button class="banner-close" onclick="this.parentElement.parentElement.style.display='none'">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </button>
+
+{% block title %}Partnerships - IChamber - Indian Chamber of Commerce{% endblock %}
+
+{% block meta_description %}Strategic partnerships and collaborations with government ministries, organizations, and institutions for economic development and policy advocacy.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'assets/css/partnerships.css' %}">
+<style>
+    /* Hero Grid - Two Column Layout */
+    .partnerships-hero-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 3rem !important;
+        align-items: center !important;
+        padding: 2rem !important;
+    }
+
+    .partnerships-hero-content {
+        padding-right: 2rem;
+    }
+
+    .partnerships-hero-visual {
+        position: relative;
+        min-width: calc(50% + 1cm);
+    }
+
+    /* Why Partner Section Styling */
+    .why-partner-section {
+        background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        border-radius: 16px;
+        padding: 1.5rem;
+        height: auto;
+        width: 100%;
+    }
+
+    .partner-section-header {
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+    .partner-section-title {
+        color: #fff;
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .partner-section-subtitle {
+        color: #94a3b8;
+        font-size: 0.85rem;
+    }
+
+    .revolving-earth-container {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: auto;
+    }
+
+    .earth-center {
+        position: absolute;
+        z-index: 10;
+    }
+
+    .earth-globe {
+        color: #3b82f6;
+    }
+
+    /* 2x2 Grid for boxes - STATIC, NO ANIMATION */
+    .revolving-earth-container {
+        min-height: auto !important;
+        height: auto !important;
+    }
+
+    .revolving-boxes {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 0.75rem !important;
+        width: 100% !important;
+        position: relative !important;
+        height: auto !important;
+    }
+
+    .partner-box {
+        position: relative !important;
+        width: 100% !important;
+        background: rgba(59, 130, 246, 0.1) !important;
+        border: 1px solid rgba(59, 130, 246, 0.3) !important;
+        border-radius: 10px !important;
+        padding: 1rem !important;
+        transition: all 0.3s ease !important;
+        animation: none !important;
+        transform: none !important;
+        transform-origin: unset !important;
+    }
+
+    .partner-box:hover {
+        background: rgba(59, 130, 246, 0.2) !important;
+        transform: translateY(-4px) !important;
+    }
+
+    .box-1, .box-2, .box-3, .box-4 {
+        animation: none !important;
+        transform: none !important;
+        position: relative !important;
+    }
+
+    .box-icon {
+        color: #3b82f6;
+        margin-bottom: 0.5rem;
+    }
+
+    .box-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .box-title {
+        color: #fff;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 0.35rem;
+    }
+
+    .box-desc {
+        color: #94a3b8;
+        font-size: 0.75rem;
+        line-height: 1.4;
+    }
+
+    .orbital-ring {
+        display: none;
+    }
+
+    /* ===== FULL MOBILE RESPONSIVE ===== */
+    @media (max-width: 767px) {
+        /* Hero Section */
+        .partnerships-hero {
+            padding: 1rem 0 2rem 0 !important;
+            min-height: auto !important;
+        }
+
+        .partnerships-hero-grid {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 2rem !important;
+            padding: 0 1rem !important;
+        }
+
+        .partnerships-hero-content {
+            text-align: left !important;
+            padding-top: 3rem !important;
+        }
+
+        .partnerships-hero-badge {
+            justify-content: flex-start !important;
+            margin-bottom: 1.5rem !important;
+        }
+
+        .partnerships-main-title {
+            font-size: 2.5rem !important;
+            line-height: 1.2 !important;
+            margin-bottom: 1rem !important;
+        }
+
+        .partnerships-hero-subtitle {
+            font-size: 1rem !important;
+            line-height: 1.6 !important;
+            margin-bottom: 1.5rem !important;
+        }
+
+        .partnerships-hero-cta {
+            margin-top: 1.5rem !important;
+        }
+
+        .partnerships-cta-btn {
+            width: 100% !important;
+            justify-content: center !important;
+            padding: 1rem 1.5rem !important;
+        }
+
+        .partnerships-hero-visual {
+            width: 100% !important;
+        }
+
+        .why-partner-section {
+            padding: 1.5rem !important;
+            text-align: center !important;
+            background: transparent !important;
+        }
+
+        .partner-section-title {
+            font-size: 1.25rem !important;
+            text-align: center !important;
+        }
+
+        .partner-section-subtitle {
+            text-align: center !important;
+        }
+
+        .revolving-boxes {
+            display: flex !important;
+            flex-direction: row !important;
+            gap: 1rem !important;
+            overflow-x: auto !important;
+            scroll-snap-type: x mandatory !important;
+            -webkit-overflow-scrolling: touch !important;
+            padding: 1rem 0 !important;
+            scrollbar-width: none !important;
+        }
+
+        .revolving-boxes::-webkit-scrollbar {
+            display: none !important;
+        }
+
+        .partner-box {
+            padding: 1.75rem !important;
+            min-width: 90% !important;
+            max-width: 90% !important;
+            flex-shrink: 0 !important;
+            text-align: center !important;
+            scroll-snap-align: center !important;
+        }
+
+        .box-icon svg {
+            width: 32px !important;
+            height: 32px !important;
+        }
+
+        .box-title {
+            font-size: 1.15rem !important;
+            margin-bottom: 0.5rem !important;
+        }
+
+        .box-desc {
+            font-size: 0.95rem !important;
+            line-height: 1.5 !important;
+        }
+
+        .box-icon {
+            display: flex !important;
+            justify-content: center !important;
+            margin-bottom: 0.75rem !important;
+        }
+
+        .box-title {
+            text-align: center !important;
+            font-size: 1rem !important;
+        }
+
+        .box-desc {
+            text-align: center !important;
+            font-size: 0.85rem !important;
+        }
+
+        /* Section Headers */
+        .partnerships-section-header,
+        .section-header {
+            padding: 0 1rem !important;
+            text-align: left !important;
+        }
+
+        .section-title {
+            font-size: 1.5rem !important;
+            text-align: left !important;
+        }
+
+        .section-description {
+            font-size: 0.95rem !important;
+            text-align: left !important;
+        }
+
+        /* Partnerships Grid */
+        .partnerships-grid {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 1.25rem !important;
+            padding: 0 1rem !important;
+        }
+
+        .partnership-card {
+            width: 100% !important;
+            margin: 0 !important;
+        }
+
+        .partnership-image img {
+            width: 100% !important;
+            height: auto !important;
+        }
+
+        .partnership-content {
+            padding: 1rem !important;
+        }
+
+        .partnership-content h3 {
+            font-size: 1.1rem !important;
+            line-height: 1.4 !important;
+        }
+
+        .partnership-content p {
+            font-size: 0.9rem !important;
+        }
+
+        /* Benefits Section */
+        .partnership-benefits {
+            padding: 2rem 0 !important;
+        }
+
+        .benefits-grid {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 1rem !important;
+            padding: 0 1rem !important;
+        }
+
+        .benefit-card {
+            width: 100% !important;
+            padding: 1.25rem !important;
+            text-align: left !important;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.1rem !important;
+        }
+
+        .benefit-card p {
+            font-size: 0.9rem !important;
+        }
+
+        .benefit-icon svg {
+            width: 36px !important;
+            height: 36px !important;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 2rem 1rem !important;
+        }
+
+        .cta-content {
+            text-align: left !important;
+            padding: 1.5rem !important;
+        }
+
+        .cta-content h2 {
+            font-size: 1.5rem !important;
+        }
+
+        .cta-content p {
+            font-size: 0.95rem !important;
+            margin-bottom: 1.5rem !important;
+        }
+
+        .cta-buttons {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 0.75rem !important;
+        }
+
+        .cta-buttons .btn {
+            width: 100% !important;
+            text-align: center !important;
+            padding: 0.875rem 1.5rem !important;
+        }
+
+        /* Container adjustments */
+        .container {
+            padding: 0 !important;
+        }
+
+        .main-content {
+            padding: 0 !important;
+        }
+
+        .partnerships-section {
+            padding: 2rem 0 !important;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="partnerships-hero">
+    <div class="partnerships-hero-bg">
+        <!-- Premium Gradient Meshes -->
+        <div class="partnerships-gradient-mesh-1"></div>
+        <div class="partnerships-gradient-mesh-2"></div>
+        <div class="partnerships-gradient-mesh-3"></div>
+
+        <!-- Sophisticated Grid -->
+        <div class="partnerships-animated-grid"></div>
+
+        <!-- Floating Particles -->
+        <div class="partnerships-particles">
+            <div class="partnerships-particle"></div>
+            <div class="partnerships-particle"></div>
+            <div class="partnerships-particle"></div>
+            <div class="partnerships-particle"></div>
+            <div class="partnerships-particle"></div>
+            <div class="partnerships-particle"></div>
+            <div class="partnerships-particle"></div>
+            <div class="partnerships-particle"></div>
         </div>
     </div>
 
-    <!-- Header -->
-    <nav class="india-chamber-nav">
-        <div class="navbar">
-            <!-- Logo -->
-            <div class="logo">
-                <img src="{% static 'media/images/logos/logo_black.9e68837707eb30c0ae2f.png' %}" alt="Logo" />
-                INDIA CHAMBER
-            </div>
-
-            <!-- Menu -->
-            <div class="menu">
-                <a href="/">Home</a>
-
-                <div class="dropdown">
-                    <a href="#">Platforms ▾</a>
-                    <div class="dropdown-content">
-                        <a href="/india-investor-hub/">India Investor Hub</a>
-                        <a href="/india-health-dialogue/">India Health Dialogue</a>
-                        <a href="/rural-economic-forum/">Rural Economic Forum</a>
+    <div class="container relative z-10">
+        <div class="partnerships-hero-grid">
+            <!-- Left Content -->
+            <div class="partnerships-hero-content">
+                <!-- Elegant Badge -->
+                <div class="partnerships-hero-badge">
+                    <div class="badge-glow"></div>
+                    <div class="badge-content">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        <span>Strategic Collaborations</span>
                     </div>
                 </div>
 
-                <div class="dropdown">
-                    <a href="#">Program ▾</a>
-                    <div class="dropdown-content">
-                        <a href="/project-one-future/">Project One Future</a>
-                        <a href="/smart-sustainable-gaushala/">Smart Sustainable Gaushala (SSG)</a>
-                    </div>
+                <!-- Premium Typography -->
+                <div class="partnerships-hero-text">
+                    <h1 class="partnerships-main-title">
+                        <span class="title-line">PARTNERSHIP</span>
+                    </h1>
+                    <p class="partnerships-hero-subtitle">
+                        Building strategic alliances with government institutions and organizations to drive economic growth and policy development across India
+                    </p>
                 </div>
 
-                <a href="/contact/">Contact Us</a>
-            </div>
-
-            <!-- Right Icons -->
-            <div class="right-icons">
-                <a href="/join/" class="join-btn">Join Us</a>
-                <button class="icon-btn" id="hamburger">☰</button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Sidebar -->
-    <div class="sidebar" id="sidebar">
-        <button class="close-btn" id="closeSidebar">✖</button>
-        <h3>Quick Links</h3>
-        <a href="/">Home</a>
-        <a href="/india-investor-hub/">India Investor Hub</a>
-        <a href="/india-health-dialogue/">India Health Dialogue</a>
-        <a href="/rural-economic-forum/">Rural Economic Forum</a>
-        <a href="/project-one-future/">Project One Future</a>
-        <a href="/smart-sustainable-gaushala/">Smart Sustainable Gaushala (SSG)</a>
-        <a href="/contact/">Contact Us</a>
-        <a href="/join/" class="join-btn">Join Us</a>
-    </div>
-
-    <script>
-        // Hamburger Menu Toggle
-        document.getElementById('hamburger').addEventListener('click', function() {
-            document.getElementById('sidebar').classList.toggle('active');
-        });
-
-        document.getElementById('closeSidebar').addEventListener('click', function() {
-            document.getElementById('sidebar').classList.remove('active');
-        });
-    </script>
-
-    <!-- Hero Section -->
-    <section class="partnerships-hero">
-        <div class="partnerships-hero-bg">
-            <!-- Premium Gradient Meshes -->
-            <div class="partnerships-gradient-mesh-1"></div>
-            <div class="partnerships-gradient-mesh-2"></div>
-            <div class="partnerships-gradient-mesh-3"></div>
-            
-            <!-- Sophisticated Grid -->
-            <div class="partnerships-animated-grid"></div>
-            
-            <!-- Floating Particles -->
-            <div class="partnerships-particles">
-                <div class="partnerships-particle"></div>
-                <div class="partnerships-particle"></div>
-                <div class="partnerships-particle"></div>
-                <div class="partnerships-particle"></div>
-                <div class="partnerships-particle"></div>
-                <div class="partnerships-particle"></div>
-                <div class="partnerships-particle"></div>
-                <div class="partnerships-particle"></div>
-            </div>
-        </div>
-        
-        <div class="container relative z-10">
-            <div class="partnerships-hero-grid">
-                <!-- Left Content -->
-                <div class="partnerships-hero-content">
-                    <!-- Elegant Badge -->
-                    <div class="partnerships-hero-badge">
-                        <div class="badge-glow"></div>
-                        <div class="badge-content">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                                <circle cx="9" cy="7" r="4"></circle>
-                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                            </svg>
-                            <span>Strategic Collaborations</span>
-                        </div>
-                    </div>
-
-                    <!-- Premium Typography -->
-                    <div class="partnerships-hero-text">
-                        <h1 class="partnerships-main-title">
-                            <span class="title-line">PARTNERSHIP</span>
-                        </h1>
-                        <p class="partnerships-hero-subtitle">
-                            Building strategic alliances with government ministries, institutions, and organizations to drive economic growth and policy development across India
-                        </p>
-                    </div>
-
-                    <!-- Call to Action -->
-                    <div class="partnerships-hero-cta">
-                        <a href="#partnerships-content" class="partnerships-cta-btn">
-                            <span>Explore Partnerships</span>
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="5" y1="12" x2="19" y2="12"></line>
-                                <polyline points="12,5 19,12 12,19"></polyline>
-                            </svg>
-                        </a>
-                    </div>
+                <!-- Call to Action -->
+                <div class="partnerships-hero-cta">
+                    <a href="#partnerships-content" class="partnerships-cta-btn">
+                        <span>Explore Partnerships</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12,5 19,12 12,19"></polyline>
+                        </svg>
+                    </a>
                 </div>
+            </div>
 
-                <!-- Right Visualization -->
-                <div class="partnerships-hero-visual">
-                    <div class="why-partner-section">
-                        <div class="partner-section-header">
-                            <h3 class="partner-section-title">Why Partner with IChamber</h3>
-                            <p class="partner-section-subtitle">Building strategic alliances for sustainable economic growth</p>
-                        </div>
-                        
-                        <div class="revolving-earth-container">
-                            <!-- Central Earth -->
-                            <div class="earth-center">
-                                <div class="earth-globe">
-                                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <line x1="2" y1="12" x2="22" y2="12"></line>
-                                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            <!-- Right Visualization -->
+            <div class="partnerships-hero-visual">
+                <div class="why-partner-section">
+                    <div class="partner-section-header">
+                        <h3 class="partner-section-title">Why Partner with IChamber</h3>
+                        <p class="partner-section-subtitle">Building strategic alliances for sustainable economic growth</p>
+                    </div>
+
+                    <div class="revolving-earth-container">
+                        <!-- Revolving Boxes -->
+                        <div class="revolving-boxes">
+                            <!-- Government Relations -->
+                            <div class="partner-box box-1">
+                                <div class="box-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="9" cy="7" r="4"></circle>
+                                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                                     </svg>
                                 </div>
+                                <h4 class="box-title">Government Relations</h4>
+                                <p class="box-desc">Direct access to key government ministries and policy makers for strategic initiatives.</p>
                             </div>
 
-                            <!-- Revolving Boxes -->
-                            <div class="revolving-boxes">
-                                <!-- Government Relations -->
-                                <div class="partner-box box-1">
-                                    <div class="box-icon">
-                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                                            <circle cx="9" cy="7" r="4"></circle>
-                                            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                                        </svg>
-                                    </div>
-                                    <h4 class="box-title">Government Relations</h4>
-                                    <p class="box-desc">Direct access to key government ministries and policy makers for strategic initiatives.</p>
+                            <!-- Policy Advocacy -->
+                            <div class="partner-box box-2">
+                                <div class="box-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polygon points="12,2 2,7 12,12 22,7 12,2"></polygon>
+                                        <polyline points="2,17 12,22 22,17"></polyline>
+                                        <polyline points="2,12 12,17 22,12"></polyline>
+                                    </svg>
                                 </div>
-
-                                <!-- Policy Advocacy -->
-                                <div class="partner-box box-2">
-                                    <div class="box-icon">
-                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <polygon points="12,2 2,7 12,12 22,7 12,2"></polygon>
-                                            <polyline points="2,17 12,22 22,17"></polyline>
-                                            <polyline points="2,12 12,17 22,12"></polyline>
-                                        </svg>
-                                    </div>
-                                    <h4 class="box-title">Policy Advocacy</h4>
-                                    <p class="box-desc">Collaborative approach to policy development and economic reform initiatives.</p>
-                                </div>
-
-                                <!-- Rural Development -->
-                                <div class="partner-box box-3">
-                                    <div class="box-icon">
-                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <circle cx="12" cy="12" r="3"></circle>
-                                            <path d="M12 1v6m0 6v6"></path>
-                                            <path d="M4.22 4.22l4.24 4.24m0 7.08l-4.24 4.24M19.78 4.22l-4.24 4.24m0 7.08l4.24 4.24"></path>
-                                        </svg>
-                                    </div>
-                                    <h4 class="box-title">Rural Development</h4>
-                                    <p class="box-desc">Focus on rural economic development and grassroots business growth initiatives.</p>
-                                </div>
-
-                                <!-- Resource Sharing -->
-                                <div class="partner-box box-4">
-                                    <div class="box-icon">
-                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                                            <polyline points="3.27,6.96 12,12.01 20.73,6.96"></polyline>
-                                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                                        </svg>
-                                    </div>
-                                    <h4 class="box-title">Resource Sharing</h4>
-                                    <p class="box-desc">Shared resources and expertise for maximum impact on economic development.</p>
-                                </div>
+                                <h4 class="box-title">Policy Advocacy</h4>
+                                <p class="box-desc">Collaborative approach to policy development and economic reform initiatives.</p>
                             </div>
 
-                            <!-- Orbital Rings -->
-                            <div class="orbital-ring ring-1"></div>
-                            <div class="orbital-ring ring-2"></div>
-                            <div class="orbital-ring ring-3"></div>
+                            <!-- Rural Development -->
+                            <div class="partner-box box-3">
+                                <div class="box-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                        <path d="M12 1v6m0 6v6"></path>
+                                        <path d="M4.22 4.22l4.24 4.24m0 7.08l-4.24 4.24M19.78 4.22l-4.24 4.24m0 7.08l4.24 4.24"></path>
+                                    </svg>
+                                </div>
+                                <h4 class="box-title">Rural Development</h4>
+                                <p class="box-desc">Focus on rural economic development and grassroots business growth initiatives.</p>
+                            </div>
+
+                            <!-- Resource Sharing -->
+                            <div class="partner-box box-4">
+                                <div class="box-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                        <polyline points="3.27,6.96 12,12.01 20.73,6.96"></polyline>
+                                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                                    </svg>
+                                </div>
+                                <h4 class="box-title">Resource Sharing</h4>
+                                <p class="box-desc">Shared resources and expertise for maximum impact on economic development.</p>
+                            </div>
                         </div>
+
+                        <!-- Orbital Rings -->
+                        <div class="orbital-ring ring-1"></div>
+                        <div class="orbital-ring ring-2"></div>
+                        <div class="orbital-ring ring-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Content -->
+<main class="main-content">
+    <!-- Partnerships Grid -->
+    <section class="partnerships-section" id="partnerships-content">
+        <div class="container">
+            <!-- Section Header -->
+            <div class="partnerships-section-header">
+                <div class="section-badge">
+                    <span class="badge-dot"></span>
+                    <span>Government Partnerships</span>
+                </div>
+                <h2 class="section-title">Strategic Government Alliances</h2>
+                <p class="section-description">
+                    Our partnerships with key government ministries and institutions strengthen India's economic framework and policy development
+                </p>
+            </div>
+
+            <div class="partnerships-grid">
+                <!-- Partnership 1 -->
+                <div class="partnership-card" onclick="window.location.href='{% url 'app:partnership_maharashtra' %}'" style="cursor: pointer;">
+                    <div class="partnership-image">
+                        <img src="{% static 'assets/images/ichamber-backup/partnerships/pic1-ref-support.png' %}" alt="Support Letter for Rural Economic Forum">
+                    </div>
+                    <div class="partnership-content">
+                        <h3>MOU with Maharashtra Goseva Ayog, Government of Maharashtra</h3>
+                        <p>Strategic partnership with Maharashtra State Government for agricultural and rural development initiatives.</p>
+                    </div>
+                </div>
+
+                <!-- Partnership 2 -->
+                <div class="partnership-card" onclick="window.location.href='{% url 'app:partnership_ima' %}'" style="cursor: pointer;">
+                    <div class="partnership-image">
+                        <img src="{% static 'assets/images/ichamber-backup/partnerships/pic2-ima-mou.png' %}" alt="MOU with Indian Medical Association">
+                    </div>
+                    <div class="partnership-content">
+                        <h3>MOU with Indian Medical Association (IMA)</h3>
+                        <p>Collaboration with Indian Medical Association for healthcare policy development and medical professional engagement.</p>
+                    </div>
+                </div>
+
+                <!-- Partnership 2.5 - ICMR MOU -->
+                <div class="partnership-card" onclick="window.open('https://ichamber.org/static/media/pic6.7c8f9d2e4a1b3e5f6g7h.png', '_blank')" style="cursor: pointer;">
+                    <div class="partnership-image">
+                        <img src="{% static 'assets/images/icmr-mou-thumbnail.png' %}" alt="MOU with ICMR">
+                    </div>
+                    <div class="partnership-content">
+                        <h3>MOU with ICMR (Indian Council of Medical Research)</h3>
+                        <p>Strategic collaboration with ICMR for medical research advancement and healthcare policy development initiatives.</p>
+                    </div>
+                </div>
+
+                <!-- Partnership 3 -->
+                <div class="partnership-card" onclick="window.location.href='{% url 'app:partnership_msme_ref' %}'" style="cursor: pointer;">
+                    <div class="partnership-image">
+                        <img src="{% static 'assets/images/ichamber-backup/partnerships/pic3-msme-partnership.png' %}" alt="Partnership with Ministry of MSME">
+                    </div>
+                    <div class="partnership-content">
+                        <h3>Partnership with Ministry of MSME, Government of India (Rural Economic Forum)</h3>
+                        <p>Strategic alliance with Ministry of Micro, Small and Medium Enterprises for rural economic development programs.</p>
+                    </div>
+                </div>
+
+                <!-- Partnership 4 -->
+                <div class="partnership-card" onclick="window.location.href='{% url 'app:partnership_msme_ihd' %}'" style="cursor: pointer;">
+                    <div class="partnership-image">
+                        <img src="{% static 'assets/images/ichamber-backup/partnerships/pic4-msme-letter.png' %}" alt="Partnership Letter from Ministry of MSME">
+                    </div>
+                    <div class="partnership-content">
+                        <h3>Partnership Letter from Ministry of MSME (India Health Dialogue)</h3>
+                        <p>Official partnership letter for organizing India Health Dialogue initiatives and policy discussions.</p>
+                    </div>
+                </div>
+
+                <!-- Partnership 5 -->
+                <div class="partnership-card" onclick="window.location.href='{% url 'app:partnership_health_ministry' %}'" style="cursor: pointer;">
+                    <div class="partnership-image">
+                        <img src="{% static 'assets/images/ichamber-backup/partnerships/pic5-health-support.png' %}" alt="Support Letter from Ministry of Health">
+                    </div>
+                    <div class="partnership-content">
+                        <h3>Support Letter from Ministry of Health and Family Welfare, Government of India</h3>
+                        <p>Official support letter from the Ministry of Health and Family Welfare for healthcare initiatives.</p>
+                    </div>
+                </div>
+
+                <!-- Partnership 6 -->
+                <div class="partnership-card" onclick="window.location.href='{% url 'app:partnership_appreciation_letter' %}'" style="cursor: pointer;">
+                    <div class="partnership-image">
+                        <img src="{% static 'assets/images/ichamber-backup/partnerships/pic7-appreciation.png' %}" alt="Letter of Appreciation">
+                    </div>
+                    <div class="partnership-content">
+                        <h3>Letter of Appreciation</h3>
+                        <p>Official letter of appreciation recognizing our contributions to economic development and policy advocacy.</p>
+                    </div>
+                </div>
+
+                <!-- Partnership 7 -->
+                <div class="partnership-card" onclick="window.location.href='{% url 'app:partnership_msme_ssg' %}'" style="cursor: pointer;">
+                    <div class="partnership-image">
+                        <img src="{% static 'assets/images/ichamber-backup/partnerships/pic8-goi-msme.png' %}" alt="Partnership with Ministry of MSME GOI">
+                    </div>
+                    <div class="partnership-content">
+                        <h3>Partnership with Ministry of MSME, Government of India (Project One & State Support Groups)</h3>
+                        <p>Strategic partnership with Ministry of MSME for Project One and State Support Groups initiatives across India.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Main Content -->
-    <main class="main-content">
-        <!-- Partnerships Grid -->
-        <section class="partnerships-section" id="partnerships-content">
-            <div class="container">
-                <!-- Section Header -->
-                <div class="partnerships-section-header">
-                    <div class="section-badge">
-                        <span class="badge-dot"></span>
-                        <span>Government Partnerships</span>
-                    </div>
-                    <h2 class="section-title">Strategic Government Alliances</h2>
-                    <p class="section-description">
-                        Our partnerships with key government ministries and institutions strengthen India's economic framework and policy development
-                    </p>
-                </div>
-                
-                <div class="partnerships-grid">
-                    <!-- Partnership 1 -->
-                    <div class="partnership-card" onclick="window.open('/partnerships/documents/maharashtra-goseva-ayog/', '_blank')" style="cursor: pointer;">
-                        <div class="partnership-image">
-                            <img src="{% static 'assets/images/ichamber-backup/partnerships/pic1-ref-support.png' %}" alt="Support Letter for Rural Economic Forum">
-                        </div>
-                        <div class="partnership-content">
-                            <h3>MOU with Maharashtra Goseva Ayog, Government of Maharashtra</h3>
-                            <p>Strategic partnership with Maharashtra State Government for agricultural and rural development initiatives.</p>
-                        </div>
-                    </div>
 
-                    <!-- Partnership 2 -->
-                    <div class="partnership-card" onclick="window.open('/partnerships/documents/ima/', '_blank')" style="cursor: pointer;">
-                        <div class="partnership-image">
-                            <img src="{% static 'assets/images/ichamber-backup/partnerships/pic2-ima-mou.png' %}" alt="MOU with Indian Medical Association">
-                        </div>
-                        <div class="partnership-content">
-                            <h3>MOU with Indian Medical Association (IMA)</h3>
-                            <p>Collaboration with Indian Medical Association for healthcare policy development and medical professional engagement.</p>
-                        </div>
-                    </div>
 
-                    <!-- Partnership 2.5 - ICMR MOU -->
-                    <div class="partnership-card" onclick="window.open('https://ichamber.org/static/media/pic6.7c8f9d2e4a1b3e5f6g7h.png', '_blank')" style="cursor: pointer;">
-                        <div class="partnership-image">
-                            <img src="{% static 'assets/images/icmr-mou-thumbnail.png' %}" alt="MOU with ICMR">
-                        </div>
-                        <div class="partnership-content">
-                            <h3>MOU with ICMR (Indian Council of Medical Research)</h3>
-                            <p>Strategic collaboration with ICMR for medical research advancement and healthcare policy development initiatives.</p>
-                        </div>
-                    </div>
-
-                    <!-- Partnership 3 -->
-                    <div class="partnership-card" onclick="window.open('/partnerships/documents/msme-ref/', '_blank')" style="cursor: pointer;">
-                        <div class="partnership-image">
-                            <img src="{% static 'assets/images/ichamber-backup/partnerships/pic3-msme-partnership.png' %}" alt="Partnership with Ministry of MSME">
-                        </div>
-                        <div class="partnership-content">
-                            <h3>Partnership with Ministry of MSME, Government of India (Rural Economic Forum)</h3>
-                            <p>Strategic alliance with Ministry of Micro, Small and Medium Enterprises for rural economic development programs.</p>
-                        </div>
-                    </div>
-
-                    <!-- Partnership 4 -->
-                    <div class="partnership-card" onclick="window.open('/partnerships/documents/msme-ihd/', '_blank')" style="cursor: pointer;">
-                        <div class="partnership-image">
-                            <img src="{% static 'assets/images/ichamber-backup/partnerships/pic4-msme-letter.png' %}" alt="Partnership Letter from Ministry of MSME">
-                        </div>
-                        <div class="partnership-content">
-                            <h3>Partnership Letter from Ministry of MSME (India Health Dialogue)</h3>
-                            <p>Official partnership letter for organizing India Health Dialogue initiatives and policy discussions.</p>
-                        </div>
-                    </div>
-
-                    <!-- Partnership 5 -->
-                    <div class="partnership-card" onclick="window.open('/partnerships/documents/health-ministry-support/', '_blank')" style="cursor: pointer;">
-                        <div class="partnership-image">
-                            <img src="{% static 'assets/images/ichamber-backup/partnerships/pic5-health-support.png' %}" alt="Support Letter from Ministry of Health">
-                        </div>
-                        <div class="partnership-content">
-                            <h3>Support Letter from Ministry of Health and Family Welfare, Government of India</h3>
-                            <p>Official support letter from the Ministry of Health and Family Welfare for healthcare initiatives.</p>
-                        </div>
-                    </div>
-
-                    <!-- Partnership 6 -->
-                    <div class="partnership-card" onclick="window.open('/partnerships/documents/appreciation-letter/', '_blank')" style="cursor: pointer;">
-                        <div class="partnership-image">
-                            <img src="{% static 'assets/images/ichamber-backup/partnerships/pic7-appreciation.png' %}" alt="Letter of Appreciation">
-                        </div>
-                        <div class="partnership-content">
-                            <h3>Letter of Appreciation</h3>
-                            <p>Official letter of appreciation recognizing our contributions to economic development and policy advocacy.</p>
-                        </div>
-                    </div>
-
-                    <!-- Partnership 7 -->
-                    <div class="partnership-card" onclick="window.open('/partnerships/documents/msme-ssg/', '_blank')" style="cursor: pointer;">
-                        <div class="partnership-image">
-                            <img src="{% static 'assets/images/ichamber-backup/partnerships/pic8-goi-msme.png' %}" alt="Partnership with Ministry of MSME GOI">
-                        </div>
-                        <div class="partnership-content">
-                            <h3>Partnership with Ministry of MSME, Government of India (Project One & State Support Groups)</h3>
-                            <p>Strategic partnership with Ministry of MSME for Project One and State Support Groups initiatives across India.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Partnership Benefits -->
-        <section class="partnership-benefits">
-            <div class="container">
-                <div class="section-header">
-                    <h2>Why Partner with IChamber</h2>
-                    <p>Building strategic alliances for sustainable economic growth</p>
-                </div>
-                <div class="benefits-grid">
-                    <div class="benefit-card">
-                        <div class="benefit-icon">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                                <circle cx="9" cy="7" r="4"></circle>
-                                <path d="m22 21-3-3 3-3"></path>
-                                <path d="M16 12h-6"></path>
-                            </svg>
-                        </div>
-                        <h3>Government Relations</h3>
-                        <p>Direct access to key government ministries and policy makers for strategic initiatives.</p>
-                    </div>
-                    <div class="benefit-card">
-                        <div class="benefit-icon">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <path d="M12 2L2 22l10-6 10 6L12 2z"></path>
-                            </svg>
-                        </div>
-                        <h3>Policy Advocacy</h3>
-                        <p>Collaborative approach to policy development and economic reform initiatives.</p>
-                    </div>
-                    <div class="benefit-card">
-                        <div class="benefit-icon">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <polyline points="12,6 12,12 16,14"></polyline>
-                            </svg>
-                        </div>
-                        <h3>Rural Development</h3>
-                        <p>Focus on rural economic development and grassroots business growth initiatives.</p>
-                    </div>
-                    <div class="benefit-card">
-                        <div class="benefit-icon">
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                                <polyline points="3.27,6.96 12,12.01 20.73,6.96"></polyline>
-                                <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                            </svg>
-                        </div>
-                        <h3>Resource Sharing</h3>
-                        <p>Shared resources and expertise for maximum impact on economic development.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Call to Action -->
-        <section class="cta-section">
-            <div class="container">
-                <div class="cta-content">
-                    <h2>Ready to Partner with Us?</h2>
-                    <p>Join our network of strategic partners and contribute to India's economic development</p>
-                    <div class="cta-buttons">
-                        <a href="/contact/" class="btn btn-primary">Contact Us</a>
-                        <a href="/join/" class="btn btn-secondary">Join IChamber</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
+    <!-- Call to Action -->
+    <section class="cta-section">
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <div class="footer-logo">
-                        <img src="{% static 'media/images/logos/logo.f2f560e4aeab7960f1a0.png' %}" alt="IChamber" class="footer-logo-img">
-                    </div>
-                    <p class="footer-description">
-                        Indian Chamber of Commerce - Connecting global opportunities with Indian innovation through comprehensive business platforms and strategic partnerships.
-                    </p>
-                    <div class="social-links">
-                        <a href="#" class="social-link">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
-                            </svg>
-                        </a>
-                        <a href="#" class="social-link">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
-                            </svg>
-                        </a>
-                        <a href="#" class="social-link">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="footer-section">
-                    <h3 class="footer-section-title">Quick Links</h3>
-                    <ul class="footer-links">
-                        <li><a href="/about/">About Us</a></li>
-                        <li><a href="/platforms/">Platforms</a></li>
-                        <li><a href="/programs/">Programs</a></li>
-                        <li><a href="/events/">Events</a></li>
-                        <li><a href="/publications/">Publications</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-section">
-                    <h3 class="footer-section-title">Services</h3>
-                    <ul class="footer-links">
-                        <li><a href="/services/">Business Services</a></li>
-                        <li><a href="/education/">Education</a></li>
-                        <li><a href="/member-directory/">Member Directory</a></li>
-                        <li><a href="/news/">News & Updates</a></li>
-                        <li><a href="/partnerships/">Partnerships</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-section">
-                    <h3 class="footer-section-title">Contact Info</h3>
-                    <div class="contact-info">
-                        <div class="contact-item">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                <circle cx="12" cy="10" r="3"></circle>
-                            </svg>
-                            <span>New Delhi, India</span>
-                        </div>
-                        <div class="contact-item">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                                <polyline points="22,6 12,13 2,6"></polyline>
-                            </svg>
-                            <span>info@ichamber.org</span>
-                        </div>
-                        <div class="contact-item">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                            </svg>
-                            <span>+91-11-XXXXXXXX</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <div class="footer-bottom-content">
-                    <p>&copy; 2025 Indian Chamber of Commerce. All rights reserved.</p>
-                    <div class="footer-bottom-links">
-                        <a href="#">Privacy Policy</a>
-                        <a href="#">Terms of Service</a>
-                        <a href="#">Cookie Policy</a>
-                    </div>
+            <div class="cta-content">
+                <h2 style="text-align: center !important;">Ready to Partner with Us?</h2>
+                <p>Join our network of strategic partners and contribute to India's economic development</p>
+                <div class="cta-buttons">
+                    <a href="{% url 'contact' %}" class="btn btn-primary">Contact Us</a>
+                    <a href="{% url 'app:joinus' %}" class="btn btn-secondary">Join IChamber</a>
                 </div>
             </div>
         </div>
-    </footer>
-
-    <!-- Search Overlay -->
-    <div id="search-overlay" class="search-overlay">
-        <div class="search-container">
-            <div class="search-header">
-                <input type="text" id="search-input" placeholder="Search..." autocomplete="off">
-                <button id="close-search" class="close-search">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
-            </div>
-            <div class="search-results" id="search-results">
-                <!-- Search results will be populated here -->
-            </div>
-        </div>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="mobile-menu">
-        <div class="mobile-menu-content">
-            <ul class="mobile-nav-list">
-                <li><a href="/" class="mobile-nav-link">Home</a></li>
-                <li><a href="/about/" class="mobile-nav-link">About</a></li>
-                <li><a href="/education/" class="mobile-nav-link">Education</a></li>
-                <li><a href="/platforms/" class="mobile-nav-link">Platforms</a></li>
-                <li><a href="/programs/" class="mobile-nav-link">Programs</a></li>
-                <li><a href="/services/" class="mobile-nav-link">Services</a></li>
-                <li><a href="/events/" class="mobile-nav-link">Events</a></li>
-                <li><a href="/member-directory/" class="mobile-nav-link">Members</a></li>
-                <li><a href="/news/" class="mobile-nav-link">News</a></li>
-                <li><a href="/publications/" class="mobile-nav-link">Publications</a></li>
-                <li><a href="/partnerships/" class="mobile-nav-link active">Partnerships</a></li>
-                <li><a href="/contact/" class="mobile-nav-link">Contact</a></li>
-            </ul>
-        </div>
-    </div>
-
-    <!-- Scripts -->
-    <script src="/static//assets/js/main.js"></script>
-    <script src="/static//assets/js/router.js"></script>
-    <script src="/static//assets/js/animations.js"></script>
-</body>
-</html>
+    </section>
+</main>
+{% endblock %}

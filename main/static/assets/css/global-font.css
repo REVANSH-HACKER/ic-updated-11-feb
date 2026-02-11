@@ -439,3 +439,156 @@ div, span, section, article, aside, header, main {
 .ihd-section[style*="#1e3a8a"] .ihd-framework-content p {
     color: #1e293b !important;
 }
+
+/* ============================================
+   GLOBAL HEADING STANDARDIZATION
+   Standard: Perspectives / Global Reports style
+   Font: Inter | Size: 2.25rem | Weight: 700 | Align: Left
+   Applies to ALL section h2 headings EXCEPT hero sections
+   ============================================ */
+
+/* All h2 inside main content — left, Inter, 2.25rem, 700 */
+/* EXCLUDES: hero sections, CTA sections, footer */
+#main-content h2:not([class*="hero"]):not([class*="cta"]):not([class*="footer"]) {
+    text-align: left !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 2.25rem !important;
+    font-weight: 700 !important;
+}
+
+/* CTA section headings & text — keep centered, keep their own size */
+.cta-section h2,
+.cta-section p,
+[class*="cta"] h2 {
+    text-align: center !important;
+}
+
+/* ============================================
+   GLOBAL SUBTITLE / DESCRIPTION STANDARDIZATION
+   Rule: ALL subtitles & descriptions left-aligned, Inter font
+   EXCEPT: hero sections and footer
+   ============================================ */
+
+/* Universal subtitle left-align — catches ALL subtitle patterns */
+#main-content section:not([class*="hero"]):not(.cta-section) [class*="subtitle"],
+#main-content section:not([class*="hero"]):not(.cta-section) [class*="description"],
+#main-content section:not([class*="hero"]):not(.cta-section) [class*="tagline"],
+#main-content section:not([class*="hero"]):not(.cta-section) [class*="subheading"],
+#main-content div:not([class*="hero"]):not(.cta-content) [class*="subtitle"],
+#main-content div:not([class*="hero"]):not(.cta-content) [class*="description"],
+#main-content div:not([class*="hero"]):not(.cta-content) [class*="tagline"],
+#main-content div:not([class*="hero"]):not(.cta-content) [class*="subheading"] {
+    text-align: left !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+/* Section header containers — left align (except hero, footer, CTA) */
+#main-content section:not([class*="hero"]):not(.cta-section) .section-header,
+#main-content section:not([class*="hero"]):not(.cta-section) [class*="-header"]:not([class*="hero"]),
+#main-content div:not([class*="hero"]):not(.cta-content) .section-header,
+#main-content div:not([class*="hero"]):not(.cta-content) [class*="-header"]:not([class*="hero"]) {
+    text-align: left !important;
+}
+
+/* Override flexbox centering on section headers (except hero, footer, CTA) */
+#main-content section:not([class*="hero"]):not(.cta-section) [class*="header"]:not([class*="hero"]),
+#main-content section:not([class*="hero"]):not(.cta-section) [class*="header"]:not([class*="hero"]) {
+    justify-content: flex-start !important;
+}
+
+/* Explicit p tags under section headers — left align */
+#main-content section:not([class*="hero"]):not(.cta-section) .section-header p,
+#main-content section:not([class*="hero"]):not(.cta-section) [class*="header"] > p {
+    text-align: left !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+/* Remove auto margins that center subtitle blocks */
+#main-content section:not([class*="hero"]):not(.cta-section) [class*="subtitle"],
+#main-content section:not([class*="hero"]):not(.cta-section) [class*="description"] {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+}
+
+/* Page-specific heading classes — standardize to same size/weight/align */
+#main-content .section-title:not([class*="hero"]),
+#main-content .wef-heading-2:not([class*="hero"]),
+#main-content .impact-section-title,
+#main-content .strategic-title,
+#main-content .strategic-title-enhanced,
+#main-content .ref-section-title,
+#main-content .ihd-section-title,
+#main-content .iih-section-title,
+#main-content .wef-section-title,
+#main-content .about-section-title-dark,
+#main-content .about-section-title-light,
+#main-content .gallery-title,
+#main-content .leading-voices-title,
+#main-content .perspectives-title,
+#main-content .ease-title,
+#main-content .movement-title,
+#main-content .newsletter-title,
+#main-content .agenda-title,
+#main-content .forum-title,
+#main-content .summit-section-title,
+#main-content .ref2025-section-title,
+#main-content .partnership-opportunities-title,
+#main-content .partner-section-title,
+#main-content .press-release-main-title,
+#main-content .overview-main-title,
+#main-content .terms-section-title {
+    text-align: left !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 2.25rem !important;
+    font-weight: 700 !important;
+}
+
+/* ============================================
+   CSS VARIABLE OVERRIDES
+   Force all font CSS variables to Inter
+   Prevents Geist Sans, Playfair, DM Sans, etc.
+   ============================================ */
+:root {
+    --font-primary: 'Inter', sans-serif !important;
+    --font-secondary: 'Inter', sans-serif !important;
+    --font-display: 'Inter', sans-serif !important;
+    --font-corporate: 'Inter', sans-serif !important;
+    --font-modern: 'Inter', sans-serif !important;
+    --font-heading: 'Inter', sans-serif !important;
+    --font-serif: 'Inter', sans-serif !important;
+    --font-mono: 'Inter', sans-serif !important;
+}
+
+/* ============================================
+   FOOTER PROTECTION
+   Footer layout centered, but link columns left-aligned
+   ============================================ */
+footer,
+.footer,
+.site-footer,
+[class*="footer"] {
+    text-align: center !important;
+}
+
+/* Footer link columns — titles and links left-aligned */
+footer .footer-section h3,
+footer .footer-title,
+footer .footer-links,
+footer .footer-links li,
+footer .footer-links a,
+footer .footer-contact,
+footer .footer-contact p {
+    text-align: left !important;
+}
+
+/* Footer bottom copyright — stays centered */
+footer .footer-bottom,
+footer .footer-bottom p {
+    text-align: center !important;
+}
+
+/* Prevent global heading rules from affecting footer */
+footer h2, .footer h2, [class*="footer"] h2 {
+    text-align: center !important;
+    font-size: inherit !important;
+}

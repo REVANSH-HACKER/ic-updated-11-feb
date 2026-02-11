@@ -16,8 +16,8 @@
     --iih-gray-light: #6b7280;     /* Light Gray */
     --iih-white: #ffffff;          /* Pure White */
     
-    /* Typography */
-    --font-primary: 'Geist Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    /* Typography - Standardized to Inter (global standard) */
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-secondary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     
     /* Spacing & Layout */

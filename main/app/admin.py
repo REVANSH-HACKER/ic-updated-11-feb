@@ -47,7 +47,7 @@ class ReferralCodeAdmin(admin.ModelAdmin):
     fieldsets = (
         ('🎫 Referral Code Details', {
             'fields': ('code', 'referral_type', 'status'),
-            'description': 'Code is auto-generated. IC-M=Member, IC-P=Partner, IC-G=Governance'
+            'description': 'Code is auto-generated. IC-PD=President, IC-CT=Consultant, IC-PT=Partner, IC-GV=Governance'
         }),
         ('👤 Owner - Just Fill Name & Email (User dropdown is OPTIONAL)', {
             'fields': ('owner_name', 'owner_email', 'owner_phone', 'owner_designation', 'owner_user'),
@@ -88,12 +88,14 @@ class ReferralCodeAdmin(admin.ModelAdmin):
     def referral_type_badge(self, obj):
         """Display type with colored badge"""
         colors = {
-            'member': '#3b82f6',      # Blue
-            'partner': '#8b5cf6',     # Purple
-            'governance': '#059669',  # Green
+            'president': '#dc2626',    # Red
+            'consultant': '#3b82f6',   # Blue
+            'partner': '#8b5cf6',      # Purple
+            'governance': '#059669',   # Green
         }
         labels = {
-            'member': '👤 Member',
+            'president': '🎖️ President',
+            'consultant': '👤 Consultant',
             'partner': '🤝 Partner',
             'governance': '🏛️ Governance',
         }
@@ -181,7 +183,7 @@ class ReferralCodeAdmin(admin.ModelAdmin):
         count = 0
         for user in users_without_codes:
             ReferralCode.objects.create(
-                referral_type='member',
+                referral_type='consultant',
                 owner_user=user,
                 owner_name=user.get_full_name() or user.username,
                 owner_email=user.email,
@@ -311,17 +313,21 @@ class ContactAdmin(admin.ModelAdmin):
 
 @admin.register(MembershipApplication)
 class MembershipApplicationAdmin(admin.ModelAdmin):
-    list_display = ('contact_name', 'contact_email', 'org_name', 'membership_tier_name', 'membership_category',
+    list_display = ('contact_name', 'contact_email', 'org_name', 'membership_scope', 'membership_tier_name', 'membership_category',
                     'has_referral_display', 'has_documents_display', 'status', 'created_at')
-    list_filter = ('status', 'membership_category', 'membership_tier_name', 'has_referral_code', 'created_at')
+    list_filter = ('status', 'membership_scope', 'membership_category', 'membership_tier_name', 'has_referral_code', 'created_at')
     search_fields = ('contact_name', 'contact_email', 'org_name', 'contact_phone', 'org_industry',
-                     'referral_code', 'referrer_name')
+                     'referral_code_used', 'referrer_name')
     readonly_fields = ('created_at', 'updated_at', 'reviewed_at',
                        'balance_sheet_link', 'incorporation_certificate_link', 'tax_certificate_link')
     list_editable = ('status',)
     ordering = ['-created_at']
 
     fieldsets = (
+        ('Membership Scope', {
+            'fields': ('membership_scope', 'privacy_policy_accepted'),
+            'description': 'National members upload documents. International members accept privacy policy.'
+        }),
         ('Contact Information', {
             'fields': ('contact_name', 'contact_title', 'contact_email', 'contact_phone', 'contact_linkedin')
         }),

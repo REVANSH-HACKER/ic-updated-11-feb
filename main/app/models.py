@@ -23,7 +23,8 @@ class ReferralCode(models.Model):
 
     # Referral Code Types
     REFERRAL_TYPE_CHOICES = [
-        ('member', 'Member'),
+        ('president', 'President'),
+        ('consultant', 'Consultant'),
         ('partner', 'Partner'),
         ('governance', 'Governance'),
     ]
@@ -36,7 +37,7 @@ class ReferralCode(models.Model):
     ]
 
     # Type of referral (Member/Partner/Governance)
-    referral_type = models.CharField(max_length=20, choices=REFERRAL_TYPE_CHOICES, default='member',
+    referral_type = models.CharField(max_length=20, choices=REFERRAL_TYPE_CHOICES, default='consultant',
                                      db_index=True, verbose_name="Referral Type")
 
     # The person who owns this referral code (optional for partner/governance)
@@ -96,14 +97,15 @@ class ReferralCode(models.Model):
         super().save(*args, **kwargs)
 
     @staticmethod
-    def generate_unique_code(referral_type='member'):
+    def generate_unique_code(referral_type='consultant'):
         """Generate a unique, cryptographically secure referral code"""
-        # Prefix based on type: IC-M (member), IC-P (partner), IC-G (governance)
+        # Prefix based on type: IC-PD (president), IC-CT (consultant), IC-PT (partner), IC-GV (governance)
         type_prefix = {
-            'member': 'IC-M',
-            'partner': 'IC-P',
-            'governance': 'IC-G'
-        }.get(referral_type, 'IC-M')
+            'president': 'IC-PD',
+            'consultant': 'IC-CT',
+            'partner': 'IC-PT',
+            'governance': 'IC-GV',
+        }.get(referral_type, 'IC-CT')
 
         while True:
             # 10 random characters for extra security
@@ -146,9 +148,15 @@ class ReferralCode(models.Model):
         return True, "Valid"
 
     def increment_usage(self):
-        """Increment usage count"""
-        self.times_used += 1
-        self.save(update_fields=['times_used', 'updated_at'])
+        """Atomically increment usage count to prevent race conditions"""
+        from django.db.models import F
+        from django.db import transaction
+        with transaction.atomic():
+            type(self).objects.filter(pk=self.pk).update(
+                times_used=F('times_used') + 1,
+                updated_at=timezone.now()
+            )
+            self.refresh_from_db()
 
     def revoke(self, revoked_by_user, reason=""):
         """Revoke this referral code"""
@@ -331,6 +339,20 @@ class MembershipApplication(models.Model):
         ('Global', 'Global Memberships'),
         ('Knowledge', 'Knowledge & Mission Affiliates'),
     ]
+
+    MEMBERSHIP_SCOPE_CHOICES = [
+        ('national', 'National'),
+        ('international', 'International'),
+    ]
+
+    # Membership Scope (National vs International)
+    membership_scope = models.CharField(max_length=20, choices=MEMBERSHIP_SCOPE_CHOICES, default='national',
+                                         db_index=True, verbose_name="Membership Scope",
+                                         help_text="National members must upload documents. International members accept privacy policy.")
+
+    # Privacy Policy (for International members)
+    privacy_policy_accepted = models.BooleanField(default=False, verbose_name="Privacy Policy Accepted",
+                                                    help_text="International members must accept privacy policy")
 
     # Contact Information
     contact_name = models.CharField(max_length=300, verbose_name="Full Name")

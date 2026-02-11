@@ -214,15 +214,18 @@
     }
     
     .wef-play-button-small {
-        width: 28px;
-        height: 28px;
-        bottom: 8px;
-        right: 8px;
+        width: 40px;
+        height: 40px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        bottom: auto;
+        right: auto;
     }
-    
+
     .wef-play-button-small svg {
-        width: 12px;
-        height: 12px;
+        width: 16px;
+        height: 16px;
     }
     
     .wef-nav-arrow {
@@ -343,52 +346,85 @@
         rgba(0, 0, 0, 0.9) 100%
     );
     z-index: 2;
-    pointer-events: auto;
-    cursor: pointer;
+    pointer-events: none;
 }
 
 /* Small Play Button - Professional WEF Style */
+/* Play button - CENTERED in video box */
 .wef-play-button-small {
     position: absolute;
-    bottom: 12px;
-    right: 12px;
-    width: 32px;
-    height: 32px;
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    backdrop-filter: blur(12px);
-    box-shadow: 
-        0 4px 12px rgba(15, 23, 42, 0.4),
-        0 2px 6px rgba(59, 130, 246, 0.2);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
     z-index: 5;
-    opacity: 0.9;
+    opacity: 1;
     pointer-events: auto;
 }
 
 .wef-play-button-small:hover {
-    transform: scale(1.05);
+    transform: translate(-50%, -50%) scale(1.1);
     background: rgba(255, 255, 255, 1);
-    box-shadow: 
-        0 6px 16px rgba(15, 23, 42, 0.5),
-        0 3px 8px rgba(59, 130, 246, 0.3);
-    border-color: rgba(255, 255, 255, 0.3);
-    opacity: 1;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
 }
 
 .wef-play-button-small svg {
-    margin-left: 1px;
+    width: 20px;
+    height: 20px;
+    margin-left: 2px;
     filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
 }
 
 .wef-voice-card:hover .wef-play-button-small {
     opacity: 1;
-    transform: scale(1.05);
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* Hide play button when video is playing */
+.wef-voice-card.is-playing .wef-play-button-small {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.wef-voice-card.is-playing .wef-video-overlay {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Fullscreen button - bottom right corner when playing */
+.wef-fullscreen-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 28px;
+    height: 28px;
+    background: rgba(0, 0, 0, 0.6);
+    border: none;
+    border-radius: 4px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.2s ease;
+}
+
+.wef-fullscreen-btn:hover {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.wef-voice-card.is-playing .wef-fullscreen-btn {
+    display: flex;
 }
 
 /* Duration - Professional Styling */

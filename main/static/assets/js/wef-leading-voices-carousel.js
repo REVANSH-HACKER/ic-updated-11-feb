@@ -225,54 +225,67 @@ function setupVideoPlayback() {
     videoCards.forEach(card => {
         const video = card.querySelector('.wef-video-element');
         const playButton = card.querySelector('.wef-play-button-small');
-        const overlay = card.querySelector('.wef-video-overlay');
+        const fullscreenBtn = card.querySelector('.wef-fullscreen-btn');
 
         if (!video) return; // Skip "coming soon" card
 
-        // Click on play button
+        // Click on play button - single handler, no duplicates
         if (playButton) {
             playButton.addEventListener('click', function(e) {
+                e.preventDefault();
                 e.stopPropagation();
                 toggleVideoPlayback(video);
             });
         }
 
-        // Click on overlay
-        if (overlay) {
-            overlay.addEventListener('click', function(e) {
+        // Click on video itself to pause (when playing)
+        video.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleVideoPlayback(video);
+        });
+
+        // Click on fullscreen button
+        if (fullscreenBtn) {
+            fullscreenBtn.addEventListener('click', function(e) {
+                e.preventDefault();
                 e.stopPropagation();
-                toggleVideoPlayback(video);
+                if (video.requestFullscreen) video.requestFullscreen();
+                else if (video.webkitRequestFullscreen) video.webkitRequestFullscreen();
+                else if (video.msRequestFullscreen) video.msRequestFullscreen();
             });
         }
 
-        // Click on video container
-        const videoContainer = card.querySelector('.wef-video-container');
-        if (videoContainer) {
-            videoContainer.addEventListener('click', function(e) {
-                // Only if not clicking directly on video element (which has native controls)
-                if (e.target === videoContainer || e.target === overlay || e.target.closest('.wef-play-button-small')) {
-                    e.stopPropagation();
-                    toggleVideoPlayback(video);
-                }
-            });
-        }
+        // Sync is-playing class with video events
+        video.addEventListener('ended', function() {
+            card.classList.remove('is-playing');
+        });
+        video.addEventListener('pause', function() {
+            card.classList.remove('is-playing');
+        });
+        video.addEventListener('play', function() {
+            card.classList.add('is-playing');
+        });
     });
 }
 
 function toggleVideoPlayback(video) {
+    var card = video.closest('.wef-voice-card');
     if (video.paused) {
         // Pause all other videos first
         document.querySelectorAll('.wef-video-element').forEach(v => {
             if (v !== video) {
                 v.pause();
+                var c = v.closest('.wef-voice-card');
+                if (c) c.classList.remove('is-playing');
             }
         });
 
         video.play();
-        console.log('Playing video:', video.src);
+        if (card) card.classList.add('is-playing');
     } else {
         video.pause();
-        console.log('Pausing video:', video.src);
+        if (card) card.classList.remove('is-playing');
     }
 }
 

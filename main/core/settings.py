@@ -59,6 +59,14 @@ CSRF_TRUSTED_ORIGINS = [
     'https://www.ichamber.org',
     'https://revanch.me',
     'https://www.revanch.me',
+    'http://65.1.92.104',
+    'http://3.110.136.164',
+    'http://3.110.88.226',
+    'http://3.7.248.44',
+    'http://43.204.142.126',
+    'http://13.203.195.228',
+    'http://localhost',
+    'http://127.0.0.1',
 ]
 
 # CSRF settings - Secure by default, relaxed only in DEBUG mode
@@ -124,7 +132,7 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'admin_mfa.middleware.AdminMFAMiddleware',  # CRITICAL: Admin 2FA enforcement - ALWAYS enabled
+    'admin_mfa.middleware.AdminMFAMiddleware',  # Admin 2FA enforcement
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     # Advanced Security Middleware (HowToHunt protection)
@@ -283,6 +291,8 @@ MS_CLIENT_SECRET = config('MS_CLIENT_SECRET', default='')
 # Microsoft 365 Sender Email Addresses (Official Domain)
 # These should be shared mailboxes or user mailboxes in Microsoft 365
 MS_SYSTEM_EMAIL = config('MS_SYSTEM_EMAIL', default='')          # noreply@ichamber.org
+MS_CONTACT_EMAIL = config('MS_CONTACT_EMAIL', default='')        # contact@ichamber.org
+MS_MEMBER_EMAIL = config('MS_MEMBER_EMAIL', default='')          # member@ichamber.org
 MS_CEO_EMAIL = config('MS_CEO_EMAIL', default='')                # ceo@ichamber.org
 MS_COORDINATOR_EMAIL = config('MS_COORDINATOR_EMAIL', default='')  # coordinator@ichamber.org
 MS_SUPPORT_EMAIL = config('MS_SUPPORT_EMAIL', default='')        # support@ichamber.org
@@ -432,6 +442,9 @@ SECURE_BROWSER_XSS_FILTER = True
 
 # Referrer policy
 SECURE_REFERRER_POLICY = 'same-origin'
+
+# Disable Cross-Origin-Opener-Policy for compatibility
+SECURE_CROSS_ORIGIN_OPENER_POLICY = None
 
 # Permissions policy
 PERMISSIONS_POLICY = {

@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // ============================================
 
     const videoContainers = document.querySelectorAll(
-        '.leading-voices-container, .videos-carousel, .carousel-container, .video-grid'
+        '.leading-voices-container, .videos-carousel, .video-grid'
     );
 
     videoContainers.forEach(container => {
@@ -106,6 +106,15 @@ document.addEventListener('DOMContentLoaded', function() {
     );
 
     horizontalScrolls.forEach(element => {
+        // Skip transform-based carousels (they use translateX, not native scroll)
+        if (element.classList.contains('carousel-container') ||
+            element.classList.contains('carousel-track') ||
+            element.classList.contains('strategy-goals-carousel') ||
+            element.classList.contains('strategy-goals-track') ||
+            element.id === 'featuresCarouselTrack' ||
+            element.id === 'strategyGoalsTrack') {
+            return;
+        }
         // Check if element has horizontal scroll
         if (element.scrollWidth > element.clientWidth) {
             element.style.scrollBehavior = 'smooth';

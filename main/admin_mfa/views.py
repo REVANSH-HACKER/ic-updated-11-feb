@@ -26,9 +26,14 @@ def get_device_fingerprint(request):
 
 
 def send_otp_email(user, otp):
-    """Send OTP via email - OTP only exists in memory briefly"""
+    """Send OTP via email using MS Graph API"""
     try:
-        from authentication.email_utils import send_email_via_graph
+        from core.graph_email import send_email_via_graph
+        from django.conf import settings
+        sender = getattr(settings, 'MS_SYSTEM_EMAIL', '') or getattr(settings, 'MS_CONTACT_EMAIL', '')
+        if not sender:
+            print("[MFA] No sender email configured")
+            return False
         subject = "India Chamber Admin - Login Verification Code"
         body = f"""
         <div style="font-family: Arial, sans-serif; max-width: 500px; margin: 0 auto;">
@@ -44,8 +49,7 @@ def send_otp_email(user, otp):
             </p>
         </div>
         """
-        send_email_via_graph(user.email, subject, body)
-        return True
+        return send_email_via_graph(sender, user.email, subject, body)
     except Exception as e:
         print(f"[MFA] Error sending OTP email: {e}")
         return False

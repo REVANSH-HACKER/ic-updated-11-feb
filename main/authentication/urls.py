@@ -11,4 +11,5 @@ urlpatterns = [
     path('reset-password/', views.reset_password_view, name='reset_password'),
     path('verify-email/<str:token>/', views.verify_email_view, name='verify_email'),
     path('logout/', views.logout_view, name='logout'),
+    path('account/', views.account_details_view, name='account_details'),
 ]

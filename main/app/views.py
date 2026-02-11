@@ -4,11 +4,15 @@ from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.views.decorators.http import require_http_methods
 from django.views.decorators.csrf import csrf_exempt
+from django.core import signing
 import json
 import re
 import html
+import logging
 from .models import *
 from core.exception_handler import handle_view_exceptions, log_form_submission
+
+logger = logging.getLogger(__name__)
 
 
 # ============================================
@@ -21,8 +25,8 @@ def get_client_ip(request):
     if x_forwarded_for:
         ip = x_forwarded_for.split(',')[0].strip()
     else:
-        ip = request.META.get('REMOTE_ADDR', '0.0.0.0')
-    return ip
+        ip = request.META.get('REMOTE_ADDR') or '0.0.0.0'
+    return ip if ip else '0.0.0.0'
 
 
 def sanitize_referral_code(code):
@@ -31,6 +35,7 @@ def sanitize_referral_code(code):
     - Remove any potential SQL injection
     - Remove XSS attempts
     - Only allow alphanumeric and hyphens
+    - Validate prefix matches known types (IC-PD, IC-CT, IC-PT, IC-GV)
     """
     if not code:
         return None
@@ -57,6 +62,12 @@ def sanitize_referral_code(code):
         # Try to fix common typos
         if code.startswith('IC'):
             code = 'IC-' + code[2:]
+
+    # Validate it matches known prefix pattern: IC-PD-, IC-CT-, IC-PT-, IC-GV-
+    # Also accept legacy prefixes IC-M-, IC-P-, IC-G- for backward compatibility
+    valid_prefixes = ('IC-PD-', 'IC-CT-', 'IC-PT-', 'IC-GV-', 'IC-M-', 'IC-P-', 'IC-G-')
+    if code and not any(code.startswith(p) for p in valid_prefixes):
+        return None
 
     return code if code else None
 
@@ -114,7 +125,7 @@ def validate_referral_code(request):
             )
             return JsonResponse({
                 'valid': False,
-                'message': 'Please enter a valid referral code (e.g., IC-M-XXXXXXXX)'
+                'message': 'Please enter a valid referral code (e.g., IC-CT-XXXXXXXX)'
             })
 
         # 4. LOOKUP REFERRAL CODE (Using hash for security)
@@ -137,23 +148,19 @@ def validate_referral_code(request):
                     'message': validation_message
                 })
 
-            # 6. SUCCESS - Get referrer details
-            referrer_name = referral.get_owner_display_name()
-            referral_type = referral.get_referral_type_display()
+            # 6. SUCCESS - Return minimal info (no IDs, no sensitive details)
+            referral_type_display = referral.get_referral_type_display()
 
             # Log successful validation
             ReferralValidationAttempt.log_attempt(
                 client_ip, code, True, referral, user_agent, None
             )
 
+            # Only return what the frontend needs — NO database IDs, NO owner details
             return JsonResponse({
                 'valid': True,
-                'message': f'Valid {referral_type} referral code',
-                'referrer_name': referrer_name,
-                'referrer_type': referral.referral_type,
-                'referrer_type_display': referral_type,
-                'referrer_designation': referral.owner_designation or '',
-                'referral_id': referral.id
+                'message': f'Valid {referral_type_display} referral code',
+                'referrer_type_display': referral_type_display,
             })
 
         except ReferralCode.DoesNotExist:
@@ -169,8 +176,6 @@ def validate_referral_code(request):
 
     except Exception as e:
         # Log error but don't expose details
-        import logging
-        logger = logging.getLogger(__name__)
         logger.error(f"Referral validation error: {str(e)}", exc_info=True)
 
         return JsonResponse({
@@ -188,7 +193,6 @@ def index(request):
 def joinus(request):
     from .models import MembershipApplication
     from .forms import MembershipApplicationForm, get_membership_tier_benefits
-    from authentication.email_utils import send_join_membership_user_email, send_join_membership_admin_email
     from django.contrib import messages
     from core.email_validator import validate_email_comprehensive
     from django.conf import settings
@@ -251,6 +255,9 @@ def joinus(request):
             'referral_code': 'referral_code_used',
             'referral_type': 'referral_type',
             'referrer_name': 'referrer_name',
+            # Scope fields
+            'membership_scope': 'membership_scope',
+            'privacy_policy': 'privacy_policy_accepted',
         }
         
         # Apply field mapping
@@ -260,9 +267,11 @@ def joinus(request):
         
         # Handle checkboxes (convert 'on' to True)
         if 'terms_agreed' in post_data:
-            post_data['terms_agreed'] = post_data['terms_agreed'] == 'on'
+            post_data['terms_agreed'] = post_data['terms_agreed'] in ('on', 'true', 'True', True)
         if 'communications_consent' in post_data:
-            post_data['communications_consent'] = post_data['communications_consent'] == 'on'
+            post_data['communications_consent'] = post_data['communications_consent'] in ('on', 'true', 'True', True)
+        if 'privacy_policy_accepted' in post_data:
+            post_data['privacy_policy_accepted'] = post_data['privacy_policy_accepted'] in ('on', 'true', 'True', True)
 
         # Handle referral checkbox
         if 'has_referral_code' in post_data:
@@ -275,11 +284,7 @@ def joinus(request):
         # Create and validate form (with files)
         form = MembershipApplicationForm(post_data, request.FILES)
 
-        print(f"[DEBUG] Form data received: {list(post_data.keys())}")
-        print(f"[DEBUG] Files received: {list(request.FILES.keys())}")
-
         if form.is_valid():
-            print("[DEBUG] Form is valid, processing...")
             try:
                 # Validate email before saving
                 contact_email = form.cleaned_data.get('contact_email')
@@ -293,11 +298,29 @@ def joinus(request):
 
                 # Save the membership application
                 membership = form.save(commit=False)
+
+                # SECURITY: Force status to pending — prevent injection via Burp Suite
                 membership.status = 'pending'
+                # SECURITY: Ensure reviewed_by/reviewed_at are never set from POST
+                membership.reviewed_by = None
+                membership.reviewed_at = None
+                membership.admin_notes = None
+
+                # SECURITY: Re-validate scope server-side
+                if membership.membership_scope not in ('national', 'international'):
+                    membership.membership_scope = 'national'
 
                 # Handle referral code validation and linking (SECURE)
+                # SECURITY: referral_type and referrer_name are ALWAYS set server-side
+                # from the verified referral code object. NEVER trust POST data for these.
                 raw_referral_code = post_data.get('referral_code_used', '')
                 referral_code_input = sanitize_referral_code(raw_referral_code)
+
+                # Reset POST-supplied referral details (prevent Burp Suite tampering)
+                membership.referral_type = None
+                membership.referrer_name = None
+                membership.has_referral_code = False
+                membership.referral_code_used = None
 
                 if referral_code_input:
                     try:
@@ -311,16 +334,16 @@ def joinus(request):
                             membership.referred_by = referral
                             membership.has_referral_code = True
                             membership.referral_code_used = referral_code_input
-                            # Set referrer details
+                            # SECURITY: Set referrer details from verified DB object only
                             membership.referrer_name = referral.get_owner_display_name()
                             membership.referral_type = referral.get_referral_type_display()
                         else:
-                            # Code exists but not valid - just save the code entered
+                            # Code exists but not valid — save the code but NO referral link
                             membership.referral_code_used = referral_code_input
                             membership.has_referral_code = True
 
                     except ReferralCode.DoesNotExist:
-                        # Invalid code - just save without referral link
+                        # Invalid code — save without referral link
                         membership.referral_code_used = referral_code_input
                         membership.has_referral_code = True
 
@@ -374,16 +397,120 @@ def joinus(request):
                     'benefits_list': benefits_list,
                 }
                 
-                # Send confirmation email to user
-                user_email_sent = send_join_membership_user_email(
-                    membership.contact_email,
-                    email_context
-                )
-                
-                # Send notification email to admin
-                admin_email = getattr(settings, 'ADMIN_EMAIL', None)
-                if admin_email:
-                    send_join_membership_admin_email(admin_email, email_context)
+                # Send emails via MS Graph API
+                from core.graph_email import send_email_via_graph
+                member_sender = getattr(settings, 'MS_MEMBER_EMAIL', '') or getattr(settings, 'MS_SYSTEM_EMAIL', '')
+
+                # Thank you email to user
+                user_email_sent = False
+                if member_sender:
+                    tier = email_context.get('membership_tier_name', 'Membership')
+                    user_html = f"""
+                    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                        <div style="background: #1e293b; padding: 30px; text-align: center; border-radius: 12px 12px 0 0;">
+                            <h1 style="color: white; margin: 0; font-size: 24px;">Welcome to India Chamber!</h1>
+                            <p style="color: #94a3b8; margin: 8px 0 0;">Membership Application Received</p>
+                        </div>
+                        <div style="padding: 30px; background: #f8fafc; border: 1px solid #e2e8f0;">
+                            <p style="color: #1e293b; font-size: 16px;">Dear {email_context.get('contact_name', '')},</p>
+                            <p style="color: #475569; line-height: 1.6;">Thank you for applying to join India Chamber of Business and Commerce. We have received your <strong>{tier}</strong> membership application.</p>
+                            <div style="background: white; padding: 20px; border-radius: 8px; border-left: 4px solid #2563eb; margin: 20px 0;">
+                                <p style="margin: 0 0 8px; color: #64748b; font-size: 13px;"><strong>Organization:</strong> {email_context.get('org_name', '')}</p>
+                                <p style="margin: 0 0 8px; color: #64748b; font-size: 13px;"><strong>Tier:</strong> {tier}</p>
+                                <p style="margin: 0; color: #64748b; font-size: 13px;"><strong>Category:</strong> {email_context.get('membership_category', '')}</p>
+                            </div>
+                            {'<div style="background: #f0fdf4; padding: 12px; border-radius: 8px; border-left: 4px solid #059669; margin: 15px 0;"><p style="margin: 0; color: #166534; font-size: 13px;"><strong>Referral Code:</strong> ' + str(membership.referral_code_used) + ' (Referred by: ' + str(membership.referrer_name or 'N/A') + ')</p></div>' if membership.has_referral_code and membership.referral_code_used else ''}
+                            <p style="color: #475569; font-size: 14px;">Our team will review your application and get back to you within 3-5 business days.</p>
+                        </div>
+                        <div style="padding: 20px; text-align: center; background: #1e293b; border-radius: 0 0 12px 12px;">
+                            <p style="color: #94a3b8; font-size: 12px; margin: 0;">India Chamber of Businesses and Commerce</p>
+                        </div>
+                    </div>
+                    """
+                    try:
+                        user_email_sent = send_email_via_graph(
+                            member_sender, membership.contact_email,
+                            "Welcome to India Chamber - Membership Application Received", user_html
+                        )
+                    except Exception as e:
+                        logger.error(f"Membership user email failed: {e}")
+
+                # Notification email to member@ichamber.org (with document attachments)
+                if member_sender:
+                    # Build referral info section for admin email
+                    referral_html = ''
+                    if membership.has_referral_code and membership.referral_code_used:
+                        referral_badge_color = '#dc2626' if membership.referred_by else '#f59e0b'
+                        referral_status = 'VERIFIED' if membership.referred_by else 'UNVERIFIED'
+                        referral_html = f"""
+                                <tr><td colspan="2" style="padding: 12px 8px 4px; color: #059669; font-weight: 700; font-size: 14px; border-bottom: 2px solid #059669;">REFERRAL INFORMATION</td></tr>
+                                <tr><td style="padding: 8px; color: #64748b; font-weight: 600; border-bottom: 1px solid #f1f5f9;">Referral Code</td><td style="padding: 8px; color: #1e293b; border-bottom: 1px solid #f1f5f9;"><strong style="background: #f0fdf4; padding: 2px 8px; border-radius: 4px; color: #059669;">{membership.referral_code_used}</strong></td></tr>
+                                <tr><td style="padding: 8px; color: #64748b; font-weight: 600; border-bottom: 1px solid #f1f5f9;">Referrer Name</td><td style="padding: 8px; color: #1e293b; border-bottom: 1px solid #f1f5f9;">{membership.referrer_name or 'N/A'}</td></tr>
+                                <tr><td style="padding: 8px; color: #64748b; font-weight: 600; border-bottom: 1px solid #f1f5f9;">Referrer Type</td><td style="padding: 8px; color: #1e293b; border-bottom: 1px solid #f1f5f9;">{membership.referral_type or 'N/A'}</td></tr>
+                                <tr><td style="padding: 8px; color: #64748b; font-weight: 600; border-bottom: 1px solid #f1f5f9;">Status</td><td style="padding: 8px; border-bottom: 1px solid #f1f5f9;"><span style="background: {'#dcfce7' if membership.referred_by else '#fef3c7'}; color: {'#166534' if membership.referred_by else '#92400e'}; padding: 2px 8px; border-radius: 4px; font-weight: 600; font-size: 12px;">{referral_status} - APPLICATION CANNOT BE REJECTED</span></td></tr>
+                        """
+
+                    scope_label = 'International' if membership.membership_scope == 'international' else 'National'
+
+                    admin_html = f"""
+                    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                        <div style="background: #059669; padding: 20px; text-align: center; border-radius: 12px 12px 0 0;">
+                            <h1 style="color: white; margin: 0; font-size: 20px;">New Membership Application</h1>
+                            <p style="color: #d1fae5; margin: 5px 0 0; font-size: 13px;">{scope_label} Membership</p>
+                        </div>
+                        <div style="padding: 25px; background: #fff; border: 1px solid #e2e8f0;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr><td style="padding: 8px; color: #64748b; font-weight: 600; border-bottom: 1px solid #f1f5f9;">Name</td><td style="padding: 8px; color: #1e293b; border-bottom: 1px solid #f1f5f9;">{email_context.get('contact_name', '')}</td></tr>
+                                <tr><td style="padding: 8px; color: #64748b; font-weight: 600; border-bottom: 1px solid #f1f5f9;">Title</td><td style="padding: 8px; color: #1e293b; border-bottom: 1px solid #f1f5f9;">{email_context.get('contact_title', '')}</td></tr>
+                                <tr><td style="padding: 8px; color: #64748b; font-weight: 600; border-bottom: 1px solid #f1f5f9;">Email</td><td style="padding: 8px; color: #1e293b; border-bottom: 1px solid #f1f5f9;">{email_context.get('contact_email', '')}</td></tr>
+                                <tr><td style="padding: 8px; color: #64748b; font-weight: 600; border-bottom: 1px solid #f1f5f9;">Phone</td><td style="padding: 8px; color: #1e293b; border-bottom: 1px solid #f1f5f9;">{email_context.get('contact_phone', '')}</td></tr>
+                                <tr><td style="padding: 8px; color: #64748b; font-weight: 600; border-bottom: 1px solid #f1f5f9;">Organization</td><td style="padding: 8px; color: #1e293b; border-bottom: 1px solid #f1f5f9;">{email_context.get('org_name', '')}</td></tr>
+                                <tr><td style="padding: 8px; color: #64748b; font-weight: 600; border-bottom: 1px solid #f1f5f9;">Industry</td><td style="padding: 8px; color: #1e293b; border-bottom: 1px solid #f1f5f9;">{email_context.get('org_industry', '')}</td></tr>
+                                <tr><td style="padding: 8px; color: #64748b; font-weight: 600; border-bottom: 1px solid #f1f5f9;">Scope</td><td style="padding: 8px; color: #1e293b; border-bottom: 1px solid #f1f5f9;"><strong>{scope_label}</strong></td></tr>
+                                <tr><td style="padding: 8px; color: #64748b; font-weight: 600; border-bottom: 1px solid #f1f5f9;">Tier</td><td style="padding: 8px; color: #1e293b; border-bottom: 1px solid #f1f5f9;">{email_context.get('membership_tier_name', '')}</td></tr>
+                                <tr><td style="padding: 8px; color: #64748b; font-weight: 600; border-bottom: 1px solid #f1f5f9;">Category</td><td style="padding: 8px; color: #1e293b; border-bottom: 1px solid #f1f5f9;">{email_context.get('membership_category', '')}</td></tr>
+                                <tr><td style="padding: 8px; color: #64748b; font-weight: 600; border-bottom: 1px solid #f1f5f9;">Price</td><td style="padding: 8px; color: #1e293b; border-bottom: 1px solid #f1f5f9;">{email_context.get('membership_price', '')}</td></tr>
+                                {referral_html}
+                            </table>
+                            <p style="color: #94a3b8; font-size: 12px; margin: 15px 0 0;">Submitted: {email_context.get('created_at', '')}</p>
+                            {'<p style="color: #64748b; font-size: 12px; margin: 5px 0 0;"><strong>Documents attached below.</strong></p>' if membership.membership_scope == 'national' else '<p style="color: #64748b; font-size: 12px; margin: 5px 0 0;">International member - Privacy policy accepted, no documents required.</p>'}
+                        </div>
+                    </div>
+                    """
+
+                    # Prepare document attachments for admin email
+                    email_attachments = []
+                    doc_fields = [
+                        ('balance_sheet', 'Balance_Sheet'),
+                        ('incorporation_certificate', 'Incorporation_Certificate'),
+                        ('tax_certificate', 'Tax_Certificate'),
+                    ]
+                    for field_name, display_name in doc_fields:
+                        doc_file = getattr(membership, field_name, None)
+                        if doc_file and doc_file.name:
+                            try:
+                                doc_file.open('rb')
+                                file_bytes = doc_file.read()
+                                doc_file.close()
+                                file_ext = doc_file.name.split('.')[-1].lower()
+                                content_type = 'application/pdf' if file_ext == 'pdf' else 'application/octet-stream'
+                                email_attachments.append({
+                                    'name': f"{display_name}_{membership.contact_name.replace(' ', '_')}.{file_ext}",
+                                    'content_bytes': file_bytes,
+                                    'content_type': content_type,
+                                })
+                            except Exception as doc_err:
+                                logger.error(f"Failed to attach {field_name}: {doc_err}")
+
+                    try:
+                        send_email_via_graph(
+                            member_sender, member_sender,
+                            f"New Membership: {email_context.get('membership_tier_name', '')} - {email_context.get('contact_name', '')}",
+                            admin_html,
+                            attachments=email_attachments if email_attachments else None
+                        )
+                    except Exception as e:
+                        logger.error(f"Membership admin email failed: {e}")
                 
                 if user_email_sent:
                     messages.success(request, 'Thank you for your membership application! Please check your email for confirmation and next steps.')
@@ -395,15 +522,11 @@ def joinus(request):
                 return render(request, 'app/join.html', {'success': True, 'form': MembershipApplicationForm()})
 
             except Exception as e:
-                print(f"Error processing membership application: {e}")
-                import traceback
-                traceback.print_exc()
+                logger.error(f"Membership application error: {e}", exc_info=True)
                 messages.error(request, 'An error occurred while submitting your application. Please try again.')
                 log_form_submission('joinus_form', request, form.cleaned_data if hasattr(form, 'cleaned_data') else None, success=False)
         else:
             # Form validation failed
-            print(f"[DEBUG] Form validation FAILED!")
-            print(f"[DEBUG] Form errors: {form.errors}")
             messages.error(request, 'Please check the form and correct any errors.')
             log_form_submission('joinus_form', request, None, success=False)
             return render(request, 'app/join.html', {
@@ -421,7 +544,6 @@ def joinus(request):
 @handle_view_exceptions
 def contact(request):
     from .forms import ContactForm
-    from authentication.email_utils import send_contact_form_user_email, send_contact_form_admin_email
     from django.conf import settings
     from django.contrib import messages
     from core.email_validator import validate_email_comprehensive
@@ -464,20 +586,71 @@ def contact(request):
                     'created_at': contact.created_at.strftime('%Y-%m-%d %H:%M:%S'),
                 }
 
-                user_email_sent = send_contact_form_user_email(
-                    contact.email,
-                    contact.full_name,
-                    contact.subject,
-                    contact.message
-                )
+                # Send emails via MS Graph API
+                from core.graph_email import send_email_via_graph
+                contact_sender = getattr(settings, 'MS_CONTACT_EMAIL', '') or getattr(settings, 'MS_SYSTEM_EMAIL', '')
 
-                admin_email = getattr(settings, 'ADMIN_EMAIL', None)
+                # Thank you email to user
+                user_email_sent = False
+                if contact_sender:
+                    thank_you_html = f"""
+                    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                        <div style="background: #1e293b; padding: 30px; text-align: center; border-radius: 12px 12px 0 0;">
+                            <h1 style="color: white; margin: 0; font-size: 24px;">Thank You for Contacting Us</h1>
+                            <p style="color: #94a3b8; margin: 8px 0 0;">India Chamber of Business and Commerce</p>
+                        </div>
+                        <div style="padding: 30px; background: #f8fafc; border: 1px solid #e2e8f0;">
+                            <p style="color: #1e293b; font-size: 16px;">Dear {contact.full_name},</p>
+                            <p style="color: #475569; line-height: 1.6;">Thank you for reaching out to India Chamber. We have received your query and our team will get back to you shortly.</p>
+                            <div style="background: white; padding: 20px; border-radius: 8px; border-left: 4px solid #2563eb; margin: 20px 0;">
+                                <p style="margin: 0 0 8px; color: #64748b; font-size: 13px;"><strong>Subject:</strong> {contact.subject}</p>
+                                <p style="margin: 0; color: #64748b; font-size: 13px;"><strong>Message:</strong> {contact.message}</p>
+                            </div>
+                            <p style="color: #475569; font-size: 14px;">We typically respond within 24-48 hours.</p>
+                        </div>
+                        <div style="padding: 20px; text-align: center; background: #1e293b; border-radius: 0 0 12px 12px;">
+                            <p style="color: #94a3b8; font-size: 12px; margin: 0;">India Chamber of Business and Commerce</p>
+                        </div>
+                    </div>
+                    """
+                    try:
+                        user_email_sent = send_email_via_graph(
+                            contact_sender, contact.email,
+                            "Thank You for Contacting India Chamber", thank_you_html
+                        )
+                    except Exception as e:
+                        logger.error(f"User thank you email failed: {e}")
+
+                # Notification email to contact@ichamber.org
                 admin_email_sent = False
-                if admin_email:
-                    admin_email_sent = send_contact_form_admin_email(
-                        admin_email,
-                        contact_details
-                    )
+                if contact_sender:
+                    admin_html = f"""
+                    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                        <div style="background: #dc2626; padding: 20px; text-align: center; border-radius: 12px 12px 0 0;">
+                            <h1 style="color: white; margin: 0; font-size: 20px;">New Contact Query Received</h1>
+                        </div>
+                        <div style="padding: 25px; background: #fff; border: 1px solid #e2e8f0;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr><td style="padding: 8px; color: #64748b; font-weight: 600; border-bottom: 1px solid #f1f5f9;">Name</td><td style="padding: 8px; color: #1e293b; border-bottom: 1px solid #f1f5f9;">{contact.full_name}</td></tr>
+                                <tr><td style="padding: 8px; color: #64748b; font-weight: 600; border-bottom: 1px solid #f1f5f9;">Email</td><td style="padding: 8px; color: #1e293b; border-bottom: 1px solid #f1f5f9;">{contact.email}</td></tr>
+                                <tr><td style="padding: 8px; color: #64748b; font-weight: 600; border-bottom: 1px solid #f1f5f9;">Phone</td><td style="padding: 8px; color: #1e293b; border-bottom: 1px solid #f1f5f9;">{contact.phone}</td></tr>
+                                <tr><td style="padding: 8px; color: #64748b; font-weight: 600; border-bottom: 1px solid #f1f5f9;">Organization</td><td style="padding: 8px; color: #1e293b; border-bottom: 1px solid #f1f5f9;">{contact.organization}</td></tr>
+                                <tr><td style="padding: 8px; color: #64748b; font-weight: 600; border-bottom: 1px solid #f1f5f9;">Subject</td><td style="padding: 8px; color: #1e293b; border-bottom: 1px solid #f1f5f9;">{contact.subject}</td></tr>
+                                <tr><td style="padding: 8px; color: #64748b; font-weight: 600;" colspan="2"><strong>Message:</strong></td></tr>
+                                <tr><td style="padding: 8px 8px 20px; color: #1e293b;" colspan="2">{contact.message}</td></tr>
+                            </table>
+                            <p style="color: #94a3b8; font-size: 12px; margin: 15px 0 0;">Submitted: {contact_details['created_at']}</p>
+                        </div>
+                    </div>
+                    """
+                    try:
+                        admin_email_sent = send_email_via_graph(
+                            contact_sender, contact_sender,
+                            f"New Contact Query: {contact.subject} - from {contact.full_name}",
+                            admin_html
+                        )
+                    except Exception as e:
+                        logger.error(f"Admin notification email failed: {e}")
 
                 if user_email_sent:
                     messages.success(request, 'Thank you for your query! Our team will get back to you soon.')
@@ -491,7 +664,7 @@ def contact(request):
                     'recaptcha_public_key': settings.RECAPTCHA_PUBLIC_KEY if settings.RECAPTCHA_PRIVATE_KEY else None
                 })
             except Exception as e:
-                print(f"Error processing contact form: {e}")
+                logger.error(f"Error processing contact form: {e}")
                 messages.error(request, 'An error occurred while submitting your query. Please try again.')
                 log_form_submission('contact_form', request, form.cleaned_data if hasattr(form, 'cleaned_data') else None, success=False)
                 return render(request,'pages/contact.html', {

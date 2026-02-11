@@ -18,8 +18,8 @@
     --ssg-gray-light: #6b7280;               /* Light Gray */
     --ssg-white: #ffffff;                    /* Pure White */
     
-    /* Typography */
-    --font-primary: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    /* Typography - Standardized to Inter (global standard) */
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-secondary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     
     /* Spacing & Layout */

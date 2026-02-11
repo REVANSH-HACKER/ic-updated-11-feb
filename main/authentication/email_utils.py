@@ -1,39 +1,37 @@
-from django.core.mail import EmailMultiAlternatives
+"""
+Email utilities - All emails sent via Microsoft Graph API using contact@ichamber.org
+"""
 from django.template.loader import render_to_string
-from django.utils.html import strip_tags
 from django.conf import settings
 import logging
 
 logger = logging.getLogger(__name__)
 
+SENDER = None  # resolved lazily
+
+
+def _get_sender():
+    global SENDER
+    if SENDER is None:
+        SENDER = getattr(settings, 'MS_CONTACT_EMAIL', '') or getattr(settings, 'MS_SYSTEM_EMAIL', '') or 'contact@ichamber.org'
+    return SENDER
+
 
 def send_html_email(subject, template_name, context, recipient_list):
-    """
-    Generic function to send HTML emails using Django templates
-    """
+    """Send HTML email via MS Graph API using Django template"""
+    from core.graph_email import send_email_via_graph
     try:
-        print(f"[EMAIL] Sending email: {subject} to {recipient_list}")
-        logger.info(f"Sending email: {subject} to {recipient_list}")
-
         html_content = render_to_string(template_name, context)
-        text_content = strip_tags(html_content)
-
-        email = EmailMultiAlternatives(
-            subject=subject,
-            body=text_content,
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            to=recipient_list
-        )
-        email.attach_alternative(html_content, "text/html")
-        email.send(fail_silently=False)
-
-        print(f"[SUCCESS] Email sent successfully to: {', '.join(recipient_list)}")
-        logger.info(f"Email sent successfully to: {', '.join(recipient_list)}")
-        return True
-
+        sender = _get_sender()
+        result = send_email_via_graph(sender, recipient_list, subject, html_content)
+        if result:
+            print(f"[EMAIL] Sent: {subject} -> {recipient_list}")
+        else:
+            print(f"[EMAIL] Failed: {subject} -> {recipient_list}")
+        return result
     except Exception as e:
-        print(f"[ERROR] Error sending email: {str(e)}")
-        logger.error(f"Error sending email to {recipient_list}: {str(e)}", exc_info=True)
+        print(f"[EMAIL] Error sending email: {e}")
+        logger.error(f"Error sending email to {recipient_list}: {e}", exc_info=True)
         return False
 
 
@@ -55,7 +53,7 @@ def send_welcome_email(recipient_email, username):
     """Send welcome email after successful verification"""
     context = {
         'username': username,
-        'admin_email': settings.ADMIN_EMAIL,
+        'admin_email': getattr(settings, 'ADMIN_EMAIL', 'contact@ichamber.org'),
     }
     return send_html_email(
         subject="Welcome to India Chamber - Let's Get Started!",
@@ -70,7 +68,7 @@ def send_otp_email(recipient_email, username, otp_code):
     context = {
         'username': username,
         'otp_code': otp_code,
-        'admin_email': settings.ADMIN_EMAIL,
+        'admin_email': getattr(settings, 'ADMIN_EMAIL', 'contact@ichamber.org'),
     }
     return send_html_email(
         subject="Password Reset Verification Code - India Chamber",
@@ -86,7 +84,7 @@ def send_contact_form_user_email(recipient_email, user_name, subject_text='', me
         'user_name': user_name,
         'subject': subject_text,
         'message': message_text,
-        'admin_email': settings.ADMIN_EMAIL,
+        'admin_email': getattr(settings, 'ADMIN_EMAIL', 'contact@ichamber.org'),
     }
     return send_html_email(
         subject="Thank You for Contacting India Chamber",
@@ -118,7 +116,8 @@ def send_contact_form_admin_email(admin_email, contact_details):
 def send_ref_registration_user_email(recipient_email, user_name, registration_details):
     """Send thank you email to user for REF 2026 registration with brochure attachment"""
     import os
-    
+    from core.graph_email import send_email_via_graph
+
     context = {
         'user_name': user_name,
         'full_name': registration_details.get('full_name', ''),
@@ -131,42 +130,37 @@ def send_ref_registration_user_email(recipient_email, user_name, registration_de
         'dietary_requirements': registration_details.get('dietary_requirements', 'None specified'),
         'accommodation_needed': 'Yes' if registration_details.get('accommodation_needed') else 'No',
         'payment_mode': registration_details.get('payment_mode', ''),
-        'admin_email': settings.ADMIN_EMAIL,
+        'admin_email': getattr(settings, 'ADMIN_EMAIL', 'contact@ichamber.org'),
     }
-    
+
     try:
-        print(f"[EMAIL] Sending REF 2026 registration confirmation to: {recipient_email}")
-        logger.info(f"Sending REF 2026 registration confirmation to: {recipient_email}")
-
         html_content = render_to_string('emails/ref_registration_user.html', context)
-        text_content = strip_tags(html_content)
+        sender = _get_sender()
 
-        email = EmailMultiAlternatives(
-            subject="Welcome to REF 2026 - Registration Confirmed!",
-            body=text_content,
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            to=[recipient_email]
-        )
-        email.attach_alternative(html_content, "text/html")
-
-        # Attach REF 2026 brochure PDF
+        # Try to attach brochure PDF
+        attachments = []
         brochure_path = os.path.join(settings.BASE_DIR, 'static', 'documents', 'REF_2026_Brochure.pdf')
         if os.path.exists(brochure_path):
             with open(brochure_path, 'rb') as pdf_file:
-                email.attach('REF_2026_Brochure.pdf', pdf_file.read(), 'application/pdf')
-            print(f"   [SUCCESS] Attached REF 2026 brochure")
-        else:
-            print(f"   [WARNING] Brochure not found at: {brochure_path}")
+                attachments.append({
+                    'name': 'REF_2026_Brochure.pdf',
+                    'content_bytes': pdf_file.read(),
+                    'content_type': 'application/pdf',
+                })
+            print(f"[EMAIL] Attached REF 2026 brochure")
 
-        email.send(fail_silently=False)
-
-        print(f"[SUCCESS] REF 2026 registration email sent successfully to: {recipient_email}")
-        logger.info(f"REF 2026 registration email sent successfully to: {recipient_email}")
-        return True
+        result = send_email_via_graph(
+            sender, recipient_email,
+            "Welcome to REF 2026 - Registration Confirmed!",
+            html_content,
+            attachments=attachments if attachments else None
+        )
+        print(f"[EMAIL] REF registration email {'sent' if result else 'FAILED'}: {recipient_email}")
+        return result
 
     except Exception as e:
-        print(f"[ERROR] Error sending REF 2026 registration email: {str(e)}")
-        logger.error(f"Error sending REF 2026 registration email to {recipient_email}: {str(e)}", exc_info=True)
+        print(f"[EMAIL] Error sending REF registration email: {e}")
+        logger.error(f"Error sending REF registration email: {e}", exc_info=True)
         return False
 
 
@@ -197,88 +191,54 @@ def send_ref_registration_admin_email(admin_email, registration_details):
 def send_contact_reply_email(recipient_email, user_name, reply_message):
     """Send reply email from admin to user's contact query"""
     from django.utils.html import escape
-    
-    context = {
-        'user_name': user_name,
-        'reply_message': reply_message,
-        'admin_email': settings.ADMIN_EMAIL,
-    }
-    
+    from core.graph_email import send_email_via_graph
+
     html_content = f"""
     <!DOCTYPE html>
     <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Response from India Chamber</title>
-    </head>
+    <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
     <body style="margin: 0; padding: 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
         <div style="max-width: 600px; margin: 40px auto; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);">
             <div style="background: #1e293b; padding: 40px 30px; text-align: center;">
-                <div style="background: white; width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;">
-                    <img src="https://indiachamber.org/static/assets/images/ichamber-backup/logos/logo.png" alt="India Chamber" style="max-width: 60px; max-height: 60px;">
-                </div>
-                <h1 style="color: white; margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.5px;">Response to Your Query</h1>
+                <h1 style="color: white; margin: 0; font-size: 28px; font-weight: 700;">Response to Your Query</h1>
                 <p style="color: #94a3b8; margin: 10px 0 0 0; font-size: 16px;">India Chamber Team</p>
             </div>
-            
             <div style="padding: 40px 30px;">
                 <h2 style="color: #1e293b; margin: 0 0 20px 0; font-size: 24px; font-weight: 600;">Hello {escape(user_name)},</h2>
-                
                 <p style="color: #64748b; font-size: 16px; line-height: 1.6; margin: 0 0 30px 0;">
                     Thank you for contacting India Chamber. Here is our response to your query:
                 </p>
-                
                 <div style="background: #f8fafc; padding: 20px; border-radius: 8px; border-left: 4px solid #2563eb; margin: 30px 0;">
                     <p style="color: #1e293b; margin: 0; line-height: 1.6; white-space: pre-wrap;">{escape(reply_message)}</p>
                 </div>
-                
                 <p style="color: #64748b; font-size: 14px; line-height: 1.6; margin: 30px 0 0 0; text-align: center;">
-                    If you have any further questions, feel free to reply to this email or contact us at<br>
-                    <a href="mailto:{settings.ADMIN_EMAIL}" style="color: #2563eb; text-decoration: none; font-weight: 600;">{settings.ADMIN_EMAIL}</a>
+                    If you have any further questions, feel free to reply to this email or contact us at
+                    <a href="mailto:contact@ichamber.org" style="color: #2563eb; text-decoration: none; font-weight: 600;">contact@ichamber.org</a>
                 </p>
             </div>
-            
             <div style="background: #f1f5f9; padding: 30px; text-align: center; border-top: 1px solid #e2e8f0;">
-                <p style="color: #64748b; font-size: 14px; margin: 0 0 10px 0; font-weight: 600;">
-                    India Chamber Team
-                </p>
-                <p style="color: #94a3b8; font-size: 12px; margin: 0;">
-                    © 2025 India Chamber. All rights reserved.
-                </p>
+                <p style="color: #64748b; font-size: 14px; margin: 0 0 10px 0; font-weight: 600;">India Chamber Team</p>
+                <p style="color: #94a3b8; font-size: 12px; margin: 0;">&copy; 2025 India Chamber. All rights reserved.</p>
             </div>
         </div>
     </body>
     </html>
     """
-    
-    text_content = strip_tags(html_content)
-    
+
     try:
-        print(f"[EMAIL] Sending reply email to: {recipient_email}")
-        logger.info(f"Sending reply email to: {recipient_email}")
-
-        email = EmailMultiAlternatives(
-            subject="Response from India Chamber",
-            body=text_content,
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            to=[recipient_email]
-        )
-        email.attach_alternative(html_content, "text/html")
-        email.send(fail_silently=False)
-
-        print(f"[SUCCESS] Reply email sent successfully to: {recipient_email}")
-        logger.info(f"Reply email sent successfully to: {recipient_email}")
-        return True
-
+        sender = _get_sender()
+        result = send_email_via_graph(sender, recipient_email, "Response from India Chamber", html_content)
+        print(f"[EMAIL] Reply email {'sent' if result else 'FAILED'}: {recipient_email}")
+        return result
     except Exception as e:
-        print(f"[ERROR] Error sending reply email: {str(e)}")
-        logger.error(f"Error sending reply email to {recipient_email}: {str(e)}", exc_info=True)
+        print(f"[EMAIL] Error sending reply email: {e}")
+        logger.error(f"Error sending reply email: {e}", exc_info=True)
         return False
 
 
 def send_join_membership_user_email(recipient_email, membership_details):
-    """Send thank you email to user for membership application with PDF receipt attachment"""
+    """Send membership confirmation email via MS Graph"""
+    from core.graph_email import send_email_via_graph
 
     context = {
         'contact_name': membership_details.get('contact_name', ''),
@@ -293,63 +253,42 @@ def send_join_membership_user_email(recipient_email, membership_details):
         'membership_price': membership_details.get('membership_price', ''),
         'membership_category': membership_details.get('membership_category', ''),
         'benefits_list': membership_details.get('benefits_list', []),
-        'admin_email': settings.ADMIN_EMAIL,
+        'admin_email': getattr(settings, 'ADMIN_EMAIL', 'contact@ichamber.org'),
     }
 
     try:
-        print(f"[EMAIL] Sending membership confirmation email to: {recipient_email}")
-        print(f"[EMAIL] From: {settings.DEFAULT_FROM_EMAIL}")
-        logger.info(f"Sending membership confirmation email to: {recipient_email}")
-
-        # Render email template
         html_content = render_to_string('emails/join_membership_user.html', context)
-        text_content = strip_tags(html_content)
+        sender = _get_sender()
 
-        # Create email
-        email = EmailMultiAlternatives(
-            subject="Your Membership Application to India Chamber",
-            body=text_content,
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            to=[recipient_email]
-        )
-        email.attach_alternative(html_content, "text/html")
-
-        # Try to generate and attach PDF receipt (optional - don't fail if it doesn't work)
+        # Try PDF receipt attachment
+        attachments = []
         try:
             from core.pdf_utils import generate_membership_receipt_pdf
-            print("   [PDF] Generating membership receipt PDF...")
             pdf_content = generate_membership_receipt_pdf(membership_details)
-
-            # Create filename with membership tier and name
             tier_name = membership_details.get('membership_tier_name', 'Membership').replace(' ', '_')
             applicant_name = membership_details.get('contact_name', 'Applicant').replace(' ', '_')
-            # Remove any special characters from filename
             tier_name = ''.join(c for c in tier_name if c.isalnum() or c == '_')
             applicant_name = ''.join(c for c in applicant_name if c.isalnum() or c == '_')
-            pdf_filename = f"India_Chamber_{tier_name}_Receipt_{applicant_name}.pdf"
+            attachments.append({
+                'name': f"India_Chamber_{tier_name}_Receipt_{applicant_name}.pdf",
+                'content_bytes': pdf_content,
+                'content_type': 'application/pdf',
+            })
+        except Exception as pdf_err:
+            print(f"[EMAIL] PDF receipt skipped: {pdf_err}")
 
-            email.attach(pdf_filename, pdf_content, 'application/pdf')
-            print(f"   [SUCCESS] Attached PDF receipt: {pdf_filename}")
-            logger.info(f"Attached membership receipt PDF: {pdf_filename}")
-
-        except ImportError as import_err:
-            print(f"   [WARNING] reportlab not installed, skipping PDF: {str(import_err)}")
-            logger.warning(f"reportlab not installed, skipping PDF attachment: {str(import_err)}")
-        except Exception as pdf_error:
-            print(f"   [WARNING] Could not generate PDF receipt: {str(pdf_error)}")
-            logger.warning(f"Could not generate PDF receipt for {recipient_email}: {str(pdf_error)}")
-            # Continue anyway - email is more important than PDF
-
-        # Send email
-        email.send(fail_silently=False)
-
-        print(f"[SUCCESS] Membership confirmation email sent successfully to: {recipient_email}")
-        logger.info(f"Membership confirmation email sent successfully to: {recipient_email}")
-        return True
+        result = send_email_via_graph(
+            sender, recipient_email,
+            "Your Membership Application to India Chamber",
+            html_content,
+            attachments=attachments if attachments else None
+        )
+        print(f"[EMAIL] Membership email {'sent' if result else 'FAILED'}: {recipient_email}")
+        return result
 
     except Exception as e:
-        print(f"[ERROR] Error sending membership confirmation email: {str(e)}")
-        logger.error(f"Error sending membership confirmation email to {recipient_email}: {str(e)}", exc_info=True)
+        print(f"[EMAIL] Error sending membership email: {e}")
+        logger.error(f"Error sending membership email: {e}", exc_info=True)
         return False
 
 

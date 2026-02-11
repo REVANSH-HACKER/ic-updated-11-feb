@@ -32,7 +32,7 @@
     <div id="global-banner" class="global-banner">
         <div class="banner-content">
             <div class="banner-left">
-                <span class="banner-text">Join IChamber Annual Summit 2025 - Register now for exclusive business opportunities</span>
+                <span class="banner-text">Join India Chamber for Businesses and Commerce Annual Summit 2025 - Register now for exclusive business opportunities</span>
                 <a href="/meetings" class="banner-link">
                     Learn more
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -55,7 +55,7 @@
         <div class="navbar">
             <!-- Logo -->
             <div class="logo">
-                <img src="{% static 'media/images/logos/logo_black.9e68837707eb30c0ae2f.png' %}" alt="Logo" />
+                <img src="{% static 'assets/images/ichamber-backup/logos/logo_black.png' %}" alt="Logo" />
                 INDIA CHAMBER
             </div>
 
@@ -105,8 +105,6 @@
                                     </div>
                                 </div>
                                 
-                                <!-- Gallery -->
-                                <a href="{% url 'events:gallery' %}">Gallery</a>
                             </div>
                         </div>
                     </div>
@@ -116,13 +114,9 @@
                     <a href="#">Program ▾</a>
                     <div class="dropdown-content">
                         <a href="{% url 'platforms:project_future' %}">Project One Future</a>
-                        <a href="{% url 'platforms:gaushala' %}">Smart Sustainable Gaushala (SSG)</a>
                     </div>
                 </div>
 
-                <a href="{% url 'contact' %}">Contact Us</a>
-                <a href="{% url 'terms_conditions:list' %}">Terms</a>
-                <a href="{% static 'assets/brochure.pdf' %}" download="IChamber_Brochure.pdf" class="download-brochure-btn">Download Brochure</a>
             </div>
 
             <!-- Right Icons -->
@@ -149,7 +143,7 @@
                                 </div>
                             </div>
                             <div class="dropdown-divider"></div>
-                            <a href="#" class="dropdown-item">
+                            <a href="{% url 'authentication:account_details' %}" class="dropdown-item">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                                     <circle cx="12" cy="7" r="4"></circle>
@@ -217,21 +211,19 @@
                     </div>
                 </div>
                 
-                <!-- Gallery -->
-                <a href="{% url 'events:gallery' %}">Gallery</a>
             </div>
         </div>
-        
+
         <a href="{% url 'platforms:project_future' %}">Project One Future</a>
-        <a href="{% url 'platforms:gaushala' %}">Smart Sustainable Gaushala (SSG)</a>
         <a href="/governance/">Governance</a>
+        <a href="{% url 'gallery' %}">Gallery</a>
 
         <div class="sidebar-dropdown">
             <button class="sidebar-dropdown-btn">Our Global Offices ▾</button>
             <div class="sidebar-dropdown-content">
-                <a href="{% url 'usa_center' %}">IChamber Center USA</a>
-                <a href="{% url 'germany_center' %}">IChamber Center Germany</a>
-                <a href="{% url 'singapore_center' %}">IChamber Center Singapore</a>
+                <a href="{% url 'usa_center' %}">India Chamber Center USA</a>
+                <a href="{% url 'germany_center' %}">India Chamber Center Germany</a>
+                <a href="{% url 'singapore_center' %}">India Chamber Center Singapore</a>
             </div>
         </div>
 
@@ -258,10 +250,10 @@
                 <!-- Company Section -->
                 <div class="footer-section">
                     <div class="footer-logo">
-                        <img src="{% static 'assets/images/new-logo.png' %}" alt="India Chamber" class="footer-logo-img">
+                        <img src="{% static 'assets/images/new-logo.png' %}" alt="India Chamber of Businesses and Commerce" class="footer-logo-img">
                     </div>
                     <p class="footer-description">
-                        India Chamber facilitates and establishes world-class integration for its global members to create economic and development impact delivered through both public and private sector operations.
+                        India Chamber of Businesses and Commerce facilitates and establishes world-class integration for its global members to create economic and development impact delivered through both public and private sector operations.
                     </p>
                     <div class="footer-social">
                         <a href="#" class="social-link" aria-label="Twitter">
@@ -287,7 +279,7 @@
                     <h3 class="footer-title">Quick Links</h3>
                     <ul class="footer-links">
                         <li><a href="{% url 'app:home' %}">Home</a></li>
-                        <li><a href="{% url 'about:list' %}">About IChamber</a></li>
+                        <li><a href="{% url 'about:list' %}">About India Chamber of Businesses and Commerce</a></li>
                         <li><a href="{% url 'platforms:list' %}">Platforms</a></li>
                         <li><a href="/governance/">Governance & Leadership</a></li>
                         <li><a href="{% url 'app:joinus' %}">Join Us</a></li>
@@ -310,8 +302,7 @@
                 <div class="footer-section">
                     <h3 class="footer-title">Engagements</h3>
                     <ul class="footer-links">
-                        <li><a href="{% url 'app:media_room' %}">Media Room</a></li>
-                        <li><a href="{% url 'events:list' %}">Event Gallery</a></li>
+                        <li><a href="{% url 'gallery' %}">Event Gallery</a></li>
                         <li><a href="{% url 'app:press_release' %}">Press Release</a></li>
                         <li><a href="{% url 'app:partnerships' %}">Partnerships</a></li>
                     </ul>
@@ -322,13 +313,10 @@
                     <h3 class="footer-title">Legal & Support</h3>
                     <ul class="footer-links">
                         <li><a href="{% url 'terms_conditions:list' %}">Terms & Conditions</a></li>
-                        <li><a href="{% url 'about:list' %}">Privacy Policy</a></li>
-                        <li><a href="{% url 'about:list' %}">Collaborations</a></li>
                     </ul>
                     <div class="footer-contact">
                         <p><strong>Contact Info:</strong></p>
                         <p>Email: {{ contact_email }}</p>
-                        <p>Phone: {{ contact_phone }}</p>
                     </div>
                 </div>
             </div>
@@ -336,11 +324,8 @@
             <!-- Footer Bottom -->
             <div class="footer-bottom">
                 <div class="footer-bottom-content">
-                    <p>&copy; 2025 {{ site_name }}. All rights reserved.</p>
+                    <p>&copy; 2026 India Chamber of Businesses and Commerce. All rights reserved.</p>
                     <div class="footer-bottom-links">
-                        <a href="{% url 'terms_conditions:list' %}">Terms</a>
-                        <a href="{% url 'about:list' %}">Privacy</a>
-                        <a href="{% static 'sitemap.xml' %}">Sitemap</a>
                     </div>
                 </div>
             </div>
@@ -372,12 +357,10 @@
                 <li><a href="{% url 'app:home' %}" class="mobile-nav-link">Home</a></li>
                 <li><a href="{% url 'about:list' %}" class="mobile-nav-link">About</a></li>
                 <li><a href="{% url 'platforms:list' %}" class="mobile-nav-link">Platforms</a></li>
-                <li><a href="{% url 'programs:list' %}" class="mobile-nav-link">Programs</a></li>
-                <li><a href="{% url 'events:list' %}" class="mobile-nav-link">Events</a></li>
+                <li><a href="{% url 'gallery' %}" class="mobile-nav-link">Gallery</a></li>
                 <li class="mobile-nav-section">
                     <span class="mobile-nav-section-title">Engagements</span>
-                    <a href="{% url 'app:media_room' %}" class="mobile-nav-link mobile-nav-sub">Media Room</a>
-                    <a href="{% url 'events:list' %}" class="mobile-nav-link mobile-nav-sub">Event Gallery</a>
+                    <a href="{% url 'gallery' %}" class="mobile-nav-link mobile-nav-sub">Event Gallery</a>
                     <a href="/press-release/" class="mobile-nav-link mobile-nav-sub">Press Release</a>
                     <a href="/partnerships/" class="mobile-nav-link mobile-nav-sub">Partnerships</a>
                 </li>

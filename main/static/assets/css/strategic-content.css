@@ -5,8 +5,8 @@
 
 /* Core Typography System */
 :root {
-    /* Premium Typography */
-    --font-primary: 'Geist Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    /* Premium Typography - Standardized to Inter (global standard) */
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-secondary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     
     /* Dark Navy Blue Color System */

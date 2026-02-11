@@ -4,6 +4,7 @@
 {% block title %}Tech & Innovation Corridors - Building India's Global Innovation Footprint{% endblock %}
 
 {% block extra_css %}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 <style>
     :root {
         --primary-blue: #1e3a8a;
@@ -111,8 +112,9 @@
 
     /* Corridors Section */
     .corridors-section {
-        background: var(--light-gray);
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e293b 100%);
         padding: 5rem 0;
+        color: white;
     }
 
     .section-header {
@@ -125,8 +127,12 @@
     .section-title {
         font-size: 2.5rem;
         font-weight: 700;
-        color: var(--dark-navy);
+        color: #ffffff;
         margin-bottom: 1rem;
+    }
+
+    .section-header p {
+        color: rgba(255, 255, 255, 0.8);
     }
 
     /* Carousel Container */
@@ -146,11 +152,11 @@
     }
 
     .corridor-card {
-        background: white;
+        background: rgba(255, 255, 255, 0.95);
         border-radius: 16px;
         overflow: hidden;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-        border: 1px solid var(--border-gray);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.2);
         transition: all 0.3s ease;
         flex: 0 0 calc(33.333% - 1.5rem);
         min-width: 350px;
@@ -216,7 +222,7 @@
         width: 12px;
         height: 12px;
         border-radius: 50%;
-        background: #cbd5e1;
+        background: rgba(255, 255, 255, 0.3);
         cursor: pointer;
         transition: all 0.3s ease;
         border: none;
@@ -224,7 +230,7 @@
     }
 
     .carousel-dot.active {
-        background: var(--primary-blue);
+        background: #ffffff;
         width: 32px;
         border-radius: 6px;
     }
@@ -389,6 +395,11 @@
         <span class="report-badge">Government Approved Initiative</span>
         <h1 class="report-title">Tech & Innovation Corridors</h1>
         <p class="report-subtitle">Building India's Global Innovation Footprint</p>
+        <div style="display: flex; gap: 0.75rem; margin-top: 2rem;">
+            <a href="#" style="width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: all 0.3s ease;" title="Share on X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" style="width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: all 0.3s ease;" title="Share on Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" style="width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: all 0.3s ease;" title="Share on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
     </div>
 </section>
 
@@ -405,7 +416,8 @@
 
         <div class="intro-highlight">
             <p>
-                These corridors are not just verticals of innovation; they are pathways of transformation – creating economic value, social inclusion, and global collaboration. Each corridor is interconnected with the Chamber's flagship missions such as the Rural Economic Forum (REF), Project ONE FUTURE, Global Centre on AI & Nutrition (ONIC), India Health Dialogue (IHD), India Investment Hub (IIH), and the Green Growth Alliance etc. all of which serve as living laboratories for innovation and scale.
+                These corridors are not just verticals of innovation; they are pathways of transformation – creating economic value, social inclusion, and global collaboration. Each corridor is interconnected with the Chamber's flagship missions such as the Rural Economic Forum (REF), Project ONE FUTURE, Global Centre on AI & Nutrition (ONIC), India Health Dialogue (IHD), India Investment Hub (IIH), and the Green Growth Alliance etc<br><br>
+                All of which serve as living laboratories for innovation and scale.
             </p>
         </div>
 

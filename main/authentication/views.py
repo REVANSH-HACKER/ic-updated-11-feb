@@ -7,12 +7,10 @@ from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.decorators import method_decorator
 from django.utils import timezone
-from django.core.mail import send_mail
 from django.conf import settings
 from django.core.exceptions import ValidationError
 import json
 import random
-import string
 import requests
 import logging
 from .models import PasswordResetOTP, LoginAttempt, EmailVerification
@@ -128,11 +126,12 @@ def login_view(request):
         if user is not None:
             # Check if email is verified
             if hasattr(user, 'email_verified') and not user.email_verified:
-                messages.error(request, 'Please verify your email address before logging in. Check your email for a verification link.')
+                LoginAttempt.objects.create(email=email, ip_address=ip_address, success=False)
+                messages.error(request, 'Invalid email or password. If you recently signed up, please verify your email first.')
                 return render(request, 'authentication/login.html', {
-                    # 'recaptcha_public_key': settings.RECAPTCHA_PUBLIC_KEY  # TEMPORARILY DISABLED
+                    'recaptcha_public_key': settings.RECAPTCHA_PUBLIC_KEY if settings.RECAPTCHA_PRIVATE_KEY else None
                 })
-            
+
             login(request, user)
             LoginAttempt.objects.create(email=email, ip_address=ip_address, success=True)
             messages.success(request, 'Login successful!')
@@ -300,9 +299,7 @@ def forgot_password_view(request):
             email_sent = send_otp_email(email, user.first_name or user.username, otp.otp_code)
 
             if not email_sent:
-                # Log error but don't expose it to user
                 logger.error(f"Failed to send OTP email to {email}")
-                print(f"[ERROR] Failed to send OTP email. Code for debugging: {otp.otp_code}")
 
         # SECURITY: Always show the same message regardless of whether user exists
         messages.success(request, f'If an account with this email exists, a verification code has been sent to {email}. Please check your email.')
@@ -328,31 +325,41 @@ def verify_otp_view(request):
     if request.method == 'POST':
         otp_code = request.POST.get('otp_code')
 
-        # CAPTCHA DISABLED on OTP verification - already protected by:
-        # - 10-minute OTP expiry
-        # - Single-use OTP
-        # - Session validation
-        # - Rate limiting
-
         email = request.session.get('reset_email')
-        
+
         try:
             user = User.objects.get(email=email)
+
+            # Find the latest unused OTP for this user
+            latest_otp = PasswordResetOTP.objects.filter(user=user, is_used=False).order_by('-created_at').first()
+
+            # Record attempt on the OTP (brute force protection - max 5 attempts per OTP)
+            if latest_otp:
+                latest_otp.record_attempt()
+
             otp = PasswordResetOTP.objects.filter(user=user, otp_code=otp_code, is_used=False).first()
-            
+
             if otp and otp.is_valid():
                 # Mark OTP as used
                 otp.is_used = True
                 otp.save()
-                
-                # Store verification status in session
+
+                # Regenerate session to prevent session fixation
+                request.session.cycle_key()
+
+                # Store verification status in new session
+                request.session['reset_email'] = email
+                request.session['reset_username'] = user.username
                 request.session['otp_verified'] = True
-                
+
                 messages.success(request, 'OTP verified successfully!')
                 return redirect('authentication:reset_password')
             else:
+                if latest_otp and latest_otp.attempts >= 5:
+                    messages.error(request, 'Too many failed attempts. Please request a new OTP.')
+                    return redirect('authentication:forgot_password')
                 messages.error(request, 'Invalid or expired OTP.')
-                
+
         except User.DoesNotExist:
             messages.error(request, 'Invalid session.')
             return redirect('authentication:forgot_password')
@@ -367,10 +374,10 @@ def reset_password_view(request):
         return redirect('authentication:forgot_password')
 
     if request.method == 'POST':
+        from django.contrib.auth.password_validation import validate_password
+
         new_password = request.POST.get('new_password')
         confirm_password = request.POST.get('confirm_password')
-
-        # CAPTCHA DISABLED - already protected by OTP verification + session validation
 
         if not new_password or not confirm_password:
             messages.error(request, 'Please fill in both password fields.')
@@ -379,11 +386,20 @@ def reset_password_view(request):
         if new_password != confirm_password:
             messages.error(request, 'Passwords do not match.')
             return render(request, 'authentication/reset_password.html')
-        
+
         email = request.session.get('reset_email')
-        
+
         try:
             user = User.objects.get(email=email)
+
+            # Validate password strength
+            try:
+                validate_password(new_password, user=user)
+            except ValidationError as e:
+                for error in e.messages:
+                    messages.error(request, error)
+                return render(request, 'authentication/reset_password.html')
+
             user.set_password(new_password)
             user.save()
             
@@ -442,7 +458,7 @@ def verify_email_view(request, token):
         try:
             send_welcome_email(user.email, user.get_full_name() or user.username)
         except Exception as e:
-            print(f"Error sending welcome email: {e}")
+            logger.error(f"Error sending welcome email: {e}")
 
         messages.success(request, 'Email verified successfully! You can now log in to your account.')
         return redirect('authentication:login')
@@ -456,3 +472,32 @@ def logout_view(request):
     logout(request)
     messages.success(request, 'You have been logged out successfully.')
     return redirect('homepage')
+
+
+@handle_view_exceptions
+def account_details_view(request):
+    """Account details page showing user profile and membership info"""
+    from django.contrib.auth.decorators import login_required
+    from app.models import MembershipApplication
+
+    if not request.user.is_authenticated:
+        messages.error(request, 'Please login to view your account details.')
+        return redirect('authentication:login')
+
+    user = request.user
+
+    # Get user's membership applications (most recent first)
+    membership_applications = MembershipApplication.objects.filter(
+        contact_email=user.email
+    ).order_by('-created_at')
+
+    # Get the latest/active membership
+    latest_membership = membership_applications.first() if membership_applications.exists() else None
+
+    context = {
+        'user': user,
+        'membership_applications': membership_applications,
+        'latest_membership': latest_membership,
+    }
+
+    return render(request, 'authentication/account_details.html', context)

@@ -326,7 +326,7 @@
                     A business operating system for global investors, designed to connect capital, policy, and opportunities in India's next-growth sectors. Transforming capital into ecosystems — building $10T of enterprise value by 2047.
                 </p>
                 <div class="hero-actions">
-                    <a href="#opportunities" class="btn btn-primary">
+                    <a href="{% url 'overview' %}" class="btn btn-primary">
                         Explore Opportunities
                         <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -519,8 +519,8 @@
 <!-- About India Investment Hub Platform -->
 <section class="iih-platform-info" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e293b 100%) !important; padding: 5rem 0;">
     <div class="iih-container">
-        <h2 class="iih-section-title" style="color: #ffffff !important;">About India Investment Hub Platform</h2>
-        <p class="iih-platform-text" style="color: rgba(255,255,255,0.9) !important;">
+        <h2 class="iih-section-title" style="color: #ffffff !important; text-align: left !important; margin-bottom: 2rem;">About India Investment Hub Platform</h2>
+        <p class="iih-platform-text" style="color: rgba(255,255,255,0.9) !important; text-align: left !important; margin: 0 !important; max-width: 800px; line-height: 1.8; font-size: 1.125rem;">
             The India Investment Hub is more than an investment platform—it's a complete ecosystem designed to connect global capital with India's most transformative opportunities. From rural development to future tech, from healthcare to sustainability, IIH provides investors with curated access to high-impact projects backed by policy support and institutional partnerships.
         </p>
     </div>
@@ -529,11 +529,11 @@
 <!-- CTA Section -->
 <section class="iih-cta">
     <div class="iih-container">
-        <h2 class="iih-cta-title">Ready to Invest in India's Future?</h2>
-        <p class="iih-cta-text">Join the global investor network shaping India's $10T economy by 2047</p>
+        <h2 class="iih-cta-title" style="text-align: center !important;">Ready to Invest in India's Future?</h2>
+        <p class="iih-cta-text" style="text-align: center !important;">Join the global investor network shaping India's $10T economy by 2047</p>
         <div class="iih-cta-buttons">
-            <a href="#contact" class="iih-btn-primary">Get Started</a>
-            <a href="#learn" class="iih-btn-secondary">Learn More</a>
+            <a href="{% url 'join' %}" class="iih-btn-primary">Get Started</a>
+            <a href="{% url 'overview' %}" class="iih-btn-secondary">Learn More</a>
         </div>
     </div>
 </section>

@@ -1,844 +1,778 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Overview - Indian Chamber of Commerce</title>
-    <meta name="description" content="Platform for building a unique Indian Global Partnership. India Chamber acts as a unifying business ecosystem enabling global businesses.">
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:wght@100..900&display=swap" rel="stylesheet">
-    
-    <!-- CSS -->
-    <link rel="stylesheet" href="/static/assets/css/main.css">
-    <link rel="stylesheet" href="/static/assets/css/components.css">
-    <link rel="stylesheet" href="/static/assets/css/animations.css">
-    <link rel="stylesheet" href="/static/assets/css/overview-page.css">
-    <link rel="stylesheet" href="/static/assets/css/india-chamber-navbar.css">
-    
-    <style>
-        /* World-class premium enhancements */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        @keyframes floatAnimation {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
-        
-        @keyframes shimmer {
-            0% { background-position: -1000px 0; }
-            100% { background-position: 1000px 0; }
-        }
-        
-        .animate-on-scroll {
+
+{% block title %}Overview - Indian Chamber of Commerce{% endblock %}
+
+{% block meta_description %}Platform for building a unique Indian Global Partnership. India Chamber acts as a unifying business ecosystem enabling global businesses.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'assets/css/overview-page.css' %}">
+<link rel="stylesheet" href="{% static 'assets/css/india-chamber-navbar.css' %}">
+<style>
+    /* World-class premium enhancements */
+    @keyframes fadeInUp {
+        from {
             opacity: 0;
-            animation: fadeInUp 0.8s ease forwards;
+            transform: translateY(30px);
         }
-        
-        .ecosystem-card:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2) !important;
+        to {
+            opacity: 1;
+            transform: translateY(0);
         }
-        
-        .strategy-image-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 24px rgba(59, 130, 246, 0.15) !important;
+    }
+
+    @keyframes floatAnimation {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+
+    @keyframes shimmer {
+        0% { background-position: -1000px 0; }
+        100% { background-position: 1000px 0; }
+    }
+
+    .animate-on-scroll {
+        opacity: 0;
+        animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .ecosystem-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2) !important;
+    }
+
+    .strategy-image-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 24px rgba(59, 130, 246, 0.15) !important;
+    }
+
+    .feature-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(59, 130, 246, 0.15) !important;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 32px rgba(59, 130, 246, 0.5) !important;
+    }
+
+    .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.25) !important;
+        border-color: rgba(255, 255, 255, 0.6) !important;
+    }
+
+    .mission-image-container img {
+        transition: transform 0.6s ease;
+    }
+
+    .mission-image-container:hover img {
+        transform: scale(1.05);
+    }
+
+    .card-visuals img {
+        transition: transform 0.5s ease;
+    }
+
+    .ecosystem-card:hover .card-visuals img {
+        transform: scale(1.1);
+    }
+
+    /* Download Brochure Button Hover */
+    .btn-download-brochure:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(59, 130, 246, 0.5) !important;
+    }
+
+    /* Mobile logo at top of hero */
+    .hero-mobile-logo {
+        display: none;
+        text-align: center;
+        margin-bottom: 2rem;
+        padding-top: 2cm;
+    }
+    .hero-mobile-logo img {
+        max-height: 120px;
+        width: auto;
+    }
+
+    /* Responsive Hero Section */
+    @media (max-width: 768px) {
+        .hero-content-grid {
+            grid-template-columns: 1fr !important;
+            gap: 1.5rem !important;
         }
-        
-        .feature-item:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.15) !important;
+
+        .hero-logo-content {
+            display: none !important;
         }
-        
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 32px rgba(59, 130, 246, 0.5) !important;
+
+        .hero-mobile-logo {
+            display: block !important;
         }
-        
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.25) !important;
-            border-color: rgba(255, 255, 255, 0.6) !important;
+
+        .hero-title {
+            font-size: 2.5rem !important;
         }
-        
-        .mission-image-container img {
-            transition: transform 0.6s ease;
+
+        .overview-subtitle {
+            font-size: 1.35rem !important;
         }
-        
-        .mission-image-container:hover img {
-            transform: scale(1.05);
+
+        .hero-description {
+            font-size: 1rem !important;
         }
-        
-        .card-visuals img {
-            transition: transform 0.5s ease;
+
+        .overview-sub-description {
+            font-size: 0.95rem !important;
         }
-        
-        .ecosystem-card:hover .card-visuals img {
-            transform: scale(1.1);
+
+        .hero-section {
+            min-height: auto !important;
+            padding: 4rem 0 !important;
         }
-        
-        /* Download Brochure Button Hover */
-        .btn-download-brochure:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.5) !important;
+
+        .mission-layout {
+            grid-template-columns: 1fr !important;
+            gap: 2rem !important;
         }
-        
-        /* Responsive Hero Section */
-        @media (max-width: 768px) {
-            .hero-content-grid {
-                grid-template-columns: 1fr !important;
-                gap: 2rem !important;
-            }
-            
-            .hero-logo-content {
-                order: -1;
-            }
-            
-            .hero-logo-content img {
-                max-height: 300px !important;
-            }
-            
-            .overview-main-title {
-                font-size: 2.5rem !important;
-            }
-            
-            .overview-subtitle {
-                font-size: 1.35rem !important;
-            }
-            
-            .overview-description {
-                font-size: 1rem !important;
-            }
-            
-            .overview-sub-description {
-                font-size: 0.95rem !important;
-            }
+
+        .mission-features {
+            grid-template-columns: 1fr !important;
         }
-    </style>
-</head>
-<body>
-    <!-- Global Banner -->
-    <div id="global-banner" class="global-banner">
-        <div class="banner-content">
-            <div class="banner-main">
-                <span class="banner-text">Join IChamber Annual Summit 2025 - Register now for exclusive business opportunities</span>
-                <a href="/meetings" class="banner-link">
-                    Learn more
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M7 17l-7-7 7-7"></path>
-                        <path d="M21 17l-7-7 7-7"></path>
+
+        .ecosystem-cards {
+            grid-template-columns: 1fr !important;
+        }
+
+        .strategy-goals-grid {
+            grid-template-columns: 1fr !important;
+        }
+
+        .carousel-slide {
+            height: 300px !important;
+        }
+
+        .carousel-slide h3 {
+            font-size: 1.75rem !important;
+        }
+
+        .carousel-slide p {
+            font-size: 1rem !important;
+        }
+
+        .carousel-container button {
+            width: 40px !important;
+            height: 40px !important;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section - Same design as Homepage -->
+<section class="hero-section wef-section-navy-dark wef-text-navy" style="background-image: url('{% static 'assets/images/new-hero-background.png' %}'); background-size: cover; background-position: center; background-repeat: no-repeat; position: relative; padding: 6rem 0; min-height: 85vh; display: flex; align-items: center; overflow: hidden;">
+
+    <div class="hero-container" style="position: relative; z-index: 2; max-width: 1400px; margin: 0 auto; padding: 0 2rem;">
+        <!-- Mobile Logo (shown only on mobile) -->
+        <div class="hero-mobile-logo">
+            <img src="{% static 'assets/images/new-logo.png' %}" alt="India Chamber Logo" />
+        </div>
+        <!-- Two Column Layout: Text Left, Logo Right -->
+        <div class="hero-content-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+
+            <!-- Left: Text Content -->
+            <div class="hero-text-content" style="animation: fadeInUp 0.8s ease forwards;">
+                <h1 class="hero-title font-heading" style="font-size: 3.5rem; font-weight: 800; margin-bottom: 1.5rem; letter-spacing: -0.02em; line-height: 1.1;">OVERVIEW</h1>
+                <h2 class="overview-subtitle" style="font-size: 1.75rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.3;">Platform for building a unique Indian Global Partnership</h2>
+                <p class="hero-description" style="font-size: 1.15rem; margin-bottom: 1.25rem; line-height: 1.7;">India Chamber is the Chamber of Commerce of India engaged in advancing Indian business and economic interest by building enabling business ecosystem.</p>
+                <p class="overview-sub-description" style="font-size: 1.05rem; margin-bottom: 2.5rem; line-height: 1.7;">India Chamber is a unique Indian global partnership: Various institutional initiatives working seamlessly for building global architect for enhancement of Indian business, trade and commerce and extending sustainable solutions for shared prosperity among Indian Community worldwide.</p>
+
+                <!-- Download Brochure Button -->
+                <div class="hero-actions">
+                    <a href="{% static 'assets/brochure.pdf' %}" download="IChamber_Brochure.pdf" class="btn btn-primary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>Download Brochure</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right: Logo -->
+            <div class="hero-logo-content" style="display: flex; justify-content: center; align-items: center; animation: fadeInUp 0.8s ease forwards; animation-delay: 0.2s; opacity: 0;">
+                <img src="{% static 'assets/images/new-logo.png' %}" alt="India Chamber Logo" style="max-width: 100%; height: auto; max-height: 500px; filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.1));" />
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Mission Section -->
+<section class="overview-mission-section" style="background: #ffffff !important; padding: 6rem 0;">
+    <div class="overview-container">
+        <div class="mission-layout" style="display: grid; grid-template-columns: 1fr; gap: 4rem; align-items: center;">
+            <div class="mission-content">
+                <h2 class="mission-title" style="font-size: 3rem; font-weight: 800; color: #0f1419; margin-bottom: 2rem;">Our Mission</h2>
+                <p class="mission-text" style="font-size: 1.15rem; color: rgba(15, 20, 25, 0.85); line-height: 1.8; margin-bottom: 2.5rem;">The Mission ponders upon the most critical issues of present generation and provide its platform to multi-stakeholders- Business leaders, Cultural leaders, Policymakers, Innovators, thought leaders, intellectuals, academia etc. to construct developmental agenda and drive and shape the future of India and its global community. Mission strives on the idea of 'Peoplecentric' design and its impact on their businesses and growth.</p>
+
+                <div class="mission-features" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-bottom: 2rem;">
+                    <div class="feature-item" style="display: flex; align-items: start; gap: 1rem; padding: 1.75rem; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); border-radius: 0.75rem; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35); border: none; transition: all 0.3s ease;">
+                        <div class="feature-icon" style="background: rgba(255,255,255,0.15); padding: 0.75rem; border-radius: 0.5rem; flex-shrink: 0;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                            </svg>
+                        </div>
+                        <div class="feature-content">
+                            <h4 style="font-size: 1.1rem; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem;">Multi-Stakeholder</h4>
+                            <p style="font-size: 0.95rem; color: rgba(255,255,255,0.8); margin: 0;">Collaborative platform</p>
+                        </div>
+                    </div>
+                    <div class="feature-item" style="display: flex; align-items: start; gap: 1rem; padding: 1.75rem; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); border-radius: 0.75rem; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35); border: none; transition: all 0.3s ease;">
+                        <div class="feature-icon" style="background: rgba(255,255,255,0.15); padding: 0.75rem; border-radius: 0.5rem; flex-shrink: 0;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                <path d="m2 17 10 5 10-5"/>
+                                <path d="m2 12 10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <div class="feature-content">
+                            <h4 style="font-size: 1.1rem; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem;">Innovation</h4>
+                            <p style="font-size: 0.95rem; color: rgba(255,255,255,0.8); margin: 0;">Future focused solutions</p>
+                        </div>
+                    </div>
+                    <div class="feature-item" style="display: flex; align-items: start; gap: 1rem; padding: 1.75rem; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); border-radius: 0.75rem; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35); border: none; transition: all 0.3s ease;">
+                        <div class="feature-icon" style="background: rgba(255,255,255,0.15); padding: 0.75rem; border-radius: 0.5rem; flex-shrink: 0;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M2 12h20"/>
+                            </svg>
+                        </div>
+                        <div class="feature-content">
+                            <h4 style="font-size: 1.1rem; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem;">Global Reach</h4>
+                            <p style="font-size: 0.95rem; color: rgba(255,255,255,0.8); margin: 0;">World wide network</p>
+                        </div>
+                    </div>
+                    <div class="feature-item" style="display: flex; align-items: start; gap: 1rem; padding: 1.75rem; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); border-radius: 0.75rem; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35); border: none; transition: all 0.3s ease;">
+                        <div class="feature-icon" style="background: rgba(255,255,255,0.15); padding: 0.75rem; border-radius: 0.5rem; flex-shrink: 0;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                <path d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16l-3-9m3 9l3-9"/>
+                            </svg>
+                        </div>
+                        <div class="feature-content">
+                            <h4 style="font-size: 1.1rem; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem;">Impact Driven</h4>
+                            <p style="font-size: 0.95rem; color: rgba(255,255,255,0.8); margin: 0;">Transformative result</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="mission-additional-text" style="font-size: 1.1rem; color: rgba(15, 20, 25, 0.8); font-weight: 500;">India Chamber's multi-stakeholder design is providing an effective, sustainable business growth from success.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Global Business Ecosystem Section -->
+<section class="overview-ecosystem-section" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e293b 100%); padding: 6rem 0;">
+    <div class="overview-container">
+        <div class="ecosystem-header" style="text-align: left; margin-bottom: 4rem;">
+            <h2 class="ecosystem-title" style="font-size: 2.25rem; font-weight: 700; color: #ffffff; margin-bottom: 1rem;">Global Business Ecosystem</h2>
+            <p class="ecosystem-subtitle" style="font-size: 1.2rem; color: rgba(255, 255, 255, 0.8); max-width: 700px; line-height: 1.7;">India Chamber is engaged in advancing the business and economic interest of India by building and enabling global business architecture</p>
+        </div>
+
+        <div class="ecosystem-cards" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem;">
+            <div class="ecosystem-card catalyst-card" style="background: white; border: 1px solid rgba(59, 130, 246, 0.15); border-radius: 1rem; overflow: hidden; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
+                <div class="card-visuals" style="height: 300px; overflow: hidden; position: relative;">
+                    <img src="{% static 'assets/images/indian-industry-growth.png' %}" alt="Indian Industry Growth and Development" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div style="position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 100%);"></div>
+                </div>
+                <div class="card-content" style="padding: 2.5rem;">
+                    <div style="display: inline-block; background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%); color: white; padding: 0.5rem 1rem; border-radius: 2rem; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem;">CATALYST</div>
+                    <h3 style="font-size: 1.85rem; font-weight: 800; color: #0f1419; margin-bottom: 1rem; line-height: 1.2;">Act As A Catalyst</h3>
+                    <p style="font-size: 1.05rem; color: rgba(15, 20, 25, 0.75); line-height: 1.8; margin-bottom: 2rem;">In bringing about growth and development of Indian Industry, while identifying and strengthening industry's role in the economic development of the country</p>
+                    <a href="{% url 'about:list' %}" class="card-button" style="color: #3b82f6; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.75rem; font-size: 1.05rem; transition: all 0.3s ease;">
+                        Discover more
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.3s ease;">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="ecosystem-card business-card" style="background: white; border: 1px solid rgba(59, 130, 246, 0.15); border-radius: 1rem; overflow: hidden; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
+                <div class="card-visuals" style="height: 300px; overflow: hidden; position: relative;">
+                    <img src="{% static 'assets/images/global-network-business.png' %}" alt="Global Business Network and Partnerships" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div style="position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 100%);"></div>
+                </div>
+                <div class="card-content" style="padding: 2.5rem;">
+                    <div style="display: inline-block; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 0.5rem 1rem; border-radius: 2rem; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem;">PARTNERSHIP</div>
+                    <h3 style="font-size: 1.85rem; font-weight: 800; color: #0f1419; margin-bottom: 1rem; line-height: 1.2;">Business Centric</h3>
+                    <p style="font-size: 1.05rem; color: rgba(15, 20, 25, 0.75); line-height: 1.8; margin-bottom: 2rem;">Building sustainable network of Indian community globally and engaging them for growth, development and shared prosperity through strategic partnerships</p>
+                    <a href="{% url 'app:partnerships' %}" class="card-button" style="color: #3b82f6; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.75rem; font-size: 1.05rem; transition: all 0.3s ease;">
+                        Discover more
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.3s ease;">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Carousel with Auto-Swipe -->
+        <div class="ecosystem-features-carousel" style="margin-top: 4rem; position: relative; overflow: hidden;">
+            <div class="carousel-container" style="position: relative; border-radius: 1.5rem; overflow: hidden; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);">
+                <div class="carousel-track" id="featuresCarouselTrack" style="display: flex; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);">
+                    <!-- Slide 1: Global Network -->
+                    <div class="carousel-slide" style="min-width: 100%; height: 400px; position: relative;">
+                        <img src="{% static 'stock_images/global_network_conne_16d86df3.jpg' %}" alt="Global Network" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(59, 130, 246, 0.85) 0%, rgba(30, 64, 175, 0.75) 100%);"></div>
+                        <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3rem; color: white;">
+                            <div style="width: 80px; height: 80px; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 2rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M2 12h20"></path>
+                                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                                </svg>
+                            </div>
+                            <h3 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);">Global Network</h3>
+                            <p style="font-size: 1.25rem; max-width: 600px; line-height: 1.8; text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);">Connecting businesses across continents</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2: Strategic Partnerships -->
+                    <div class="carousel-slide" style="min-width: 100%; height: 400px; position: relative;">
+                        <img src="{% static 'stock_images/strategic_business_p_40cd9ead.jpg' %}" alt="Strategic Partnerships" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(16, 185, 129, 0.85) 0%, rgba(5, 150, 105, 0.75) 100%);"></div>
+                        <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3rem; color: white;">
+                            <div style="width: 80px; height: 80px; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 2rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                            </div>
+                            <h3 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);">Strategic Partnerships</h3>
+                            <p style="font-size: 1.25rem; max-width: 600px; line-height: 1.8; text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);">Building meaningful collaborations</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3: Innovation Hub -->
+                    <div class="carousel-slide" style="min-width: 100%; height: 400px; position: relative;">
+                        <img src="{% static 'stock_images/innovation_technolog_c1941690.jpg' %}" alt="Innovation Hub" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(245, 158, 11, 0.85) 0%, rgba(217, 119, 6, 0.75) 100%);"></div>
+                        <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3rem; color: white;">
+                            <div style="width: 80px; height: 80px; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 2rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 21h6"></path>
+                                    <path d="M12 17v4"></path>
+                                    <path d="M15 9.34c0 2.89-2.46 5.13-6 5.66V15a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v-0.66z"></path>
+                                    <circle cx="12" cy="9" r="5"></circle>
+                                </svg>
+                            </div>
+                            <h3 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);">Innovation Hub</h3>
+                            <p style="font-size: 1.25rem; max-width: 600px; line-height: 1.8; text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);">Fostering cutting-edge solutions</p>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4: Economic Impact -->
+                    <div class="carousel-slide" style="min-width: 100%; height: 400px; position: relative;">
+                        <img src="{% static 'stock_images/economic_growth_fina_d4ac87bf.jpg' %}" alt="Economic Impact" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(139, 92, 246, 0.85) 0%, rgba(109, 40, 217, 0.75) 100%);"></div>
+                        <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3rem; color: white;">
+                            <div style="width: 80px; height: 80px; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 2rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"></polyline>
+                                </svg>
+                            </div>
+                            <h3 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);">Economic Impact</h3>
+                            <p style="font-size: 1.25rem; max-width: 600px; line-height: 1.8; text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);">Driving sustainable growth</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carousel Navigation Dots -->
+                <div class="carousel-dots" style="position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; gap: 0.75rem; z-index: 10;">
+                    <button class="carousel-dot active" onclick="goToSlide(0)" style="width: 12px; height: 12px; border-radius: 50%; background: white; border: none; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);"></button>
+                    <button class="carousel-dot" onclick="goToSlide(1)" style="width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.5); border: none; cursor: pointer; transition: all 0.3s ease;"></button>
+                    <button class="carousel-dot" onclick="goToSlide(2)" style="width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.5); border: none; cursor: pointer; transition: all 0.3s ease;"></button>
+                    <button class="carousel-dot" onclick="goToSlide(3)" style="width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.5); border: none; cursor: pointer; transition: all 0.3s ease;"></button>
+                </div>
+
+                <!-- Carousel Navigation Arrows -->
+                <div style="position: absolute; left: 2rem; top: 50%; transform: translateY(-50%); width: 50px; height: 50px; border-radius: 50%; background: rgba(0, 0, 0, 0.6); border: 2px solid rgba(255, 255, 255, 0.5); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; z-index: 100;" onclick="previousSlide(); return false;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="pointer-events: none;">
+                        <polyline points="15 18 9 12 15 6"></polyline>
                     </svg>
-                </a>
+                </div>
+                <div style="position: absolute; right: 2rem; top: 50%; transform: translateY(-50%); width: 50px; height: 50px; border-radius: 50%; background: rgba(0, 0, 0, 0.6); border: 2px solid rgba(255, 255, 255, 0.5); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; z-index: 100;" onclick="nextSlide(); return false;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="pointer-events: none;">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </div>
             </div>
-            <button class="banner-close" onclick="this.parentElement.parentElement.style.display='none'">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </button>
         </div>
     </div>
+</section>
 
-    <!-- Header -->
-    <nav class="india-chamber-nav">
-        <div class="navbar">
-            <!-- Logo -->
-            <div class="logo">
-                <img src="{% static 'media/images/logos/logo_black.9e68837707eb30c0ae2f.png' %}" alt="Logo" />
-                INDIA CHAMBER
-            </div>
+<!-- Strategic Goals Section - Enhanced with Details -->
+<section class="overview-strategy-section" style="background: white; padding: 6rem 0;">
+    <div class="overview-container">
+        <div style="text-align: left; margin-bottom: 5rem;">
+            <h2 class="strategy-title" style="font-size: 3rem; font-weight: 800; color: #0f1419; margin-bottom: 1.5rem;">Strategic Goals</h2>
+            <p style="font-size: 1.2rem; color: rgba(15, 20, 25, 0.75); max-width: 700px; margin: 0; line-height: 1.7;">Five strategic pillars driving India's economic growth and global competitiveness</p>
+        </div>
 
-            <!-- Menu -->
-            <div class="menu">
-                <a href="/">Home</a>
-
-                <div class="dropdown">
-                    <a href="#">Platforms ▾</a>
-                    <div class="dropdown-content">
-                        <a href="/india-investor-hub/">India Investor Hub</a>
-                        <a href="/india-health-dialogue/">India Health Dialogue</a>
-                        <a href="/rural-economic-forum/">Rural Economic Forum</a>
+        <div class="strategy-goals-carousel" style="overflow: hidden; position: relative;">
+        <div class="strategy-goals-track" id="strategyGoalsTrack" style="display: flex; gap: 2rem; transition: none; will-change: transform;">
+            <!-- Goal 1: Building Brand India -->
+            <div class="strategy-goal-card" style="background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%); border: 1px solid rgba(59, 130, 246, 0.15); border-radius: 1rem; padding: 2.5rem; transition: all 0.4s ease; position: relative; overflow: hidden; min-width: 340px; flex: 0 0 340px;">
+                <div style="position: absolute; top: 0; right: 0; width: 150px; height: 150px; background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%); border-radius: 50%; transform: translate(30%, -30%);"></div>
+                <div style="position: relative; z-index: 1;">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z"/><path d="M14 3h7v7h-7z"/><path d="M14 14h7v7h-7z"/><path d="M3 14h7v7H3z"/></svg>
+                    </div>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; color: #0f1419; margin-bottom: 1rem;">Building Brand India</h3>
+                    <p style="font-size: 1rem; color: rgba(15, 20, 25, 0.7); line-height: 1.7; margin-bottom: 1.5rem;">Advancing India's global reputation through strategic partnerships and economic initiatives that showcase Indian business excellence</p>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 12l2 2 4-4"></path>
+                            </svg>
+                            <span style="font-size: 0.95rem; color: rgba(15, 20, 25, 0.8); font-weight: 500;">Global Recognition</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 12l2 2 4-4"></path>
+                            </svg>
+                            <span style="font-size: 0.95rem; color: rgba(15, 20, 25, 0.8); font-weight: 500;">Strategic Partnerships</span>
+                        </div>
                     </div>
                 </div>
-
-                <div class="dropdown">
-                    <a href="#">Program ▾</a>
-                    <div class="dropdown-content">
-                        <a href="/project-one-future/">Project One Future</a>
-                        <a href="/smart-sustainable-gaushala/">Smart Sustainable Gaushala (SSG)</a>
-                    </div>
-                </div>
-
-                <a href="/contact/">Contact Us</a>
             </div>
 
-            <!-- Right Icons -->
-            <div class="right-icons">
-                <a href="/join/" class="join-btn">Join Us</a>
-                <button class="icon-btn" id="hamburger">☰</button>
+            <!-- Goal 2: Innovation Leadership -->
+            <div class="strategy-goal-card" style="background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%); border: 1px solid rgba(59, 130, 246, 0.15); border-radius: 1rem; padding: 2.5rem; transition: all 0.4s ease; position: relative; overflow: hidden; min-width: 340px; flex: 0 0 340px;">
+                <div style="position: absolute; top: 0; right: 0; width: 150px; height: 150px; background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%); border-radius: 50%; transform: translate(30%, -30%);"></div>
+                <div style="position: relative; z-index: 1;">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l2 2 4-4"/></svg>
+                    </div>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; color: #0f1419; margin-bottom: 1rem;">Innovation Leadership</h3>
+                    <p style="font-size: 1rem; color: rgba(15, 20, 25, 0.7); line-height: 1.7; margin-bottom: 1.5rem;">Driving technological advancement and fostering innovation ecosystems across all sectors of Indian industry</p>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 12l2 2 4-4"></path>
+                            </svg>
+                            <span style="font-size: 0.95rem; color: rgba(15, 20, 25, 0.8); font-weight: 500;">Technology Integration</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 12l2 2 4-4"></path>
+                            </svg>
+                            <span style="font-size: 0.95rem; color: rgba(15, 20, 25, 0.8); font-weight: 500;">Research & Development</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Goal 3: Entrepreneurship Development -->
+            <div class="strategy-goal-card" style="background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%); border: 1px solid rgba(59, 130, 246, 0.15); border-radius: 1rem; padding: 2.5rem; transition: all 0.4s ease; position: relative; overflow: hidden; min-width: 340px; flex: 0 0 340px;">
+                <div style="position: absolute; top: 0; right: 0; width: 150px; height: 150px; background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, transparent 70%); border-radius: 50%; transform: translate(30%, -30%);"></div>
+                <div style="position: relative; z-index: 1;">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+                    </div>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; color: #0f1419; margin-bottom: 1rem;">Entrepreneurship Development</h3>
+                    <p style="font-size: 1rem; color: rgba(15, 20, 25, 0.7); line-height: 1.7; margin-bottom: 1.5rem;">Empowering entrepreneurs and startups with resources, mentorship, and market access for sustainable business growth</p>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 12l2 2 4-4"></path>
+                            </svg>
+                            <span style="font-size: 0.95rem; color: rgba(15, 20, 25, 0.8); font-weight: 500;">Startup Support</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 12l2 2 4-4"></path>
+                            </svg>
+                            <span style="font-size: 0.95rem; color: rgba(15, 20, 25, 0.8); font-weight: 500;">Mentorship Programs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Goal 4: Global Trade Excellence -->
+            <div class="strategy-goal-card" style="background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%); border: 1px solid rgba(59, 130, 246, 0.15); border-radius: 1rem; padding: 2.5rem; transition: all 0.4s ease; position: relative; overflow: hidden; min-width: 340px; flex: 0 0 340px;">
+                <div style="position: absolute; top: 0; right: 0; width: 150px; height: 150px; background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%); border-radius: 50%; transform: translate(30%, -30%);"></div>
+                <div style="position: relative; z-index: 1;">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </div>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; color: #0f1419; margin-bottom: 1rem;">Global Trade Excellence</h3>
+                    <p style="font-size: 1rem; color: rgba(15, 20, 25, 0.7); line-height: 1.7; margin-bottom: 1.5rem;">Facilitating international trade relationships and expanding global market opportunities for Indian businesses</p>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 12l2 2 4-4"></path>
+                            </svg>
+                            <span style="font-size: 0.95rem; color: rgba(15, 20, 25, 0.8); font-weight: 500;">Trade Facilitation</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 12l2 2 4-4"></path>
+                            </svg>
+                            <span style="font-size: 0.95rem; color: rgba(15, 20, 25, 0.8); font-weight: 500;">Market Expansion</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Goal 5: Sustainable Development -->
+            <div class="strategy-goal-card" style="background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%); border: 1px solid rgba(59, 130, 246, 0.15); border-radius: 1rem; padding: 2.5rem; transition: all 0.4s ease; position: relative; overflow: hidden; min-width: 340px; flex: 0 0 340px;">
+                <div style="position: absolute; top: 0; right: 0; width: 150px; height: 150px; background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, transparent 70%); border-radius: 50%; transform: translate(30%, -30%);"></div>
+                <div style="position: relative; z-index: 1;">
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; box-shadow: 0 8px 20px rgba(6, 182, 212, 0.3);">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M7 8h10M7 12h10M9 16h6"/></svg>
+                    </div>
+                    <h3 style="font-size: 1.5rem; font-weight: 700; color: #0f1419; margin-bottom: 1rem;">Sustainable Development</h3>
+                    <p style="font-size: 1rem; color: rgba(15, 20, 25, 0.7); line-height: 1.7; margin-bottom: 1.5rem;">Promoting environmentally conscious business practices and sustainable economic development models</p>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 12l2 2 4-4"></path>
+                            </svg>
+                            <span style="font-size: 0.95rem; color: rgba(15, 20, 25, 0.8); font-weight: 500;">Green Initiatives</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 12l2 2 4-4"></path>
+                            </svg>
+                            <span style="font-size: 0.95rem; color: rgba(15, 20, 25, 0.8); font-weight: 500;">ESG Compliance</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-    </nav>
-
-    <!-- Sidebar -->
-    <div class="sidebar" id="sidebar">
-        <button class="close-btn" id="closeSidebar">✖</button>
-        <h3>Quick Links</h3>
-        <a href="/">Home</a>
-        <a href="/india-investor-hub/">India Investor Hub</a>
-        <a href="/india-health-dialogue/">India Health Dialogue</a>
-        <a href="/rural-economic-forum/">Rural Economic Forum</a>
-        <a href="/project-one-future/">Project One Future</a>
-        <a href="/smart-sustainable-gaushala/">Smart Sustainable Gaushala (SSG)</a>
-        <a href="/contact/">Contact Us</a>
-        <a href="/join/" class="join-btn">Join Us</a>
+        </div>
     </div>
+</section>
+{% endblock %}
 
-    <script>
-        // Hamburger Menu Toggle
-        document.getElementById('hamburger').addEventListener('click', function() {
-            document.getElementById('sidebar').classList.toggle('active');
+{% block extra_js %}
+<script>
+(function() {
+    // Wrapped in IIFE to avoid global scope conflict with wef-leading-voices-carousel.js
+    // which also declares let currentSlide and const totalSlides at global scope
+
+    var currentSlide = 0;
+    var totalSlides = 4;
+    var autoSlideInterval;
+
+    function updateCarousel() {
+        var track = document.getElementById('featuresCarouselTrack');
+        var dots = document.querySelectorAll('.carousel-dot');
+
+        if (track) {
+            track.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+        }
+
+        dots.forEach(function(dot, index) {
+            if (index === currentSlide) {
+                dot.style.background = 'white';
+                dot.style.width = '32px';
+                dot.style.borderRadius = '6px';
+                dot.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.3)';
+                dot.classList.add('active');
+            } else {
+                dot.style.background = 'rgba(255, 255, 255, 0.5)';
+                dot.style.width = '12px';
+                dot.style.borderRadius = '50%';
+                dot.style.boxShadow = 'none';
+                dot.classList.remove('active');
+            }
         });
+    }
 
-        document.getElementById('closeSidebar').addEventListener('click', function() {
-            document.getElementById('sidebar').classList.remove('active');
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        updateCarousel();
+        resetAutoSlide();
+    }
+
+    function previousSlide() {
+        currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+        updateCarousel();
+        resetAutoSlide();
+    }
+
+    function goToSlide(index) {
+        currentSlide = index;
+        updateCarousel();
+        resetAutoSlide();
+    }
+
+    function startAutoSlide() {
+        autoSlideInterval = setInterval(function() {
+            nextSlide();
+        }, 4000);
+    }
+
+    function resetAutoSlide() {
+        clearInterval(autoSlideInterval);
+        startAutoSlide();
+    }
+
+    // Expose functions to global scope for inline onclick handlers
+    window.nextSlide = nextSlide;
+    window.previousSlide = previousSlide;
+    window.goToSlide = goToSlide;
+
+    // Start auto-slide immediately (script is at bottom of page, DOM is ready)
+    startAutoSlide();
+
+    // Pause auto-slide on hover
+    var carouselContainer = document.querySelector('.carousel-container');
+    if (carouselContainer) {
+        carouselContainer.addEventListener('mouseenter', function() {
+            clearInterval(autoSlideInterval);
         });
-    </script>
+        carouselContainer.addEventListener('mouseleave', function() {
+            startAutoSlide();
+        });
+    }
 
-    <!-- Main Content -->
-    <main class="main-content overview-main">
-        <!-- Hero Section - Same design as Homepage -->
-        <section class="hero-section wef-section-navy-dark wef-text-navy" style="background-image: url('{% static 'assets/images/new-hero-background.png' %}'); background-size: cover; background-position: center; background-repeat: no-repeat; position: relative; padding: 6rem 0; min-height: 85vh; display: flex; align-items: center; overflow: hidden;">
-            
-            <div class="hero-container" style="position: relative; z-index: 2; max-width: 1400px; margin: 0 auto; padding: 0 2rem;">
-                <!-- Two Column Layout: Text Left, Logo Right -->
-                <div class="hero-content-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
-                    
-                    <!-- Left: Text Content -->
-                    <div class="hero-text-content" style="animation: fadeInUp 0.8s ease forwards;">
-                        <h1 class="hero-title font-heading" style="font-size: 3.5rem; font-weight: 800; margin-bottom: 1.5rem; letter-spacing: -0.02em; line-height: 1.1;">OVERVIEW</h1>
-                        <h2 class="overview-subtitle" style="font-size: 1.75rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.3;">Platform for building a unique Indian Global Partnership</h2>
-                        <p class="hero-description" style="font-size: 1.15rem; margin-bottom: 1.25rem; line-height: 1.7;">India Chamber is the Chamber of Commerce of India engaged in advancing Indian business and economic interest by building enabling business ecosystem.</p>
-                        <p class="overview-sub-description" style="font-size: 1.05rem; margin-bottom: 2.5rem; line-height: 1.7;">India Chamber is a unique Indian global partnership: Various institutional initiatives working seamlessly for building global architect for enhancement of Indian business, trade and commerce and extending sustainable solutions for shared prosperity among Indian Community worldwide.</p>
-                        
-                        <!-- Download Brochure Button -->
-                        <div class="hero-actions">
-                            <a href="#" class="btn btn-primary">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                    <polyline points="7 10 12 15 17 10"></polyline>
-                                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                                </svg>
-                                <span>Download Brochure</span>
-                            </a>
-                        </div>
-                    </div>
-                    
-                    <!-- Right: Logo -->
-                    <div class="hero-logo-content" style="display: flex; justify-content: center; align-items: center; animation: fadeInUp 0.8s ease forwards; animation-delay: 0.2s; opacity: 0;">
-                        <img src="{% static 'assets/images/new-logo.png' %}" alt="India Chamber Logo" style="max-width: 100%; height: auto; max-height: 500px; filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.1));" />
-                    </div>
-                    
-                </div>
-            </div>
-        </section>
+    // Initialize counter animations for statistics
+    var statNumbers = document.querySelectorAll('.stat-number[data-target]');
 
-        <!-- Mission Section -->
-        <section class="overview-mission-section" style="background: #1e3a8a !important; padding: 6rem 0;">
-            <div class="overview-container">
-                <div class="mission-layout" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
-                    <div class="mission-content">
-                        <h2 class="mission-title" style="font-size: 3rem; font-weight: 800; color: #0f1419; margin-bottom: 2rem;">Our Mission</h2>
-                        <p class="mission-text" style="font-size: 1.15rem; color: rgba(15, 20, 25, 0.85); line-height: 1.8; margin-bottom: 2.5rem;">The Mission ponders upon the most critical issues of present generation and provide its platform to multi-stakeholders- Business leaders, Cultural leaders, Policymakers, Innovators, thought leaders, intellectuals, academia etc. to construct developmental agenda and drive and shape the future of India and its global community. Mission strives on the idea of 'Peoplecentric' design and its impact on their businesses and growth.</p>
-                        
-                        <div class="mission-features" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-bottom: 2rem;">
-                            <div class="feature-item" style="display: flex; align-items: start; gap: 1rem; padding: 1.5rem; background: white; border-radius: 0.75rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); border: 1px solid rgba(59, 130, 246, 0.1);">
-                                <div class="feature-icon" style="background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%); padding: 0.75rem; border-radius: 0.5rem; flex-shrink: 0;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-                                        <circle cx="12" cy="12" r="3"/>
-                                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-                                    </svg>
-                                </div>
-                                <div class="feature-content">
-                                    <h4 style="font-size: 1.1rem; font-weight: 700; color: #0f1419; margin-bottom: 0.25rem;">Multi-Stakeholder</h4>
-                                    <p style="font-size: 0.95rem; color: rgba(15, 20, 25, 0.7); margin: 0;">Collaborative platform</p>
-                                </div>
-                            </div>
-                            <div class="feature-item" style="display: flex; align-items: start; gap: 1rem; padding: 1.5rem; background: white; border-radius: 0.75rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); border: 1px solid rgba(59, 130, 246, 0.1);">
-                                <div class="feature-icon" style="background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%); padding: 0.75rem; border-radius: 0.5rem; flex-shrink: 0;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-                                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                                        <path d="m2 17 10 5 10-5"/>
-                                        <path d="m2 12 10 5 10-5"/>
-                                    </svg>
-                                </div>
-                                <div class="feature-content">
-                                    <h4 style="font-size: 1.1rem; font-weight: 700; color: #0f1419; margin-bottom: 0.25rem;">Innovation</h4>
-                                    <p style="font-size: 0.95rem; color: rgba(15, 20, 25, 0.7); margin: 0;">Future focused solutions</p>
-                                </div>
-                            </div>
-                            <div class="feature-item" style="display: flex; align-items: start; gap: 1rem; padding: 1.5rem; background: white; border-radius: 0.75rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); border: 1px solid rgba(59, 130, 246, 0.1);">
-                                <div class="feature-icon" style="background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%); padding: 0.75rem; border-radius: 0.5rem; flex-shrink: 0;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-                                        <circle cx="12" cy="12" r="10"/>
-                                        <path d="M2 12h20"/>
-                                    </svg>
-                                </div>
-                                <div class="feature-content">
-                                    <h4 style="font-size: 1.1rem; font-weight: 700; color: #0f1419; margin-bottom: 0.25rem;">Global Reach</h4>
-                                    <p style="font-size: 0.95rem; color: rgba(15, 20, 25, 0.7); margin: 0;">World wide network</p>
-                                </div>
-                            </div>
-                            <div class="feature-item" style="display: flex; align-items: start; gap: 1rem; padding: 1.5rem; background: white; border-radius: 0.75rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); border: 1px solid rgba(59, 130, 246, 0.1);">
-                                <div class="feature-icon" style="background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%); padding: 0.75rem; border-radius: 0.5rem; flex-shrink: 0;">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-                                        <path d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16l-3-9m3 9l3-9"/>
-                                    </svg>
-                                </div>
-                                <div class="feature-content">
-                                    <h4 style="font-size: 1.1rem; font-weight: 700; color: #0f1419; margin-bottom: 0.25rem;">Impact Driven</h4>
-                                    <p style="font-size: 0.95rem; color: rgba(15, 20, 25, 0.7); margin: 0;">Transformative result</p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <p class="mission-additional-text" style="font-size: 1.1rem; color: rgba(15, 20, 25, 0.8); font-weight: 500;">India Chamber's multi-stakeholder design is providing an effective, sustainable business growth from success.</p>
-                    </div>
-                    <div class="mission-image-container" style="border-radius: 1rem; overflow: hidden; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15); position: relative;">
-                        <img src="{% static 'assets/images/mission-global-network.png' %}" alt="Our Mission - Global Business Network" style="width: 100%; height: auto; display: block;" />
-                        <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%); padding: 2rem; color: white;">
-                            <p style="margin: 0; font-size: 1.1rem; font-weight: 600;">Building India's Global Future Together</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+    var animateCounter = function(counter) {
+        var target = parseInt(counter.getAttribute('data-target'));
+        var suffix = counter.textContent.replace(/\d/g, '');
+        var current = 0;
+        var increment = target / 60;
 
-        <!-- Global Business Ecosystem Section -->
-        <section class="overview-ecosystem-section" style="background: white; padding: 6rem 0;">
-            <div class="overview-container">
-                <div class="ecosystem-header" style="text-align: center; margin-bottom: 4rem;">
-                    <h2 class="ecosystem-title" style="font-size: 3rem; font-weight: 800; color: #0f1419; margin-bottom: 1.5rem;">Global Business Ecosystem</h2>
-                    <p class="ecosystem-subtitle" style="font-size: 1.2rem; color: rgba(15, 20, 25, 0.75); max-width: 700px; margin: 0 auto; line-height: 1.7;">India Chamber is engaged in advancing the business and economic interest of India by building and enabling global business architecture</p>
-                </div>
-                
-                <div class="ecosystem-cards" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem;">
-                    <div class="ecosystem-card catalyst-card" style="background: white; border: 1px solid rgba(59, 130, 246, 0.15); border-radius: 1rem; overflow: hidden; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
-                        <div class="card-visuals" style="height: 400px; overflow: hidden; position: relative;">
-                            <img src="{% static 'assets/images/indian-industry-growth.png' %}" alt="Indian Industry Growth and Development" style="width: 100%; height: 100%; object-fit: cover;">
-                            <div style="position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 100%);"></div>
-                        </div>
-                        <div class="card-content" style="padding: 2.5rem;">
-                            <div style="display: inline-block; background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%); color: white; padding: 0.5rem 1rem; border-radius: 2rem; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem;">CATALYST</div>
-                            <h3 style="font-size: 1.85rem; font-weight: 800; color: #0f1419; margin-bottom: 1rem; line-height: 1.2;">Act As A Catalyst</h3>
-                            <p style="font-size: 1.05rem; color: rgba(15, 20, 25, 0.75); line-height: 1.8; margin-bottom: 2rem;">In bringing about growth and development of Indian Industry, while identifying and strengthening industry's role in the economic development of the country</p>
-                            <a href="/about/" class="card-button" style="color: #3b82f6; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.75rem; font-size: 1.05rem; transition: all 0.3s ease;">
-                                Discover more 
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.3s ease;">
-                                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                                    <polyline points="12 5 19 12 12 19"></polyline>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                    
-                    <div class="ecosystem-card business-card" style="background: white; border: 1px solid rgba(59, 130, 246, 0.15); border-radius: 1rem; overflow: hidden; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
-                        <div class="card-visuals" style="height: 400px; overflow: hidden; position: relative;">
-                            <img src="{% static 'assets/images/global-network-business.png' %}" alt="Global Business Network and Partnerships" style="width: 100%; height: 100%; object-fit: cover;">
-                            <div style="position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 100%);"></div>
-                        </div>
-                        <div class="card-content" style="padding: 2.5rem;">
-                            <div style="display: inline-block; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 0.5rem 1rem; border-radius: 2rem; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem;">PARTNERSHIP</div>
-                            <h3 style="font-size: 1.85rem; font-weight: 800; color: #0f1419; margin-bottom: 1rem; line-height: 1.2;">Business Centric</h3>
-                            <p style="font-size: 1.05rem; color: rgba(15, 20, 25, 0.75); line-height: 1.8; margin-bottom: 2rem;">Building sustainable network of Indian community globally and engaging them for growth, development and shared prosperity through strategic partnerships</p>
-                            <a href="/partnerships/" class="card-button" style="color: #3b82f6; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.75rem; font-size: 1.05rem; transition: all 0.3s ease;">
-                                Discover more 
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.3s ease;">
-                                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                                    <polyline points="12 5 19 12 12 19"></polyline>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Features Carousel with Auto-Swipe -->
-                <div class="ecosystem-features-carousel" style="margin-top: 4rem; position: relative; overflow: hidden;">
-                    <div class="carousel-container" style="position: relative; border-radius: 1.5rem; overflow: hidden; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);">
-                        <div class="carousel-track" id="featuresCarouselTrack" style="display: flex; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);">
-                            <!-- Slide 1: Global Network -->
-                            <div class="carousel-slide" style="min-width: 100%; height: 400px; position: relative;">
-                                <img src="{% static 'stock_images/global_network_conne_16d86df3.jpg' %}" alt="Global Network" style="width: 100%; height: 100%; object-fit: cover;">
-                                <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(59, 130, 246, 0.85) 0%, rgba(30, 64, 175, 0.75) 100%);"></div>
-                                <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3rem; color: white;">
-                                    <div style="width: 80px; height: 80px; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 2rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);">
-                                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                            <circle cx="12" cy="12" r="10"></circle>
-                                            <path d="M2 12h20"></path>
-                                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-                                        </svg>
-                                    </div>
-                                    <h3 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);">Global Network</h3>
-                                    <p style="font-size: 1.25rem; max-width: 600px; line-height: 1.8; text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);">Connecting businesses across continents</p>
-                                </div>
-                            </div>
+        counter.textContent = '0' + suffix;
 
-                            <!-- Slide 2: Strategic Partnerships -->
-                            <div class="carousel-slide" style="min-width: 100%; height: 400px; position: relative;">
-                                <img src="{% static 'stock_images/strategic_business_p_40cd9ead.jpg' %}" alt="Strategic Partnerships" style="width: 100%; height: 100%; object-fit: cover;">
-                                <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(16, 185, 129, 0.85) 0%, rgba(5, 150, 105, 0.75) 100%);"></div>
-                                <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3rem; color: white;">
-                                    <div style="width: 80px; height: 80px; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 2rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);">
-                                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                                            <circle cx="9" cy="7" r="4"></circle>
-                                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                                        </svg>
-                                    </div>
-                                    <h3 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);">Strategic Partnerships</h3>
-                                    <p style="font-size: 1.25rem; max-width: 600px; line-height: 1.8; text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);">Building meaningful collaborations</p>
-                                </div>
-                            </div>
-
-                            <!-- Slide 3: Innovation Hub -->
-                            <div class="carousel-slide" style="min-width: 100%; height: 400px; position: relative;">
-                                <img src="{% static 'stock_images/innovation_technolog_c1941690.jpg' %}" alt="Innovation Hub" style="width: 100%; height: 100%; object-fit: cover;">
-                                <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(245, 158, 11, 0.85) 0%, rgba(217, 119, 6, 0.75) 100%);"></div>
-                                <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3rem; color: white;">
-                                    <div style="width: 80px; height: 80px; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 2rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);">
-                                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M9 21h6"></path>
-                                            <path d="M12 17v4"></path>
-                                            <path d="M15 9.34c0 2.89-2.46 5.13-6 5.66V15a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v-0.66z"></path>
-                                            <circle cx="12" cy="9" r="5"></circle>
-                                        </svg>
-                                    </div>
-                                    <h3 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);">Innovation Hub</h3>
-                                    <p style="font-size: 1.25rem; max-width: 600px; line-height: 1.8; text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);">Fostering cutting-edge solutions</p>
-                                </div>
-                            </div>
-
-                            <!-- Slide 4: Economic Impact -->
-                            <div class="carousel-slide" style="min-width: 100%; height: 400px; position: relative;">
-                                <img src="{% static 'stock_images/economic_growth_fina_d4ac87bf.jpg' %}" alt="Economic Impact" style="width: 100%; height: 100%; object-fit: cover;">
-                                <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(139, 92, 246, 0.85) 0%, rgba(109, 40, 217, 0.75) 100%);"></div>
-                                <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3rem; color: white;">
-                                    <div style="width: 80px; height: 80px; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 2rem; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);">
-                                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                            <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"></polyline>
-                                        </svg>
-                                    </div>
-                                    <h3 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);">Economic Impact</h3>
-                                    <p style="font-size: 1.25rem; max-width: 600px; line-height: 1.8; text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);">Driving sustainable growth</p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Carousel Navigation Dots -->
-                        <div class="carousel-dots" style="position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; gap: 0.75rem; z-index: 10;">
-                            <button class="carousel-dot active" onclick="goToSlide(0)" style="width: 12px; height: 12px; border-radius: 50%; background: white; border: none; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);"></button>
-                            <button class="carousel-dot" onclick="goToSlide(1)" style="width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.5); border: none; cursor: pointer; transition: all 0.3s ease;"></button>
-                            <button class="carousel-dot" onclick="goToSlide(2)" style="width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.5); border: none; cursor: pointer; transition: all 0.3s ease;"></button>
-                            <button class="carousel-dot" onclick="goToSlide(3)" style="width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.5); border: none; cursor: pointer; transition: all 0.3s ease;"></button>
-                        </div>
-
-                        <!-- Carousel Navigation Arrows -->
-                        <button onclick="previousSlide()" style="position: absolute; left: 2rem; top: 50%; transform: translateY(-50%); width: 50px; height: 50px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); border: 2px solid rgba(255, 255, 255, 0.3); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; z-index: 10;">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="15 18 9 12 15 6"></polyline>
-                            </svg>
-                        </button>
-                        <button onclick="nextSlide()" style="position: absolute; right: 2rem; top: 50%; transform: translateY(-50%); width: 50px; height: 50px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); border: 2px solid rgba(255, 255, 255, 0.3); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; z-index: 10;">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="9 18 15 12 9 6"></polyline>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-                
-                <script>
-                    let currentSlide = 0;
-                    const totalSlides = 4;
-                    let autoSlideInterval;
-                    
-                    function updateCarousel() {
-                        const track = document.getElementById('featuresCarouselTrack');
-                        const dots = document.querySelectorAll('.carousel-dot');
-                        
-                        track.style.transform = `translateX(-${currentSlide * 100}%)`;
-                        
-                        dots.forEach((dot, index) => {
-                            if (index === currentSlide) {
-                                dot.style.background = 'white';
-                                dot.style.width = '32px';
-                                dot.style.borderRadius = '6px';
-                                dot.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.3)';
-                                dot.classList.add('active');
-                            } else {
-                                dot.style.background = 'rgba(255, 255, 255, 0.5)';
-                                dot.style.width = '12px';
-                                dot.style.borderRadius = '50%';
-                                dot.style.boxShadow = 'none';
-                                dot.classList.remove('active');
-                            }
-                        });
-                    }
-                    
-                    function nextSlide() {
-                        currentSlide = (currentSlide + 1) % totalSlides;
-                        updateCarousel();
-                        resetAutoSlide();
-                    }
-                    
-                    function previousSlide() {
-                        currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
-                        updateCarousel();
-                        resetAutoSlide();
-                    }
-                    
-                    function goToSlide(index) {
-                        currentSlide = index;
-                        updateCarousel();
-                        resetAutoSlide();
-                    }
-                    
-                    function startAutoSlide() {
-                        autoSlideInterval = setInterval(() => {
-                            nextSlide();
-                        }, 4000); // Auto-swipe every 4 seconds
-                    }
-                    
-                    function resetAutoSlide() {
-                        clearInterval(autoSlideInterval);
-                        startAutoSlide();
-                    }
-                    
-                    // Start auto-slide when page loads
-                    document.addEventListener('DOMContentLoaded', function() {
-                        startAutoSlide();
-                    });
-                    
-                    // Pause auto-slide on hover
-                    const carouselContainer = document.querySelector('.carousel-container');
-                    if (carouselContainer) {
-                        carouselContainer.addEventListener('mouseenter', () => {
-                            clearInterval(autoSlideInterval);
-                        });
-                        
-                        carouselContainer.addEventListener('mouseleave', () => {
-                            startAutoSlide();
-                        });
-                    }
-                </script>
-            </div>
-        </section>
-
-        <!-- Strategic Goals Section - Enhanced with Details -->
-        <section class="overview-strategy-section" style="background: white; padding: 6rem 0;">
-            <div class="overview-container">
-                <div style="text-align: center; margin-bottom: 5rem;">
-                    <h2 class="strategy-title" style="font-size: 3rem; font-weight: 800; color: #0f1419; margin-bottom: 1.5rem;">Strategic Goals</h2>
-                    <p style="font-size: 1.2rem; color: rgba(15, 20, 25, 0.75); max-width: 700px; margin: 0 auto; line-height: 1.7;">Five strategic pillars driving India's economic growth and global competitiveness</p>
-                </div>
-                
-                <div class="strategy-goals-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem;">
-                    <!-- Goal 1: Building Brand India -->
-                    <div class="strategy-goal-card" style="background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%); border: 1px solid rgba(59, 130, 246, 0.15); border-radius: 1rem; padding: 2.5rem; transition: all 0.4s ease; position: relative; overflow: hidden;">
-                        <div style="position: absolute; top: 0; right: 0; width: 150px; height: 150px; background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%); border-radius: 50%; transform: translate(30%, -30%);"></div>
-                        <div style="position: relative; z-index: 1;">
-                            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);">
-                                <img src="{% static 'media/images/strategic/brand.dddcba5f5a29c0d919ae.png' %}" alt="Building Brand India" style="width: 50px; height: 50px; object-fit: contain;" />
-                            </div>
-                            <h3 style="font-size: 1.5rem; font-weight: 700; color: #0f1419; margin-bottom: 1rem;">Building Brand India</h3>
-                            <p style="font-size: 1rem; color: rgba(15, 20, 25, 0.7); line-height: 1.7; margin-bottom: 1.5rem;">Advancing India's global reputation through strategic partnerships and economic initiatives that showcase Indian business excellence</p>
-                            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <path d="M8 12l2 2 4-4"></path>
-                                    </svg>
-                                    <span style="font-size: 0.95rem; color: rgba(15, 20, 25, 0.8); font-weight: 500;">Global Recognition</span>
-                                </div>
-                                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <path d="M8 12l2 2 4-4"></path>
-                                    </svg>
-                                    <span style="font-size: 0.95rem; color: rgba(15, 20, 25, 0.8); font-weight: 500;">Strategic Partnerships</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Goal 2: Innovation Leadership -->
-                    <div class="strategy-goal-card" style="background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%); border: 1px solid rgba(59, 130, 246, 0.15); border-radius: 1rem; padding: 2.5rem; transition: all 0.4s ease; position: relative; overflow: hidden;">
-                        <div style="position: absolute; top: 0; right: 0; width: 150px; height: 150px; background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%); border-radius: 50%; transform: translate(30%, -30%);"></div>
-                        <div style="position: relative; z-index: 1;">
-                            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);">
-                                <img src="{% static 'media/images/strategic/innovation.d3fa1f3896c0088ebeef.png' %}" alt="Innovation Leadership" style="width: 50px; height: 50px; object-fit: contain;" />
-                            </div>
-                            <h3 style="font-size: 1.5rem; font-weight: 700; color: #0f1419; margin-bottom: 1rem;">Innovation Leadership</h3>
-                            <p style="font-size: 1rem; color: rgba(15, 20, 25, 0.7); line-height: 1.7; margin-bottom: 1.5rem;">Driving technological advancement and fostering innovation ecosystems across all sectors of Indian industry</p>
-                            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <path d="M8 12l2 2 4-4"></path>
-                                    </svg>
-                                    <span style="font-size: 0.95rem; color: rgba(15, 20, 25, 0.8); font-weight: 500;">Technology Integration</span>
-                                </div>
-                                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <path d="M8 12l2 2 4-4"></path>
-                                    </svg>
-                                    <span style="font-size: 0.95rem; color: rgba(15, 20, 25, 0.8); font-weight: 500;">Research & Development</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Goal 3: Entrepreneurship Development -->
-                    <div class="strategy-goal-card" style="background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%); border: 1px solid rgba(59, 130, 246, 0.15); border-radius: 1rem; padding: 2.5rem; transition: all 0.4s ease; position: relative; overflow: hidden;">
-                        <div style="position: absolute; top: 0; right: 0; width: 150px; height: 150px; background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, transparent 70%); border-radius: 50%; transform: translate(30%, -30%);"></div>
-                        <div style="position: relative; z-index: 1;">
-                            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);">
-                                <img src="{% static 'media/images/strategic/enter.bbbba8185f29872c47d0.png' %}" alt="Entrepreneurship" style="width: 50px; height: 50px; object-fit: contain;" />
-                            </div>
-                            <h3 style="font-size: 1.5rem; font-weight: 700; color: #0f1419; margin-bottom: 1rem;">Entrepreneurship Development</h3>
-                            <p style="font-size: 1rem; color: rgba(15, 20, 25, 0.7); line-height: 1.7; margin-bottom: 1.5rem;">Empowering entrepreneurs and startups with resources, mentorship, and market access for sustainable business growth</p>
-                            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <path d="M8 12l2 2 4-4"></path>
-                                    </svg>
-                                    <span style="font-size: 0.95rem; color: rgba(15, 20, 25, 0.8); font-weight: 500;">Startup Support</span>
-                                </div>
-                                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <path d="M8 12l2 2 4-4"></path>
-                                    </svg>
-                                    <span style="font-size: 0.95rem; color: rgba(15, 20, 25, 0.8); font-weight: 500;">Mentorship Programs</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Goal 4: Global Trade Excellence -->
-                    <div class="strategy-goal-card" style="background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%); border: 1px solid rgba(59, 130, 246, 0.15); border-radius: 1rem; padding: 2.5rem; transition: all 0.4s ease; position: relative; overflow: hidden;">
-                        <div style="position: absolute; top: 0; right: 0; width: 150px; height: 150px; background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%); border-radius: 50%; transform: translate(30%, -30%);"></div>
-                        <div style="position: relative; z-index: 1;">
-                            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);">
-                                <img src="{% static 'media/images/strategic/laptop.af8ada3097c5fd3746b3.png' %}" alt="Global Trade" style="width: 50px; height: 50px; object-fit: contain;" />
-                            </div>
-                            <h3 style="font-size: 1.5rem; font-weight: 700; color: #0f1419; margin-bottom: 1rem;">Global Trade Excellence</h3>
-                            <p style="font-size: 1rem; color: rgba(15, 20, 25, 0.7); line-height: 1.7; margin-bottom: 1.5rem;">Facilitating international trade relationships and expanding global market opportunities for Indian businesses</p>
-                            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <path d="M8 12l2 2 4-4"></path>
-                                    </svg>
-                                    <span style="font-size: 0.95rem; color: rgba(15, 20, 25, 0.8); font-weight: 500;">Trade Facilitation</span>
-                                </div>
-                                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <path d="M8 12l2 2 4-4"></path>
-                                    </svg>
-                                    <span style="font-size: 0.95rem; color: rgba(15, 20, 25, 0.8); font-weight: 500;">Market Expansion</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Goal 5: Sustainable Development -->
-                    <div class="strategy-goal-card" style="background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%); border: 1px solid rgba(59, 130, 246, 0.15); border-radius: 1rem; padding: 2.5rem; transition: all 0.4s ease; position: relative; overflow: hidden;">
-                        <div style="position: absolute; top: 0; right: 0; width: 150px; height: 150px; background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, transparent 70%); border-radius: 50%; transform: translate(30%, -30%);"></div>
-                        <div style="position: relative; z-index: 1;">
-                            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; box-shadow: 0 8px 20px rgba(6, 182, 212, 0.3);">
-                                <img src="{% static 'media/images/strategic/gloabe.f7e33b4ec67cd020b16a.png' %}" alt="Sustainable Development" style="width: 50px; height: 50px; object-fit: contain;" />
-                            </div>
-                            <h3 style="font-size: 1.5rem; font-weight: 700; color: #0f1419; margin-bottom: 1rem;">Sustainable Development</h3>
-                            <p style="font-size: 1rem; color: rgba(15, 20, 25, 0.7); line-height: 1.7; margin-bottom: 1.5rem;">Promoting environmentally conscious business practices and sustainable economic development models</p>
-                            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <path d="M8 12l2 2 4-4"></path>
-                                    </svg>
-                                    <span style="font-size: 0.95rem; color: rgba(15, 20, 25, 0.8); font-weight: 500;">Green Initiatives</span>
-                                </div>
-                                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="12" cy="12" r="10"></circle>
-                                        <path d="M8 12l2 2 4-4"></path>
-                                    </svg>
-                                    <span style="font-size: 0.95rem; color: rgba(15, 20, 25, 0.8); font-weight: 500;">ESG Compliance</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="main-footer">
-        <div class="footer-container">
-            <div class="footer-content">
-                <!-- Company Section -->
-                <div class="footer-section">
-                    <div class="footer-logo">
-                        <img src="{% static 'media/images/logos/logo.f2f560e4aeab7960f1a0.png' %}" alt="India Chamber" class="footer-logo-img">
-                    </div>
-                    <p class="footer-description">
-                        India Chamber facilitates and establishes world-class integration for its global members to create economic and development impact delivered through both public and private sector operations.
-                    </p>
-                    <div class="footer-social">
-                        <a href="#" class="social-link" aria-label="Twitter">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
-                            </svg>
-                        </a>
-                        <a href="#" class="social-link" aria-label="LinkedIn">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                            </svg>
-                        </a>
-                        <a href="#" class="social-link" aria-label="YouTube">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Quick Links -->
-                <div class="footer-section">
-                    <h3 class="footer-title">Quick Links</h3>
-                    <ul class="footer-links">
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/about/">About IChamber</a></li>
-                        <li><a href="/platforms/">Platforms</a></li>
-                        <li><a href="/governance/">Governance & Leadership</a></li>
-                        <li><a href="/join/">Join Us</a></li>
-                        <li><a href="/contact/">Contact</a></li>
-                    </ul>
-                </div>
-
-                <!-- Programs -->
-                <div class="footer-section">
-                    <h3 class="footer-title">Programs</h3>
-                    <ul class="footer-links">
-                        <li><a href="/rural-economic-forum/">Rural Economic Forum</a></li>
-                        <li><a href="/india-health-dialogue/">India Health Dialogue</a></li>
-                        <li><a href="/india-investor-hub/">India Investor Hub</a></li>
-                        <li><a href="/project-one-future/">Project One Future</a></li>
-                    </ul>
-                </div>
-
-                <!-- Engagements -->
-                <div class="footer-section">
-                    <h3 class="footer-title">Engagements</h3>
-                    <ul class="footer-links">
-                        <li><a href="/media-room/">Media Room</a></li>
-                        <li><a href="/event-gallery/">Event Gallery</a></li>
-                        <li><a href="/press-release/">Press Release</a></li>
-                        <li><a href="/partnerships/">Partnerships</a></li>
-                    </ul>
-                </div>
-
-                <!-- Legal & Support -->
-                <div class="footer-section">
-                    <h3 class="footer-title">Legal & Support</h3>
-                    <ul class="footer-links">
-                        <li><a href="/terms/">Terms & Conditions</a></li>
-                        <li><a href="/privacy/">Privacy Policy</a></li>
-                        <li><a href="/collaborations/">Collaborations</a></li>
-                    </ul>
-                    <div class="footer-contact">
-                        <p><strong>Contact Info:</strong></p>
-                        <p>Email: info@ichamber.org</p>
-                        <p>Phone: +91 11 4567 8900</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Footer Bottom -->
-            <div class="footer-bottom">
-                <div class="footer-bottom-content">
-                    <p>&copy; 2025 India Chamber. All rights reserved.</p>
-                    <div class="footer-bottom-links">
-                        <a href="/terms/">Terms</a>
-                        <a href="/privacy/">Privacy</a>
-                        <a href="/sitemap/">Sitemap</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- JavaScript -->
-    <script src="/static/assets/js/main.js"></script>
-    <script src="/static/assets/js/router.js"></script>
-    <script src="/static/assets/js/animations.js"></script>
-    
-    <script>
-    // Initialize overview page specific animations
-    document.addEventListener('DOMContentLoaded', function() {
-        // Initialize counter animations for statistics
-        const statNumbers = document.querySelectorAll('.stat-number[data-target]');
-        
-        const animateCounter = (counter) => {
-            const target = parseInt(counter.getAttribute('data-target'));
-            const suffix = counter.textContent.replace(/\d/g, '');
-            let current = 0;
-            const increment = target / 60; // 60 steps for smooth animation
-            
-            counter.textContent = '0' + suffix;
-            
-            const updateCounter = () => {
-                current += increment;
-                if (current < target) {
-                    counter.textContent = Math.floor(current) + suffix;
-                    requestAnimationFrame(updateCounter);
-                } else {
-                    counter.textContent = target + suffix;
-                }
-            };
-            
-            updateCounter();
+        var updateCounter = function() {
+            current += increment;
+            if (current < target) {
+                counter.textContent = Math.floor(current) + suffix;
+                requestAnimationFrame(updateCounter);
+            } else {
+                counter.textContent = target + suffix;
+            }
         };
-        
-        const counterObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    animateCounter(entry.target);
-                    counterObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.5 });
-        
-        statNumbers.forEach(counter => {
-            counterObserver.observe(counter);
+
+        updateCounter();
+    };
+
+    var counterObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                animateCounter(entry.target);
+                counterObserver.unobserve(entry.target);
+            }
         });
+    }, { threshold: 0.5 });
+
+    statNumbers.forEach(function(counter) {
+        counterObserver.observe(counter);
     });
-    </script>
-</body>
-</html>
+
+    // Strategy Goals Auto-Carousel (right to left continuous scroll + touch swipe)
+    (function() {
+        var track = document.getElementById('strategyGoalsTrack');
+        if (!track) return;
+
+        var cards = Array.from(track.querySelectorAll('.strategy-goal-card'));
+        var numOriginal = cards.length;
+        if (numOriginal === 0) return;
+
+        // Clone all cards and append for seamless loop
+        cards.forEach(function(card) {
+            var clone = card.cloneNode(true);
+            track.appendChild(clone);
+        });
+
+        // Compute actual width of one set: measure offset of first clone vs first original
+        var allCards = track.querySelectorAll('.strategy-goal-card');
+        var firstCard = allCards[0];
+        var firstClone = allCards[numOriginal];
+        var singleSetWidth = firstClone.offsetLeft - firstCard.offsetLeft;
+
+        var scrollPos = 0;
+        var speed = 0.5; // pixels per frame
+        var isPaused = false;
+
+        function clampScroll() {
+            if (singleSetWidth > 0) {
+                while (scrollPos >= singleSetWidth) scrollPos -= singleSetWidth;
+                while (scrollPos < 0) scrollPos += singleSetWidth;
+            }
+        }
+
+        function applyTransform() {
+            track.style.transform = 'translateX(-' + scrollPos + 'px)';
+        }
+
+        function animate() {
+            if (!isPaused) {
+                scrollPos += speed;
+                clampScroll();
+                applyTransform();
+            }
+            requestAnimationFrame(animate);
+        }
+
+        // Pause on hover (desktop)
+        var goalsCarousel = track.parentElement;
+        goalsCarousel.addEventListener('mouseenter', function() { isPaused = true; });
+        goalsCarousel.addEventListener('mouseleave', function() { isPaused = false; });
+
+        // Touch swipe support
+        var touchStartX = 0;
+        var touchScrollStart = 0;
+        var isTouching = false;
+
+        goalsCarousel.addEventListener('touchstart', function(e) {
+            isPaused = true;
+            isTouching = true;
+            touchStartX = e.touches[0].clientX;
+            touchScrollStart = scrollPos;
+        }, { passive: true });
+
+        goalsCarousel.addEventListener('touchmove', function(e) {
+            if (!isTouching) return;
+            var diff = touchStartX - e.touches[0].clientX;
+            scrollPos = touchScrollStart + diff;
+            clampScroll();
+            applyTransform();
+        }, { passive: true });
+
+        goalsCarousel.addEventListener('touchend', function() {
+            isTouching = false;
+            // Resume auto-scroll after 2 seconds
+            setTimeout(function() { isPaused = false; }, 2000);
+        }, { passive: true });
+
+        // Start animation
+        animate();
+    })();
+})();
+</script>
+{% endblock %}

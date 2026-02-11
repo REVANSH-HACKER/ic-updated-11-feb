@@ -116,7 +116,7 @@
 
     @media (max-width: 968px) {
         .ihd-hero h1 {
-            font-size: 3rem;
+            font-size: 6rem !important;
         }
 
         .ihd-hero-subtitle {
@@ -234,10 +234,10 @@
         width: 100%;
         min-height: 520px;
         height: auto;
-        background: var(--ihd-white);
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e293b 100%);
         border-radius: 1.5rem;
         overflow: hidden;
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
         transition: all 0.3s ease;
         position: relative;
         display: flex;
@@ -246,7 +246,7 @@
 
     .ihd-genesis-card:hover {
         transform: translateY(-8px);
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
     }
 
     .ihd-genesis-card-image {
@@ -275,14 +275,14 @@
     .ihd-genesis-card h3 {
         font-size: 1.75rem;
         font-weight: 700;
-        color: var(--ihd-text-dark);
+        color: #ffffff;
         margin: 0 0 1.25rem 0;
     }
 
     .ihd-genesis-card p {
         font-size: 1.05rem;
         line-height: 1.8;
-        color: var(--ihd-text-grey);
+        color: rgba(255, 255, 255, 0.85);
         margin: 0;
     }
 
@@ -632,6 +632,8 @@
         height: 360px;
         border-radius: 1.5rem;
         overflow: hidden;
+        flex: 0 0 calc(33.333% - 1.7rem);
+        min-width: 280px;
         background-size: cover;
         background-position: center;
         display: flex;
@@ -802,7 +804,7 @@
     /* Responsive */
     @media (max-width: 1024px) {
         .ihd-hero h1 {
-            font-size: 3.5rem;
+            font-size: 6rem !important;
         }
 
         .ihd-vision-grid,
@@ -869,7 +871,7 @@
 
     @media (max-width: 768px) {
         .ihd-hero h1 {
-            font-size: 2.5rem;
+            font-size: 6rem !important;
         }
 
         .ihd-hero-subtitle {
@@ -1019,7 +1021,7 @@
 
         /* TITLE ON 3 LINES - NORMAL WEIGHT */
         .ihd-hero h1 {
-            font-size: 4.5rem !important;
+            font-size: 6rem !important;
             line-height: 1.05 !important;
             margin-bottom: 1rem !important;
             text-shadow: 0 4px 30px rgba(0,0,0,0.4) !important;
@@ -1072,22 +1074,22 @@
             flex-direction: column !important;
         }
 
-        /* SECTION HEADER - AT TOP, 2CM GAP TO BOXES */
+        /* SECTION HEADER - AT TOP */
         .ihd-section-header {
-            margin-bottom: 2cm !important;
+            margin-bottom: 1rem !important;
             flex-shrink: 0 !important;
         }
 
         /* SECTION TITLE - PROFESSIONAL WEIGHT */
         .ihd-section-title {
-            font-size: 2.2rem !important;
+            font-size: 1.2rem !important;
             margin-bottom: 0.3rem !important;
-            line-height: 1.1 !important;
-            font-weight: 500 !important;
+            line-height: 1.2 !important;
+            font-weight: 600 !important;
         }
 
         .ihd-section-subtitle {
-            font-size: 1rem !important;
+            font-size: 0.9rem !important;
             line-height: 1.3 !important;
             margin-bottom: 0 !important;
         }
@@ -1189,33 +1191,73 @@
             line-height: 1.45 !important;
         }
 
-        /* PARTNERS */
+        /* PLATFORM PARTNERS - MOBILE REBUILD - STACKED VERTICAL */
+        .ihd-partners-container {
+            padding: 0 !important;
+            overflow: hidden !important;
+        }
+
         .ihd-lead-partner {
-            padding: 1.5rem !important;
-            margin-bottom: 1.5rem !important;
+            display: block !important;
+            padding: 0.6rem !important;
+            margin-bottom: 0.5rem !important;
+            min-height: auto !important;
+            border-radius: 0.5rem !important;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06) !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            text-align: center !important;
+            overflow: hidden !important;
         }
 
         .ihd-lead-partner h3 {
-            font-size: 1.2rem !important;
-            margin-bottom: 1rem !important;
+            font-size: 0.65rem !important;
+            margin: 0 0 0.3rem 0 !important;
+            font-weight: 600 !important;
         }
 
         .ihd-lead-partner img {
-            max-height: 60px !important;
+            display: block !important;
+            margin: 0 auto !important;
+            max-height: 30px !important;
+            max-width: 60% !important;
+            height: auto !important;
+            width: auto !important;
+            object-fit: contain !important;
         }
 
         .ihd-partners-grid {
-            grid-template-columns: repeat(2, 1fr) !important;
-            gap: 1rem !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 0.4rem !important;
+            overflow: hidden !important;
+            max-width: 100% !important;
         }
 
         .ihd-partner-box {
-            padding: 1.5rem !important;
-            min-height: 100px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            padding: 0.5rem 0.75rem !important;
+            margin-bottom: 0 !important;
+            min-height: 50px !important;
+            height: auto !important;
+            border-radius: 0.5rem !important;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06) !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            text-align: center !important;
+            overflow: hidden !important;
         }
 
         .ihd-partner-box img {
-            max-height: 50px !important;
+            display: block !important;
+            margin: 0 auto !important;
+            max-height: 28px !important;
+            max-width: 55% !important;
+            height: auto !important;
+            width: auto !important;
+            object-fit: contain !important;
         }
 
         /* KEY PILLARS SECTION - ALLOW OVERFLOW FOR FULL WIDTH CARDS */
@@ -1288,22 +1330,22 @@
         }
 
         .ihd-role-card {
-            flex: 0 0 90vw !important;
-            min-width: 90vw !important;
-            min-height: 50vh !important;
+            flex: 0 0 80vw !important;
+            min-width: 80vw !important;
+            min-height: auto !important;
             scroll-snap-align: start !important;
-            padding: 2rem !important;
+            padding: 1.2rem !important;
         }
 
         .ihd-role-card h3 {
-            font-size: 1.8rem !important;
-            margin-bottom: 0.8rem !important;
+            font-size: 0.95rem !important;
+            margin-bottom: 0.4rem !important;
             font-weight: 600 !important;
         }
 
         .ihd-role-card p {
-            font-size: 1.2rem !important;
-            line-height: 1.6 !important;
+            font-size: 0.8rem !important;
+            line-height: 1.4 !important;
         }
 
         /* GLOBAL CONTEXT */
@@ -1327,14 +1369,20 @@
 
         /* IMPACT PATHWAYS CAROUSEL */
         .ihd-impact-carousel {
-            scroll-snap-type: x mandatory !important;
+            gap: 16px !important;
         }
 
         .ihd-impact-card {
-            flex: 0 0 85vw !important;
-            min-width: 85vw !important;
+            flex: 0 0 calc(100vw - 4rem) !important;
+            min-width: calc(100vw - 4rem) !important;
+            max-width: calc(100vw - 4rem) !important;
             height: 280px !important;
-            scroll-snap-align: center !important;
+        }
+
+        /* Impact carousel container - reduce padding on mobile */
+        .ihd-impact-wrapper {
+            padding: 0 1.5rem !important;
+            margin-top: 1.5rem !important;
         }
 
         /* NEWS - KEEP ENTANGLED GRID */
@@ -1416,7 +1464,77 @@
             width: 80% !important;
             justify-content: center !important;
         }
+
     }
+
+/* ============== start screen size less then 576 ===== */
+   @media (max-width: 576px) {
+        .mobile-scroll-container {
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+            scroll-snap-type: x mandatory !important;
+        }
+        .ihd-genesis-card {
+            flex: 0 0 85vw !important;
+            min-width: 85vw !important;
+            scroll-snap-align: start !important;
+        }
+        .ihd-framework-card {
+            flex: 0 0 85vw !important;
+            min-width: 85vw !important;
+            scroll-snap-align: start !important;
+        }
+        .ihd-pillars-grid.pillarCard {
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+            scroll-snap-type: x mandatory !important;
+            padding: 0 16px !important;
+        }
+        .ihd-pillars-grid.pillarCard .ihd-pillar-card {
+            flex: 0 0 85vw !important;
+            min-width: 85vw !important;
+            scroll-snap-align: start !important;
+        }
+.ihd-section {
+    min-height: auto !important;
+}
+.news-grid-container.newSection {
+    grid-template-columns: 1.2fr 1fr !important;
+    gap: 0.5rem !important;
+}
+.news-grid-container.newSection .news-card-featured h3 {
+    font-size: 0.85rem !important;
+    margin-bottom: 0.4rem !important;
+}
+.news-grid-container.newSection .news-card-featured p {
+    font-size: 0.65rem !important;
+}
+
+.news-grid-container.newSection .news-card h3 {
+    font-size: 0.65rem !important;
+}
+
+.news-grid-container.newSection .news-card p {
+    font-size: 0.55rem !important;
+}
+
+.news-grid-bottom.newbottom {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 0.5rem !important;
+}
+
+.news-grid-bottom.newbottom .news-card h3 {
+    font-size: 0.65rem !important;
+}
+
+.news-grid-bottom.newbottom .news-card p {
+    font-size: 0.55rem !important;
+}
+ 
+   }
+  /* ============== End screen size less then 576 ===== */
 </style>
 {% endblock %}
 
@@ -1458,6 +1576,62 @@
             </div>
         </div>
     </div>
+</section>
+
+<!-- IHD at a Glance -->
+<section class="ihd-section" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e293b 100%) !important; padding: 5rem 0;">
+    <div class="ihd-container">
+        <div class="ihd-section-header">
+            <h2 class="ihd-section-title" style="color: #ffffff !important;">IHD at a Glance</h2>
+        </div>
+        <div class="ihd-glance-layout" style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem; align-items: center;">
+            <!-- Left: Image -->
+            <div style="border-radius: 1.5rem; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.3); max-width: 620px;">
+                <img src="{% static 'assets/images/ihd/national_flagship.jpg' %}" alt="India Health Dialogue at a Glance" style="width: 100%; height: 450px; object-fit: cover; display: block;">
+            </div>
+            <!-- Right: Stats & Info -->
+            <div style="color: #ffffff;">
+                <h3 style="font-size: 2rem; font-weight: 800; margin: 0 0 1.5rem 0; color: #ffffff;">A National Platform for Health Transformation</h3>
+                <p style="font-size: 1.1rem; line-height: 1.7; color: rgba(255,255,255,0.85); margin: 0 0 2rem 0;">India Health Dialogue brings together government, industry, research institutions, and global partners to build the future of healthcare in India.</p>
+                <div class="ihd-glance-stats" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+                    <div style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 1rem; padding: 1.5rem; text-align: center;">
+                        <div style="font-size: 2.25rem; font-weight: 800; color: #60a5fa;">5+</div>
+                        <div style="font-size: 0.9rem; color: rgba(255,255,255,0.8); margin-top: 0.25rem;">Government Partners</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 1rem; padding: 1.5rem; text-align: center;">
+                        <div style="font-size: 2.25rem; font-weight: 800; color: #60a5fa;">6</div>
+                        <div style="font-size: 0.9rem; color: rgba(255,255,255,0.8); margin-top: 0.25rem;">Key Pillars</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 1rem; padding: 1.5rem; text-align: center;">
+                        <div style="font-size: 2.25rem; font-weight: 800; color: #60a5fa;">$800B</div>
+                        <div style="font-size: 0.9rem; color: rgba(255,255,255,0.8); margin-top: 0.25rem;">Healthcare Market by 2030</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 1rem; padding: 1.5rem; text-align: center;">
+                        <div style="font-size: 2.25rem; font-weight: 800; color: #60a5fa;">1M+</div>
+                        <div style="font-size: 0.9rem; color: rgba(255,255,255,0.8); margin-top: 0.25rem;">Skilled Professionals Target</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <style>
+        @media (max-width: 1024px) {
+            .ihd-glance-layout {
+                grid-template-columns: 1fr !important;
+            }
+            .ihd-glance-layout > div:first-child {
+                max-width: 100% !important;
+            }
+            .ihd-glance-layout > div:first-child img {
+                height: 300px !important;
+            }
+        }
+        @media (max-width: 480px) {
+            .ihd-glance-stats {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
 </section>
 
 <!-- Genesis Section - Scrollable Cards -->
@@ -1543,36 +1717,6 @@
     </div>
 </section>
 
-<!-- Platform Partners - Logos -->
-<section class="ihd-section" style="background: #ffffff !important;">
-    <div class="ihd-container">
-        <div class="ihd-section-header">
-            <h2 class="ihd-section-title">Platform Partners</h2>
-        </div>
-        <div class="ihd-partners-container">
-            <div class="ihd-lead-partner">
-                <h3>Conceptualised and Driven By</h3>
-                <img src="{% static 'assets/images/india-chamber-logo-blue.png' %}" alt="India Chamber of Business and Commerce">
-            </div>
-            
-            <div class="ihd-partners-grid">
-                <div class="ihd-partner-box">
-                    <img src="{% static 'assets/images/icmr-logo.png' %}" alt="ICMR">
-                </div>
-                <div class="ihd-partner-box">
-                    <img src="{% static 'assets/images/ima-logo.png' %}" alt="IMA">
-                </div>
-                <div class="ihd-partner-box">
-                    <img src="{% static 'assets/images/msme-logo.png' %}" alt="Ministry of MSME">
-                </div>
-                <div class="ihd-partner-box">
-                    <img src="{% static 'assets/images/health-ministry-logo.png' %}" alt="Ministry of Health">
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
 <!-- Key Pillars - Photo Boxes -->
 <section class="ihd-section ihd-section-alt ihd-pillars-section" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e293b 100%) !important;">
     <div class="ihd-container">
@@ -1581,7 +1725,7 @@
         </div>
     </div>
     <!-- Pillars OUTSIDE container for full width scroll -->
-    <div class="ihd-pillars-grid">
+    <div class="ihd-pillars-grid pillarCard">
         <div class="ihd-pillar-card" style="background-image: url('{% static 'assets/images/ihd/business_meeting_col_fd6c3e4c.jpg' %}');">
             <div class="ihd-pillar-content">
                 <h3>Government & Policy Leadership</h3>
@@ -1630,10 +1774,10 @@
 <section class="ihd-section" style="background: #ffffff !important;">
     <div class="ihd-container">
         <div class="ihd-section-header">
-            <h2 class="ihd-section-title" style="font-size: 2.2rem !important;">Role of India Health Dialogue</h2>
+            <h2 class="ihd-section-title">Role of India Health Dialogue</h2>
         </div>
         <div class="ihd-role-scroll-container" style="width: 100%; overflow: visible;">
-            <div class="ihd-role-scroll mobile-scroll-container" style="display: flex; overflow-x: auto; gap: 15px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;">
+            <div class="ihd-role-scroll mobile-scroll-container">
                 <div class="ihd-role-card mobile-scroll-card">
                     <h3>Engage, Enable, and Empower</h3>
                     <p>Stakeholders across the value chain to drive systemic change and transform India's health ecosystem.</p>
@@ -1690,37 +1834,37 @@
         </div>
 
         <!-- Carousel Container -->
-        <div style="position: relative; overflow: hidden; max-width: 1400px; margin: 3rem auto 0; padding: 0 4rem;">
+        <div class="ihd-impact-wrapper" style="position: relative; overflow: hidden; max-width: 1400px; margin: 3rem auto 0; padding: 0 4rem;">
             <div class="ihd-impact-carousel" id="impactCarousel" style="display: flex; gap: 2.5rem; transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); padding: 1rem 0;">
-                <div class="ihd-impact-card" style="background-image: url('{% static 'assets/images/investment-icon-new.png' %}'); flex: 0 0 calc(33.333% - 1.7rem); min-width: 320px;">
+                <div class="ihd-impact-card" style="background-image: url('{% static 'assets/images/investment-icon-new.png' %}'); ">
                     <div class="ihd-impact-content">
                         <h3>Investment</h3>
                         <p>Unlocking billions in new investment pipelines for health startups and industrial clusters.</p>
                     </div>
                 </div>
 
-                <div class="ihd-impact-card" style="background-image: url('{% static 'assets/images/innovation-icon-new.png' %}'); flex: 0 0 calc(33.333% - 1.7rem); min-width: 320px;">
+                <div class="ihd-impact-card" style="background-image: url('{% static 'assets/images/innovation-icon-new.png' %}'); ">
                     <div class="ihd-impact-content">
                         <h3>Innovation</h3>
                         <p>Accelerating over 1,000 health innovations through validation, partnerships, and scale.</p>
                     </div>
                 </div>
 
-                <div class="ihd-impact-card" style="background-image: url('{% static 'assets/images/employment-icon-new.png' %}'); flex: 0 0 calc(33.333% - 1.7rem); min-width: 320px;">
+                <div class="ihd-impact-card" style="background-image: url('{% static 'assets/images/employment-icon-new.png' %}'); ">
                     <div class="ihd-impact-content">
                         <h3>Employment</h3>
                         <p>Building a future-ready workforce of over one million skilled professionals.</p>
                     </div>
                 </div>
 
-                <div class="ihd-impact-card" style="background-image: url('{% static 'assets/images/global-partnerships-icon-new.png' %}'); flex: 0 0 calc(33.333% - 1.7rem); min-width: 320px;">
+                <div class="ihd-impact-card" style="background-image: url('{% static 'assets/images/global-partnerships-icon-new.png' %}'); ">
                     <div class="ihd-impact-content">
                         <h3>Global Partnerships</h3>
                         <p>Expanding India's role in the global health economy through co-development frameworks and export readiness.</p>
                     </div>
                 </div>
 
-                <div class="ihd-impact-card" style="background-image: url('{% static 'assets/images/policy-icon-new.png' %}'); flex: 0 0 calc(33.333% - 1.7rem); min-width: 320px;">
+                <div class="ihd-impact-card" style="background-image: url('{% static 'assets/images/policy-icon-new.png' %}'); ">
                     <div class="ihd-impact-content">
                         <h3>Policy Influence</h3>
                         <p>Delivering actionable insights to shape health governance, sustainability, and resilience.</p>
@@ -1783,7 +1927,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function updateCarousel() {
         const cardWidth = cards[0].offsetWidth;
-        const gap = 40;
+        const gap = window.innerWidth < 768 ? 16 : 40;
         const offset = -(currentIndex * cardsPerView * (cardWidth + gap));
         carousel.style.transform = `translateX(${offset}px)`;
 
@@ -1891,7 +2035,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
 
         <!-- News Grid Container -->
-        <div class="news-grid-container" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+        <div class="news-grid-container newSection" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
             <!-- Featured Large News Card (Left) -->
             <a href="{% url 'press_release' %}" class="news-card-featured" style="background: rgba(15, 35, 70, 0.9); border-radius: 1rem; padding: 2.5rem; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; transition: all 0.3s ease; min-height: 400px;" onmouseover="this.style.background='rgba(15, 35, 70, 1)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.background='rgba(15, 35, 70, 0.9)'; this.style.transform='translateY(0)'">
                 <div>
@@ -1918,7 +2062,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
 
         <!-- Bottom Row - Three News Cards -->
-        <div class="news-grid-bottom" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+        <div class="news-grid-bottom newbottom" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
             <!-- News Card 1 -->
             <a href="{% url 'press_release' %}" class="news-card" style="background: rgba(15, 35, 70, 0.9); border-radius: 1rem; padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; transition: all 0.3s ease; min-height: 200px;" onmouseover="this.style.background='rgba(15, 35, 70, 1)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.background='rgba(15, 35, 70, 0.9)'; this.style.transform='translateY(0)'">
                 <div>
@@ -2052,12 +2196,42 @@ document.addEventListener('DOMContentLoaded', function() {
     </style>
 </section>
 
+<!-- Platform Partners - Logos -->
+<section class="ihd-section" style="background: #ffffff !important;">
+    <div class="ihd-container">
+        <div class="ihd-section-header">
+            <h2 class="ihd-section-title">Platform Partners</h2>
+        </div>
+        <div class="ihd-partners-container">
+            <div class="ihd-lead-partner">
+                <h3>Conceptualised and Driven By</h3>
+                <img src="{% static 'assets/images/india-chamber-logo-blue.png' %}" alt="India Chamber of Business and Commerce">
+            </div>
+
+            <div class="ihd-partners-grid">
+                <div class="ihd-partner-box">
+                    <img src="{% static 'assets/images/icmr-logo.png' %}" alt="ICMR">
+                </div>
+                <div class="ihd-partner-box">
+                    <img src="{% static 'assets/images/ima-logo.png' %}" alt="IMA">
+                </div>
+                <div class="ihd-partner-box">
+                    <img src="{% static 'assets/images/msme-logo.png' %}" alt="Ministry of MSME">
+                </div>
+                <div class="ihd-partner-box">
+                    <img src="{% static 'assets/images/health-ministry-logo.png' %}" alt="Ministry of Health">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- CTA Section -->
 <section class="ihd-cta" style="background: #f8fafc !important;">
     <div class="ihd-container">
-        <h2>Join the Platform</h2>
-        <p>Be part of India's journey to become a global hub for health innovation and sustainable healthcare delivery.</p>
-        <div class="ihd-cta-buttons">
+        <h2 style="text-align: center !important;">Join the Platform</h2>
+        <p style="text-align: center !important;">Be part of India's journey to become a global hub for health innovation and sustainable healthcare delivery.</p>
+        <div class="ihd-cta-buttons" style="justify-content: center !important;">
             <a href="#" class="ihd-btn" style="background: linear-gradient(135deg, #3b82f6, #60a5fa); color: white; padding: 1.25rem 3rem; border-radius: 0.75rem; text-decoration: none; font-weight: 600; font-size: 1.125rem; display: inline-flex; align-items: center; gap: 0.75rem; box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3); transition: all 0.3s ease;">Get Started Today</a>
             <a href="#" class="ihd-btn" style="background: transparent; color: var(--ihd-primary); border: 2px solid var(--ihd-primary); padding: 1.25rem 3rem; border-radius: 0.75rem; text-decoration: none; font-weight: 600; font-size: 1.125rem; display: inline-flex; align-items: center; gap: 0.75rem; transition: all 0.3s ease;">Learn More</a>
         </div>

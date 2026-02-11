@@ -382,6 +382,7 @@ class MembershipApplicationForm(forms.ModelForm):
         from .models import MembershipApplication
         model = MembershipApplication
         fields = [
+            'membership_scope', 'privacy_policy_accepted',
             'contact_name', 'contact_title', 'contact_email', 'contact_phone', 'contact_linkedin',
             'org_name', 'org_industry', 'org_size', 'org_turnover', 'org_website', 'org_description',
             'membership_tier_name', 'membership_price', 'membership_category',
@@ -389,12 +390,14 @@ class MembershipApplicationForm(forms.ModelForm):
             'preferred_start_date', 'referral_source',
             # Referral details
             'has_referral_code', 'referral_code_used', 'referral_type', 'referrer_name',
-            # Document uploads
+            # Document uploads (required only for national)
             'balance_sheet', 'incorporation_certificate', 'tax_certificate',
             # Agreements
             'terms_agreed', 'communications_consent'
         ]
         widgets = {
+            'membership_scope': forms.HiddenInput(),
+            'privacy_policy_accepted': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
             'contact_name': forms.TextInput(attrs={'class': 'form-control', 'required': True}),
             'contact_title': forms.TextInput(attrs={'class': 'form-control', 'required': True}),
             'contact_email': forms.EmailInput(attrs={'class': 'form-control', 'required': True}),
@@ -437,32 +440,58 @@ class MembershipApplicationForm(forms.ModelForm):
             phone = phone.replace(' ', '').replace('-', '').replace('(', '').replace(')', '')
         return phone
 
-    def clean_balance_sheet(self):
-        file = self.cleaned_data.get('balance_sheet')
-        if file:
-            if not file.name.lower().endswith('.pdf'):
-                raise forms.ValidationError('Only PDF files are allowed for balance sheet.')
-            if file.size > 10 * 1024 * 1024:  # 10MB limit
-                raise forms.ValidationError('File size must be less than 10MB.')
+    def _validate_pdf_file(self, file, field_label):
+        """Validate a PDF file — checks extension, size, AND magic bytes (anti-tampering)."""
+        if not file:
+            return file
+        # Check extension
+        if not file.name.lower().endswith('.pdf'):
+            raise forms.ValidationError(f'Only PDF files are allowed for {field_label}.')
+        # Check size (10MB limit)
+        if file.size > 10 * 1024 * 1024:
+            raise forms.ValidationError(f'{field_label} file size must be less than 10MB.')
+        # SECURITY: Verify PDF magic bytes — prevents renamed malicious files
+        file.seek(0)
+        header = file.read(5)
+        file.seek(0)
+        if header != b'%PDF-':
+            raise forms.ValidationError(f'{field_label} is not a valid PDF file.')
         return file
+
+    def clean_balance_sheet(self):
+        return self._validate_pdf_file(self.cleaned_data.get('balance_sheet'), 'Balance sheet')
 
     def clean_incorporation_certificate(self):
-        file = self.cleaned_data.get('incorporation_certificate')
-        if file:
-            if not file.name.lower().endswith('.pdf'):
-                raise forms.ValidationError('Only PDF files are allowed for incorporation certificate.')
-            if file.size > 10 * 1024 * 1024:  # 10MB limit
-                raise forms.ValidationError('File size must be less than 10MB.')
-        return file
+        return self._validate_pdf_file(self.cleaned_data.get('incorporation_certificate'), 'Incorporation certificate')
 
     def clean_tax_certificate(self):
-        file = self.cleaned_data.get('tax_certificate')
-        if file:
-            if not file.name.lower().endswith('.pdf'):
-                raise forms.ValidationError('Only PDF files are allowed for tax certificate.')
-            if file.size > 10 * 1024 * 1024:  # 10MB limit
-                raise forms.ValidationError('File size must be less than 10MB.')
-        return file
+        return self._validate_pdf_file(self.cleaned_data.get('tax_certificate'), 'Tax certificate')
+
+    def clean_membership_scope(self):
+        """SECURITY: Ensure scope is only 'national' or 'international' — prevent tampering."""
+        scope = self.cleaned_data.get('membership_scope', 'national')
+        if scope not in ('national', 'international'):
+            raise forms.ValidationError('Invalid membership scope.')
+        return scope
+
+    def clean(self):
+        cleaned_data = super().clean()
+        scope = cleaned_data.get('membership_scope', 'national')
+
+        if scope == 'international':
+            # International: privacy policy must be accepted, documents NOT required
+            if not cleaned_data.get('privacy_policy_accepted'):
+                self.add_error('privacy_policy_accepted', 'You must accept the privacy policy to proceed.')
+        else:
+            # National: documents are required
+            if not cleaned_data.get('balance_sheet'):
+                self.add_error('balance_sheet', 'Balance sheet is required for national membership.')
+            if not cleaned_data.get('incorporation_certificate'):
+                self.add_error('incorporation_certificate', 'Incorporation certificate is required for national membership.')
+            if not cleaned_data.get('tax_certificate'):
+                self.add_error('tax_certificate', 'Tax certificate is required for national membership.')
+
+        return cleaned_data
 
 
 # Membership tier benefits mapping

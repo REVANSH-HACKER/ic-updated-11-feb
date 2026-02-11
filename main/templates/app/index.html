@@ -122,7 +122,7 @@
         <!-- How we derive impact section - WEF Professional Style (Navy Light) -->
         <div class="hero-tabs-section wef-section-navy-light" style="margin-top: 4rem; padding: 4rem 2rem; border-radius: 1rem; max-width: 95%; margin-left: auto; margin-right: auto;">
             <div class="section-header-tabs wef-section-header">
-                <h2 class="impact-section-title wef-heading-2" style="color: var(--wef-white); margin-bottom: 1.5rem;">How we drive impact</h2>
+                <h2 class="impact-section-title wef-heading-2" style="color: var(--wef-white); margin-bottom: 1.5rem;">Our Institutional Framework</h2>
                 <p class="impact-section-subtitle wef-subtitle" style="color: var(--text-navy-secondary); font-size: 1.125rem; margin-bottom: 2.5rem;">We tackle global challenges through our specialized platforms and strategic initiatives.</p>
             </div>
             <div class="tabs-header">
@@ -299,58 +299,56 @@
 </section>
 
 <!-- Perspectives Section -->
-<section class="perspectives-section">
-    <div class="perspectives-container">
-        <div class="perspectives-header">
-            <div class="perspectives-header-left">
-                <h2 class="perspectives-title">Perspectives</h2>
-            </div>
-            <div class="perspectives-header-center">
-                <p class="perspectives-subtitle">Latest analysis, insights and explainers from across the Forum.</p>
-            </div>
-            <div class="perspectives-header-right">
-                <a href="{% url 'app:press_release' %}" class="perspectives-more-link">
-                    More Stories →
-                </a>
-            </div>
+<section class="perspectives-reports-section" style="background:#f5f7fa; padding:40px 2rem;">
+    <div style="max-width:1200px; margin:auto;">
+        <div class="perspectives-reports-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+            <h2 style="font-size:2.25rem; font-weight:700; color:#1f2937; margin:0;">Shaping the Agenda: Strategic Reports & Insights</h2>
+            <p style="color:#6b7280; font-size:1rem; margin:0; flex:1; padding:0 2rem;">Defining the future of growth, sustainability, and innovation.</p>
+            <a href="{% url 'app:press_release' %}" style="color:#2563eb; text-decoration:none; font-weight:600;">More Stories →</a>
         </div>
 
-        <div class="perspectives-main-grid">
-            <!-- Left: Featured Article -->
-            <a href="{% url 'app:nutritional_security_report' %}" class="perspectives-featured" style="text-decoration: none; color: inherit; cursor: pointer;">
-                <div class="perspectives-image">
-                    <img src="{% static 'assets/images/nutrition_health_foo_4e583e98.jpg' %}" alt="Nutritional Security">
-                    <div class="perspectives-overlay perspectives-overlay-dark"></div>
+        <div class="perspectives-report-grid" style="display:grid; grid-template-columns:2fr 1fr; grid-template-rows:1fr 1fr; gap:20px;">
+
+            <!-- LARGE - Nutritional Security -->
+            <a href="{% url 'app:nutritional_security_report' %}" style="grid-row:span 2; position:relative; overflow:hidden; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.15); text-decoration:none; display:block;">
+                <div style="position:absolute; inset:0; background-image:url('{% static 'assets/images/nutrition_health_foo_4e583e98.jpg' %}'); background-size:cover; background-position:center; filter:blur(22px); transform:scale(1.2);"></div>
+                <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; z-index:2;">
+                    <div style="width:55%; height:75%; background-image:url('{% static 'assets/images/nutrition_health_foo_4e583e98.jpg' %}'); background-size:cover; background-position:center; border-radius:4px; position:relative; box-shadow:0 10px 25px rgba(0,0,0,0.45);">
+                        <div style="position:absolute; top:0; right:0; width:28px; height:28px; background:linear-gradient(135deg, transparent 50%, rgba(0,0,0,0.4) 50%);"></div>
+                    </div>
                 </div>
-                <div class="perspectives-content">
-                    <div class="perspectives-category">NUTRITIONAL SECURITY</div>
-                    <h3 class="perspectives-featured-title">Global Nutritional Security Blueprint</h3>
-                </div>
+                <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.7), transparent 60%); z-index:3;"></div>
+                <div style="position:absolute; left:20px; bottom:65px; color:#ef4444; font-size:0.75rem; font-weight:700; letter-spacing:0.5px; z-index:4;">NUTRITIONAL SECURITY</div>
+                <div style="position:absolute; left:20px; bottom:20px; right:20px; color:#fff; font-size:22px; font-weight:600; z-index:4;">Global Nutritional Security Blueprint</div>
             </a>
 
-            <!-- Right: Single Card -->
-            <div class="perspectives-right-stack">
-                <a href="{% url 'app:quantum_ayurveda_report' %}" class="perspectives-card perspectives-card-image" style="text-decoration: none; color: inherit; cursor: pointer; background: url('{% static 'assets/images/quantum-ayurveda-banner.png' %}') center/cover no-repeat; position: relative; overflow: hidden;">
-                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(0, 20, 40, 0.6), rgba(10, 50, 80, 0.5));"></div>
-                    <div class="perspectives-card-content" style="position: relative; z-index: 10;">
-                        <div class="perspectives-card-category perspectives-card-category-orange" style="color: #fbbf24;">QUANTUM AYURVEDA</div>
-                        <h3 class="perspectives-card-title" style="color: white;">Engineering Tradition for Global Health Innovation</h3>
+            <!-- MEDIUM - Quantum Ayurveda -->
+            <a href="{% url 'app:quantum_ayurveda_report' %}" style="position:relative; overflow:hidden; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.15); text-decoration:none; display:block;">
+                <div style="position:absolute; inset:0; background-image:url('{% static 'assets/images/quantum-ayurveda-banner.png' %}'); background-size:cover; background-position:center; filter:blur(22px); transform:scale(1.2);"></div>
+                <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; z-index:2;">
+                    <div style="width:50%; height:70%; background-image:url('{% static 'assets/images/quantum-ayurveda-banner.png' %}'); background-size:cover; background-position:center; border-radius:4px; position:relative; box-shadow:0 10px 25px rgba(0,0,0,0.45);">
+                        <div style="position:absolute; top:0; right:0; width:28px; height:28px; background:linear-gradient(135deg, transparent 50%, rgba(0,0,0,0.4) 50%);"></div>
                     </div>
-                </a>
-            </div>
-        </div>
+                </div>
+                <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.7), transparent 60%); z-index:3;"></div>
+                <div style="position:absolute; left:20px; bottom:50px; color:#f97316; font-size:0.75rem; font-weight:700; letter-spacing:0.5px; z-index:4;">QUANTUM AYURVEDA</div>
+                <div style="position:absolute; left:20px; bottom:20px; right:20px; color:#fff; font-size:1.1rem; font-weight:600; z-index:4;">Engineering Tradition for Global Health Innovation</div>
+            </a>
 
-        <!-- Full Width Bottom Card -->
-        <a href="{% url 'app:new_economy_report' %}" class="perspectives-full-width" style="text-decoration: none; color: inherit; cursor: pointer;">
-            <div class="perspectives-image">
-                <img src="{% static 'assets/images/green_plants_growing_42c6a048.jpg' %}" alt="Economic Transformation">
-                <div class="perspectives-overlay perspectives-overlay-gradient"></div>
-            </div>
-            <div class="perspectives-content">
-                <div class="perspectives-category perspectives-category-orange">ECONOMIC TRANSFORMATION</div>
-                <h3 class="perspectives-full-title">Building India's New Economic Future</h3>
-            </div>
-        </a>
+            <!-- SMALL - New Economy -->
+            <a href="{% url 'app:new_economy_report' %}" style="position:relative; overflow:hidden; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.15); text-decoration:none; display:block;">
+                <div style="position:absolute; inset:0; background-image:url('{% static 'assets/images/green_plants_growing_42c6a048.jpg' %}'); background-size:cover; background-position:center; filter:blur(22px); transform:scale(1.2);"></div>
+                <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; z-index:2;">
+                    <div style="width:45%; height:65%; background-image:url('{% static 'assets/images/green_plants_growing_42c6a048.jpg' %}'); background-size:cover; background-position:center; border-radius:4px; position:relative; box-shadow:0 10px 25px rgba(0,0,0,0.45);">
+                        <div style="position:absolute; top:0; right:0; width:28px; height:28px; background:linear-gradient(135deg, transparent 50%, rgba(0,0,0,0.4) 50%);"></div>
+                    </div>
+                </div>
+                <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.7), transparent 60%); z-index:3;"></div>
+                <div style="position:absolute; left:20px; bottom:55px; color:#f97316; font-size:0.75rem; font-weight:700; letter-spacing:0.5px; z-index:4;">ECONOMIC TRANSFORMATION</div>
+                <div style="position:absolute; left:20px; bottom:20px; right:20px; color:#fff; font-size:1.15rem; font-weight:600; z-index:4;">Building India's New Economic Future</div>
+            </a>
+
+        </div>
     </div>
 </section>
 
@@ -358,8 +356,8 @@
 <section class="leading-voices-section">
     <div class="leading-voices-container">
         <div class="leading-voices-header">
-            <h2 class="leading-voices-title">Leading Voices</h2>
-            <p class="leading-voices-subtitle">Insights from industry leaders and policy makers</p>
+            <h2 class="leading-voices-title">Leadership Perspectives</h2>
+            <p class="leading-voices-subtitle">Insights from leaders influencing policy, markets, and societal transformation.</p>
         </div>
         
         <div class="voices-carousel-wrapper">
@@ -700,23 +698,110 @@
     </div>
 </section>
 
-<!-- Newsletter Section -->
-<section class="newsletter-section">
-    <div class="newsletter-container">
-        <div class="newsletter-content">
-            <h2 class="newsletter-title">Stay Updated</h2>
-            <p class="newsletter-description">Get the latest insights and updates from IChamber directly to your inbox</p>
-            
-            <form class="newsletter-form" action="/newsletter/subscribe/" method="post">
-                {% csrf_token %}
-                <div class="form-group">
-                    <input type="email" name="email" placeholder="Enter your email address" required class="newsletter-input">
-                    <button type="submit" class="newsletter-btn">Subscribe</button>
+<!-- Insights & Conversations Section -->
+<section class="insights-conversations-section" style="background: #0f172a; padding: 5rem 2rem;">
+    <div style="max-width: 1200px; margin: auto;">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <h2 style="font-size: 2.25rem; font-weight: 700; color: #ffffff; margin: 0 0 1rem 0;">Insights & Conversations</h2>
+            <p style="color: rgba(255,255,255,0.7); font-size: 1.125rem; max-width: 700px; margin: 0 auto; line-height: 1.6;">Where research, policy, and practice meet for shaping economies, industries, and societies.</p>
+        </div>
+        <div class="insights-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+            <a href="{% url 'app:nutritional_security_report' %}" class="insight-card" style="position: relative; border-radius: 1rem; overflow: hidden; min-height: 320px; display: flex; align-items: flex-end; text-decoration: none; background-image: url('{% static 'assets/images/nutrition_health_foo_4e583e98.jpg' %}'); background-size: cover; background-position: center;">
+                <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.2)); z-index: 1;"></div>
+                <div style="position: relative; z-index: 2; padding: 2rem;">
+                    <span style="color: #60a5fa; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Report</span>
+                    <h3 style="color: #fff; font-size: 1.25rem; font-weight: 600; margin: 0.5rem 0 0;">Global Nutritional Security Blueprint</h3>
                 </div>
-            </form>
+            </a>
+            <a href="{% url 'app:quantum_ayurveda_report' %}" class="insight-card" style="position: relative; border-radius: 1rem; overflow: hidden; min-height: 320px; display: flex; align-items: flex-end; text-decoration: none; background-image: url('{% static 'assets/images/quantum-ayurveda-banner.png' %}'); background-size: cover; background-position: center;">
+                <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.2)); z-index: 1;"></div>
+                <div style="position: relative; z-index: 2; padding: 2rem;">
+                    <span style="color: #f97316; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Research</span>
+                    <h3 style="color: #fff; font-size: 1.25rem; font-weight: 600; margin: 0.5rem 0 0;">Quantum Ayurveda: Engineering Tradition</h3>
+                </div>
+            </a>
+            <a href="{% url 'app:new_economy_report' %}" class="insight-card" style="position: relative; border-radius: 1rem; overflow: hidden; min-height: 320px; display: flex; align-items: flex-end; text-decoration: none; background-image: url('{% static 'assets/images/green_plants_growing_42c6a048.jpg' %}'); background-size: cover; background-position: center;">
+                <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.2)); z-index: 1;"></div>
+                <div style="position: relative; z-index: 2; padding: 2rem;">
+                    <span style="color: #10b981; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Policy</span>
+                    <h3 style="color: #fff; font-size: 1.25rem; font-weight: 600; margin: 0.5rem 0 0;">Building India's New Economic Future</h3>
+                </div>
+            </a>
         </div>
     </div>
 </section>
+
+<!-- India Chamber at a Glance Section -->
+<section class="ic-glance-section" style="background: #ffffff; padding: 5rem 2rem;">
+    <div style="max-width: 1100px; margin: auto;">
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <h2 style="font-size: 2.25rem; font-weight: 700; color: #0f172a; margin: 0 0 1rem 0;">India Chamber at a Glance</h2>
+            <p style="color: #6b7280; font-size: 1.125rem; max-width: 650px; margin: 0 auto; line-height: 1.6;">Key milestones, platforms, partnerships, and impact from our journey so far.</p>
+        </div>
+
+        <!-- Timeline Layout - Left/Right alternating -->
+        <div class="ic-timeline" style="position: relative;">
+            <!-- Center line -->
+            <div style="position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, #1e40af, #3b82f6, #1e40af); transform: translateX(-50%);"></div>
+
+            <!-- Item 1 - LEFT -->
+            <div class="ic-timeline-item" style="display: flex; align-items: center; margin-bottom: 3rem; position: relative;">
+                <div style="width: 48%; padding-right: 3rem; text-align: right;">
+                    <span style="color: #1e40af; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Platforms</span>
+                    <h3 style="font-size: 1.35rem; font-weight: 700; color: #0f172a; margin: 0.5rem 0;">3 Flagship Platforms</h3>
+                    <p style="color: #6b7280; font-size: 0.95rem; line-height: 1.5;">India Investor Hub, India Health Dialogue, and Rural Economic Forum driving economic transformation.</p>
+                </div>
+                <div style="position: absolute; left: 50%; transform: translateX(-50%); width: 16px; height: 16px; background: #1e40af; border: 3px solid #fff; border-radius: 50%; z-index: 2; box-shadow: 0 0 0 4px rgba(30,64,175,0.2);"></div>
+                <div style="width: 48%; padding-left: 3rem;"></div>
+            </div>
+
+            <!-- Item 2 - RIGHT -->
+            <div class="ic-timeline-item" style="display: flex; align-items: center; margin-bottom: 3rem; position: relative;">
+                <div style="width: 48%; padding-right: 3rem;"></div>
+                <div style="position: absolute; left: 50%; transform: translateX(-50%); width: 16px; height: 16px; background: #3b82f6; border: 3px solid #fff; border-radius: 50%; z-index: 2; box-shadow: 0 0 0 4px rgba(59,130,246,0.2);"></div>
+                <div style="width: 48%; padding-left: 3rem;">
+                    <span style="color: #3b82f6; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Programs</span>
+                    <h3 style="font-size: 1.35rem; font-weight: 700; color: #0f172a; margin: 0.5rem 0;">2 Core Programs</h3>
+                    <p style="color: #6b7280; font-size: 0.95rem; line-height: 1.5;">Project One Future and Smart Sustainable Gaushala building sustainable rural ecosystems.</p>
+                </div>
+            </div>
+
+            <!-- Item 3 - LEFT -->
+            <div class="ic-timeline-item" style="display: flex; align-items: center; margin-bottom: 3rem; position: relative;">
+                <div style="width: 48%; padding-right: 3rem; text-align: right;">
+                    <span style="color: #1e40af; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Strategic Agenda</span>
+                    <h3 style="font-size: 1.35rem; font-weight: 700; color: #0f172a; margin: 0.5rem 0;">6 Strategic Agendas</h3>
+                    <p style="color: #6b7280; font-size: 0.95rem; line-height: 1.5;">Brand India, Innovation, Entrepreneurship, Global Trade, Investments, and Sustainability.</p>
+                </div>
+                <div style="position: absolute; left: 50%; transform: translateX(-50%); width: 16px; height: 16px; background: #1e40af; border: 3px solid #fff; border-radius: 50%; z-index: 2; box-shadow: 0 0 0 4px rgba(30,64,175,0.2);"></div>
+                <div style="width: 48%; padding-left: 3rem;"></div>
+            </div>
+
+            <!-- Item 4 - RIGHT -->
+            <div class="ic-timeline-item" style="display: flex; align-items: center; margin-bottom: 3rem; position: relative;">
+                <div style="width: 48%; padding-right: 3rem;"></div>
+                <div style="position: absolute; left: 50%; transform: translateX(-50%); width: 16px; height: 16px; background: #3b82f6; border: 3px solid #fff; border-radius: 50%; z-index: 2; box-shadow: 0 0 0 4px rgba(59,130,246,0.2);"></div>
+                <div style="width: 48%; padding-left: 3rem;">
+                    <span style="color: #3b82f6; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Partnerships</span>
+                    <h3 style="font-size: 1.35rem; font-weight: 700; color: #0f172a; margin: 0.5rem 0;">Government & Institutional Partnerships</h3>
+                    <p style="color: #6b7280; font-size: 0.95rem; line-height: 1.5;">MoUs with ICMR, IMA, Maharashtra Government, Ministry of MSME, and Ministry of Food Processing.</p>
+                </div>
+            </div>
+
+            <!-- Item 5 - LEFT -->
+            <div class="ic-timeline-item" style="display: flex; align-items: center; position: relative;">
+                <div style="width: 48%; padding-right: 3rem; text-align: right;">
+                    <span style="color: #1e40af; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Global Reach</span>
+                    <h3 style="font-size: 1.35rem; font-weight: 700; color: #0f172a; margin: 0.5rem 0;">6 Global Centers</h3>
+                    <p style="color: #6b7280; font-size: 0.95rem; line-height: 1.5;">Presence in USA, UAE, Germany, Russia, Singapore, and India — connecting Indian business globally.</p>
+                </div>
+                <div style="position: absolute; left: 50%; transform: translateX(-50%); width: 16px; height: 16px; background: #1e40af; border: 3px solid #fff; border-radius: 50%; z-index: 2; box-shadow: 0 0 0 4px rgba(30,64,175,0.2);"></div>
+                <div style="width: 48%; padding-left: 3rem;"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
 {% endblock %}
 
 {% block extra_js %}

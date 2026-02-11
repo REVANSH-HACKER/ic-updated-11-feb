@@ -284,7 +284,7 @@
             <!-- Logo -->
             <div class="logo">
                 <a href="{% url 'app:home' %}" style="display: flex; align-items: center; text-decoration: none; color: inherit;">
-                    <img src="{% static 'media/images/logos/logo_black.9e68837707eb30c0ae2f.png' %}" alt="Logo" />
+                    <img src="{% static 'assets/images/ichamber-backup/logos/logo_black.png' %}" alt="Logo" />
                     INDIA CHAMBER
                 </a>
             </div>
@@ -336,7 +336,7 @@
                                 </div>
 
                                 <!-- Gallery -->
-                                <a href="{% url 'events:gallery' %}">Gallery</a>
+                                <a href="{% url 'gallery' %}">Gallery</a>
                             </div>
                         </div>
                     </div>
@@ -379,7 +379,7 @@
                                 </div>
                             </div>
                             <div class="dropdown-divider"></div>
-                            <a href="#" class="dropdown-item">
+                            <a href="{% url 'authentication:account_details' %}" class="dropdown-item">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                                     <circle cx="12" cy="7" r="4"></circle>
@@ -448,7 +448,7 @@
                 </div>
 
                 <!-- Gallery -->
-                <a href="{% url 'events:gallery' %}">Gallery</a>
+                <a href="{% url 'gallery' %}">Gallery</a>
             </div>
         </div>
 

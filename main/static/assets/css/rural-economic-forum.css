@@ -875,6 +875,79 @@
     .ref-themes,
     .ref-sectors,
     .ref-objectives {
-        padding: 3rem 0;
+        padding: 2rem 0 1rem 0;
+    }
+
+    /* About REF - Mobile Swipe */
+    .ref-about .ref-section-container {
+        overflow: visible;
+        max-width: none;
+        padding: 0;
+    }
+
+    .ref-about .ref-section-header {
+        padding: 0 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .ref-about-grid {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: scroll;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 1rem;
+        padding: 0 1rem 1rem 1rem;
+        scrollbar-width: none;
+        max-width: none;
+        width: 100%;
+    }
+    .ref-about-grid::-webkit-scrollbar { display: none; }
+
+    .ref-about-card {
+        flex: 0 0 80vw;
+        min-width: 80vw;
+        max-width: 80vw;
+        scroll-snap-align: center;
+        scroll-snap-stop: always;
+        height: 280px;
+    }
+
+    /* Strategic Pillars - Mobile Swipe */
+    .ref-themes .ref-section-container {
+        overflow: visible;
+        max-width: none;
+        padding: 0;
+    }
+
+    .ref-themes .ref-section-header {
+        padding: 0 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .ref-themes-grid {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: scroll;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 1rem;
+        padding: 0 1rem 1rem 1rem;
+        scrollbar-width: none;
+        max-width: none;
+        width: 100%;
+    }
+    .ref-themes-grid::-webkit-scrollbar { display: none; }
+
+    .ref-theme-card {
+        flex: 0 0 80vw;
+        min-width: 80vw;
+        max-width: 80vw;
+        aspect-ratio: auto;
+        height: 280px;
+        scroll-snap-align: center;
+        scroll-snap-stop: always;
     }
 }

@@ -1,1016 +1,684 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quantum Ayurveda: Engineering Tradition for Global Health Innovation - India Chamber</title>
-    <meta name="description" content="Applying Quantum Science and AI to Reimagine the Future of Ayurveda and Global Wellness - A White Paper by India Chamber and Rural Economic Forum">
-    
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Icons -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    
-    <style>
-        :root {
-            --wef-navy-dark: #0a1a33;
-            --wef-navy-light: #12294f;
-            --wef-navy-medium: #1e3a5f;
-            --wef-light-blue: #3b82f6;
-            --wef-accent-blue: #60a5fa;
-            --wef-white: #ffffff;
-            --wef-light-grey: #f8fafc;
-            --wef-medium-grey: #e2e8f0;
-            --wef-text-grey: #64748b;
-            --wef-dark-grey: #334155;
-        }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+{% block title %}Quantum Ayurveda: Engineering Tradition for Global Health Innovation - India Chamber{% endblock %}
 
-        body {
-            font-family: 'Inter', sans-serif;
-            line-height: 1.6;
-            color: var(--wef-dark-grey);
-            background: var(--wef-white);
-        }
+{% block meta_description %}Applying Quantum Science and AI to Reimagine the Future of Ayurveda and Global Wellness - A White Paper by India Chamber and Rural Economic Forum{% endblock %}
 
-        /* Header */
-        .header {
-            background: var(--wef-white);
-            border-bottom: 1px solid var(--wef-medium-grey);
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
+{% block extra_css %}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+    :root {
+        --wef-navy-dark: #0a1a33;
+        --wef-navy-light: #12294f;
+        --wef-navy-medium: #1e3a5f;
+        --wef-light-blue: #3b82f6;
+        --wef-accent-blue: #60a5fa;
+        --wef-white: #ffffff;
+        --wef-light-grey: #f8fafc;
+        --wef-medium-grey: #e2e8f0;
+        --wef-text-grey: #64748b;
+        --wef-dark-grey: #334155;
+    }
 
-        .header-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+    .report-hero {
+        background: linear-gradient(135deg, var(--wef-navy-dark) 0%, var(--wef-navy-medium) 100%);
+        color: white;
+        padding: 4rem 2rem;
+        min-height: 500px;
+        display: flex;
+        align-items: center;
+    }
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
+    .report-hero-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+    }
 
-        .logo img {
-            height: 48px;
-            width: auto;
-        }
+    .publication-meta {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 0.5rem 1rem;
+        border-radius: 2rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        display: inline-block;
+        margin-bottom: 2rem;
+    }
 
-        .logo-text {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--wef-navy-dark);
-        }
+    .report-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 3rem;
+        font-weight: 700;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+    }
 
-        .header-actions {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-        }
+    .report-subtitle {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        color: var(--wef-accent-blue);
+    }
 
-        .download-btn {
-            background: var(--wef-light-blue);
-            color: white;
-            padding: 0.75rem 1.5rem;
-            border: none;
-            border-radius: 0.5rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
+    .report-description {
+        font-size: 1.125rem;
+        line-height: 1.7;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+    }
 
-        .download-btn:hover {
-            background: var(--wef-accent-blue);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-        }
+    .report-actions {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        align-items: center;
+    }
 
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, var(--wef-navy-dark) 0%, var(--wef-navy-medium) 100%);
-            color: white;
-            padding: 4rem 0;
-            min-height: 600px;
-            display: flex;
-            align-items: center;
-        }
+    .download-btn {
+        background: var(--wef-light-blue);
+        color: white;
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
 
-        .hero-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
+    .download-btn:hover {
+        background: var(--wef-accent-blue);
+        transform: translateY(-2px);
+    }
 
-        .hero-content {
-            padding-right: 2rem;
-        }
+    .social-share {
+        display: flex;
+        gap: 0.75rem;
+    }
 
-        .publication-meta {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 0.5rem 1rem;
-            border-radius: 2rem;
-            font-size: 0.875rem;
-            font-weight: 500;
-            display: inline-block;
-            margin-bottom: 2rem;
-            backdrop-filter: blur(10px);
-        }
+    .social-btn {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
 
-        .hero-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 3.5rem;
-            font-weight: 700;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    .social-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+    }
 
-        .hero-subtitle {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            color: var(--wef-accent-blue);
-        }
+    .report-cover {
+        background: rgba(255,255,255,0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 1rem;
+        padding: 2rem;
+        text-align: center;
+    }
 
-        .hero-description {
-            font-size: 1.125rem;
-            line-height: 1.7;
-            margin-bottom: 2.5rem;
-            color: rgba(255, 255, 255, 0.9);
-        }
+    .cover-image {
+        max-width: 100%;
+        height: auto;
+        border-radius: 0.75rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
 
-        .hero-actions {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
+    .content-section {
+        padding: 4rem 2rem;
+        background: var(--wef-white);
+    }
 
-        .hero-download-btn {
-            background: var(--wef-light-blue);
-            color: white;
-            padding: 1rem 2rem;
-            border: none;
-            border-radius: 0.75rem;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
+    .content-section:nth-child(even) {
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e293b 100%);
+        color: white;
+    }
 
-        .hero-download-btn:hover {
-            background: var(--wef-accent-blue);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
-        }
+    .content-section:nth-child(even) .section-title {
+        color: #ffffff;
+    }
 
-        .social-share {
-            display: flex;
-            gap: 0.75rem;
-            align-items: center;
-        }
+    .content-section:nth-child(even) .section-description {
+        color: rgba(255, 255, 255, 0.85);
+    }
 
-        .social-btn {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(10px);
-        }
+    .content-section:nth-child(even) .point-title {
+        color: #ffffff;
+    }
 
-        .social-btn:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateY(-2px);
-        }
+    .content-section:nth-child(even) .point-description {
+        color: rgba(255, 255, 255, 0.8);
+    }
 
-        /* Report Cover */
-        .report-cover {
-            position: relative;
-            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 1rem;
-            padding: 2rem;
-            backdrop-filter: blur(20px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-            width: fit-content;
-            max-width: 100%;
-            margin: 0 auto;
-        }
+    .content-section:nth-child(even) .key-points li {
+        border-bottom-color: rgba(255, 255, 255, 0.15);
+    }
 
-        .collaboration-badge {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            background: var(--wef-navy-dark);
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 0.5rem;
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-align: center;
-        }
+    .content-section:nth-child(even) .key-points i {
+        color: #60a5fa;
+    }
 
-        .cover-image {
-            max-width: 100%;
-            height: auto;
-            border-radius: 0.75rem;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            transition: transform 0.3s ease;
-            display: block;
-        }
+    .content-section:nth-child(even) .stat-item {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+    }
 
-        .cover-image:hover {
-            transform: scale(1.02);
-        }
+    .content-section:nth-child(even) .stat-number {
+        color: #60a5fa;
+    }
 
-        /* Content Sections */
-        .content-section {
-            padding: 4rem 0;
-            background: var(--wef-white);
-        }
+    .content-section:nth-child(even) .stat-label {
+        color: rgba(255, 255, 255, 0.8);
+    }
 
-        .content-section:nth-child(even) {
-            background: var(--wef-light-grey);
-        }
+    .content-section:nth-child(even) .pillar-card {
+        background: rgba(255, 255, 255, 0.08);
+        border-left-color: #60a5fa;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
 
-        .content-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
+    .content-section:nth-child(even) .pillar-title {
+        color: #ffffff;
+    }
 
+    .content-section:nth-child(even) .pillar-description {
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    .content-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .section-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: start;
+    }
+
+    .section-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--wef-navy-dark);
+        margin-bottom: 1.5rem;
+    }
+
+    .section-description {
+        font-size: 1.125rem;
+        line-height: 1.7;
+        color: var(--wef-text-grey);
+        margin-bottom: 1.5rem;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 1.5rem;
+        background: white;
+        border-radius: 0.75rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--wef-light-blue);
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--wef-text-grey);
+        text-transform: uppercase;
+    }
+
+    .key-points {
+        list-style: none;
+        padding: 0;
+        margin: 2rem 0 0 0;
+    }
+
+    .key-points li {
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--wef-medium-grey);
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .key-points li:last-child {
+        border-bottom: none;
+    }
+
+    .key-points i {
+        color: var(--wef-light-blue);
+        margin-top: 0.25rem;
+        font-size: 1.125rem;
+    }
+
+    .point-title {
+        font-weight: 600;
+        color: var(--wef-navy-dark);
+        margin-bottom: 0.5rem;
+    }
+
+    .point-description {
+        color: var(--wef-text-grey);
+        font-size: 0.9375rem;
+    }
+
+    .pillars-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .pillar-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 0.75rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        border-left: 4px solid var(--wef-light-blue);
+        transition: all 0.3s ease;
+    }
+
+    .pillar-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .pillar-icon {
+        width: 56px;
+        height: 56px;
+        background: linear-gradient(135deg, var(--wef-light-blue), var(--wef-accent-blue));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .pillar-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--wef-navy-dark);
+        margin-bottom: 0.75rem;
+    }
+
+    .pillar-description {
+        color: var(--wef-text-grey);
+        line-height: 1.6;
+    }
+
+    .quote-section {
+        background: linear-gradient(135deg, var(--wef-light-blue), var(--wef-accent-blue));
+        color: white;
+        padding: 3rem;
+        border-radius: 1rem;
+        margin: 2rem 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .quote-section::before {
+        content: '"';
+        position: absolute;
+        top: -20px;
+        left: 20px;
+        font-size: 10rem;
+        font-family: 'Playfair Display', serif;
+        opacity: 0.1;
+    }
+
+    .quote-text {
+        font-size: 1.5rem;
+        font-style: italic;
+        margin-bottom: 1rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .quote-author {
+        font-weight: 600;
+        font-size: 1.125rem;
+    }
+
+    .quote-title {
+        font-size: 0.9375rem;
+        opacity: 0.9;
+    }
+
+    .cta-section {
+        background: linear-gradient(135deg, var(--wef-navy-dark) 0%, var(--wef-navy-medium) 100%);
+        color: white;
+        padding: 4rem 2rem;
+        text-align: center;
+    }
+
+    .cta-section .section-title {
+        color: white;
+    }
+
+    .cta-section p {
+        font-size: 1.25rem;
+        line-height: 1.8;
+        margin-bottom: 2rem;
+        opacity: 0.95;
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .cta-btn {
+        background: white;
+        color: var(--wef-navy-dark);
+        padding: 1.25rem 3rem;
+        border-radius: 0.75rem;
+        font-weight: 700;
+        font-size: 1.125rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .cta-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (max-width: 768px) {
+        .report-hero-container,
         .section-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: start;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .report-title {
+            font-size: 2rem;
+        }
+
+        .report-subtitle {
+            font-size: 1.25rem;
         }
 
         .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--wef-navy-dark);
-            margin-bottom: 1.5rem;
-            line-height: 1.2;
-        }
-
-        .section-description {
-            font-size: 1.125rem;
-            line-height: 1.7;
-            color: var(--wef-text-grey);
-            margin-bottom: 2rem;
+            font-size: 1.75rem;
         }
 
         .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-            margin-top: 2rem;
+            grid-template-columns: 1fr;
         }
 
-        .stat-item {
-            text-align: center;
-            padding: 1.5rem;
-            background: white;
-            border-radius: 0.75rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        .report-actions {
+            flex-direction: column;
+            align-items: stretch;
         }
 
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: var(--wef-light-blue);
-            display: block;
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-label {
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: var(--wef-text-grey);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .key-points {
-            list-style: none;
-            margin-top: 2rem;
-        }
-
-        .key-points li {
-            padding: 1rem 0;
-            border-bottom: 1px solid var(--wef-medium-grey);
-            display: flex;
-            align-items: flex-start;
-            gap: 1rem;
-        }
-
-        .key-points li:last-child {
-            border-bottom: none;
-        }
-
-        .key-points i {
-            color: var(--wef-light-blue);
-            margin-top: 0.25rem;
-            font-size: 1.125rem;
-        }
-
-        .point-content {
-            flex: 1;
-        }
-
-        .point-title {
-            font-weight: 600;
-            color: var(--wef-navy-dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .point-description {
-            color: var(--wef-text-grey);
-            font-size: 0.9375rem;
-            line-height: 1.6;
+        .social-share {
+            justify-content: center;
         }
 
         .pillars-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
+            grid-template-columns: 1fr;
         }
+    }
+</style>
+{% endblock %}
 
-        .pillar-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 0.75rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-            border-left: 4px solid var(--wef-light-blue);
-            transition: all 0.3s ease;
-        }
-
-        .pillar-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-        }
-
-        .pillar-icon {
-            width: 56px;
-            height: 56px;
-            background: linear-gradient(135deg, var(--wef-light-blue), var(--wef-accent-blue));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .pillar-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--wef-navy-dark);
-            margin-bottom: 0.75rem;
-        }
-
-        .pillar-description {
-            color: var(--wef-text-grey);
-            line-height: 1.6;
-        }
-
-        .quote-section {
-            background: linear-gradient(135deg, var(--wef-light-blue), var(--wef-accent-blue));
-            color: white;
-            padding: 3rem;
-            border-radius: 1rem;
-            margin: 3rem 0;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .quote-section::before {
-            content: '"';
-            position: absolute;
-            top: -20px;
-            left: 20px;
-            font-size: 10rem;
-            font-family: 'Playfair Display', serif;
-            opacity: 0.1;
-        }
-
-        .quote-text {
-            font-size: 1.5rem;
-            font-style: italic;
-            margin-bottom: 1rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .quote-author {
-            font-weight: 600;
-            font-size: 1.125rem;
-        }
-
-        .quote-title {
-            font-size: 0.9375rem;
-            opacity: 0.9;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .hero-container,
-            .section-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .hero-title {
-                font-size: 2.5rem;
-            }
-
-            .hero-subtitle {
-                font-size: 1.25rem;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-actions {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .social-share {
-                justify-content: center;
-            }
-
-            .pillars-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Animation Effects */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            animation: fadeInUp 0.8s ease forwards;
-        }
-
-        @keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .hero-content > * {
-            animation-delay: 0.1s;
-        }
-
-        .report-cover {
-            animation-delay: 0.3s;
-        }
-    </style>
-</head>
-<body>
-    <!-- Header -->
-    <header class="header">
-        <div class="header-container">
-            <div class="logo">
-                <img src="{% static 'assets/images/new-logo.png' %}" alt="India Chamber Logo">
-                <span class="logo-text">India Chamber</span>
-            </div>
-            <div class="header-actions">
+{% block content %}
+<!-- Hero Section -->
+<section class="report-hero">
+    <div class="report-hero-container">
+        <div class="report-hero-content">
+            <div class="publication-meta">White Paper • Published 2025</div>
+            <h1 class="report-title">Quantum Ayurveda</h1>
+            <h2 class="report-subtitle">Engineering Tradition for Global Health Innovation</h2>
+            <p class="report-description">
+                Applying Quantum Science and AI to Reimagine the Future of Ayurveda and Global Wellness.
+                A paradigm shift that fuses timeless Ayurvedic knowledge with precision science, omics, AI,
+                and sensors to create evidence-anchored, sustainable pathways for global health innovation.
+            </p>
+            <div class="report-actions">
                 <a href="{% static 'quantum-ayurveda.pdf' %}" target="_blank" class="download-btn">
                     <i class="fas fa-download"></i>
-                    Download PDF
+                    Download Full Report
                 </a>
-            </div>
-        </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-container">
-            <div class="hero-content fade-in">
-                <div class="publication-meta">
-                    White Paper • Published 2025
-                </div>
-                
-                <h1 class="hero-title">Quantum Ayurveda</h1>
-                
-                <h2 class="hero-subtitle">Engineering Tradition for Global Health Innovation</h2>
-                
-                <p class="hero-description">
-                    Applying Quantum Science and AI to Reimagine the Future of Ayurveda and Global Wellness. 
-                    A paradigm shift that fuses timeless Ayurvedic knowledge with precision science, omics, AI, 
-                    and sensors to create evidence-anchored, sustainable pathways for global health innovation.
-                </p>
-
-                <div class="hero-actions">
-                    <a href="{% static 'quantum-ayurveda.pdf' %}" target="_blank" class="hero-download-btn">
-                        <i class="fas fa-download"></i>
-                        Download Full Report
-                    </a>
-                    
-                    <div class="social-share">
-                        <a href="#" class="social-btn" title="Share on Facebook">
-                            <i class="fab fa-facebook-f"></i>
-                        </a>
-                        <a href="#" class="social-btn" title="Share on Twitter">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        <a href="#" class="social-btn" title="Share on LinkedIn">
-                            <i class="fab fa-linkedin-in"></i>
-                        </a>
-                        <a href="#" class="social-btn" title="Copy Link">
-                            <i class="fas fa-link"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="report-cover fade-in">
-                <img src="{% static 'assets/images/quantum-ayurveda-cover.png' %}" alt="Quantum Ayurveda Report Cover" class="cover-image">
-            </div>
-        </div>
-    </section>
-
-    <!-- Foreword Section -->
-    <section class="content-section">
-        <div class="content-container">
-            <div class="quote-section">
-                <p class="quote-text">
-                    "This is more than an innovation — it is a paradigm shift. India's next major contribution to the world will not only be in digital technologies or manufacturing but in offering a new model of health innovation: evidence-driven, sustainable, and deeply rooted in cultural wisdom."
-                </p>
-                <div class="quote-author">Nitin Pangotra</div>
-                <div class="quote-title">President & CEO, India Chamber of Business & Commerce</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Executive Summary Section -->
-    <section class="content-section">
-        <div class="content-container">
-            <div class="section-grid">
-                <div>
-                    <h2 class="section-title">Executive Summary</h2>
-                    <p class="section-description">
-                        Quantum Ayurveda is a national mission to position India at the forefront of global wellness by 
-                        fusing classical Ayurvedic wisdom with precision science — omics, AI, sensors, and trustworthy data. 
-                        "Quantum" denotes specificity: standardized botanicals, individualized protocols, and verifiable outcomes.
-                    </p>
-                    
-                    <ul class="key-points">
-                        <li>
-                            <i class="fas fa-flask"></i>
-                            <div class="point-content">
-                                <div class="point-title">Science Meets Tradition</div>
-                                <div class="point-description">Ayurveda supplies frameworks of balance; modern science supplies tools to measure, refine, and scale them</div>
-                            </div>
-                        </li>
-                        <li>
-                            <i class="fas fa-leaf"></i>
-                            <div class="point-content">
-                                <div class="point-title">Rural Economic Transformation</div>
-                                <div class="point-description">Converting biodiversity and cultural knowledge into livelihoods through certified supply chains</div>
-                            </div>
-                        </li>
-                        <li>
-                            <i class="fas fa-globe-americas"></i>
-                            <div class="point-content">
-                                <div class="point-title">Global Standards Setter</div>
-                                <div class="point-description">Moving from raw material supplier to high-value innovation leader in global wellness markets</div>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <div class="stats-grid">
-                        <div class="stat-item">
-                            <span class="stat-number">$400B+</span>
-                            <span class="stat-label">Herbal Market by 2030</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number">70%</span>
-                            <span class="stat-label">Consumers Seek Plant Solutions</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number">25%</span>
-                            <span class="stat-label">India's Global Herb Supply</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number">&lt;5%</span>
-                            <span class="stat-label">Current Value Capture</span>
-                        </div>
-                    </div>
+                <div class="social-share">
+                    <a href="#" class="social-btn" title="Share on X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#" class="social-btn" title="Share on Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-btn" title="Share on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                 </div>
             </div>
         </div>
-    </section>
-
-    <!-- Context and Rationale Section -->
-    <section class="content-section">
-        <div class="content-container">
-            <div class="section-grid">
-                <div>
-                    <div class="stats-grid">
-                        <div class="stat-item">
-                            <span class="stat-number">70%</span>
-                            <span class="stat-label">Healthcare Costs from Chronic Disease</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number">41M</span>
-                            <span class="stat-label">Annual NCD Deaths Globally</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div>
-                    <h2 class="section-title">Context & Rationale</h2>
-                    <p class="section-description">
-                        The world is entering a new healthcare era defined by paradox. Modern science has delivered 
-                        unprecedented advances, yet generated unsustainable dependencies: over-processed foods, 
-                        chemical-heavy interventions, rising chronic illness, and escalating costs.
-                    </p>
-                    
-                    <p class="section-description">
-                        India is uniquely positioned to respond. With biodiversity, deep Ayurvedic traditions, and 
-                        growing technological capacity, the country can reposition from low-value raw material supplier 
-                        to high-value innovation leader.
-                    </p>
-                </div>
-            </div>
+        <div class="report-cover">
+            <img src="{% static 'assets/images/quantum-ayurveda-cover.png' %}" alt="Quantum Ayurveda Report Cover" class="cover-image" onerror="this.src='{% static 'assets/images/quantum-ayurveda-banner.png' %}'">
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Five Pillars Section -->
-    <section class="content-section">
-        <div class="content-container">
-            <h2 class="section-title" style="text-align: center; margin-bottom: 3rem;">Five Practical Pillars</h2>
-            
-            <div class="pillars-grid">
-                <div class="pillar-card">
-                    <div class="pillar-icon">
-                        <i class="fas fa-certificate"></i>
-                    </div>
-                    <h3 class="pillar-title">Standards & Evidence</h3>
-                    <p class="pillar-description">
-                        Living monographs, pharmacopeial updates, and real-world registries to establish 
-                        scientific credibility and reproducible quality benchmarks.
-                    </p>
-                </div>
-
-                <div class="pillar-card">
-                    <div class="pillar-icon">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                    <h3 class="pillar-title">Digital Trust</h3>
-                    <p class="pillar-description">
-                        Farm-to-formula traceability using blockchain and IoT, with privacy-respecting 
-                        data management and transparent quality assurance.
-                    </p>
-                </div>
-
-                <div class="pillar-card">
-                    <div class="pillar-icon">
-                        <i class="fas fa-industry"></i>
-                    </div>
-                    <h3 class="pillar-title">Green Manufacturing</h3>
-                    <p class="pillar-description">
-                        Low-carbon processes, circular packaging, and sustainable production aligned 
-                        to global green standards for responsible innovation.
-                    </p>
-                </div>
-
-                <div class="pillar-card">
-                    <div class="pillar-icon">
-                        <i class="fas fa-users"></i>
-                    </div>
-                    <h3 class="pillar-title">Skills & Entrepreneurship</h3>
-                    <p class="pillar-description">
-                        Rural skilling academies, shared facilities, and support for women- and 
-                        youth-led MSMEs to democratize economic opportunities.
-                    </p>
-                </div>
-
-                <div class="pillar-card">
-                    <div class="pillar-icon">
-                        <i class="fas fa-globe"></i>
-                    </div>
-                    <h3 class="pillar-title">Market Access & Brand India</h3>
-                    <p class="pillar-description">
-                        Globally aligned certifications and a national seal for science-backed, 
-                        traceable Ayurveda to capture premium market value.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Scientific Foundations Section -->
-    <section class="content-section">
-        <div class="content-container">
-            <div class="section-grid">
-                <div>
-                    <h2 class="section-title">Scientific Foundations</h2>
-                    <p class="section-description">
-                        Quantum Ayurveda recognizes plants as resonant systems of energy. Physics and materials science 
-                        are applied to map, stabilize, and validate their vibrational signatures for consistent reproducibility.
-                    </p>
-                    
-                    <ul class="key-points">
-                        <li>
-                            <i class="fas fa-microscope"></i>
-                            <div class="point-content">
-                                <div class="point-title">Spectral Mapping</div>
-                                <div class="point-description">Identifying each plant's spectral (vibrational) signature using advanced spectroscopy</div>
-                            </div>
-                        </li>
-                        <li>
-                            <i class="fas fa-wave-square"></i>
-                            <div class="point-content">
-                                <div class="point-title">Resonance Loading</div>
-                                <div class="point-description">Embedding and accentuating resonance via precision acoustic wave processes</div>
-                            </div>
-                        </li>
-                        <li>
-                            <i class="fas fa-atom"></i>
-                            <div class="point-content">
-                                <div class="point-title">Stabilization</div>
-                                <div class="point-description">Engineering plant lattices to preserve and maintain therapeutic resonance</div>
-                            </div>
-                        </li>
-                        <li>
-                            <i class="fas fa-check-circle"></i>
-                            <div class="point-content">
-                                <div class="point-title">Clinical Validation</div>
-                                <div class="point-description">Spectroscopy, microscopy, and controlled clinical trials for peer-reviewed credibility</div>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <div style="background: linear-gradient(135deg, var(--wef-navy-dark), var(--wef-navy-medium)); color: white; padding: 2.5rem; border-radius: 1rem;">
-                        <h3 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 1.5rem;">From Tradition to Technology</h3>
-                        <div style="margin-bottom: 1.5rem;">
-                            <div style="font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem;">Ayurveda Provides:</div>
-                            <div style="opacity: 0.9; line-height: 1.6;">Frameworks of vīrya (energetic potency) and prabhāva (special action)</div>
-                        </div>
-                        <div style="margin-bottom: 1.5rem;">
-                            <div style="font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem;">Modern Science Adds:</div>
-                            <div style="opacity: 0.9; line-height: 1.6;">Spectral mapping, AI modeling, digital twins, and clinical validation</div>
-                        </div>
-                        <div>
-                            <div style="font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem;">Result:</div>
-                            <div style="opacity: 0.9; line-height: 1.6;">Repeatable, auditable, technology-enabled discipline moving from milligrams to megahertz</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Enabling Technologies Section -->
-    <section class="content-section">
-        <div class="content-container">
-            <h2 class="section-title" style="text-align: center; margin-bottom: 3rem;">Enabling Technologies</h2>
-            
-            <div class="pillars-grid">
-                <div class="pillar-card">
-                    <div class="pillar-icon">
-                        <i class="fas fa-brain"></i>
-                    </div>
-                    <h3 class="pillar-title">AI Platforms</h3>
-                    <p class="pillar-description">
-                        Model herb synergies, structure clinical data, and ensure regulatory compliance 
-                        through machine learning and predictive analytics.
-                    </p>
-                </div>
-
-                <div class="pillar-card">
-                    <div class="pillar-icon">
-                        <i class="fas fa-database"></i>
-                    </div>
-                    <h3 class="pillar-title">Spectral Libraries</h3>
-                    <p class="pillar-description">
-                        National digital database of Ayurvedic resonance signatures — the "genome bank" 
-                        for traditional medicine innovation.
-                    </p>
-                </div>
-
-                <div class="pillar-card">
-                    <div class="pillar-icon">
-                        <i class="fas fa-clone"></i>
-                    </div>
-                    <h3 class="pillar-title">Digital Twins</h3>
-                    <p class="pillar-description">
-                        Simulate biological interactions before trials, predicting efficacy and optimizing 
-                        formulations in silico.
-                    </p>
-                </div>
-
-                <div class="pillar-card">
-                    <div class="pillar-icon">
-                        <i class="fas fa-link"></i>
-                    </div>
-                    <h3 class="pillar-title">Blockchain & IoT</h3>
-                    <p class="pillar-description">
-                        Enable farm-to-formula traceability, quality assurance, and transparent supply 
-                        chain management for global trust.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Impact Section -->
-    <section class="content-section">
-        <div class="content-container">
-            <div class="section-grid">
-                <div>
-                    <h2 class="section-title">Triple Dividend Impact</h2>
-                    <p class="section-description">
-                        Quantum Ayurveda's real power lies in reshaping economic and social value chains 
-                        to deliver measurable benefits across health, economy, and ecosystem.
-                    </p>
-                    
-                    <ul class="key-points">
-                        <li>
-                            <i class="fas fa-heartbeat"></i>
-                            <div class="point-content">
-                                <div class="point-title">Health Impact</div>
-                                <div class="point-description">Lower chronic disease burden through affordable, validated preventive health interventions</div>
-                            </div>
-                        </li>
-                        <li>
-                            <i class="fas fa-chart-line"></i>
-                            <div class="point-content">
-                                <div class="point-title">Economic Impact</div>
-                                <div class="point-description">3-5x increase in export value positioning India as premium innovation hub</div>
-                            </div>
-                        </li>
-                        <li>
-                            <i class="fas fa-seedling"></i>
-                            <div class="point-content">
-                                <div class="point-title">Ecosystem Impact</div>
-                                <div class="point-description">Empowered farmers, regenerated soils, and rural innovation clusters</div>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <div class="stats-grid">
-                        <div class="stat-item">
-                            <span class="stat-number">3-5x</span>
-                            <span class="stat-label">Export Value Increase</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number">100%</span>
-                            <span class="stat-label">Farmer Inclusion</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number">Global</span>
-                            <span class="stat-label">Standards Leader</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number">Sustainable</span>
-                            <span class="stat-label">Health Innovation</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Leadership Section -->
-    <section class="content-section">
-        <div class="content-container">
-            <div class="quote-section">
-                <p class="quote-text">
-                    "Done right, Quantum Ayurveda transforms smallholder fields into bio-innovation hubs 
-                    and rural clusters into green manufacturing corridors. The outcome is dignity for farmers, 
-                    confidence for consumers, and global credibility for India's leadership in health sciences."
-                </p>
-                <div class="quote-author">Amit Srivastava</div>
-                <div class="quote-title">Board Member, Rural Economic Forum & Founder, Nutrify Today</div>
-            </div>
-
-            <h2 class="section-title" style="text-align: center; margin-top: 3rem; margin-bottom: 1.5rem;">
-                Institutional Leadership
-            </h2>
-            <p class="section-description" style="text-align: center; max-width: 800px; margin: 0 auto;">
-                The India Chamber of Business & Commerce and the Rural Economic Forum (REF) provide ecosystem 
-                leadership for this paradigm. Through partnerships with clinical bodies, AI innovators, and farmer 
-                cooperatives, REF ensures Quantum Ayurveda becomes a global public good — credible, accessible, and scalable.
+<!-- Foreword Quote -->
+<section class="content-section">
+    <div class="content-container">
+        <div class="quote-section">
+            <p class="quote-text">
+                "This is more than an innovation — it is a paradigm shift. India's next major contribution to the world will not only be in digital technologies or manufacturing but in offering a new model of health innovation: evidence-driven, sustainable, and deeply rooted in cultural wisdom."
             </p>
+            <div class="quote-author">Nitin Pangotra</div>
+            <div class="quote-title">President & CEO, India Chamber of Business & Commerce</div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Conclusion Section -->
-    <section class="content-section" style="background: linear-gradient(135deg, var(--wef-navy-dark) 0%, var(--wef-navy-medium) 100%); color: white;">
-        <div class="content-container">
-            <div style="text-align: center; max-width: 900px; margin: 0 auto;">
-                <h2 class="section-title" style="color: white; margin-bottom: 2rem;">
-                    A New Global Standard
-                </h2>
-                <p style="font-size: 1.25rem; line-height: 1.8; margin-bottom: 2.5rem; opacity: 0.95;">
-                    Quantum Ayurveda moves India from custodian of ancient knowledge to global standards-setter 
-                    in evidence-based health innovation. By treating plants as vectors of resonance, it bridges 
-                    heritage, science, and technology.
+<!-- Executive Summary -->
+<section class="content-section">
+    <div class="content-container">
+        <div class="section-grid">
+            <div>
+                <h2 class="section-title">Executive Summary</h2>
+                <p class="section-description">
+                    Quantum Ayurveda is a national mission to position India at the forefront of global wellness by
+                    fusing classical Ayurvedic wisdom with precision science — omics, AI, sensors, and trustworthy data.
                 </p>
-                <p style="font-size: 1.25rem; line-height: 1.8; margin-bottom: 3rem; opacity: 0.95;">
-                    With institutional leadership from India Chamber and REF, Quantum Ayurveda anchors health 
-                    innovation in nutrition security, rural empowerment, and global credibility.
-                </p>
-                <a href="{% static 'quantum-ayurveda.pdf' %}" target="_blank" style="background: white; color: var(--wef-navy-dark); padding: 1.25rem 3rem; border-radius: 0.75rem; font-weight: 700; font-size: 1.125rem; text-decoration: none; display: inline-flex; align-items: center; gap: 1rem; transition: all 0.3s ease;">
-                    <i class="fas fa-download"></i>
-                    Download Complete White Paper
-                </a>
+                <ul class="key-points">
+                    <li>
+                        <i class="fas fa-flask"></i>
+                        <div class="point-content">
+                            <div class="point-title">Science Meets Tradition</div>
+                            <div class="point-description">Ayurveda supplies frameworks of balance; modern science supplies tools to measure, refine, and scale them</div>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-leaf"></i>
+                        <div class="point-content">
+                            <div class="point-title">Rural Economic Transformation</div>
+                            <div class="point-description">Converting biodiversity and cultural knowledge into livelihoods through certified supply chains</div>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-globe-americas"></i>
+                        <div class="point-content">
+                            <div class="point-title">Global Standards Setter</div>
+                            <div class="point-description">Moving from raw material supplier to high-value innovation leader in global wellness markets</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">$400B+</span>
+                        <span class="stat-label">Herbal Market by 2030</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">70%</span>
+                        <span class="stat-label">Consumers Seek Plant Solutions</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">25%</span>
+                        <span class="stat-label">India's Global Herb Supply</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">&lt;5%</span>
+                        <span class="stat-label">Current Value Capture</span>
+                    </div>
+                </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <script>
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
+<!-- Five Pillars -->
+<section class="content-section">
+    <div class="content-container">
+        <h2 class="section-title" style="text-align: center; margin-bottom: 3rem;">Five Practical Pillars</h2>
+        <div class="pillars-grid">
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-certificate"></i></div>
+                <h3 class="pillar-title">Standards & Evidence</h3>
+                <p class="pillar-description">Living monographs, pharmacopeial updates, and real-world registries to establish scientific credibility.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3 class="pillar-title">Digital Trust</h3>
+                <p class="pillar-description">Farm-to-formula traceability using blockchain and IoT with transparent quality assurance.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-industry"></i></div>
+                <h3 class="pillar-title">Green Manufacturing</h3>
+                <p class="pillar-description">Low-carbon processes, circular packaging, and sustainable production aligned to global standards.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-users"></i></div>
+                <h3 class="pillar-title">Skills & Entrepreneurship</h3>
+                <p class="pillar-description">Rural skilling academies, shared facilities, and support for women- and youth-led MSMEs.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-globe"></i></div>
+                <h3 class="pillar-title">Market Access & Brand India</h3>
+                <p class="pillar-description">Globally aligned certifications and a national seal for science-backed, traceable Ayurveda.</p>
+            </div>
+        </div>
+    </div>
+</section>
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
+<!-- Impact Section -->
+<section class="content-section">
+    <div class="content-container">
+        <div class="section-grid">
+            <div>
+                <h2 class="section-title">Triple Dividend Impact</h2>
+                <p class="section-description">
+                    Quantum Ayurveda's real power lies in reshaping economic and social value chains
+                    to deliver measurable benefits across health, economy, and ecosystem.
+                </p>
+                <ul class="key-points">
+                    <li>
+                        <i class="fas fa-heartbeat"></i>
+                        <div class="point-content">
+                            <div class="point-title">Health Impact</div>
+                            <div class="point-description">Lower chronic disease burden through affordable, validated preventive health interventions</div>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-chart-line"></i>
+                        <div class="point-content">
+                            <div class="point-title">Economic Impact</div>
+                            <div class="point-description">3-5x increase in export value positioning India as premium innovation hub</div>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-seedling"></i>
+                        <div class="point-content">
+                            <div class="point-title">Ecosystem Impact</div>
+                            <div class="point-description">Empowered farmers, regenerated soils, and rural innovation clusters</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">3-5x</span>
+                        <span class="stat-label">Export Value Increase</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Farmer Inclusion</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">Global</span>
+                        <span class="stat-label">Standards Leader</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">Sustainable</span>
+                        <span class="stat-label">Health Innovation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-        document.querySelectorAll('.fade-in').forEach(el => {
-            observer.observe(el);
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="content-container">
+        <h2 class="section-title">A New Global Standard</h2>
+        <p>
+            Quantum Ayurveda moves India from custodian of ancient knowledge to global standards-setter
+            in evidence-based health innovation. By treating plants as vectors of resonance, it bridges
+            heritage, science, and technology.
+        </p>
+        <a href="{% static 'quantum-ayurveda.pdf' %}" target="_blank" class="cta-btn">
+            <i class="fas fa-download"></i>
+            Download Complete White Paper
+        </a>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.querySelectorAll('.social-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const icon = btn.querySelector('i');
+            if (icon.classList.contains('fa-twitter')) {
+                window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href) + '&text=' + encodeURIComponent('Quantum Ayurveda: Engineering Tradition for Global Health Innovation'));
+            } else if (icon.classList.contains('fa-linkedin-in')) {
+                window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(window.location.href));
+            } else if (icon.classList.contains('fa-link')) {
+                navigator.clipboard.writeText(window.location.href);
+                alert('Link copied to clipboard!');
+            }
         });
-
-        document.querySelectorAll('.social-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                const icon = btn.querySelector('i');
-                if (icon.classList.contains('fa-facebook-f')) {
-                    window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href));
-                } else if (icon.classList.contains('fa-twitter')) {
-                    window.open('https://twitter.com/intent/tweet?url=' + encodeURIComponent(window.location.href) + '&text=' + encodeURIComponent('Quantum Ayurveda: Engineering Tradition for Global Health Innovation'));
-                } else if (icon.classList.contains('fa-linkedin-in')) {
-                    window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(window.location.href));
-                } else if (icon.classList.contains('fa-link')) {
-                    navigator.clipboard.writeText(window.location.href);
-                    alert('Link copied to clipboard!');
-                }
-            });
-        });
-    </script>
-</body>
-</html>
+    });
+</script>
+{% endblock %}

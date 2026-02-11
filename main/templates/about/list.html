@@ -1,71 +1,419 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}About Us - IChamber{% endblock %}
+{% block title %}About Us - India Chamber for Businesses and Commerce{% endblock %}
 
-{% block description %}Learn about IChamber's mission, vision, and commitment to transforming India's economic landscape through innovative business platforms.{% endblock %}
+{% block meta_description %}Learn about India Chamber's mission, vision, and commitment to transforming India's economic landscape through innovative business platforms.{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'assets/css/about-page.css' %}">
+<style>
+    .about-hero-section {
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e293b 100%);
+        padding: 8rem 0 5rem;
+        min-height: 50vh;
+        display: flex;
+        align-items: center;
+    }
+    .about-hero-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        text-align: center;
+    }
+    .about-hero-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        color: #ffffff;
+        margin-bottom: 1.5rem;
+        letter-spacing: -0.02em;
+    }
+    .about-hero-subtitle {
+        font-size: 1.3rem;
+        color: rgba(255,255,255,0.85);
+        max-width: 750px;
+        margin: 0 auto;
+        line-height: 1.7;
+    }
+    .about-section {
+        padding: 5rem 0;
+    }
+    .about-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+    }
+    .about-section-white {
+        background: #ffffff;
+    }
+    .about-section-blue {
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e293b 100%);
+    }
+    .about-section-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+    .about-section-title-dark {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #0f1419;
+        margin-bottom: 1rem;
+    }
+    .about-section-title-light {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #ffffff;
+        margin-bottom: 1rem;
+    }
+    .about-text-dark {
+        font-size: 1.15rem;
+        color: rgba(15,20,25,0.8);
+        line-height: 1.8;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    .about-text-light {
+        font-size: 1.15rem;
+        color: rgba(255,255,255,0.85);
+        line-height: 1.8;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    .about-features-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        max-width: 900px;
+        margin: 2.5rem auto 0;
+    }
+    .about-feature-card {
+        display: flex;
+        align-items: start;
+        gap: 1rem;
+        padding: 1.5rem;
+        border-radius: 0.75rem;
+        transition: all 0.3s ease;
+    }
+    .about-feature-card-white {
+        background: white;
+        border: 1px solid rgba(59,130,246,0.1);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .about-feature-card-glass {
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.15);
+    }
+    .about-feature-card:hover {
+        transform: translateY(-3px);
+    }
+    .about-feature-icon {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+        border-radius: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    .about-feature-icon-alt {
+        background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+    }
+    .about-feature-title-dark {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #0f1419;
+        margin-bottom: 0.25rem;
+    }
+    .about-feature-title-light {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 0.25rem;
+    }
+    .about-feature-desc-dark {
+        font-size: 0.95rem;
+        color: rgba(15,20,25,0.7);
+        margin: 0;
+    }
+    .about-feature-desc-light {
+        font-size: 0.95rem;
+        color: rgba(255,255,255,0.7);
+        margin: 0;
+    }
+    .values-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+    .value-card {
+        background: white;
+        border: 1px solid rgba(59,130,246,0.1);
+        border-radius: 1rem;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+    }
+    .value-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 32px rgba(59,130,246,0.15);
+    }
+    .value-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.25rem;
+    }
+    .value-card h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #0f1419;
+        margin-bottom: 0.75rem;
+    }
+    .value-card p {
+        font-size: 0.95rem;
+        color: rgba(15,20,25,0.7);
+        line-height: 1.6;
+        margin: 0;
+    }
+    /* Approach cards on blue */
+    .approach-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        margin-top: 3rem;
+    }
+    .approach-card {
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.15);
+        border-radius: 1rem;
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+    .approach-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255,255,255,0.12);
+    }
+    .approach-card h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 0.75rem;
+    }
+    .approach-card p {
+        font-size: 0.95rem;
+        color: rgba(255,255,255,0.75);
+        line-height: 1.6;
+        margin: 0;
+    }
+    @media (max-width: 768px) {
+        .about-hero-title {
+            font-size: 2.5rem;
+        }
+        .about-hero-subtitle {
+            font-size: 1.1rem;
+        }
+        .about-features-grid {
+            grid-template-columns: 1fr;
+        }
+        .values-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .approach-grid {
+            grid-template-columns: 1fr;
+        }
+        .about-section-title-dark,
+        .about-section-title-light {
+            font-size: 2rem;
+        }
+    }
+    @media (max-width: 480px) {
+        .values-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
 {% endblock %}
 
 {% block content %}
-    <!-- About Hero Section -->
-    <section class="about-hero">
-        <div class="container">
-            <div class="about-hero-content">
-                <h1>About IChamber</h1>
-                <p class="hero-subtitle">Transforming India's economic landscape through innovative business platforms and strategic partnerships</p>
-            </div>
-        </div>
-    </section>
+<!-- Hero Section -->
+<section class="about-hero-section">
+    <div class="about-hero-container">
+        <h1 class="about-hero-title">About India Chamber</h1>
+        <p class="about-hero-subtitle">Transforming India's economic landscape through innovative business platforms, strategic partnerships, and a commitment to building a globally competitive Indian business ecosystem</p>
+    </div>
+</section>
 
-    <!-- Mission Section -->
-    <section class="mission-section">
-        <div class="container">
-            <div class="mission-content">
-                <h2>Our Mission</h2>
-                <p>To create a comprehensive ecosystem that connects global opportunities with Indian innovation, fostering sustainable economic growth and development across all sectors.</p>
-            </div>
+<!-- Mission Section - WHITE -->
+<section class="about-section about-section-white">
+    <div class="about-container">
+        <div class="about-section-header">
+            <h2 class="about-section-title-dark">Our Mission</h2>
         </div>
-    </section>
-
-    <!-- Vision Section -->
-    <section class="vision-section">
-        <div class="container">
-            <div class="vision-content">
-                <h2>Our Vision</h2>
-                <p>To be the leading platform that bridges global business opportunities with India's diverse economic potential, creating value for businesses, communities, and the nation.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Values Section -->
-    <section class="values-section">
-        <div class="container">
-            <h2>Our Values</h2>
-            <div class="values-grid">
-                <div class="value-card">
-                    <h3>Innovation</h3>
-                    <p>Driving technological advancement and creative solutions</p>
+        <p class="about-text-dark">To create a comprehensive ecosystem that connects global opportunities with Indian innovation, fostering sustainable economic growth and development across all sectors. The Mission ponders upon the most critical issues of the present generation and provides its platform to multi-stakeholders — business leaders, cultural leaders, policymakers, innovators, thought leaders, intellectuals, and academia — to construct a developmental agenda and drive the future of India and its global community.</p>
+        <div class="about-features-grid">
+            <div class="about-feature-card about-feature-card-white">
+                <div class="about-feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                 </div>
-                <div class="value-card">
-                    <h3>Collaboration</h3>
-                    <p>Building strong partnerships for mutual growth</p>
-                </div>
-                <div class="value-card">
-                    <h3>Sustainability</h3>
-                    <p>Promoting responsible business practices</p>
-                </div>
-                <div class="value-card">
-                    <h3>Excellence</h3>
-                    <p>Maintaining the highest standards in all endeavors</p>
+                <div>
+                    <h4 class="about-feature-title-dark">Multi-Stakeholder Platform</h4>
+                    <p class="about-feature-desc-dark">Collaborative ecosystem for business growth</p>
                 </div>
             </div>
+            <div class="about-feature-card about-feature-card-white">
+                <div class="about-feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+                </div>
+                <div>
+                    <h4 class="about-feature-title-dark">Innovation Driven</h4>
+                    <p class="about-feature-desc-dark">Future-focused solutions for modern India</p>
+                </div>
+            </div>
+            <div class="about-feature-card about-feature-card-white">
+                <div class="about-feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </div>
+                <div>
+                    <h4 class="about-feature-title-dark">Global Reach</h4>
+                    <p class="about-feature-desc-dark">Worldwide network and partnerships</p>
+                </div>
+            </div>
+            <div class="about-feature-card about-feature-card-white">
+                <div class="about-feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+                </div>
+                <div>
+                    <h4 class="about-feature-title-dark">Impact Driven</h4>
+                    <p class="about-feature-desc-dark">Transformative results for businesses</p>
+                </div>
+            </div>
         </div>
-    </section>
-{% endblock %}
+    </div>
+</section>
 
-{% block extra_js %}
-    <script src="{% static 'assets/js/about-page.js' %}"></script>
+<!-- Vision Section - BLUE -->
+<section class="about-section about-section-blue">
+    <div class="about-container">
+        <div class="about-section-header">
+            <h2 class="about-section-title-light">Our Vision</h2>
+        </div>
+        <p class="about-text-light">To be the leading platform that bridges global business opportunities with India's diverse economic potential, creating value for businesses, communities, and the nation. India Chamber envisions a future where Indian businesses are globally competitive, innovation-driven, and contributing to sustainable prosperity for all.</p>
+        <div class="approach-grid">
+            <div class="approach-card">
+                <div class="value-icon" style="background: linear-gradient(135deg, #3b82f6, #1e40af);">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h3>Business Ecosystem</h3>
+                <p>Building a comprehensive ecosystem connecting Indian businesses to global markets and opportunities</p>
+            </div>
+            <div class="approach-card">
+                <div class="value-icon" style="background: linear-gradient(135deg, #60a5fa, #3b82f6);">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 3h7v7H3z"/><path d="M14 3h7v7h-7z"/><path d="M14 14h7v7h-7z"/><path d="M3 14h7v7H3z"/></svg>
+                </div>
+                <h3>Strategic Platforms</h3>
+                <p>Institutional initiatives working seamlessly for India's business, trade, and commerce growth</p>
+            </div>
+            <div class="approach-card">
+                <div class="value-icon" style="background: linear-gradient(135deg, #93c5fd, #60a5fa);">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M7 8h10M7 12h10M9 16h6"/></svg>
+                </div>
+                <h3>Shared Prosperity</h3>
+                <p>Extending sustainable solutions for growth and development among the Indian community worldwide</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Values Section - WHITE -->
+<section class="about-section about-section-white">
+    <div class="about-container">
+        <div class="about-section-header">
+            <h2 class="about-section-title-dark">Our Values</h2>
+        </div>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon" style="background: linear-gradient(135deg, #3b82f6, #1e40af);">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l2 2 4-4"/></svg>
+                </div>
+                <h3>Innovation</h3>
+                <p>Driving technological advancement and creative solutions across all business sectors</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h3>Collaboration</h3>
+                <p>Building strong partnerships with government, industry, and global institutions for mutual growth</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M7 8h10M7 12h10M9 16h6"/></svg>
+                </div>
+                <h3>Sustainability</h3>
+                <p>Promoting responsible and environmentally conscious business practices</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9);">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <h3>Excellence</h3>
+                <p>Maintaining the highest standards in all our institutional endeavors and partnerships</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Approach Section - BLUE -->
+<section class="about-section about-section-blue">
+    <div class="about-container">
+        <div class="about-section-header">
+            <h2 class="about-section-title-light">Our Approach</h2>
+        </div>
+        <p class="about-text-light" style="margin-bottom: 2rem;">India Chamber's multi-stakeholder design provides an effective, sustainable business growth model. We bring together diverse perspectives to build a unique Indian global partnership driving shared prosperity.</p>
+        <div class="about-features-grid">
+            <div class="about-feature-card about-feature-card-glass">
+                <div class="about-feature-icon about-feature-icon-alt">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 3h7v7H3z"/><path d="M14 3h7v7h-7z"/><path d="M14 14h7v7h-7z"/><path d="M3 14h7v7H3z"/></svg>
+                </div>
+                <div>
+                    <h4 class="about-feature-title-light">Peoplecentric Design</h4>
+                    <p class="about-feature-desc-light">Impact-driven approach focused on businesses and growth</p>
+                </div>
+            </div>
+            <div class="about-feature-card about-feature-card-glass">
+                <div class="about-feature-icon about-feature-icon-alt">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </div>
+                <div>
+                    <h4 class="about-feature-title-light">Global Architecture</h4>
+                    <p class="about-feature-desc-light">Enabling Indian business on the world stage</p>
+                </div>
+            </div>
+            <div class="about-feature-card about-feature-card-glass">
+                <div class="about-feature-icon about-feature-icon-alt">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+                </div>
+                <div>
+                    <h4 class="about-feature-title-light">Institutional Initiatives</h4>
+                    <p class="about-feature-desc-light">Seamless collaboration across platforms</p>
+                </div>
+            </div>
+            <div class="about-feature-card about-feature-card-glass">
+                <div class="about-feature-icon about-feature-icon-alt">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+                </div>
+                <div>
+                    <h4 class="about-feature-title-light">Developmental Agenda</h4>
+                    <p class="about-feature-desc-light">Shaping the future of India's economy</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}

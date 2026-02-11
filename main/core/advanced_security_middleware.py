@@ -242,7 +242,7 @@ class SecurityHeadersMiddleware(MiddlewareMixin):
                 "base-uri 'self'",
                 "form-action 'self'",
                 "frame-ancestors 'none'",
-                "upgrade-insecure-requests",
+                # "upgrade-insecure-requests",  # Disabled - forces HTTPS which isn't configured
             ]
             response['Content-Security-Policy'] = '; '.join(csp_directives)
 
@@ -250,14 +250,10 @@ class SecurityHeadersMiddleware(MiddlewareMixin):
         if request.is_secure():
             response['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains; preload'
 
-        # Cross-Origin-Opener-Policy
-        response['Cross-Origin-Opener-Policy'] = 'same-origin'
-
-        # Cross-Origin-Resource-Policy
-        response['Cross-Origin-Resource-Policy'] = 'same-origin'
-
-        # Cross-Origin-Embedder-Policy
-        response['Cross-Origin-Embedder-Policy'] = 'require-corp'
+        # Cross-Origin headers temporarily disabled for debugging
+        # response['Cross-Origin-Opener-Policy'] = 'same-origin'
+        # response['Cross-Origin-Resource-Policy'] = 'same-origin'
+        # response['Cross-Origin-Embedder-Policy'] = 'unsafe-none'
 
         return response
 

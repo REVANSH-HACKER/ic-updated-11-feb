@@ -1,96 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Building Brand India - Strategic Initiative | IChamber</title>
-    <meta name="description" content="Building Brand India - IChamber's strategic initiative to strengthen India's global brand presence and economic positioning.">
-    
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Serif+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Styles -->
-    <link rel="stylesheet" href="../../static/assets/css/main.css">
-    <link rel="stylesheet" href="../../static/assets/css/components.css">
-    <link rel="stylesheet" href="../../static/assets/css/animations.css">
-    <link rel="stylesheet" href="../../static/assets/css/strategic-content.css">
-    <link rel="stylesheet" href="../../static/assets/css/strategic-premium.css">
-    <link rel="stylesheet" href="../../static/assets/css/india-chamber-navbar.css">
-    <link rel="stylesheet" href="brand-india.css">
-</head>
-<body>
-    <!-- Header -->
-    <nav class="india-chamber-nav">
-        <div class="navbar">
-            <!-- Logo -->
-            <div class="logo">
-                <img src="/static/media/images/logos/logo_black.9e68837707eb30c0ae2f.png" alt="Logo" />
-                INDIA CHAMBER
-            </div>
+{% extends 'base.html' %}
+{% load static %}
 
-            <!-- Menu -->
-            <div class="menu">
-                <a href="/">Home</a>
+{% block title %}Building Brand India - Strategic Initiative | IChamber{% endblock %}
 
-                <div class="dropdown">
-                    <a href="#">Platforms ▾</a>
-                    <div class="dropdown-content">
-                        <a href="/india-investor-hub/">India Investor Hub</a>
-                        <a href="/india-health-dialogue/">India Health Dialogue</a>
-                        <a href="/rural-economic-forum/">Rural Economic Forum</a>
-                    </div>
-                </div>
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'assets/css/strategic-content.css' %}">
+<link rel="stylesheet" href="{% static 'assets/css/strategic-premium.css' %}">
+{% endblock %}
 
-                <div class="dropdown">
-                    <a href="#">Program ▾</a>
-                    <div class="dropdown-content">
-                        <a href="/project-one-future/">Project One Future</a>
-                        <a href="/smart-sustainable-gaushala/">Smart Sustainable Gaushala (SSG)</a>
-                    </div>
-                </div>
-
-                <a href="/contact/">Contact Us</a>
-            </div>
-
-            <!-- Right Icons -->
-            <div class="right-icons">
-                <a href="/join/" class="join-btn">Join Us</a>
-                <button class="icon-btn" id="hamburger">☰</button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Sidebar -->
-    <div class="sidebar" id="sidebar">
-        <button class="close-btn" id="closeSidebar">✖</button>
-        <h3>Quick Links</h3>
-        <a href="/">Home</a>
-        <a href="/india-investor-hub/">India Investor Hub</a>
-        <a href="/india-health-dialogue/">India Health Dialogue</a>
-        <a href="/rural-economic-forum/">Rural Economic Forum</a>
-        <a href="/project-one-future/">Project One Future</a>
-        <a href="/smart-sustainable-gaushala/">Smart Sustainable Gaushala (SSG)</a>
-        <a href="/contact/">Contact Us</a>
-        <a href="/join/" class="join-btn">Join Us</a>
-    </div>
-
-    <script>
-        // Hamburger Menu Toggle
-        document.getElementById('hamburger').addEventListener('click', function() {
-            document.getElementById('sidebar').classList.toggle('active');
-        });
-
-        document.getElementById('closeSidebar').addEventListener('click', function() {
-            document.getElementById('sidebar').classList.remove('active');
-        });
-    </script>
-
-    <!-- Main Content -->
-    <main>
+{% block content %}
         <!-- Enhanced Hero Section -->
         <section class="strategic-hero-enhanced">
             <div class="container">
-                <div class="strategic-hero-content" style="text-align: center; max-width: 1000px; margin: 0 auto; position: relative; z-index: 10;">
+                <div class="strategic-hero-content" style="text-align: left; max-width: 1000px; position: relative; z-index: 10;">
                     <h1 class="strategic-title-enhanced">Building Brand India</h1>
                     <p class="strategic-subtitle-enhanced">
                         Strengthening India's global brand presence through strategic initiatives, collaborative partnerships, and sustainable economic development that positions India as the world's preferred business destination
@@ -112,12 +34,11 @@
         <section class="agenda-section-enhanced">
             <div class="container">
 
-
                 <!-- Enhanced Agenda Section -->
                 <div class="agenda-header-enhanced">
                     <h2 class="agenda-title-enhanced">ON THE AGENDA</h2>
                 </div>
-                
+
                 <div class="agenda-content-enhanced">
                     <div class="agenda-item-enhanced">
                         <div class="agenda-number-enhanced">01</div>
@@ -219,10 +140,4 @@
                 </div>
             </div>
         </section>
-    </main>
-
-    <!-- Scripts -->
-    <script src="/static/../../static/assets/js/main.js"></script>
-    <script src="/static/../../static/assets/js/router.js"></script>
-</body>
-</html>
+{% endblock %}

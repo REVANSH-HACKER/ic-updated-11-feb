@@ -5,28 +5,233 @@
 
 {% block meta_description %}Get in touch with IChamber team. Contact us for business inquiries, partnerships, and support services.{% endblock %}
 
+{% block extra_css %}
+<style>
+    /* Mobile Responsive Styles for Contact Page - Using ID selectors for highest specificity */
+    @media (max-width: 767px) {
+        /* Hero Section - Shift everything down with gaps */
+        .contact-hero {
+            padding-top: 3rem !important;
+        }
+
+        .contact-hero-grid {
+            display: flex !important;
+            flex-direction: column !important;
+            padding: 1.5rem !important;
+        }
+
+        .contact-hero-text {
+            text-align: left !important;
+            padding-top: 2rem !important;
+        }
+
+        #contact-badge {
+            justify-content: flex-start !important;
+            margin-top: 3rem !important;
+            margin-bottom: 2rem !important;
+        }
+
+        #contact-badge span {
+            font-size: 1.2rem !important;
+            padding: 0.75rem 1.5rem !important;
+        }
+
+        #contact-title {
+            font-size: 3rem !important;
+            text-align: left !important;
+            margin-top: 2rem !important;
+            margin-bottom: 2rem !important;
+            line-height: 1.2 !important;
+        }
+
+        #contact-desc {
+            text-align: left !important;
+            font-size: 1.2rem !important;
+            margin-top: 2rem !important;
+            margin-bottom: 2.5rem !important;
+            line-height: 1.7 !important;
+        }
+
+        #contact-buttons {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 1.25rem !important;
+            margin-top: 5rem !important;
+        }
+
+        #contact-buttons .btn {
+            width: 100% !important;
+            justify-content: center !important;
+            font-size: 1.15rem !important;
+            padding: 1rem 1.5rem !important;
+        }
+
+        .contact-media {
+            display: none !important;
+        }
+
+        /* Contact Info Grid - Stack boxes vertically */
+        .contact-info-grid {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 1rem !important;
+            padding: 0 1rem !important;
+        }
+
+        .contact-info-item {
+            width: 100% !important;
+            padding: 1.25rem !important;
+            margin: 0 !important;
+        }
+
+        .contact-info-item h3 {
+            font-size: 1.1rem !important;
+        }
+
+        .contact-info-item p {
+            font-size: 0.9rem !important;
+        }
+
+        /* Section Headers */
+        .section-header {
+            padding: 0 1rem !important;
+        }
+
+        .section-title {
+            font-size: 1.5rem !important;
+            text-align: left !important;
+        }
+
+        .section-description {
+            text-align: left !important;
+            font-size: 0.9rem !important;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            padding: 1rem !important;
+            margin: 0 1rem !important;
+        }
+
+        .form-field {
+            margin-bottom: 1rem !important;
+        }
+
+        .form-input,
+        .form-textarea,
+        select.form-input {
+            width: 100% !important;
+            padding: 0.75rem !important;
+            font-size: 1rem !important;
+            box-sizing: border-box !important;
+        }
+
+        .form-textarea {
+            min-height: 120px !important;
+        }
+
+        .form-label {
+            font-size: 0.9rem !important;
+            margin-bottom: 0.5rem !important;
+            display: block !important;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem !important;
+            font-size: 0.95rem !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        /* Platforms/Office Grid */
+        .platforms-grid {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 1rem !important;
+            padding: 0 1rem !important;
+        }
+
+        .platform-card {
+            width: 100% !important;
+            padding: 1.25rem !important;
+        }
+
+        .platform-card h3 {
+            font-size: 1.1rem !important;
+        }
+
+        .platform-card p {
+            font-size: 0.9rem !important;
+        }
+
+        /* FAQ Goals Grid */
+        .goals-grid {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 1rem !important;
+            padding: 0 1rem !important;
+        }
+
+        .goal-item {
+            width: 100% !important;
+            padding: 1.25rem !important;
+        }
+
+        .goal-item h3 {
+            font-size: 1rem !important;
+        }
+
+        .goal-item p {
+            font-size: 0.9rem !important;
+        }
+
+        .goal-number {
+            font-size: 1.5rem !important;
+        }
+
+        /* Section Container */
+        .section-container {
+            padding: 2rem 0 !important;
+        }
+
+        /* Agenda Content */
+        .agenda-content {
+            padding: 0 !important;
+        }
+    }
+</style>
+{% endblock %}
+
 {% block content %}
         <!-- Contact Hero Section -->
-        <section class="hero-section">
+        <section class="hero-section contact-hero">
             <div class="hero-background">
                 <div class="hero-pattern"></div>
                 <div class="hero-gradient"></div>
             </div>
-            
+
             <div class="hero-container">
-                <div class="hero-content-grid">
-                    <div class="hero-text-content">
-                        <div class="hero-badge">
+                <div class="hero-content-grid contact-hero-grid">
+                    <div class="hero-text-content contact-hero-text">
+                        <div class="hero-badge contact-badge" id="contact-badge">
                             <span>Contact Us</span>
                         </div>
-                        <h1 class="hero-title">
+                        <h1 class="hero-title contact-title" id="contact-title">
                             Get in <span class="text-highlight">Touch</span>
                         </h1>
-                        <p class="hero-description">
-                            Ready to transform your business with our comprehensive platforms and services? 
+                        <p class="hero-description contact-description" id="contact-desc">
+                            Ready to transform your business with our comprehensive platforms and services?
                             Connect with our team for personalized consultation and partnership opportunities.
                         </p>
-                        <div class="hero-actions">
+                        <div class="hero-actions contact-actions" id="contact-buttons">
                             <a href="#contact-form" class="btn btn-primary">
                                 Send Message
                                 <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -38,7 +243,7 @@
                         </div>
                     </div>
 
-                    <div class="hero-media-content">
+                    <div class="hero-media-content contact-media">
                         <div class="hero-video-container">
                             <img src="https://images.unsplash.com/photo-1553484771-371a605b060b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500" alt="Contact IChamber" class="hero-image">
                         </div>
@@ -312,135 +517,76 @@
                 </div>
             </div>
         </section>
-    </main>
+{% endblock %}
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <div class="footer-logo">
-                        <img src="{% static 'assets/images/ichamber-backup/logos/logo.png' %}" alt="India Chamber" class="footer-logo-img">
-                    </div>
-                    <p class="footer-description">
-                        Indian Chamber of Commerce - Connecting global opportunities with Indian innovation through 
-                        comprehensive business platforms and strategic partnerships.
-                    </p>
-                    <div class="social-links">
-                        <a href="#" class="social-link">LinkedIn</a>
-                        <a href="#" class="social-link">Twitter</a>
-                        <a href="#" class="social-link">Facebook</a>
-                    </div>
-                </div>
+{% block extra_js %}
+<script>
+    // Contact form specific functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const contactForm = document.getElementById('contact-form-element');
 
-                <div class="footer-section">
-                    <h3 class="footer-title">Quick Links</h3>
-                    <ul class="footer-links">
-                        <li><a href="/about/">About Us</a></li>
-                        <li><a href="/platforms/">Platforms</a></li>
-                        <li><a href="/programs/">Programs</a></li>
-                        <li><a href="/events/">Events</a></li>
-                    </ul>
-                </div>
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
 
-                <div class="footer-section">
-                    <h3 class="footer-title">Services</h3>
-                    <ul class="footer-links">
-                        <li><a href="/services/">Business Services</a></li>
-                        <li><a href="/member-directory/">Membership</a></li>
-                        <li><a href="/publications/">Publications</a></li>
-                        <li><a href="/contact/">Contact</a></li>
-                    </ul>
-                </div>
+                // Get form data
+                const formData = new FormData(this);
+                const data = Object.fromEntries(formData);
 
-                <div class="footer-section">
-                    <h3 class="footer-title">Contact Info</h3>
-                    <div class="contact-info">
-                        <p>New Delhi, India</p>
-                        <p>info@ichamber.org</p>
-                        <p>+91 11 XXXX XXXX</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="footer-bottom">
-                <p>&copy; 2024 Indian Chamber of Commerce. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+                // Validate required fields
+                if (!data.name || !data.email || !data.subject || !data.message) {
+                    showNotification('Please fill in all required fields', 'error');
+                    return;
+                }
 
-    <!-- Search Modal -->
-    <div id="search-modal" class="search-modal">
-        <div class="search-modal-content">
-            <div class="search-header">
-                <input type="search" placeholder="Search..." class="search-input" id="search-input">
-                <button id="close-search" class="close-search">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
-            </div>
-            <div class="search-results" id="search-results"></div>
-        </div>
-    </div>
+                // Validate email
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(data.email)) {
+                    showNotification('Please enter a valid email address', 'error');
+                    return;
+                }
 
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="mobile-menu">
-        <div class="mobile-menu-content">
-            <ul class="mobile-nav-list">
-                <li><a href="/" class="mobile-nav-link">Home</a></li>
-                <li><a href="/about/" class="mobile-nav-link">About</a></li>
-                <li><a href="/education/" class="mobile-nav-link">Education</a></li>
-                <li><a href="/platforms/" class="mobile-nav-link">Platforms</a></li>
-                <li><a href="/programs/" class="mobile-nav-link">Programs</a></li>
-                <li><a href="/services/" class="mobile-nav-link">Services</a></li>
-                <li><a href="/events/" class="mobile-nav-link">Events</a></li>
-                <li><a href="/member-directory/" class="mobile-nav-link">Members</a></li>
-                <li><a href="/news/" class="mobile-nav-link">News</a></li>
-                <li><a href="/publications/" class="mobile-nav-link">Publications</a></li>
-                <li><a href="/contact/" class="mobile-nav-link">Contact</a></li>
-            </ul>
-        </div>
-    </div>
+                // Mock form submission
+                showNotification('Thank you for your message! We will get back to you within 24 hours.', 'success');
+                this.reset();
+            });
+        }
 
-    <!-- Scripts -->
-    <script src="/static/assets/js/main.js"></script>
-    <script src="/static/assets/js/router.js"></script>
-    <script src="/static/assets/js/animations.js"></script>
-    
-    <script>
-        // Contact form specific functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            const contactForm = document.getElementById('contact-form-element');
-            
-            if (contactForm) {
-                contactForm.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    
-                    // Get form data
-                    const formData = new FormData(this);
-                    const data = Object.fromEntries(formData);
-                    
-                    // Validate required fields
-                    if (!data.name || !data.email || !data.subject || !data.message) {
-                        showNotification('Please fill in all required fields', 'error');
-                        return;
-                    }
-                    
-                    // Validate email
-                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                    if (!emailRegex.test(data.email)) {
-                        showNotification('Please enter a valid email address', 'error');
-                        return;
-                    }
-                    
-                    // Mock form submission
-                    showNotification('Thank you for your message! We will get back to you within 24 hours.', 'success');
-                    this.reset();
-                });
+        // Mobile styles - force apply
+        function applyMobileStyles() {
+            if (window.innerWidth <= 767) {
+                const badge = document.getElementById('contact-badge');
+                const title = document.getElementById('contact-title');
+                const desc = document.getElementById('contact-desc');
+                const buttons = document.getElementById('contact-buttons');
+
+                if (badge) {
+                    badge.style.marginTop = '3rem';
+                    badge.style.marginBottom = '2rem';
+                }
+                if (title) {
+                    title.style.fontSize = '3rem';
+                    title.style.textAlign = 'left';
+                    title.style.marginTop = '2rem';
+                    title.style.marginBottom = '2rem';
+                }
+                if (desc) {
+                    desc.style.fontSize = '1.2rem';
+                    desc.style.textAlign = 'left';
+                    desc.style.marginTop = '2rem';
+                    desc.style.marginBottom = '2.5rem';
+                }
+                if (buttons) {
+                    buttons.style.display = 'flex';
+                    buttons.style.flexDirection = 'column';
+                    buttons.style.gap = '1.25rem';
+                    buttons.style.marginTop = '5rem';
+                }
             }
-        });
-    </script>
-</body>
-</html>
+        }
+
+        applyMobileStyles();
+        window.addEventListener('resize', applyMobileStyles);
+    });
+</script>
+{% endblock %}

@@ -197,15 +197,15 @@
 }
 
 .summit-ref-logo {
-    width: 114px;
-    height: 114px;
+    width: 150px;
+    height: auto;
     object-fit: contain;
 }
 
 @media (min-width: 768px) {
     .summit-ref-logo {
-        width: 114px;
-        height: 114px;
+        width: 200px;
+        height: auto;
     }
 }
 
@@ -1003,27 +1003,257 @@
     }
 }
 
-/* Responsive Design */
-@media (max-width: 640px) {
+/* ========== MOBILE RESPONSIVE - REF 2026 ========== */
+@media (max-width: 768px) {
+    /* HERO SECTION */
     .summit-hero {
-        padding: 4rem 0;
+        padding: 3rem 0 !important;
+        min-height: auto !important;
     }
-    
+
+    .summit-hero-container {
+        padding: 0 1rem !important;
+    }
+
+    .summit-hero-content-grid {
+        min-height: auto !important;
+        gap: 2rem !important;
+    }
+
     .summit-hero-title-section {
-        flex-direction: column;
-        text-align: center;
-        gap: 1rem;
+        flex-direction: column !important;
+        text-align: center !important;
+        align-items: center !important;
+        gap: 1rem !important;
     }
-    
+
+    .summit-ref-logo {
+        width: 100px !important;
+        height: 100px !important;
+    }
+
+    .summit-title-content {
+        text-align: center !important;
+    }
+
+    .summit-hero-title {
+        font-size: 2rem !important;
+        text-align: center !important;
+    }
+
+    .summit-year-text {
+        font-size: 1.25rem !important;
+        text-align: center !important;
+    }
+
+    .summit-theme {
+        text-align: center !important;
+        max-width: 100% !important;
+        font-size: 1rem !important;
+    }
+
+    .summit-description {
+        text-align: center !important;
+        max-width: 100% !important;
+        font-size: 0.95rem !important;
+    }
+
+    .summit-hero-actions {
+        justify-content: center !important;
+        align-items: center !important;
+    }
+
+    .summit-btn-primary,
+    .summit-btn-outline {
+        width: 100% !important;
+        justify-content: center !important;
+        padding: 0.875rem 1.5rem !important;
+        font-size: 1rem !important;
+    }
+
     .summit-event-details {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+        justify-items: center !important;
     }
-    
+
+    .summit-detail-item {
+        justify-content: center !important;
+    }
+
+    /* SECTIONS */
+    .summit-introduction,
+    .summit-highlights,
+    .summit-themes,
+    .summit-outcomes,
+    .summit-cta {
+        padding: 3rem 0 !important;
+    }
+
+    .summit-section-container {
+        padding: 0 1rem !important;
+    }
+
+    .summit-section-header {
+        margin-bottom: 2rem !important;
+    }
+
     .summit-section-title {
-        font-size: 2rem;
+        font-size: 1.75rem !important;
     }
-    
+
     .summit-section-description {
-        font-size: 1.125rem;
+        font-size: 1rem !important;
+    }
+
+    /* STATS GRID - HORIZONTAL SCROLL */
+    .summit-stats-grid {
+        display: flex !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 1rem !important;
+        padding-bottom: 1rem !important;
+        scrollbar-width: none !important;
+    }
+    .summit-stats-grid::-webkit-scrollbar { display: none !important; }
+
+    .summit-stat-card {
+        flex: 0 0 70vw !important;
+        min-width: 70vw !important;
+        scroll-snap-align: center !important;
+    }
+
+    /* HIGHLIGHTS GRID - HORIZONTAL SCROLL */
+    .summit-highlights-grid {
+        display: flex !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 1rem !important;
+        padding-bottom: 1rem !important;
+        scrollbar-width: none !important;
+    }
+    .summit-highlights-grid::-webkit-scrollbar { display: none !important; }
+
+    .highlight-card {
+        flex: 0 0 85vw !important;
+        min-width: 85vw !important;
+        scroll-snap-align: center !important;
+    }
+
+    /* THEMES GRID - HORIZONTAL SCROLL */
+    .summit-themes-grid {
+        display: flex !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 1rem !important;
+        padding-bottom: 1rem !important;
+        scrollbar-width: none !important;
+    }
+    .summit-themes-grid::-webkit-scrollbar { display: none !important; }
+
+    .theme-card {
+        flex: 0 0 85vw !important;
+        min-width: 85vw !important;
+        scroll-snap-align: center !important;
+    }
+
+    /* OUTCOMES GRID - HORIZONTAL SCROLL */
+    .summit-outcomes-grid {
+        display: flex !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 1rem !important;
+        padding-bottom: 1rem !important;
+        scrollbar-width: none !important;
+    }
+    .summit-outcomes-grid::-webkit-scrollbar { display: none !important; }
+
+    .outcome-card {
+        flex: 0 0 85vw !important;
+        min-width: 85vw !important;
+        scroll-snap-align: center !important;
+    }
+
+    /* AGENDA BOX */
+    .summit-agenda-box {
+        padding: 1.5rem !important;
+        margin: 2rem 0 0 !important;
+    }
+
+    .agenda-title {
+        font-size: 1.25rem !important;
+    }
+
+    /* CTA */
+    .summit-cta-title {
+        font-size: 1.75rem !important;
+    }
+
+    .summit-cta-description {
+        font-size: 1rem !important;
+    }
+
+    .summit-cta-actions {
+        flex-direction: column !important;
+        width: 100% !important;
+    }
+}
+
+/* REF Universe Tab Panels - Mobile vertical scroll */
+@media (max-width: 768px) {
+    .tab-panel.active {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 1.5rem !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        max-height: 450px !important;
+        overflow-y: auto !important;
+        scroll-snap-type: y mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding: 1rem !important;
+    }
+
+    .tab-panel:not(.active) {
+        display: none !important;
+    }
+
+    .tab-panel .impact-card,
+    .tab-panel .strategic-impact-card {
+        scroll-snap-align: start !important;
+        flex-shrink: 0 !important;
+        width: 100% !important;
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 480px) {
+    .summit-ref-logo {
+        width: 80px !important;
+        height: 80px !important;
+    }
+
+    .summit-hero-title {
+        font-size: 1.75rem !important;
+    }
+
+    .summit-year-text {
+        font-size: 1rem !important;
+    }
+
+    .summit-section-title {
+        font-size: 1.5rem !important;
+    }
+
+    .summit-stat-card,
+    .highlight-card,
+    .theme-card,
+    .outcome-card {
+        flex: 0 0 90vw !important;
+        min-width: 90vw !important;
     }
 }

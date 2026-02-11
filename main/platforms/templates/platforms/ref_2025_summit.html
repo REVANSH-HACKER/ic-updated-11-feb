@@ -81,7 +81,7 @@
 
 .ref2025-main-title {
     font-family: 'Inter', sans-serif;
-    font-size: 2.5rem;
+    font-size: 3rem;
     font-weight: 300;
     line-height: 1.1;
     color: white;
@@ -91,7 +91,7 @@
 
 @media (min-width: 768px) {
     .ref2025-main-title {
-        font-size: 3.5rem;
+        font-size: 4.5rem;
     }
 }
 
@@ -105,7 +105,7 @@
 }
 
 .ref2025-subtitle {
-    font-size: 1.25rem;
+    font-size: 1.5rem;
     font-weight: 500;
     color: #86efac;
     margin: 0;
@@ -114,7 +114,7 @@
 
 @media (min-width: 768px) {
     .ref2025-subtitle {
-        font-size: 1.5rem;
+        font-size: 2rem;
     }
 }
 
@@ -130,7 +130,7 @@
 
 @media (min-width: 768px) {
     .ref2025-theme {
-        font-size: 1.25rem;
+        font-size: 1.5rem;
     }
 }
 
@@ -144,7 +144,7 @@
 
 @media (min-width: 768px) {
     .ref2025-description {
-        font-size: 1.125rem;
+        font-size: 1.25rem;
     }
 }
 
@@ -674,18 +674,121 @@
 }
 
 /* Responsive Adjustments */
-@media (max-width: 640px) {
-    .ref2025-main-title {
-        font-size: 2.5rem;
+@media (max-width: 768px) {
+    /* CENTER HERO ON MOBILE */
+    .ref2025-hero {
+        padding: 4rem 1rem !important;
+        min-height: auto !important;
     }
-    
+
+    .ref2025-hero-container {
+        align-items: center !important;
+        text-align: center !important;
+    }
+
+    .ref2025-hero-content {
+        align-items: center !important;
+    }
+
+    .ref2025-hero-title-section {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 1rem !important;
+    }
+
+    .ref2025-logo-section {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+    }
+
+    .ref2025-logo {
+        width: 120px !important;
+    }
+
+    .ref2025-title-section {
+        text-align: center !important;
+        min-width: auto !important;
+    }
+
+    .ref2025-main-title {
+        font-size: 2rem !important;
+    }
+
+    .ref2025-subtitle {
+        font-size: 1.25rem !important;
+    }
+
+    .ref2025-theme {
+        text-align: center !important;
+        max-width: 100% !important;
+    }
+
+    .ref2025-description {
+        text-align: center !important;
+        max-width: 100% !important;
+    }
+
+    .ref2025-hero-actions {
+        justify-content: center !important;
+        width: 100% !important;
+    }
+
+    .ref2025-event-details {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+    }
+
+    .ref2025-detail-item {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+    }
+
+    .ref2025-detail-value {
+        white-space: normal !important;
+        word-break: break-word !important;
+        overflow-wrap: break-word !important;
+    }
+
     .ref2025-section-title {
         font-size: 1.75rem;
     }
-    
+
     .ref2025-sector-card,
     .ref2025-agenda-card {
         flex: 0 0 280px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ref2025-logo {
+        width: 100px !important;
+    }
+
+    .ref2025-main-title {
+        font-size: 1.75rem !important;
+    }
+
+    .ref2025-subtitle {
+        font-size: 1rem !important;
+    }
+
+    .ref2025-theme {
+        font-size: 1rem !important;
+    }
+
+    .ref2025-description {
+        font-size: 0.9rem !important;
+    }
+
+    .ref2025-btn-primary,
+    .ref2025-btn-outline {
+        width: 100% !important;
+        justify-content: center !important;
     }
 }
 </style>

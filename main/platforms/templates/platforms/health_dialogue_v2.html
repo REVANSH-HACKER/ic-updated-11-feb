@@ -6,6 +6,7 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'assets/css/main.css' %}?v=2.0">
+<link rel="stylesheet" href="{% static 'assets/css/responsive.css' %}?v=2.0">
 <style>
     :root {
         --ihd-primary: #60a5fa;
@@ -29,11 +30,20 @@
         min-height: 85vh;
         display: flex;
         align-items: center;
-        background-image: url('{% static "assets/images/leading-voices-bg.png" %}');
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #3b82f6 100%);
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
         overflow: hidden;
+    }
+
+    .ihd-hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: url('{% static "assets/images/hero-background-waves.png" %}') center/cover no-repeat;
+        opacity: 0.3;
+        z-index: 0;
     }
 
     .ihd-hero-content {
@@ -63,20 +73,25 @@
     .ihd-hero-badge {
         display: inline-flex;
         align-items: center;
-        gap: 0.5rem;
+        gap: 0.4rem;
         background: rgba(255, 255, 255, 0.2);
         backdrop-filter: blur(10px);
         border: 2px solid rgba(255, 255, 255, 0.3);
-        padding: 0.75rem 1.75rem;
+        padding: 0.5rem 1.25rem;
         border-radius: 2rem;
         color: var(--ihd-white);
         font-weight: 600;
-        margin-bottom: 2rem;
-        font-size: 1rem;
+        margin-bottom: 1.5rem;
+        font-size: 0.8rem;
+    }
+
+    .ihd-hero-badge svg {
+        width: 16px;
+        height: 16px;
     }
 
     .ihd-hero h1 {
-        font-size: 3.5rem;
+        font-size: 4.25rem;
         font-weight: 900;
         margin: 0 0 1.5rem 0;
         line-height: 1.1;
@@ -96,6 +111,8 @@
         display: flex;
         gap: 1.25rem;
         justify-content: flex-start;
+        position: relative;
+        z-index: 10;
         flex-wrap: wrap;
     }
 
@@ -144,6 +161,9 @@
         align-items: center;
         gap: 0.75rem;
         transition: all 0.3s ease;
+        position: relative;
+        z-index: 10;
+        cursor: pointer;
     }
 
     .ihd-btn-primary {
@@ -171,7 +191,7 @@
 
     /* Section Styles */
     .ihd-section {
-        padding: 6rem 0;
+        padding: 4rem 0;
     }
 
     .ihd-section-alt {
@@ -179,33 +199,33 @@
     }
 
     .ihd-container {
-        max-width: 1300px;
+        max-width: 1200px;
         margin: 0 auto;
-        padding: 0 2rem;
+        padding: 0 4rem;
     }
 
     .ihd-section-header {
         text-align: center;
-        margin-bottom: 4rem;
+        margin-bottom: 2.5rem;
     }
 
     .ihd-section-title {
-        font-size: 3.5rem;
-        font-weight: 900;
+        font-size: 2.25rem;
+        font-weight: 700;
         color: var(--ihd-text-dark);
-        margin: 0 0 1rem 0;
+        margin: 0 0 0.75rem 0;
         letter-spacing: -0.02em;
     }
 
     .ihd-section-subtitle {
-        font-size: 1.35rem;
+        font-size: 1.1rem;
         color: var(--ihd-text-grey);
-        max-width: 850px;
+        max-width: 700px;
         margin: 0 auto;
-        line-height: 1.7;
+        line-height: 1.6;
     }
 
-    /* Genesis - Horizontal Scrollable Cards */
+    /* Genesis - Horizontal Scrollable Cards - Impact Style */
     .ihd-genesis-scroll-container {
         position: relative;
         overflow: hidden;
@@ -221,6 +241,7 @@
         padding-bottom: 1.5rem;
         scrollbar-width: thin;
         scrollbar-color: var(--ihd-primary) var(--ihd-light-bg);
+        scroll-snap-type: x mandatory;
     }
 
     .ihd-genesis-scroll::-webkit-scrollbar {
@@ -238,53 +259,55 @@
     }
 
     .ihd-genesis-card {
-        min-width: 450px;
-        background: var(--ihd-white);
+        position: relative;
+        min-width: 400px;
+        flex: 0 0 400px;
+        height: 380px;
         border-radius: 1.5rem;
         overflow: hidden;
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
         transition: all 0.3s ease;
-        position: relative;
+        scroll-snap-align: center;
+    }
+
+    .ihd-genesis-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.7) 100%);
     }
 
     .ihd-genesis-card:hover {
         transform: translateY(-8px);
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-    }
-
-    .ihd-genesis-card-image {
-        width: 100%;
-        height: 280px;
-        overflow: hidden;
-        position: relative;
-    }
-
-    .ihd-genesis-card-image img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.4s ease;
-    }
-
-    .ihd-genesis-card:hover .ihd-genesis-card-image img {
-        transform: scale(1.08);
+        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
     }
 
     .ihd-genesis-card-content {
-        padding: 2.5rem;
+        position: relative;
+        z-index: 2;
+        padding: 2rem;
+        color: var(--ihd-white);
     }
 
     .ihd-genesis-card h3 {
-        font-size: 1.75rem;
+        font-size: 1.5rem;
         font-weight: 700;
-        color: var(--ihd-text-dark);
-        margin: 0 0 1.25rem 0;
+        color: #ffffff;
+        margin: 0 0 0.75rem 0;
     }
 
     .ihd-genesis-card p {
-        font-size: 1.05rem;
-        line-height: 1.8;
-        color: var(--ihd-text-grey);
+        font-size: 1rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.9);
         margin: 0;
     }
 
@@ -423,27 +446,33 @@
 
     /* Strategic Framework - Photo Cards */
     .ihd-framework-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 2.5rem;
+        display: flex;
+        gap: 1.5rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 1rem;
     }
 
     .ihd-framework-card {
         background: var(--ihd-white);
-        border-radius: 1.5rem;
+        border-radius: 1rem;
         overflow: hidden;
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
         transition: all 0.3s ease;
+        border: 1px solid #e2e8f0;
+        flex: 0 0 280px;
+        min-width: 280px;
+        scroll-snap-align: center;
     }
 
     .ihd-framework-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        transform: translateY(-4px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
     }
 
     .ihd-framework-image {
         width: 100%;
-        height: 260px;
+        height: 220px;
         overflow: hidden;
         position: relative;
     }
@@ -456,23 +485,23 @@
     }
 
     .ihd-framework-card:hover .ihd-framework-image img {
-        transform: scale(1.08);
+        transform: scale(1.05);
     }
 
     .ihd-framework-content {
-        padding: 2.25rem;
+        padding: 1.25rem;
     }
 
     .ihd-framework-content h3 {
-        font-size: 1.5rem;
-        font-weight: 700;
+        font-size: 1.1rem;
+        font-weight: 600;
         color: var(--ihd-text-dark);
-        margin: 0 0 1rem 0;
+        margin: 0 0 0.5rem 0;
     }
 
     .ihd-framework-content p {
-        font-size: 1.05rem;
-        line-height: 1.7;
+        font-size: 0.9rem;
+        line-height: 1.5;
         color: var(--ihd-text-grey);
         margin: 0;
     }
@@ -504,9 +533,10 @@
 
     .ihd-partners-grid {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 2.5rem;
-        max-width: 900px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        padding: 0 3cm;
+        max-width: 100%;
         margin: 0 auto;
     }
 
@@ -534,29 +564,30 @@
         height: auto;
     }
 
-    /* Key Pillars - Photo Boxes */
+    /* Key Pillars - Photo Boxes - 3x3 Grid */
     .ihd-pillars-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-        gap: 2.5rem;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        padding: 0 60px;
     }
 
     .ihd-pillar-card {
         position: relative;
-        height: 420px;
-        border-radius: 1.5rem;
+        height: 280px;
+        border-radius: 1rem;
         overflow: hidden;
         background-size: cover;
         background-position: center;
         display: flex;
         align-items: flex-end;
-        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
         transition: all 0.3s ease;
     }
 
     .ihd-pillar-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+        transform: translateY(-4px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
     }
 
     .ihd-pillar-card::before {
@@ -566,28 +597,28 @@
         left: 0;
         right: 0;
         bottom: 0;
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(59, 130, 246, 0.7) 50%, rgba(59, 130, 246, 0.9) 100%);
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(15, 23, 42, 0.7) 60%, rgba(15, 23, 42, 0.95) 100%);
     }
 
     .ihd-pillar-content {
         position: relative;
         z-index: 2;
-        padding: 1.8rem 2rem;
+        padding: 1.25rem 1.5rem;
         color: var(--ihd-white);
         width: 100%;
     }
 
     .ihd-pillar-content h3 {
-        font-size: 1.5rem;
-        font-weight: 800;
-        margin: 0 0 0.8rem 0;
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem 0;
     }
 
     .ihd-pillar-content p {
-        font-size: 0.95rem;
-        line-height: 1.5;
+        font-size: 0.85rem;
+        line-height: 1.4;
         margin: 0;
-        opacity: 0.95;
+        opacity: 0.9;
     }
 
     /* Role of IHD - Horizontal Scrollable */
@@ -877,19 +908,30 @@
     /* Responsive */
     @media (max-width: 1024px) {
         .ihd-hero h1 {
-            font-size: 3.5rem;
+            font-size: 3rem;
+        }
+
+        .ihd-container {
+            padding: 0 2rem;
         }
 
         .ihd-vision-grid,
-        .ihd-framework-grid,
         .ihd-partners-grid,
         .ihd-context-grid {
             grid-template-columns: 1fr;
         }
 
+        .ihd-framework-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .ihd-pillars-grid {
+            grid-template-columns: repeat(3, 1fr) !important;
+        }
+
         .ihd-genesis-card,
         .ihd-role-card {
-            min-width: 350px;
+            min-width: 300px;
         }
 
         .ihd-news-grid {
@@ -901,423 +943,7 @@
         }
     }
 
-    @media (max-width: 768px) {
-        .ihd-hero h1 {
-            font-size: 2.5rem;
-        }
-
-        .ihd-hero-subtitle {
-            font-size: 1.25rem;
-        }
-
-        .ihd-section-title {
-            font-size: 2.5rem;
-        }
-
-        .ihd-genesis-card,
-        .ihd-role-card {
-            min-width: 300px;
-        }
-
-        .ihd-mandate-card {
-            min-width: 320px;
-        }
-
-        .ihd-news-grid {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            gap: 1.5rem;
-            padding-bottom: 1rem;
-        }
-
-        .ihd-news-card {
-            min-width: 85%;
-            scroll-snap-align: center;
-            height: 350px;
-        }
-
-        .ihd-news-card.ihd-news-featured {
-            grid-column: auto;
-            min-width: 85%;
-            height: 400px;
-        }
-    }
-
-    /* ========== MOBILE RESPONSIVE - IHD V2 ========== */
-    @media (max-width: 767px) {
-
-        /* HERO SECTION */
-        .ihd-hero {
-            min-height: auto !important;
-            padding: 2rem 1rem !important;
-        }
-
-        .ihd-hero-content {
-            grid-template-columns: 1fr !important;
-            gap: 2rem !important;
-            padding: 0 1rem !important;
-        }
-
-        .ihd-hero-left {
-            text-align: left !important;
-        }
-
-        .ihd-hero-badge {
-            font-size: 0.85rem !important;
-            padding: 0.5rem 1rem !important;
-            margin-bottom: 1.5rem !important;
-        }
-
-        .ihd-hero h1 {
-            font-size: 2.8rem !important;
-            line-height: 1.1 !important;
-            margin-bottom: 1rem !important;
-        }
-
-        .ihd-hero-subtitle {
-            font-size: 1.1rem !important;
-            margin-bottom: 1.5rem !important;
-        }
-
-        .ihd-hero-buttons {
-            justify-content: flex-start !important;
-            gap: 0.75rem !important;
-        }
-
-        .ihd-btn {
-            padding: 0.75rem 1.5rem !important;
-            font-size: 0.9rem !important;
-        }
-
-        .ihd-video-container {
-            max-width: 100% !important;
-            border-radius: 0.75rem !important;
-        }
-
-        /* SECTIONS */
-        .ihd-section {
-            padding: 2.5rem 0 !important;
-        }
-
-        .ihd-container {
-            padding: 0 1rem !important;
-        }
-
-        .ihd-section-header {
-            margin-bottom: 2rem !important;
-        }
-
-        .ihd-section-title {
-            font-size: 1.8rem !important;
-            margin-bottom: 0.75rem !important;
-        }
-
-        .ihd-section-subtitle {
-            font-size: 1rem !important;
-        }
-
-        /* INSTITUTIONAL FRAMEWORK - ONE CARD AT A TIME */
-        .ihd-genesis-scroll-container {
-            margin: 0 -1rem !important;
-            padding: 0 1rem !important;
-        }
-
-        .ihd-genesis-scroll {
-            scroll-snap-type: x mandatory !important;
-            gap: 1rem !important;
-        }
-
-        .ihd-genesis-card {
-            min-width: 85vw !important;
-            scroll-snap-align: center !important;
-            scroll-snap-stop: always !important;
-        }
-
-        .ihd-genesis-card-image {
-            height: 200px !important;
-        }
-
-        .ihd-genesis-card-content {
-            padding: 1.5rem !important;
-        }
-
-        .ihd-genesis-card h3 {
-            font-size: 1.4rem !important;
-            margin-bottom: 0.75rem !important;
-        }
-
-        .ihd-genesis-card p {
-            font-size: 1rem !important;
-            line-height: 1.6 !important;
-        }
-
-        /* STRATEGIC FRAMEWORK - ONE CARD AT A TIME */
-        .ihd-framework-grid {
-            display: flex !important;
-            flex-direction: row !important;
-            overflow-x: auto !important;
-            scroll-snap-type: x mandatory !important;
-            -webkit-overflow-scrolling: touch !important;
-            gap: 1rem !important;
-            scrollbar-width: none !important;
-        }
-        .ihd-framework-grid::-webkit-scrollbar { display: none !important; }
-
-        .ihd-framework-card {
-            flex: 0 0 85vw !important;
-            min-width: 85vw !important;
-            scroll-snap-align: center !important;
-            scroll-snap-stop: always !important;
-        }
-
-        .ihd-framework-image {
-            height: 200px !important;
-        }
-
-        .ihd-framework-content {
-            padding: 1.5rem !important;
-        }
-
-        .ihd-framework-content h3 {
-            font-size: 1.3rem !important;
-            margin-bottom: 0.5rem !important;
-        }
-
-        .ihd-framework-content p {
-            font-size: 1rem !important;
-        }
-
-        /* PARTNERS */
-        .ihd-lead-partner {
-            padding: 1.5rem !important;
-            margin-bottom: 1.5rem !important;
-        }
-
-        .ihd-lead-partner h3 {
-            font-size: 1.2rem !important;
-            margin-bottom: 1rem !important;
-        }
-
-        .ihd-lead-partner img {
-            max-height: 60px !important;
-        }
-
-        .ihd-partners-grid {
-            grid-template-columns: repeat(2, 1fr) !important;
-            gap: 1rem !important;
-        }
-
-        .ihd-partner-box {
-            padding: 1.5rem !important;
-            min-height: 100px !important;
-        }
-
-        .ihd-partner-box img {
-            max-height: 50px !important;
-        }
-
-        /* KEY PILLARS - ONE CARD AT A TIME */
-        .ihd-pillars-grid {
-            display: flex !important;
-            flex-direction: row !important;
-            overflow-x: auto !important;
-            scroll-snap-type: x mandatory !important;
-            -webkit-overflow-scrolling: touch !important;
-            gap: 1rem !important;
-            scrollbar-width: none !important;
-        }
-        .ihd-pillars-grid::-webkit-scrollbar { display: none !important; }
-
-        .ihd-pillar-card {
-            flex: 0 0 85vw !important;
-            min-width: 85vw !important;
-            height: 320px !important;
-            scroll-snap-align: center !important;
-            scroll-snap-stop: always !important;
-        }
-
-        .ihd-pillar-content {
-            padding: 1.5rem !important;
-        }
-
-        .ihd-pillar-content h3 {
-            font-size: 1.3rem !important;
-            margin-bottom: 0.5rem !important;
-        }
-
-        .ihd-pillar-content p {
-            font-size: 0.95rem !important;
-        }
-
-        /* ROLE OF IHD - ONE CARD AT A TIME */
-        .ihd-role-scroll-container {
-            margin: 0 -1rem !important;
-            padding: 0 1rem !important;
-        }
-
-        .ihd-role-scroll {
-            scroll-snap-type: x mandatory !important;
-            gap: 1rem !important;
-        }
-
-        .ihd-role-card {
-            min-width: 85vw !important;
-            scroll-snap-align: center !important;
-            scroll-snap-stop: always !important;
-            padding: 2rem !important;
-        }
-
-        .ihd-role-card h3 {
-            font-size: 1.3rem !important;
-            margin-bottom: 0.75rem !important;
-        }
-
-        .ihd-role-card p {
-            font-size: 1rem !important;
-        }
-
-        /* GLOBAL CONTEXT */
-        .ihd-context-grid {
-            grid-template-columns: 1fr !important;
-            gap: 2rem !important;
-        }
-
-        .ihd-context-content {
-            padding: 2rem !important;
-        }
-
-        .ihd-context-content h3 {
-            font-size: 1.5rem !important;
-            margin-bottom: 1rem !important;
-        }
-
-        .ihd-context-content p {
-            font-size: 1rem !important;
-        }
-
-        /* IMPACT PATHWAYS - ONE CARD AT A TIME */
-        .ihd-impact-grid {
-            display: flex !important;
-            flex-direction: row !important;
-            overflow-x: auto !important;
-            scroll-snap-type: x mandatory !important;
-            -webkit-overflow-scrolling: touch !important;
-            gap: 1rem !important;
-            scrollbar-width: none !important;
-        }
-        .ihd-impact-grid::-webkit-scrollbar { display: none !important; }
-
-        .ihd-impact-card {
-            flex: 0 0 85vw !important;
-            min-width: 85vw !important;
-            height: 280px !important;
-            scroll-snap-align: center !important;
-            scroll-snap-stop: always !important;
-        }
-
-        .ihd-impact-content {
-            padding: 1.5rem !important;
-        }
-
-        .ihd-impact-content h3 {
-            font-size: 1.4rem !important;
-            margin-bottom: 0.5rem !important;
-        }
-
-        .ihd-impact-content p {
-            font-size: 1rem !important;
-        }
-
-        /* NEWS - KEEP ENTANGLED GRID */
-        .forum-news-section {
-            padding: 2rem 0 !important;
-        }
-
-        .forum-header {
-            margin-bottom: 1.5rem !important;
-        }
-
-        .forum-title {
-            font-size: 1.5rem !important;
-        }
-
-        .news-grid-container {
-            display: grid !important;
-            grid-template-columns: 1.2fr 1fr !important;
-            gap: 0.75rem !important;
-            margin-bottom: 0.75rem !important;
-        }
-
-        .news-card-featured {
-            padding: 1rem !important;
-            min-height: 200px !important;
-        }
-
-        .news-card-featured h3 {
-            font-size: 0.9rem !important;
-            margin-bottom: 0.5rem !important;
-        }
-
-        .news-card-featured p {
-            font-size: 0.7rem !important;
-        }
-
-        .news-grid-bottom {
-            display: grid !important;
-            grid-template-columns: repeat(3, 1fr) !important;
-            gap: 0.75rem !important;
-        }
-
-        .news-card {
-            padding: 0.75rem !important;
-            min-height: 120px !important;
-        }
-
-        .news-card h3 {
-            font-size: 0.7rem !important;
-            margin-bottom: 0.3rem !important;
-        }
-
-        .news-card p {
-            font-size: 0.6rem !important;
-        }
-
-        .news-ticker {
-            padding: 0.5rem !important;
-            margin-top: 1rem !important;
-        }
-
-        .ticker-content span {
-            font-size: 0.75rem !important;
-        }
-
-        /* CTA */
-        .ihd-cta {
-            padding: 2.5rem 0 !important;
-        }
-
-        .ihd-cta h2 {
-            font-size: 1.8rem !important;
-            margin-bottom: 1rem !important;
-        }
-
-        .ihd-cta p {
-            font-size: 1rem !important;
-            margin-bottom: 1.5rem !important;
-        }
-
-        .ihd-cta-buttons {
-            flex-direction: column !important;
-            gap: 0.75rem !important;
-            align-items: center !important;
-        }
-
-        .ihd-cta-buttons .ihd-btn {
-            width: 80% !important;
-            justify-content: center !important;
-        }
-    }
+    /* Mobile styles moved to responsive.css for IHD boxes */
 </style>
 {% endblock %}
 
@@ -1337,13 +963,13 @@
             <h1>India Health Dialogue (IHD)</h1>
             <p class="ihd-hero-subtitle">A Global Platform for Building the Future of Health and Healthcare</p>
             <div class="ihd-hero-buttons">
-                <a href="#" class="ihd-btn ihd-btn-primary">
+                <a href="{% url 'contact' %}" class="ihd-btn ihd-btn-primary">
                     Join the Platform
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </a>
-                <a href="#" class="ihd-btn ihd-btn-secondary">Explore Knowledge Hub</a>
+                <a href="{% url 'contact' %}" class="ihd-btn ihd-btn-secondary">Explore Knowledge Hub</a>
             </div>
         </div>
 
@@ -1367,30 +993,21 @@
         </div>
         <div class="ihd-genesis-scroll-container">
             <div class="ihd-genesis-scroll">
-                <div class="ihd-genesis-card">
-                    <div class="ihd-genesis-card-image">
-                        <img src="{% static 'assets/images/ihd/healthcare_professio_b44e619e.jpg' %}" alt="India Health Dialogue">
-                    </div>
+                <div class="ihd-genesis-card" style="background-image: url('{% static 'assets/images/ihd/healthcare_professio_b44e619e.jpg' %}');">
                     <div class="ihd-genesis-card-content">
                         <h3>National Flagship Platform</h3>
                         <p>India Health Dialogue (IHD) is a national flagship platform conceptualised and driven by the India Chamber of Business and Commerce, in strategic partnership with the Indian Council of Medical Research (ICMR) and the Indian Medical Association (IMA).</p>
                     </div>
                 </div>
-                
-                <div class="ihd-genesis-card">
-                    <div class="ihd-genesis-card-image">
-                        <img src="{% static 'assets/images/ihd/business_meeting_col_df32ab29.jpg' %}" alt="Strategic Partnership">
-                    </div>
+
+                <div class="ihd-genesis-card" style="background-image: url('{% static 'assets/images/ihd/business_meeting_col_df32ab29.jpg' %}');">
                     <div class="ihd-genesis-card-content">
                         <h3>Institutional Support</h3>
                         <p>It is supported by the Ministry of MSME and the Ministry of Health and Family Welfare, Government of India, making it one of the most institutionally anchored health initiatives in the country.</p>
                     </div>
                 </div>
-                
-                <div class="ihd-genesis-card">
-                    <div class="ihd-genesis-card-image">
-                        <img src="{% static 'assets/images/ihd/business_handshake_d_53a89897.jpg' %}" alt="Collaboration">
-                    </div>
+
+                <div class="ihd-genesis-card" style="background-image: url('{% static 'assets/images/ihd/business_handshake_d_53a89897.jpg' %}');">
                     <div class="ihd-genesis-card-content">
                         <h3>Multi-Stakeholder Collaboration</h3>
                         <p>It brings together business leaders, innovators, investors, policymakers, regulators, and global institutions to collaborate and shape India's healthcare ecosystem through high-level engagements and strategic partnerships.</p>
@@ -1536,22 +1153,22 @@
                     <h3>Engage, Enable, and Empower</h3>
                     <p>Stakeholders across the value chain to drive systemic change and transform India's health ecosystem.</p>
                 </div>
-                
+
                 <div class="ihd-role-card">
                     <h3>Facilitate Innovation, Investment & Technology Transfer</h3>
                     <p>Strengthen industry competitiveness by enabling R&D collaboration, market access, and scale-up opportunities.</p>
                 </div>
-                
+
                 <div class="ihd-role-card">
                     <h3>Serve as a Policy and Knowledge Think Tank</h3>
                     <p>Conduct research, publish policy briefs, and disseminate best practices shaping national and global health agendas.</p>
                 </div>
-                
+
                 <div class="ihd-role-card">
                     <h3>Interface Between Government and Industry</h3>
                     <p>Foster co-creation of programs and policies that bridge the public and private sectors for inclusive growth.</p>
                 </div>
-                
+
                 <div class="ihd-role-card">
                     <h3>Catalyse Business Growth and Ecosystem Development</h3>
                     <p>Enhance market access, financing, and human resource capabilities — creating a thriving and resilient health economy.</p>
@@ -1759,8 +1376,8 @@
         <h2>Join the Platform</h2>
         <p>Be part of India's journey to become a global hub for health innovation and sustainable healthcare delivery.</p>
         <div class="ihd-cta-buttons">
-            <a href="#" class="ihd-btn" style="background: linear-gradient(135deg, #3b82f6, #60a5fa); color: white; padding: 1.25rem 3rem; border-radius: 0.75rem; text-decoration: none; font-weight: 600; font-size: 1.125rem; display: inline-flex; align-items: center; gap: 0.75rem; box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3); transition: all 0.3s ease;">Get Started Today</a>
-            <a href="#" class="ihd-btn" style="background: transparent; color: var(--ihd-primary); border: 2px solid var(--ihd-primary); padding: 1.25rem 3rem; border-radius: 0.75rem; text-decoration: none; font-weight: 600; font-size: 1.125rem; display: inline-flex; align-items: center; gap: 0.75rem; transition: all 0.3s ease;">Learn More</a>
+            <a href="{% url 'contact' %}" class="ihd-btn" style="background: linear-gradient(135deg, #3b82f6, #60a5fa); color: white; padding: 1.25rem 3rem; border-radius: 0.75rem; text-decoration: none; font-weight: 600; font-size: 1.125rem; display: inline-flex; align-items: center; gap: 0.75rem; box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3); transition: all 0.3s ease;">Get Started Today</a>
+            <a href="{% url 'contact' %}" class="ihd-btn" style="background: transparent; color: var(--ihd-primary); border: 2px solid var(--ihd-primary); padding: 1.25rem 3rem; border-radius: 0.75rem; text-decoration: none; font-weight: 600; font-size: 1.125rem; display: inline-flex; align-items: center; gap: 0.75rem; transition: all 0.3s ease;">Learn More</a>
         </div>
     </div>
 </section>

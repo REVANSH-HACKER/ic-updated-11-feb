@@ -29,8 +29,8 @@ from programs import views as program_views
 from events import views as event_views
 
 urlpatterns = [
+    path('icham-sec-portal/', include('admin_mfa.urls')),  # Admin MFA - MUST be before admin.site.urls
     path('icham-sec-portal/', admin.site.urls),  # Hidden admin URL
-    path('icham-sec-portal/', include('admin_mfa.urls')),  # Admin MFA
     # ONIC - One Nutrition Intelligence Centre
     path('onic/', include(('onic.urls', 'onic'), namespace='onic')),
     # Include app URLs with namespace
@@ -110,6 +110,8 @@ urlpatterns = [
     path('partnerships/documents/msme-ihd/', app_views.partnership_msme_ihd, name='partnership_msme_ihd'),
     path('partnerships/documents/msme-ref/', app_views.partnership_msme_ref, name='partnership_msme_ref'),
     path('partnerships/documents/msme-ssg/', app_views.partnership_msme_ssg, name='partnership_msme_ssg'),
+    # Gallery at root level
+    path('gallery/', event_views.gallery, name='gallery'),
     # Press Release from client folder
     path('press-release/', app_views.press_release, name='press_release'),
     # Additional pages
